@@ -37,23 +37,28 @@ from gramps.version import major_version, VERSION_TUPLE
 
 # ------------------------------------------------------------------------
 #
-# Register What's Next Gramplet
+# Retired: superseded by the WhatsNext addon
 #
-# This addon uses the same id as the built-in "What's Next" gramplet. Gramps
-# registers its built-in plugins first and the addons in the user plugins
-# folder second, and a later registration with the same id replaces the
-# earlier one, so this gramplet supersedes the built-in one. The name,
-# description and title reuse the strings Gramps already translates.
+# Beta What's Next has been replaced by the WhatsNext addon (folder
+# WhatsNext, same "What's Next" id). This registration is switched off, so
+# Gramps does not load this copy and the addon listing (.json) built from
+# this file leaves it out: both only see plugins that call register().
+# Two active copies with the same id would replace each other at random,
+# depending on the order the plugin folders are scanned.
+#
+# The registration below is kept as a record. Set RETIRED to False only to
+# test this old copy, with the WhatsNext folder removed.
 #
 # ------------------------------------------------------------------------
+RETIRED = True
 
-if (5, 2, 0) <= VERSION_TUPLE <= (6, 2, 0):
+if not RETIRED and (5, 2, 0) <= VERSION_TUPLE <= (6, 2, 0):
     register(
         GRAMPLET,
         id="What's Next",
         name=_("What's Next"),
         description=_("Gramplet suggesting items to research"),
-        version="1.1.0",  # build 20261123.0002
+        version="1.1.0",  # build 20261127.1401
         gramps_target_version=major_version,
         status=STABLE,
         audience=EVERYONE,
