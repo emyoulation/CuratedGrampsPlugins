@@ -565,7 +565,7 @@
     "i": "webpthumb",
     "t": 14,
     "d": "Dedicated thumbnailer for WEBP format images",
-    "v": "0.1.5",
+    "v": "0.1.6",
     "g": "6.0",
     "s": 1,
     "z": "Thumbnailers.addon.tgz",

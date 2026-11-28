@@ -64,7 +64,14 @@ GdkPixbuf is always installed with Gramps. Pillow and FFmpeg are optional; they 
 ## Using the addon
 There is nothing to set up. After the restart, Gramps uses WebP Thumbnailer automatically for every WebP file.
 
-Gramps does not keep a failed thumbnail, so WebP files that showed a generic icon before get their real thumbnail the next time Gramps shows them.
+Gramps does not keep a failed thumbnail, so WebP files that showed a generic icon before get their real thumbnail the next time Gramps shows them, as long as their media type is `image/webp`.
+
+### WebP media that were added earlier
+On some computers (for example Windows), Gramps did not recognize the `.webp` extension, so WebP files that were added to the tree before this addon was installed can have the media type `unknown`. Gramps does not make a thumbnail for these media objects. WebP files that are added now get the correct type automatically. There is no need to delete and add the media object again. To correct the media type of an existing media object:
+1. Open the WebP media object in the Media Editor (for example, double-click it in the Media view).
+2. Click the button to the right of the **Path** field. A file selection dialog opens.
+3. Click **OK** in the file selection dialog, without changing the file or its path. Gramps reads the file information again, the **Type** field changes to `image/webp`, and the thumbnail appears.
+4. Click **OK** in the Media Editor to save the change.
 
 To check that the addon is active, open **Help → Plugin Manager** and look for **WebP Thumbnailer**, with the type Thumbnailer.
 
@@ -90,6 +97,7 @@ WebP Thumbnailer writes its messages to the Gramps log under the name `.thumbnai
 
 | Message | Meaning and solution |
 |---|---|
+| A WebP file shows a generic icon and no message appears in the log | The **Type** field of the Media Editor probably shows `unknown`, so Gramps does not ask this addon for a thumbnail. See [WebP media that were added earlier](#webp-media-that-were-added-earlier). |
 | No WEBP thumbnail for … ffmpeg fallback unavailable | No decoder could read the file. Install the GdkPixbuf WebP loader, Pillow or FFmpeg (see above). |
 | MIME/content mismatch for thumbnail decode | The content of the file does not match its media type, for example AVIF data in a file named `.webp`. Rename the file with the correct extension. |
 | File appears to be AVIF data mislabeled as WEBP | The file contains an AVIF picture. Rename it to `.avif`. |
@@ -98,6 +106,7 @@ WebP Thumbnailer writes its messages to the Gramps log under the name `.thumbnai
 
 ## Credits
 - **Addon:** first designed and written with the help of OpenAI GPT-5.3-Codex (April 2026); fixes in October 2026 by Claude (Anthropic, Claude Opus 5.5), wish coding by Brian McCullough. Maintainer: Brian McCullough.
+- **Testing:** John Vitlin tested the media type fix with Gramps 5.2.3 on Windows and described the procedure for correcting WebP media that were added earlier.
 - **Development plan:** see [DEVELOPER.md](DEVELOPER.md).
 
 ### Credits for the WebP format
