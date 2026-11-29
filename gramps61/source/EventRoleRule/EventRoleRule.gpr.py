@@ -32,7 +32,7 @@ if (5, 2, 0) <= VERSION_TUPLE < (6, 2, 0):
             "Matches events in which a person or family takes part "
             "in the selected role."
         ),
-        version="0.0.0",  # build 20261102.2028
+        version="0.0.1",  # build 20261102.2028
         gramps_target_version=major_version,
         status=EXPERIMENTAL,
         fname="EventRoleRule.py",

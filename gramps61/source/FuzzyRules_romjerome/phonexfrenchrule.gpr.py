@@ -38,7 +38,7 @@ if (5, 2, 0) <= VERSION_TUPLE <= (6, 2, 0):
             "Matches people with a name field having the same Phonex"
             " (French) phonetic encoding as a test name."
         ),
-        version="0.1.0",  # build 20261106.1730
+        version="0.1.1",  # build 20261106.1730
         authors=["Jérôme Rapinat", "Claude"],
         maintainers=["Jérôme Rapinat"],
         gramps_target_version=major_version,
