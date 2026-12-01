@@ -113,6 +113,11 @@ Fixed 8 Oct 2026:
 - Table columns drifting out of line from row to row: one Gtk.SizeGroup
   per column.
 
+Revised 30 Nov 2026 (Claude Opus 5.5):
+- Translations inside locale/<code>/ are also found under the hyphen form
+  README-fr.md (between README_fr.md and README.md), by the document
+  lookup, the Translations dialog list and canonical_document().
+
 Next target for fixes:
 - console warnings during scrolling, if they still appear (not reproduced
   since the fixes above):
@@ -176,10 +181,13 @@ _ = _trans.sgettext
 #       README_fi.md                 # or: source-language baseline (Finnish)
 #       locale/
 #           fr/README_fr.md          # preferred: translation in its own folder
+#           fr/README-fr.md          # hyphen form, accepted in locale folders
 #           fr_FR/README_fr_FR.md    # regional variant (checked first)
 #           fr/diagram.png           # localized asset
 #
-# Language suffixes always use an underscore (README_fr.md), never a dot.
+# Language suffixes use an underscore (README_fr.md), never a dot. Inside a
+# locale/<code>/ folder a hyphen (README-fr.md) is accepted too; new files are
+# still created with the underscore.
 # A top-level README_fr.md is also found, but locale/fr/ is preferred.
 #
 # See resolve_localized_path() for the full resolution order.
@@ -266,6 +274,17 @@ LANG_SUFFIX_RE = re.compile(
 LANG_CODE_RE = re.compile(r"^[a-z]{2}(?:_(?:[A-Z]{2}|[A-Z][a-z]{3}))?$")
 
 
+def locale_folder_names(stem: str, ext: str, code: str) -> tuple[str, str, str]:
+    """Return the accepted names of a translation inside ``locale/<code>/``.
+
+    In order of preference: ``README_fr.md``, ``README-fr.md``, ``README.md``.
+    The hyphen form is only recognized inside a locale folder, where the
+    folder name gives the exact code, so a top-level name such as
+    ``how-to.md`` is never mistaken for a translation.
+    """
+    return (f"{stem}_{code}{ext}", f"{stem}-{code}{ext}", stem + ext)
+
+
 def resolve_localized_path(path: str) -> PathResolution:
     """Resolve *path* to the best available locale variant.
 
@@ -275,17 +294,19 @@ def resolve_localized_path(path: str) -> PathResolution:
     ``<dir>/README.md``, the first existing file wins:
 
     1. ``<dir>/locale/fr_FR/README_fr_FR.md``
-    2. ``<dir>/locale/fr_FR/README.md``
-    3. ``<dir>/locale/fr/README_fr.md``  -- the preferred translation layout
-    4. ``<dir>/locale/fr/README.md``
-    5. ``<dir>/README_fr_FR.md``          -- top-level translation (allowed)
-    6. ``<dir>/README_fr.md``
-    7. ``<dir>/README.md``                -- unlabeled English baseline
-    8. any other ``<dir>/README_<code>.md`` -- source-language baseline
-       (e.g. ``README_fi.md`` when the documentation exists only in Finnish)
+    2. ``<dir>/locale/fr_FR/README-fr_FR.md``
+    3. ``<dir>/locale/fr_FR/README.md``
+    4. ``<dir>/locale/fr/README_fr.md``  -- the preferred translation layout
+    5. ``<dir>/locale/fr/README-fr.md``  -- hyphen form, also accepted here
+    6. ``<dir>/locale/fr/README.md``
+    7. ``<dir>/README_fr_FR.md``          -- top-level translation (allowed)
+    8. ``<dir>/README_fr.md``
+    9. ``<dir>/README.md``                -- unlabeled English baseline
+    10. any other ``<dir>/README_<code>.md`` -- source-language baseline
+        (e.g. ``README_fi.md`` when the documentation exists only in Finnish)
 
-    :attr:`PathResolution.is_fallback` is ``True`` in case 7 for a
-    non-English user, and in case 8 when the file language differs from the
+    :attr:`PathResolution.is_fallback` is ``True`` in case 9 for a
+    non-English user, and in case 10 when the file language differs from the
     user language.
 
     *path* may itself carry a suffix (``Welcome_en.md``); the suffix is
@@ -312,10 +333,10 @@ def resolve_localized_path(path: str) -> PathResolution:
         stem, ext = labeled.group("stem"), labeled.group("ext")
     plain = stem + ext
 
-    # -- 1-4: locale/<code>/ folders, labeled file before unlabeled -------
+    # -- 1-6: locale/<code>/ folders, labeled files before unlabeled ------
     for code in codes:
         folder = os.path.join(base_dir, "locale", code)
-        for name in (f"{stem}_{code}{ext}", plain):
+        for name in locale_folder_names(stem, ext, code):
             candidate = os.path.join(folder, name)
             if os.path.isfile(candidate):
                 return PathResolution(
@@ -325,7 +346,7 @@ def resolve_localized_path(path: str) -> PathResolution:
                     user_lang=lang_short,
                 )
 
-    # -- 5-6: top-level translation in the user language ------------------
+    # -- 7-8: top-level translation in the user language ------------------
     for code in codes:
         candidate = os.path.join(base_dir, f"{stem}_{code}{ext}")
         if os.path.isfile(candidate):
@@ -336,7 +357,7 @@ def resolve_localized_path(path: str) -> PathResolution:
                 user_lang=lang_short,
             )
 
-    # -- 7: unlabeled baseline (README.md) --------------------------------
+    # -- 9: unlabeled baseline (README.md) --------------------------------
     canonical = os.path.join(base_dir, plain)
     if os.path.isfile(canonical):
         return PathResolution(
@@ -346,7 +367,7 @@ def resolve_localized_path(path: str) -> PathResolution:
             user_lang=lang_short,
         )
 
-    # -- 8: any other labeled file (source-language baseline) -------------
+    # -- 10: any other labeled file (source-language baseline) ------------
     try:
         entries = os.listdir(base_dir)
     except OSError:
@@ -434,6 +455,10 @@ def canonical_document(path: str) -> str:
         stem, ext = labeled.group("stem"), labeled.group("ext")
     else:
         stem, ext = os.path.splitext(filename)
+        # locale/fr/README-fr.md: hyphen form, only inside a locale folder
+        hyphen = "-" + os.path.basename(folder)
+        if in_locale and stem.endswith(hyphen):
+            stem = stem[: -len(hyphen)]
     plain = os.path.join(base_dir, stem + ext)
     if os.path.isfile(plain):
         return plain
@@ -484,8 +509,9 @@ def translation_target(path: str, lang_code: str) -> str:
 def existing_translations(path: str) -> list[tuple[str, str]]:
     """List the translations of a document that already exist.
 
-    Looks in every ``locale/<code>/`` folder (for ``<stem>_<code><ext>`` and
-    then ``<stem><ext>``) and at the top level (``<stem>_<code><ext>``).
+    Looks in every ``locale/<code>/`` folder (for ``<stem>_<code><ext>``,
+    ``<stem>-<code><ext>`` and then ``<stem><ext>``) and at the top level
+    (``<stem>_<code><ext>``).
 
     :param path: The original document (or any translation of it).
     :returns: ``(code, absolute path)`` pairs, sorted by code; a code may
@@ -509,7 +535,7 @@ def existing_translations(path: str) -> list[tuple[str, str]]:
     for code in codes:
         if not LANG_CODE_RE.match(code):
             continue
-        for name in (f"{stem}_{code}{ext}", stem + ext):
+        for name in locale_folder_names(stem, ext, code):
             candidate = os.path.join(locale_dir, code, name)
             if os.path.isfile(candidate):
                 found.append((code, candidate))

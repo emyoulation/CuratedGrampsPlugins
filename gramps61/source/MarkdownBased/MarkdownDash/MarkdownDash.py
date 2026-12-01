@@ -1487,6 +1487,14 @@ class MarkdownDash(Gramplet):  # pylint: disable=too-many-instance-attributes
                 if m:
                     _lg = m.group("lang")
                     lang_note = f" [{_lg}]"
+                elif (
+                    os.path.basename(os.path.dirname(folder)) == "locale"
+                    and os.path.splitext(fname)[0].endswith(
+                        "-" + os.path.basename(folder)
+                    )
+                ):
+                    # locale/fr/README-fr.md (hyphen form)
+                    lang_note = f" [{os.path.basename(folder)}]"
                 prefix = "• " if is_current else "  "
                 label_text = f"{prefix}{fname}{lang_note}"
                 full_path = os.path.join(folder, fname)

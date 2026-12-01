@@ -1,0 +1,16 @@
+register(
+    GRAMPLET,
+    id="CFTGramplet",
+    name=_("Contextual Family Trees"),
+    description=_("Contextual Family Trees - active person, spouses and their parental families"),
+    version="0.9.0",
+    gramps_target_version="6.0",
+    status=BETA,
+    fname="CFTGramplet.py",
+    height=100,
+    expand=True,
+    gramplet="CFTGramplet",
+    gramplet_title=_("Contextual Family Trees"),
+    navtypes=["Person"],
+    help_url="Gramplets_development",
+)

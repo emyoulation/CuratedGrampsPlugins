@@ -4,6 +4,11 @@
 
 All notable changes to the Markdown Dash gramplet. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.5.5]
+### Added
+- A translated document in a `locale/<code>/` folder can now be named with a hyphen, such as `locale/fr/README-fr.md`, as well as with an underscore, such as `locale/fr/README_fr.md`. Either one is shown instead of an unlabeled `locale/fr/README.md`. This needs Markdown Utils 0.2.5 or newer.
+- In the folder menu, a hyphen-named translation shows its language code, such as `[fr]`, the same as an underscore-named one.
+
 ## [1.5.2]
 ### Added
 - Double-click an image in the document to open the image file in the default viewer of the desktop, the same way as double-clicking the thumbnail in the Gramps Edit Media dialog.
