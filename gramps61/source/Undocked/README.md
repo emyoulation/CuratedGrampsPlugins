@@ -17,6 +17,13 @@ Welcome. Any gramplet in a sidebar, a bottombar, or the Dashboard of Gramps can 
 
 **A smarter Help button, when available.** If the Markdown Utils addon is installed and active, the standard Help button is replaced by the small unlabeled Help button from that addon. It stays in the lower left corner of the window. If Markdown Utils is not installed, is hidden in the Plugin Manager, or is too old to offer this button, the standard Help button is left exactly as it is.
 
+**A window menu and full screen.** A small menu button (three lines) sits in the lower left corner of the floating window, after Help.
+
+- **Full Screen** (or the **F11** key) fills the screen with the gramplet alone: no title bar, frame, or button row. Handy for presentations. Press **F11** or **Esc** to leave full screen.
+- On Windows and macOS, where the title bar of the floating window has no menu of its own, the menu also offers **Minimize** and **Maximize** (or **Restore** when the window is maximized). On Linux these are already in the title bar menu (right-click the title bar), so they are not repeated.
+
+Docking a gramplet while it is in full screen is fine: the next time it is undocked, the window has the size it had before full screen.
+
 ## Undocking is easier to find
 **A hand shows what can be dragged.** Hold the pointer over a gramplet tab in a sidebar or bottombar, or over the drag button of a Dashboard gramplet, and the pointer turns into an open hand. On the Dashboard, the drag button itself now shows a hand instead of a wrench.
 ![the hand on the Dashboard drag button](media/hand-grab.png)
@@ -59,6 +66,7 @@ Delete the **Undocked** folder, or hide the addon in the Plugin Manager, then re
 - Quitting Gramps does not close your floating gramplets. They open again, still floating, the next time you start Gramps, as before.
 - Some custom views have no icon of their own in the current icon theme. In that case the icon of the view category is shown instead, and if neither is available the button shows only the word and the destination icon.
 - The sidebar and bottombar tabs make Gramps repeat the terminal message `Gtk-WARNING: Drawing a gadget with negative dimensions`. The message is harmless, and this addon hides that one message. All other messages still appear.
+- If Gramps ever starts with an empty sidebar, the error `IndexError: list index out of range` (from `pageview.py`) no longer appears. The sidebar shows its usual "Gramplet Bar" placeholder, and the terminal shows a warning describing the sidebar, which helps track down the cause.
 - Works with Gramps 5.2 and newer.
 - Runs alongside the Clipboard Ref Menu addon. The two are independent and each works without the other.
 
@@ -68,4 +76,6 @@ Delete the **Undocked** folder, or hide the addon in the Plugin Manager, then re
 - **Still see the Close button:** restart Gramps completely, then check that the addon is listed and not hidden in the Plugin Manager.
 - **Still see the standard Help button:** this is expected unless Markdown Utils is installed, active, and new enough to provide the smart Help button.
 - **A dragged tab will not undock:** drop it on the toolbar or outside the view, where the green check mark shows, or right-click the tab and choose **Move**.
+- **The buttons and title bar are gone:** the window is in full screen. Press **F11** or **Esc**.
+- **Esc docked the gramplet:** outside full screen, Esc works as the Dock button, as it always has. Esc only leaves full screen when the window is in full screen.
 - **A gramplet disappeared:** it was probably closed with the **x** in the title bar. Right-click the place it came from and add or restore it from the menu.

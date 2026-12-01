@@ -46,6 +46,11 @@ In both:
   hidden in the Plugin Manager, and provides add_help_button.  Otherwise the
   standard Help button stays exactly as it is.
 
+* A window menu button (lower left, after Help) offers Full Screen (F11)
+  everywhere and, on Windows and macOS, where the system gives the window no
+  menu of its own, Minimize and Maximize/Restore too.  Full screen shows the
+  gramplet only: no title bar, frame or button row.  F11 or Esc leaves it.
+
 Before undocking (GrampletBar tabs and the Dashboard drag button):
 
 * The open hand pointer shows over what can be dragged.
@@ -86,6 +91,7 @@ The core files are not modified.  The patch wraps methods at startup
 import logging
 import os
 import re
+import sys
 import weakref
 
 # -------------------------------------------------------------------------
@@ -156,6 +162,14 @@ NOTEBOOK_TAB_TARGET = "GTK_NOTEBOOK_TAB"
 BUTTON_HAND_SIZE = 24
 BUTTON_HAND_CSS = b"button { padding: 1px 5px; min-width: 0; min-height: 0; }"
 DRAG_POLL_MS = 50
+# The system adds Minimize and Maximize to a window menu (right-click on the
+# title bar) on Linux and other X11/Wayland desktops, but not on Windows or
+# macOS.  There the window menu button of this addon offers them itself.
+OS_WINDOW_MENU = sys.platform not in ("win32", "darwin")
+# Attributes kept on an undocked window.
+WINDOW_STATE = "_undocked_gramplets_window_state"
+NORMAL_SIZE = "_undocked_gramplets_normal_size"
+SAVED_BORDERS = "_undocked_gramplets_saved_borders"
 MEDIA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "media")
 
 
@@ -430,6 +444,176 @@ def replace_help_button(detached, gramplet):
 
 # -------------------------------------------------------------------------
 #
+# The window menu (Minimize, Maximize, Full screen)
+#
+# -------------------------------------------------------------------------
+def window_state(window):
+    """
+    The last Gdk.WindowState of window (0 before the first state event).
+    """
+    return getattr(window, WINDOW_STATE, 0)
+
+
+def is_fullscreen(window):
+    return bool(window_state(window) & Gdk.WindowState.FULLSCREEN)
+
+
+def is_maximized(window):
+    return bool(window_state(window) & Gdk.WindowState.MAXIMIZED)
+
+
+def toggle_fullscreen(window):
+    if is_fullscreen(window):
+        window.unfullscreen()
+    else:
+        if not is_maximized(window):
+            # Kept for docking while in full screen (see keep_normal_size).
+            setattr(window, NORMAL_SIZE, tuple(window.get_size()))
+        window.fullscreen()
+
+
+def toggle_maximize(window):
+    if is_maximized(window):
+        window.unmaximize()
+    else:
+        window.maximize()
+
+
+def set_chrome_visible(window, button_box, visible):
+    """
+    Full screen shows the gramplet only: the window manager drops the title
+    bar and frame, and the button row and the dialog borders are hidden here.
+    """
+    content = window.get_content_area()
+    if visible:
+        borders = getattr(window, SAVED_BORDERS, None)
+        if borders is not None:
+            window.set_border_width(borders[0])
+            content.set_border_width(borders[1])
+            setattr(window, SAVED_BORDERS, None)
+        button_box.show()
+    else:
+        if getattr(window, SAVED_BORDERS, None) is None:
+            setattr(
+                window,
+                SAVED_BORDERS,
+                (window.get_border_width(), content.get_border_width()),
+            )
+        window.set_border_width(0)
+        content.set_border_width(0)
+        button_box.hide()
+
+
+def cb_window_state(window, event, button_box):
+    """
+    Remember the state; show or hide the chrome when full screen changes,
+    also when the system (not the menu) ends it.
+    """
+    was_fullscreen = is_fullscreen(window)
+    setattr(window, WINDOW_STATE, event.new_window_state)
+    now_fullscreen = is_fullscreen(window)
+    if now_fullscreen != was_fullscreen:
+        set_chrome_visible(window, button_box, not now_fullscreen)
+    return False
+
+
+def cb_window_key(window, event):
+    """
+    F11 toggles full screen.  Escape leaves full screen; otherwise it is left
+    to the dialog (which docks the gramplet).
+    """
+    keyval = event.keyval
+    if keyval == Gdk.KEY_F11 and not event.state & Gtk.accelerator_get_default_mod_mask():
+        toggle_fullscreen(window)
+        return True
+    if keyval == Gdk.KEY_Escape and is_fullscreen(window):
+        window.unfullscreen()
+        return True
+    return False
+
+
+def make_window_menu(window):
+    """
+    Minimize and Maximize/Restore where the system has no window menu of its
+    own; Full screen (F11) everywhere.
+    """
+    menu = Gtk.Menu()
+    maximize_item = None
+    if not OS_WINDOW_MENU:
+        minimize_item = Gtk.MenuItem.new_with_mnemonic(_("Mi_nimize"))
+        minimize_item.connect("activate", lambda _item: window.iconify())
+        menu.append(minimize_item)
+        maximize_item = Gtk.MenuItem.new_with_mnemonic(_("Ma_ximize"))
+        maximize_item.connect("activate", lambda _item: toggle_maximize(window))
+        menu.append(maximize_item)
+    fullscreen_item = Gtk.CheckMenuItem.new_with_mnemonic(_("_Full Screen"))
+    child = fullscreen_item.get_child()
+    if isinstance(child, Gtk.AccelLabel):
+        child.set_accel(Gdk.KEY_F11, 0)
+    handler = fullscreen_item.connect(
+        "activate", lambda _item: toggle_fullscreen(window)
+    )
+    menu.append(fullscreen_item)
+
+    def cb_menu_show(_menu):
+        if maximize_item is not None:
+            maximize_item.set_label(
+                _("_Restore") if is_maximized(window) else _("Ma_ximize")
+            )
+            maximize_item.set_use_underline(True)
+        with fullscreen_item.handler_block(handler):
+            fullscreen_item.set_active(is_fullscreen(window))
+
+    menu.connect("show", cb_menu_show)
+    menu.show_all()
+    return menu
+
+
+def add_window_menu(managed):
+    """
+    Add the window menu button to the button row of an undocked gramplet
+    window (sidebar, bottombar or Dashboard), and the F11 and Escape keys.
+    """
+    window = managed.window
+    dock = window.get_widget_for_response(Gtk.ResponseType.CLOSE)
+    button_box = dock.get_parent() if dock is not None else None
+    if button_box is None:
+        return
+    button = Gtk.MenuButton()
+    button.set_image(
+        Gtk.Image.new_from_icon_name("open-menu-symbolic", Gtk.IconSize.BUTTON)
+    )
+    button.set_relief(Gtk.ReliefStyle.NONE)
+    button.set_focus_on_click(False)
+    if OS_WINDOW_MENU:
+        button.set_tooltip_text(_("Full screen (F11; Esc leaves it)"))
+    else:
+        button.set_tooltip_text(
+            _("Minimize, maximize or full screen (F11; Esc leaves it)")
+        )
+    button.set_popup(make_window_menu(window))
+    button_box.pack_start(button, False, False, 0)
+    if hasattr(button_box, "set_child_secondary"):
+        # Lower left, after Help.
+        button_box.set_child_secondary(button, True)
+    make_square(button_box, button)
+    button.show_all()
+    window.connect("window-state-event", cb_window_state, button_box)
+    window.connect("key-press-event", cb_window_key)
+
+
+def keep_normal_size(window):
+    """
+    Docking saves the window size for the next undock.  In full screen that
+    is the screen size; report the size from before full screen instead.
+    """
+    size = getattr(window, NORMAL_SIZE, None)
+    if is_fullscreen(window) and size:
+        window.get_size = lambda: size
+
+
+# -------------------------------------------------------------------------
+#
 # Patch DetachedWindow
 #
 # -------------------------------------------------------------------------
@@ -450,6 +634,10 @@ def patch_detached_close(window_class):
         from_titlebar = any(isinstance(arg, Gdk.Event) for arg in args)
         grampletbar = self.grampletbar
         gramplet = self.gramplet
+        try:
+            keep_normal_size(self.window)
+        except Exception:  # pylint: disable=broad-except
+            LOG.exception("Undocked Gramplets: could not keep the window size")
         result = original_close(self, *args)
         if from_titlebar:
             try:
@@ -489,6 +677,10 @@ def patch_detached_window():
             replace_help_button(self, gramplet)
         except Exception:  # pylint: disable=broad-except
             LOG.exception("Undocked Gramplets: could not change the Help button")
+        try:
+            add_window_menu(self)
+        except Exception:  # pylint: disable=broad-except
+            LOG.exception("Undocked Gramplets: could not add the window menu")
 
     setattr(init, MARKER, original)
     window_class.__init__ = init
@@ -587,6 +779,10 @@ def patch_gramplet_window_close(window_class):
             restore_dashboard_gramplet(gramplet)
         except Exception:  # pylint: disable=broad-except
             LOG.exception("Undocked Gramplets: could not restore the title row")
+        try:
+            keep_normal_size(self.window)
+        except Exception:  # pylint: disable=broad-except
+            LOG.exception("Undocked Gramplets: could not keep the window size")
         result = original_close(self, *args)
         if from_titlebar:
             try:
@@ -655,6 +851,10 @@ def patch_gramplet_window():
             replace_help_button(self, gramplet)
         except Exception:  # pylint: disable=broad-except
             LOG.exception("Undocked Gramplets: could not change the Help button")
+        try:
+            add_window_menu(self)
+        except Exception:  # pylint: disable=broad-except
+            LOG.exception("Undocked Gramplets: could not add the window menu")
 
     setattr(init, MARKER, original)
     window_class.__init__ = init
@@ -1561,6 +1761,63 @@ def install_warning_filter():
 
 # -------------------------------------------------------------------------
 #
+# Patch PageView.set_page_slider (empty sidebar)
+#
+# -------------------------------------------------------------------------
+def describe_bar(bar):
+    """
+    One line about a gramplet bar, for the log.
+    """
+    tabs = [getattr(page, "gname", type(page).__name__) for page in bar.get_children()]
+    undocked = [getattr(gram, "gname", "?") for gram in bar.detached_gramplets]
+    return "config=%s tabs=%s undocked=%s empty=%s visible=%s" % (
+        os.path.basename(bar.configfile or ""),
+        tabs,
+        undocked,
+        bar.empty,
+        bar.get_visible(),
+    )
+
+
+def patch_page_slider():
+    """
+    Core set_page_slider sizes the sidebar from its first tab and only
+    allows for no gramplet being installed (AttributeError).  A sidebar with
+    no tabs at all raises IndexError, and the slider is never set up.  Then
+    finish the setup as core does when it finds nothing, log what the bar
+    held, and give an empty bar its "Gramplet Bar" placeholder tab.
+    """
+    from gramps.gui.views import pageview as pvmod
+
+    view_class = pvmod.PageView
+    original = view_class.set_page_slider
+    if getattr(original, MARKER, None):
+        return
+
+    def set_page_slider(self, widget, dummy):
+        try:
+            return original(self, widget, dummy)
+        except IndexError:
+            sidebar = getattr(self, "sidebar", None)
+            LOG.warning(
+                "Undocked Gramplets: the sidebar had no tab when it was first "
+                "drawn (%s)",
+                describe_bar(sidebar) if sidebar is not None else "no sidebar",
+            )
+            # Core disconnected the draw handler before failing.
+            pos = widget.get_allocated_width() - 300
+            self._setup_slider_config(widget, "hpane.slider-position", position=pos)
+            if sidebar is not None and sidebar.get_n_pages() == 0:
+                sidebar.empty = True
+                sidebar._GrampletBar__create_empty_tab()
+        return None
+
+    setattr(set_page_slider, MARKER, original)
+    view_class.set_page_slider = set_page_slider
+
+
+# -------------------------------------------------------------------------
+#
 # Install at startup (load_on_reg)
 #
 # -------------------------------------------------------------------------
@@ -1586,6 +1843,10 @@ def install():
         patch_grid_gramplet()
     except Exception:  # pylint: disable=broad-except
         LOG.exception("Undocked Gramplets: could not patch the Dashboard gramplet")
+    try:
+        patch_page_slider()
+    except Exception:  # pylint: disable=broad-except
+        LOG.exception("Undocked Gramplets: could not patch the sidebar slider")
     try:
         install_warning_filter()
     except Exception:  # pylint: disable=broad-except

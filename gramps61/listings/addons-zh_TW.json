@@ -475,7 +475,7 @@
     "i": "UndockedGramplets",
     "t": 6,
     "d": "Replaces the Close button of gramplets undocked from a sidebar, bottombar or the Dashboard with a Dock button, makes the title bar close button really close the gramplet, and uses the smart Help button of Markdown Utils when that addon is active.",
-    "v": "0.1.2",
+    "v": "0.1.3",
     "g": "6.1",
     "s": 1,
     "z": "Undocked.addon.tgz",

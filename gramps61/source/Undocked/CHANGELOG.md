@@ -2,6 +2,10 @@
 <!-- undocked=false -->
 [README.md](README.md) ● [CHANGELOG.md](CHANGELOG.md)
 
+## 0.1.3
+- Undocked windows (sidebar, bottombar and Dashboard) get a window menu button at the lower left, after Help. Full Screen (F11) shows only the gramplet, with no title bar, frame or button row, for presentations; F11 or Esc leaves it. On Windows and macOS, where the system gives these windows no title bar menu, the menu also offers Minimize and Maximize/Restore. Docking while in full screen keeps the window size from before full screen.
+- The sidebar no longer raises "IndexError: list index out of range" in PageView.set_page_slider (Gramps core) when it has no tab at its first drawing; a warning describing the bar is logged and the "Gramplet Bar" placeholder tab is shown.
+
 ## 0.1.2
 - Fixed: undocking a sidebar or bottombar gramplet by dropping its tab on the toolbar or the navigator printed "g_object_ref: assertion 'G_IS_OBJECT (object)' failed" and Gtk-CRITICAL messages in the terminal. The gramplet was removed from its bar while GTK still counted the tab as dragged; it is now undocked only after the drag has ended and the tab is back in the bar.
 - Fixed (Gramps core bug, same in 5.2 to 6.1): after the last gramplet of a sidebar or bottombar was undocked, "Restore to defaults" failed with "AttributeError: 'Label' object has no attribute 'gname'", because the bar then lists its undocked gramplets as objects instead of names and asks its "Gramplet Bar" placeholder tab for a gramplet name. GrampletBar.all_gramplets and remove_gramplet are corrected while this addon is active.
