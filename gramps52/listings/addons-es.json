@@ -302,6 +302,28 @@
     "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/IdleHiddenBars"
   },
   {
+    "n": "Immediate Families",
+    "i": "ImmediateFamilies",
+    "t": 10,
+    "d": "A sortable list of the families within 3 degrees of the active person",
+    "v": "0.1.0",
+    "g": "5.2",
+    "s": 1,
+    "z": "ImmediateFamilies.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/ImmediateFamilies"
+  },
+  {
+    "n": "Immediate Families (family)",
+    "i": "ImmediateFamiliesFamily",
+    "t": 10,
+    "d": "A sortable list of the families within 3 degrees of the active family, and of the families of the active person",
+    "v": "0.1.0",
+    "g": "5.2",
+    "s": 1,
+    "z": "ImmediateFamilies.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/ImmediateFamilies"
+  },
+  {
     "n": "Import with No Tree Loaded",
     "i": "ImportNoTree",
     "t": 6,
