@@ -13,6 +13,8 @@ This is a bespoke gramplet, made at the request of George Wilmes in the Gramps f
 | Immediate Families | People view sidebar or bottombar | The families around the Active Person |
 | Immediate Families (family) | Families view sidebar or bottombar | Two lists: the families around the Active Family, and below them the families around the Active Person |
 
+![The Immediate Families gramplet in the People view](media/ImmediateFamilies.png)
+
 To add a gramplet, click the small down arrow at the top right of the sidebar or bottombar, choose **Add a gramplet**, and pick it from the list. The table has many columns, so it is easiest to read in the bottombar, or undocked in its own window.
 
 ## Reading the table
