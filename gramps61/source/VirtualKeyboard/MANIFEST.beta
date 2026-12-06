@@ -12,9 +12,14 @@
 #
 # --- Add your entries below this line ---
 
-VirtualKeyboard/README.md
-VirtualKeyboard/layouts/*
+VirtualKeyboard/*.md
+VirtualKeyboard/media/*
+VirtualKeyboard/layouts/*.csv
+VirtualKeyboard/layouts/*.txt
+VirtualKeyboard/layouts/*.html
+VirtualKeyboard/Gtk3patches/*
 VirtualKeyboard/po/*
+VirtualKeyboard/locale/*.mo
 VirtualKeyboard/MANIFEST
 VirtualKeyboard/MANIFEST.beta
 

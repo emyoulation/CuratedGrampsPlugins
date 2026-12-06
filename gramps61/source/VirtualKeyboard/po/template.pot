@@ -1,14 +1,14 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the VirtualKeyboard package.
+# Translation template for the 1.4.0 Virtual Keyboard gramplet addon for Gramps.
+# Copyright (C) 2026 B, r, i, a, n,  , M, c, C, u, l, l, o, u, g, h
+# This file is distributed under the same license as the Virtual Keyboard package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: VirtualKeyboard\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-17 22:16-0600\n"
+"Project-Id-Version: Virtual Keyboard 1.4.0\n"
+"Report-Msgid-Bugs-To: E\n"
+"POT-Creation-Date: 2026-08-30 09:29-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,140 +17,155 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.gpr.py:46
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.gpr.py:54
+#: virtualkeyboard.gpr.py:39 virtualkeyboard.gpr.py:54 virtualkeyboard.py:971
 msgid "Virtual Keyboard"
 msgstr ""
 
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.gpr.py:47
-msgid "Touch-friendly on-screen keyboard for clipboarding characters"
+#: virtualkeyboard.gpr.py:41
+msgid ""
+"Touch-friendly on-screen keyboard for clipboarding characters, or typing "
+"them directly into another Gramps field"
 msgstr ""
 
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:139
+#: virtualkeyboard.py:168
 msgid "⚠  Layout Set Invalid"
 msgstr ""
 
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:140
+#: virtualkeyboard.py:169
 msgid "The selected keyboard layout set could not be loaded"
 msgstr ""
 
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:159
+#: virtualkeyboard.py:190
 msgid "QWERTY"
 msgstr ""
 
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:159
+#: virtualkeyboard.py:191
 msgid "Most common English-language keyboard layout"
 msgstr ""
 
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:161
+#: virtualkeyboard.py:196
 msgid "Shift QWERTY"
 msgstr ""
 
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:161
+#: virtualkeyboard.py:197
 msgid "Uppercase letters and shifted symbols"
 msgstr ""
 
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:163
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:226
+#: virtualkeyboard.py:202 virtualkeyboard.py:291
 msgid "Composed / Dead Keys"
 msgstr ""
 
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:164
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:227
+#: virtualkeyboard.py:203 virtualkeyboard.py:292
 msgid "Mashup of diacritics, extended, and composed characters"
 msgstr ""
 
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:166
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:191
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:224
+#: virtualkeyboard.py:208 virtualkeyboard.py:235 virtualkeyboard.py:285
 msgid "Special"
 msgstr ""
 
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:166
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:224
+#: virtualkeyboard.py:209 virtualkeyboard.py:286
 msgid "Mashup of special characters"
 msgstr ""
 
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:168
+#: virtualkeyboard.py:211
 msgid "Math"
 msgstr ""
 
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:168
+#: virtualkeyboard.py:211
 msgid "Mashup of mathematical operators"
 msgstr ""
 
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:187
+#: virtualkeyboard.py:228
 msgid "azerty"
 msgstr ""
 
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:187
+#: virtualkeyboard.py:228
 msgid "Disposition française standard"
 msgstr ""
 
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:189
+#: virtualkeyboard.py:232
 msgid "AZERTY"
 msgstr ""
 
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:189
+#: virtualkeyboard.py:233
 msgid "Majuscules et chiffres"
 msgstr ""
 
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:191
+#: virtualkeyboard.py:235
 msgid "Caractères spéciaux"
 msgstr ""
 
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:193
+#: virtualkeyboard.py:239
 msgid "Compose"
 msgstr ""
 
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:193
+#: virtualkeyboard.py:240
 msgid "Caractères composés et diacritiques"
 msgstr ""
 
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:212
+#: virtualkeyboard.py:261
 msgid "qwertz"
 msgstr ""
 
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:213
+#: virtualkeyboard.py:262
 msgid "Standard German keyboard layout"
 msgstr ""
 
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:215
+#: virtualkeyboard.py:267
 msgid "Shift QWERTZ"
 msgstr ""
 
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:216
+#: virtualkeyboard.py:268
 msgid "German uppercase letters and shifted symbols"
 msgstr ""
 
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:218
+#: virtualkeyboard.py:273
 msgid "AltGr"
 msgstr ""
 
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:219
+#: virtualkeyboard.py:274
 msgid "Alternate characters, symbols, and currency"
 msgstr ""
 
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:221
+#: virtualkeyboard.py:279
 msgid "Shift AltGr"
 msgstr ""
 
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:222
+#: virtualkeyboard.py:280
 msgid "Shifted alternate characters, symbols, and currency"
 msgstr ""
 
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:522
-msgid "⌧ Clear"
+#: virtualkeyboard.py:579
+#, python-format
+msgid "Virtual Keyboard: %s failed to load -- see the log for details."
 msgstr ""
 
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:523
+#: virtualkeyboard.py:760 virtualkeyboard.py:1138
 msgid "␣ Space"
 msgstr ""
 
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:524
+#: virtualkeyboard.py:761 virtualkeyboard.py:1139
 msgid "⇥ Tab"
 msgstr ""
 
-#: /home/districtsupport/.gramps/gramps52/plugins/VirtualKeyboard/virtualkeyboard.py:526
+#: virtualkeyboard.py:974
+msgid "_Close"
+msgstr ""
+
+#: virtualkeyboard.py:1049
+msgid "Virtual Keyboard: core patch not installed"
+msgstr ""
+
+#: virtualkeyboard.py:1051
+msgid ""
+"This feature needs gramps.gui.widgets.textinsertion, part of the unmerged "
+"core patch described in Hacking.md. It isn't installed on this system yet."
+msgstr ""
+
+#: virtualkeyboard.py:1137
+msgid "⌧ Clear"
+msgstr ""
+
+#: virtualkeyboard.py:1141
 msgid "📋 Copy"
 msgstr ""
