@@ -1,4 +1,11 @@
 # Changelog: Plugin Manager plus
+## Unreleased
+### Added
+- Bundled the Gramps wiki's `Template:Addons6.0` table and its 103 addon images (in `media/wiki_cache`), so Preview thumbnails show without network access. The wiki now refuses script downloads, so the on-demand image fetch was failing.
+
+### Changed
+- Gramps 6.0 and later read `Template_Addons6.0.txt`; Gramps 5.2 still reads `Template_Addons5.2.txt`. Each table has its own parsed catalog, `addons_wiki_catalog<series>.json`.
+
 ## 2.1.3 - 2026-10-08
 ### Changed
 - The plugin list view is detached while its rows are filled, so it does not redraw for each of several hundred rows.
@@ -59,3 +66,7 @@
 - The search box did not search all registration fields. It now also matches status (for example, EXPERIMENTAL), version, target Gramps version, audience, type, category, file name, folder and help link.
 - Search fields are kept separate, so a search with several words cannot match across the boundary of two fields.
 - A plugin with no folder was searched for a screenshot relative to the current working folder.
+
+## To do
+- Thumbnails for the built-in (core) Gramplets, Tools and Reports. They are not in the wiki's addon table, so the Preview pane shows only a placeholder icon for them. Possible source: the screenshots in the PDF of the Gramps 6.0 user manual. Do this together with the next item, since both need the same cross-reference from plugin to manual section.
+- Re-map `help_url` targets on gramps-project.org wiki pages to the matching sections of the user manual PDF.

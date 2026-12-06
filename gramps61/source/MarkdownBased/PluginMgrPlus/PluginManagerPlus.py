@@ -8,6 +8,9 @@
 # Copyright (C) 2012       Doug Blank <doug.blank@gmail.com>
 # Copyright (C) 2017       Paul Culley <paulr2787_at_gmail.com>
 # Copyright (C) 2026       Brian McCullough
+# Copyright (C) 2026       Claude AI (wish coding by Brian McCullough)
+#
+# build 20261206.2148
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -52,7 +55,7 @@ from gi.repository.GLib import markup_escape_text
 from gramps.cli.grampscli import CLIManager
 from gramps.gen.config import config
 from gramps.gen.const import GRAMPS_LOCALE as glocale
-from gramps.gen.const import PLUGINS_DIR
+from gramps.gen.const import PLUGINS_DIR, VERSION_TUPLE
 from gramps.gen.plug import (
     AUDIENCETEXT,
     PluginRegister,
@@ -214,12 +217,17 @@ _DESC_COL_MIN_WIDTH = 400
 # _cb_desc_column_resized.
 _DESC_WRAP_SAFETY_PX = 4
 
-# Raw MediaWiki source of the addon-catalog table this plugin bundles a
-# local copy of at media/Template_Addons5.2.txt. Used only to refresh that
-# local copy when it is missing; normal operation never requires network
-# access to render the info/thumbnail panel.
+# The wiki's addon-catalog table for this Gramps series: Template:Addons6.0
+# on Gramps 6.0 and later, Template:Addons5.2 before that. A local copy
+# is bundled at media/Template_Addons<series>.txt, with its images in
+# media/wiki_cache, so the info/thumbnail panel needs no network access.
+# The URL is used only to refresh a missing copy. (The wiki's Cloudflare
+# check refuses script downloads, so the 6.0 copy was rebuilt from the
+# page as saved in a browser.)
+WIKI_TABLE_SERIES = "6.0" if VERSION_TUPLE[:2] >= (6, 0) else "5.2"
 WIKI_TABLE_URL = (
-    "https://gramps-project.org/wiki/index.php?" "title=Template:Addons5.2&action=raw"
+    "https://gramps-project.org/wiki/index.php?"
+    "title=Template:Addons%s&action=raw" % WIKI_TABLE_SERIES
 )
 
 # Set once a background fetch of the wiki table has been tried in this
@@ -3599,14 +3607,14 @@ class PluginStatus(tool.Tool, ManagedWindow):
 
         :returns: a 2-tuple ``(table_path, catalog_json_path)`` where
                   ``table_path`` is this addon's local copy of the raw
-                  ``Template:Addons5.2`` mediawiki source and
+                  ``Template:Addons<series>`` mediawiki source and
                   ``catalog_json_path`` is the parsed-catalog JSON sidecar
                   saved next to it.
         """
         media_dir = os.path.join(self._own_plugin_dir(), "media")
         return (
-            os.path.join(media_dir, "Template_Addons5.2.txt"),
-            os.path.join(media_dir, "addons_wiki_catalog.json"),
+            os.path.join(media_dir, "Template_Addons%s.txt" % WIKI_TABLE_SERIES),
+            os.path.join(media_dir, "addons_wiki_catalog%s.json" % WIKI_TABLE_SERIES),
         )
 
     def _ensure_local_wiki_table_file(self, table_path: str) -> bool:
@@ -3697,10 +3705,10 @@ class PluginStatus(tool.Tool, ManagedWindow):
         """
         Load the wiki addon catalog into a lookup table.
 
-        The source is the Gramps wiki's ``Template:Addons5.2`` mediawiki
+        The source is the Gramps wiki's ``Template:Addons<series>`` mediawiki
         table (one row per addon, with ``<!-- Column Name -->`` comments
         marking each cell), bundled locally at
-        ``media/Template_Addons5.2.txt`` and fetched from
+        ``media/Template_Addons<series>.txt`` and fetched from
         :data:`WIKI_TABLE_URL` if that local copy is missing (see
         :meth:`_ensure_local_wiki_table_file`).
 
@@ -3709,7 +3717,7 @@ class PluginStatus(tool.Tool, ManagedWindow):
         currently used by the UI, since it is not yet known which of the
         remaining columns will become useful. The parsed catalog is
         cached as a local JSON sidecar
-        (``media/addons_wiki_catalog.json``) so it only needs to be
+        (``media/addons_wiki_catalog<series>.json``) so it only needs to be
         re-parsed when the source table file changes (by mtime); other
         tools can also read that JSON file directly. Also cached in
         ``self._wiki_addon_index`` for the life of the dialog.
@@ -3771,7 +3779,7 @@ class PluginStatus(tool.Tool, ManagedWindow):
     @staticmethod
     def _parse_wiki_addon_table(table_path: str) -> dict[str, dict]:
         """
-        Parse a local copy of the ``Template:Addons5.2`` wikitext table.
+        Parse a local copy of the ``Template:Addons<series>`` wikitext table.
 
         :param table_path: local path of the raw mediawiki table source
         :returns: a dict keyed by lower-cased wiki id / download stem, as

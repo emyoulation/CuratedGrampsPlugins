@@ -1,0 +1,1336 @@
+<!-- Rebuilt from the rendered Template:Addons6.0 page saved on 2026-12-06;
+     the wiki blocks automated raw downloads. Same row format as the raw template. -->
+{| class="wikitable sortable"
+|-
+! Plugin / Documentation
+! Type
+! Image
+! Description
+! Use
+! Rating (out of 4)
+! Contact
+! Download
+|-
+|<!-- Plugin / Documentation -->[[Addon:AddRemoveTagTool|Add/Remove Tag Tool]]
+|<!-- Type -->Tool
+|<!-- Image -->[[File:AddRemoveTagTool-GeneralOptionsDialog-60.png|center|150px]]
+|<!-- Description -->The Add/Remove Tag Tool allows you to add or remove one tag from a selected set of filtered objects e.g. people.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->[mailto:matt.familienforschung@gmail.com Matthias Kemmer]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/RemoveTagTool.addon.tgz?raw=true RemoveTagTool.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:All Names Quickview|All Names of All People]]
+|<!-- Type -->Quickview
+|<!-- Image -->[[File:AllNamesOfAllPeople-Quickview-addon-example-60.png|center|150px]]
+|<!-- Description -->Shows all names for all people
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->[mailto:doug.blank@gmail.com Doug Blank]<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/AllNamesQuickview.addon.tgz?raw=true AllNamesQuickview.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:AncestorsMap|Ancestors map]]
+|<!-- Type -->View
+|<!-- Image -->[[File:GeographyView-GeoAncestor-AncestorsMap-example-60.png|center|150px]]
+|<!-- Description -->A Geography category [[Gramps Glossary#viewmode|View Mode]] which maps Event Places related to the Ancestors of the Home Person.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->1
+|<!-- Contact -->Serge Noiraud<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/GeoAncestor.addon.tgz?raw=true GeoAncestor.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:ArchiveAssist|Archive Assist]]
+|<!-- Type -->Gramplet
+|<!-- Image -->[[File:Archive-assist-gramplet-addon-default-detached-60.png|center|150px]]
+|<!-- Description -->Helps create sources by parsing references from Swedish ArkivDigital and Riksarkivet.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->2
+|<!-- Contact -->[mailto:help.ludwig@proton.me Ludwig Tiston]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/ArchiveAssist.addon.tgz?raw=true ArchiveAssist.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:AttachSourceTool|Attach Source]]
+|<!-- Type -->Tool
+|<!-- Image -->[[File:AttachSource-Tool-dialog-addon-Options-tab-default-example-60.png|center|150px]]
+|<!-- Description -->A tool to attach a source to a group of people.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->1
+|<!-- Contact -->[mailto:doug.blank@gmail.com Doug Blank]<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/AttachSourceTool.addon.tgz?raw=true AttachSourceTool.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:AvatarGenerator|Avatar Generator Tool]]
+|<!-- Type -->Tool
+|<!-- Image -->[[File:AvatarGeneratorTool-Before-and-After-example.gif|center|150px]]
+|<!-- Description -->A tool that allows you to add and remove one or several images for a selected set of filtered people.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->[mailto:matt.familienforschung@gmail.com Matthias Kemmer]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/AvatarGenerator.addon.tgz?raw=true AvatarGenerator.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Biography Quickview|Biography]]
+|<!-- Type -->Quickview
+|<!-- Image -->[[File:Biography-Quickview-addon-example-60.png|center|150px]]
+|<!-- Description -->Shows a text biography based on the events of the selected Person
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->A. Guinane
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/BiographyQuickview.addon.tgz?raw=true BiographyQuickview.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:BirthdaysGramplet|Birthdays]]
+|<!-- Type -->Gramplet
+|<!-- Image -->[[File:BirthdaysGramplet-addon-example-detached-with-config-dialog-60.png|center|150px]]
+|<!-- Description -->Display the upcoming birthdays
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->1
+|<!-- Contact -->[mailto:peter017@gmail.com Peter Potrowl]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/BirthdaysGramplet.addon.tgz?raw=true BirthdaysGramplet.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Calculate Estimated Dates|Calculate Estimated Dates]]
+|<!-- Type -->Tool
+|<!-- Image -->[[File:CalculateEstimatedDates-addon-Select-tab-results-example-60.png|center|150px]]
+|<!-- Description -->A tool to set estimated birth and death dates.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->2
+|<!-- Contact -->[mailto:doug.blank@gmail.com Doug Blank]<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/CalculateEstimatedDates.addon.tgz?raw=true CalculateEstimatedDates.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:ChatWithTree|Chat with Tree]]
+|<!-- Type -->Gramplet
+|<!-- Image -->[[File:Chatwithtree-examplechat.png|center|150px]]
+|<!-- Description -->Large Language Model chatbot to ask Gramps about your information in your tree.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->[mailto:mellekoning@gmail.com Melle Koning]<br />[https://github.com/MelleKoning/genealogychatbot/issues MelleKoning Github]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/ChatWithTree.addon.tgz?raw=true ChatWithTree.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Check Associations|Check Associations data]]
+|<!-- Type -->Tool
+|<!-- Image -->[[File:Check-Associations-Associations-state-tool-example-results-60.png|center|150px]]
+|<!-- Description -->Checks the associations of people.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->[mailto:romjerome@yahoo.fr Jérôme Rapinat]<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/AssociationsTool.addon.tgz?raw=true AssociationsTool.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Gramplets development#GUI Interface|Clock]]
+|<!-- Type -->Gramplet
+|<!-- Image -->[[File:ClockGramplet-addon-dashboard-detached-example-60.png|center|150px]]
+|<!-- Description -->A sample Cairo clock gramplet.
+|<!-- Use -->Developer
+|<!-- Rating (out of 4) -->1
+|<!-- Contact -->[mailto:doug.blank@gmail.com Doug Blank]<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/ClockGramplet.addon.tgz?raw=true ClockGramplet.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:CombinedView|Combined]]
+|<!-- Type -->View
+|<!-- Image -->[[File:CombinedView-Relationships-tab-example-60.png|center|150px]]
+|<!-- Description -->A Relationships category [[Gramps Glossary#viewmode|View Mode]] showing relationships and events for a person. Like the built-in [[Gramps 5.2 Wiki Manual - Categories#Relationships Category|Relationships View]] but on steroids.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->1
+|<!-- Contact -->Nick Hall<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/CombinedView.addon.tgz?raw=true CombinedView.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Collections Clipboard Gramplet|Collections Clipboard]]
+|<!-- Type -->Gramplet
+|<!-- Image -->[[File:CollectionsClipboardGramplet-addon-with-context-menu-example-60.png|center|150px]]
+|<!-- Description -->Allows one to group items together for quick access.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->2
+|<!-- Contact -->[mailto:doug.blank@gmail.com Doug Blank]<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/ClipboardGramplet.addon.tgz?raw=true ClipboardGramplet.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->Command Line Merge
+|<!-- Type -->Tool
+|<!-- Image -->
+|<!-- Description -->Merge primary object via the command line. (Note: Used by Gramps project to test its code you can see an example of how it used programmatically [https://github.com/gramps-project/gramps/blob/master/gramps/gen/merge/test/merge_ref_test.py here])
+|<!-- Use -->Developer
+|<!-- Rating (out of 4) -->3
+|<!-- Contact -->Michiel D. Nauta<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/CliMerge.addon.tgz?raw=true CliMerge.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Context View|Context]]
+|<!-- Type -->View
+|<!-- Image -->[[File:Context-View-addon-example-60.png|center|150px]]
+|<!-- Description -->A Charts [[Gramps Glossary#viewmode|View Mode]] placing a person in the context of their immediate family: the couple in the centre, each partner's parents above them, their children below, and each partner's siblings in a column to their own side, eldest at the top. Click any box to re-centre the chart on that person; the name in bold marks the way back to the home person.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->1
+|<!-- Contact -->Adrian Baugh<br />
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/ContextView.addon.tgz?raw=true ContextView.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:D3 Ancestral and Descendant Charts|D3 Ancestral and Descendant Charts]]
+|<!-- Type -->Report
+|<!-- Image -->[[File:D3-AncestralCollapsibleTree-WebReport-Addon-example-60.png|center|150px]]
+|<!-- Description -->Create ancestral/descendant web report based interactive D3 charts.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->3
+|<!-- Contact -->[mailto:matt.keenan@gmail.com Matt Keenan]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/D3Charts.addon.tgz?raw=true D3Charts.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Database Differences Report|Database Differences Report]]
+|<!-- Type -->Report
+|<!-- Image -->[[File:Database-differences-report-example-50.png|center|150px]]
+|<!-- Description -->Allows a mostly complete comparison between the current database and a Gramps XML file
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->2
+|<!-- Contact -->[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/Differences.addon.tgz?raw=true Differences.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:DataEntryGramplet|Data Entry Gramplet]]
+|<!-- Type -->Gramplet
+|<!-- Image -->[[File:DataEntryGramplet-addon-example-60.png|center|150px]]
+|<!-- Description -->Quick Data Entry for People data
+|<!-- Use -->Expert user
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/DataEntryGramplet.addon.tgz?raw=true DataEntryGramplet.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:DateCalculator|Date Calculator]]
+|<!-- Type -->Gramplet
+|<!-- Image -->[[File:DateCalculatorGramplet-addon-default-52.png|center|150px]]
+|<!-- Description -->Allows you to do date math.
+|<!-- Use -->Normal user
+|<!-- Rating (out of 4) -->3
+|<!-- Contact -->[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/DateCalculator.addon.tgz?raw=true DateCalculator.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Deep Connections Gramplet|Deep Connections Gramplet]]
+|<!-- Type -->Gramplet
+|<!-- Image -->[[File:DeepConnectionsGramplet-addon-results-example-60.png|center|150px]]
+|<!-- Description -->Finds deep relationships between home and active people
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->3
+|<!-- Contact -->[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/DeepConnectionsGramplet.addon.tgz?raw=true DeepConnectionsGramplet.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:DenominoViso|DenominoViso]]
+|<!-- Type -->Report
+|<!-- Image -->[[File:DenominoViso-WebPage-Addon-ancestor-example-60.png|center|150px]]
+|<!-- Description -->Creates interactive graphical ancestor/descendant tree as a Web Report.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->3
+|<!-- Contact -->Michiel D. Nauta<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/DenominoViso.addon.tgz?raw=true DenominoViso.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Descendant and Detailed Descendant Book Reports|Descendant BookandDetailed Descendant Book]]
+|<!-- Type -->Report
+|<!-- Image -->[[File:DescendantBook-TextReports-addon-ReportOptions-tab-defaults-50.png|center|150px]]
+|<!-- Description -->Create a book of descendant or detailed descendant reports using a filter.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->[mailto:matt.keenan@gmail.com Matt Keenan]<br />[mailto:giansalvo.gusinu+gramps2020@gmail.com Giansalvo Gusinu]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/DescendantBooks.addon.tgz?raw=true DescendantBooks.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Detailed Descendant Report With All Images|Detailed Descendant Report With All Images]]
+|<!-- Type -->Report
+|<!-- Image -->[[File:Detailed-Descendant-Report-With-All-Images-Report-Options-tab-default-51.png|center|150px]]
+|<!-- Description -->Produces a detailed descendant report with all images and optional todo list.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->[mailto:jpchewe@mtu.net Jon Schewe]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/DetDescendantReport-images.addon.tgz?raw=true DetDescendantReport-images.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Descendant Count Gramplet|Descendant Count]]
+|<!-- Type -->Gramplet
+|<!-- Image -->[[File:DescendantCountGramplet-default-sort-60.png|center|150px]]
+|<!-- Description -->Gives a count of descendants for each person
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->[mailto:doug.blank@gmail.com Doug Blank]<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/DescendantCount.addon.tgz?raw=true DescendantCount.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:DescendantsLines|Descendants Lines]]
+|<!-- Type -->Report
+|<!-- Image -->[[File:DescendantsLines GalileoGenealogy.png|center|150px]]
+|<!-- Description -->Generates a graphical descendants tree using orthogonal edges and routing ("square edges").
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->3
+|<!-- Contact -->[[User:Lcc]] ([mailto:lcc.mailaddress@gmail.com e-mail])<br />Adam Sampson<br />[mailto:giansalvo.gusinu+gramps2020@gmail.com Giansalvo Gusinu]<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/DescendantsLines.addon.tgz?raw=true DescendantsLines.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:DescendantSpaceTree|Descendant Space Tree web report]]
+|<!-- Type -->Report
+|<!-- Image -->[[File:DescendantSpaceTree-WebPage-Addon-example-60.png|center|150px]]
+|<!-- Description -->A Web Pages report with an interactive graphical Descendant "Space Tree" web page for efficient display and navigation, even with large families
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->[https://gramps.discourse.group/t/descendantspacetree-addon-initial-development/7764 Tom Poindexter]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/DescendantSpaceTree.addon.tgz DescendantSpaceTree.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:DNAMatches|DNA Matches]]
+|<!-- Type -->Gramplet
+|<!-- Image -->[[File:DNAMatchesGramplet-addon-example-52.png|center|150px]]
+|<!-- Description -->Gramplet presents the users with a table of people whose DNA has a match with the currently selected person.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->Milan (a.k.a RampantSpirit)<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/DNAMAtches.addon.tgz?raw=true DNAMatches.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:DNASegmentMapGramplet|DNA Segment Map]]
+|<!-- Type -->Gramplet
+|<!-- Image -->[[File:DNA-SegmentMapGramplet-addon-RelationshipView-bottombar-example-60.png|center|150px]]
+|<!-- Description -->Gramplet showing a matching DNA segment map (attribute)
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->Nick Hall, Gary Griffin<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/DNA.addon.tgz?raw=true DNA.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:DoubleCousinsReport|Double Cousins]]
+|<!-- Type -->Report
+|<!-- Image -->[[File:DoubleCousin-text-report-example-60.png|center|150px]]
+|<!-- Description -->Double Cousins is a text report which lists special multiplicities of cousins like double cousins.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->[mailto:matt.familienforschung@gmail.com Matthias Kemmer]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/DoubleCousins.addon.tgz?raw=true DoubleCousins.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:DownloadMedia|Download media files from the internet]]
+|<!-- Type -->Tool
+|<!-- Image -->[[File:DownloadMediaTool-addon-dialog-60.png|center|150px]]
+|<!-- Description -->Download media from web pages
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->1
+|<!-- Contact -->[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/DownloadMedia.addon.tgz?raw=true DownloadMedia.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:DynamicWeb report|Dynamic Web Report]]
+|<!-- Type -->Report
+|<!-- Image -->[[File:DynamicWeb-tree1.png|center|150px]]
+|<!-- Description -->Exports the Family Tree as Web pages that are generated dynamically by client-side Javascript(no server required).
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->3
+|<!-- Contact -->[mailto:pierre.belissent@gmail.com Pierre Bélissent]<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/DynamicWeb.addon.tgz?raw=true DynamicWeb.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Edit Image Exif Metadata|Edit Image Exif Metadata]]
+|<!-- Type -->Gramplet
+|<!-- Image -->[[File:EditExifMetadata-Gramplet-detached-example-60.png|center|150px]]
+|<!-- Description -->Gramplet to view, edit, and save image Exif metadata.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->3
+|<!-- Contact -->[https://gramps-project.org/blog/2012/07/in-memory-of-rob-g-healey/ Rob G. Healey], [mailto:paulr2787@gmail.com Paul Culley]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/EditExifMetadata.addon.tgz?raw=true EditExifMetadata.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:EventDescriptionEditor|Event Description Editor]]
+|<!-- Type -->Tool
+|<!-- Image -->[[File:EventDescriptionEditor-defaults-51.png|center|150px]]
+|<!-- Description -->A tool that allows you to find and replace a text string in the event description of multiple events.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->[mailto:matt.familienforschung@gmail.com Matthias Kemmer]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/EventDescriptionEditor.addon.tgz?raw=true EventDescriptionEditor.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:ExportRaw|Export Raw]]
+|<!-- Type -->Exporter
+|<!-- Image -->[[File:ExportRaw-option-addon-50.png|center|150px]]
+|<!-- Description -->A Gramps exporter that will dump your BSDDB database into a flat text version (.raw) of the Python objects.
+|<!-- Use -->Developer
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->[mailto:doug.blank@gmail.com Doug Blank]<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/ExportRaw.addon.tgz?raw=true ExportRaw.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:ExtendedAttributesGramplet|Extended Family Attributes Gramplet]]<br /><br />[[Addon:ExtendedAttributesGramplet|Extended Person Attributes Gramplet]]
+|<!-- Type -->Gramplet
+|<!-- Image -->[[File:ExtendedAttributesGramplet-Person-example-60.png|center|150px]]
+|<!-- Description -->Gramplet showing the attributes of a family or person.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->Nick Hall<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/ExtendedAttributes.addon.tgz?raw=true ExtendedAttributes.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Extract Place Data from a Place Title|Extract Place Data from a Place Title]]
+|<!-- Type -->Tool
+|<!-- Image -->[[File:ExtractPlaceDataFromAPlaceTitle-ExtractPlaceData-result-window-example-51.png|center|150px]]
+|<!-- Description -->Attempts to extract city and state/province from a place title
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->3
+|<!-- Contact -->[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/ExtractCity.addon.tgz?raw=true ExtractCity.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:FamilyRelationship|Family Relationship Tool]]
+|<!-- Type -->Tool
+|<!-- Image -->[[File:FamilyRelationshipTool-Options-tab-defaults-60.png|center|150px]]
+|<!-- Description -->A tool that allows editing family relationships of multiple families.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->[mailto:matt.familienforschung@gmail.com Matthias Kemmer]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/FamilyRelationshipTool.addon.tgz?raw=true FamilyRelationshipTool.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Family Sheet|Family Sheet]]
+|<!-- Type -->Report
+|<!-- Image -->[[File:FamilySheet-TextReports-Addon-example-50.png|center|150px]]
+|<!-- Description -->Generates a form with all information about a person, its spouses and its children. (Requires: PIL (Python Imaging Library).)
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->Reinhard Müller<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/FamilySheet.addon.tgz?raw=true FamilySheet.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Family Tree|Family Tree]]
+|<!-- Type -->Report
+|<!-- Image -->[[File:FamilyTree-GraphicalReports-Addon-example-50.png|center|150px]]
+|<!-- Description -->Generates a graphical tree of a family with its ancestors and/or descendants.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->3
+|<!-- Contact -->Reinhard Müller<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/FamilyTree.addon.tgz?raw=true FamilyTree.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Fix Capitalization of Given Names|Fix Capitalization of Given Names]]
+|<!-- Type -->Tool
+|<!-- Image -->[[File:FixCapitalizationOfGivenNames-Addon-dialog-example-50.png|center|150px]]
+|<!-- Description -->Fix Capitalization of Given Names
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->2
+|<!-- Contact -->[mailto:don@gramps-project.org Donald N. Allingham]<br />[mailto:doug.blank@gmail.com Doug Blank]<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/ChangeGivenNames.addon.tgz?raw=true ChangeGivenNames.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Forms Gramplet|Forms Gramplet]]
+|<!-- Type -->Gramplet
+|<!-- Image -->[[File:Form Selector-50.png|center|150px]]
+|<!-- Description -->Forms gramplet that allows users to create and edit structured source data in a single form, such as birth, marriage and death certificates and parish register entries.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->1
+|<!-- Contact -->[mailto:nick__hall@hotmail.com Nick Hall]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/Form.addon.tgz?raw=true Form.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:GeneanetForGramps|Geneanet import for Gramps]]
+|<!-- Type -->Tool
+|<!-- Image -->[[File:GeneanetForGramps-addon-default-example-60.png|center|150px]]
+|<!-- Description -->A tool that allows you to import Geneanet ascendants and descendants of a selected person into Gramps. Requires both the Request and lxml prerequisites to work.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->3
+|<!-- Contact -->[mailto:bruno@victoria.frmug.org Bruno Cornec]
+|<!-- Download -->Unreleased
+|-
+|<!-- Plugin / Documentation -->[[Addon:GetGOV|GetGOV]]
+|<!-- Type -->Gramplet
+|<!-- Image -->[[File:GetGOV-Gramplet-addon-detached-60.png|center|150px]]
+|<!-- Description -->Download places from the [http://gov.genealogy.net/search/index GOV genealogical gazetteer].
+|<!-- Use -->Expert user
+|<!-- Rating (out of 4) -->2
+|<!-- Contact -->[mailto:genealogy@garygriffin.net Gary Griffin]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/GetGOV.addon.tgz?raw=true GetGOV.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:MapService-GoogleEarth|GoogleEarth]]
+|<!-- Type -->Mapservice
+|<!-- Image -->[[File:GoogleEarth-mapservices-selection-dropdown-60.png|center|150px]]
+|<!-- Description -->Show places with GoogleEarth..
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->3
+|<!-- Contact -->[mailto:peter.talken@telia.com Peter Landgren]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/GoogleEarthWriteKML.addon.tgz?raw=true GoogleEarthWriteKML.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:GEDCOM Extensions|GEDCOM Extensions (GED2)]]
+|<!-- Type -->Exporter
+|<!-- Image -->[[File:GEDCOMExtensions-GED2-ChooseTheOutputFormat-tab-ExportAssistant-52.png|center|150px]]
+|<!-- Description -->Collection of unofficial GEDCOM extensions which extend Gramps GedcomWriter to include common non-compliant GEDCOM additions..
+|<!-- Use -->Expert user
+|<!-- Rating (out of 4) -->2
+|<!-- Contact -->[mailto:doug.blank@gmail.com Doug Blank]<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/GedcomExtensions.addon.tgz?raw=true GedcomExtensions.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Generic DB Access lib|Generic DB Access lib]]
+|<!-- Type -->Library
+|<!-- Image -->
+|<!-- Description -->The Generic DB Access lib (AKA libaccess) is an experimental library that provides generic access to the database and the gen.lib interface.
+|<!-- Use -->Developer
+|<!-- Rating (out of 4) -->1
+|<!-- Contact -->[mailto:doug.blank@gmail.com Doug Blank]<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/libaccess.addon.tgz?raw=true libaccess.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Gramps Web Sync|Gramps Web Sync]]
+|<!-- Type -->Tool
+|<!-- Image -->[[File:GrampWebSync-tool-addon-Introduction-tab-60.png|center|150px]]
+|<!-- Description -->Gramps Web Sync tool is an addon for Gramps that allows you to synchronize your Gramps database on your desktop computer with Gramps Web, including media files.
+|<!-- Use -->Intermediate user
+|<!-- Rating (out of 4) -->3
+|<!-- Contact -->DavidMStraub<br />[https://github.com/DavidMStraub/gramps-web-sync/issues gramps-web-sync issues]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/GrampsWebSync.addon.tgz?raw=true GrampsWebSync.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Graph View|Graph View]]
+|<!-- Type -->View
+|<!-- Image -->[[File:Graph-View-addon-example-60.png|center|150px]]
+|<!-- Description -->A Charts category [[Gramps Glossary#viewmode|View Mode]] that can display the active persons ancestor tree and descendant tree in a Graph. Requires PyGoocanvas and Goocanvas.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->3
+|<!-- Contact -->[mailto:gary.burton@zen.co.uk Gary Burton]<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/GraphView.addon.tgz?raw=true GraphView.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:HeadlineNewsGramplet|Headline News]]
+|<!-- Type -->Gramplet
+|<!-- Image -->[[File:HeadlineNewsGramplet--detached-example-60.png|center|150px]]
+|<!-- Description -->Shows Gramps breaking news, once a day.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/HeadlineNewsGramplet.addon.tgz?raw=true HeadlineNewsGramplet.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:HeatmapWebReport|Heatmap]]
+|<!-- Type -->Report
+|<!-- Image -->[[File:Heatmap webreport 51.jpeg|center|150px]]
+|<!-- Description -->Create a heatmap web report.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->[mailto:matt.familienforschung@gmail.com Matthias Kemmer]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/Heatmap.addon.tgz?raw=true Heatmap.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Historical Context|Historical Context]]
+|<!-- Type -->Gramplet
+|<!-- Image -->[[File:HistoricalContext-gramplet-detached-example-60.png|center|150px]]
+|<!-- Description -->Lists relevant historical events during the lifetime of a Person
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->Kaj Mikkelsen<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/HistContext.addon.tgz?raw=true HistContext.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:House Timeline Gramplet|House Timeline]]
+|<!-- Type -->Gramplet
+|<!-- Image -->[[File:HouseTimelineGramplet-detached-example-60.png|center|150px]]
+|<!-- Description -->Lists the Residents of an Address by Timeline
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/tree/master/gramps60/download/HouseTimelineGramplet.addon.tgz?raw=true HouseTimelineGramplet.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:HtreePedigreeView|H-Tree Pedigree]]
+|<!-- Type -->View
+|<!-- Image -->[[File:HtreePedigreeView-addon-example-60.png|center|150px]]
+|<!-- Description -->A Graph category [[Gramps Glossary#viewmode|View Mode]] with an H-tree based layout that can be used to display ancestral trees compactly.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->3
+|<!-- Contact -->[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/HtreePedigreeView.addon.tgz?raw=true HtreePedigreeView.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Import Merge Tool|Import and Merge tool]]
+|<!-- Type -->Tool
+|<!-- Image -->[[File:ImportMerge.png|center|150px]]
+|<!-- Description -->Compares a Gramps XML database with the current one, and allows merging of the differences.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->[mailto:paulr2787@gmail.com Paul Culley]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/ImportMerge.addon.tgz?raw=true ImportMerge.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Import Text Gramplet|Import Text]]
+|<!-- Type -->Gramplet
+|<!-- Image -->[[File:ImportGramplet-Addon-CSV-example-50.png|center|150px]]
+|<!-- Description -->Interface to import text directly in the following formats: CSV (spreadsheet input and multiple delimiter dialects), Gramps XML, vCard 3.0.
+|<!-- Use -->Developers
+|<!-- Rating (out of 4) -->2
+|<!-- Contact -->[mailto:doug.blank@gmail.com Doug Blank]<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/ImportGramplet.addon.tgz?raw=true ImportGramplet.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:InformationGraph|Information Graph]]
+|<!-- Type -->Report
+|<!-- Image -->
+|<!-- Description -->Generate detailed GraphViz graphs by spidering over the database.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->0
+|<!-- Contact -->[mailto:rah@bash.sh Bob Ham]
+|<!-- Download -->[http://pkl.net/~node/software/GVInformationGraph.py GVInformationGraph.py]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Interactive Family Tree|Interactive Family Tree]]
+|<!-- Type -->Tool
+|<!-- Image -->[[File:Addon-Interactive-Family-Tree-Topola-example-51.png|center|150px]]
+|<!-- Description -->Opens an interactive tree in the browser. This tool uses the [https://pewu.github.io/topola-viewer/ Topola Genealogy Viewer] to display the family tree.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->[https://github.com/PeWu/topola-viewer/issues GitHub issue tracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/Topola.addon.tgz?raw=true Topola.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:JSON Export Import|JSON ExportJSON Import]]
+|<!-- Type -->Importer/Exporter
+|<!-- Image -->[[File:JSON-Export-addon-52.png|center|150px]]
+|<!-- Description -->A Gramps exporter and importer that will export/import your Family Tree as a JSON file.
+|<!-- Use -->Expert users
+|<!-- Rating (out of 4) -->3
+|<!-- Contact -->[mailto:doug.blank@gmail.com Doug Blank]<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/JSON.addon.tgz?raw=true JSON.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:LastChange|Last Change]]
+|<!-- Type -->Gramplet and Report
+|<!-- Image -->[[File:LatestChangesGramplet-addon-example-with-context-menu-60.png|center|150px]]
+|<!-- Description -->A gramplet and report to display the last ten records changed in the open family tree.  The gramplet only displays persons, while the report can display changed families, places, and events too.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->1
+|<!-- Contact -->[mailto:jmodule@friant.org Jakim Friant]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/LastChange.addon.tgz?raw=true LastChange.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Life Line Chart View|Life Line Ancestor ChartLife Line Descendant Chart]]
+|<!-- Type -->View
+|<!-- Image -->[[File:LifeLineChartViewScreenshot1-51.png|center|150px]]
+|<!-- Description -->A Chart category [[Gramps Glossary#viewmode|View Mode]] which shows individuals as lines in an ancestor or descendant chart along a time span.  Requires both the life_line_chart and svgwrite prerequisites to work.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->3
+|<!-- Contact -->[[User:CWSchulze|CWSchulze]]<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/LifeLineChartView.addon.tgz?raw=true LifeLineChartView.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Lines of Descendency Report|Lines of Descendency Report]]
+|<!-- Type -->Report
+|<!-- Image -->[[File:Lines-of-descendency.jpeg|center|150px]]
+|<!-- Description -->Prints out all descendency lines from a given ancestor to a given descendant in text.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->2.5
+|<!-- Contact -->[[User:Lcc]] ([mailto:lcc.mailaddress@gmail.com e-mail])
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/LinesOfDescendency.addon.tgz?raw=true LinesOfDescendency.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->Liste éclair<br />([[Addon:TinyTafel|Tiny Tafel]])<br />
+|<!-- Type -->Report
+|<!-- Image -->[[File:TinyTafel-ReportOptions-filtered-51.png|center|150px]]
+|<!-- Description -->Provides a compact way of describing the main surnames found in a family genealogy, which can be read by humans and matched by computers using a Tafel Matching System.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->Eric doutreleau<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/Query.addon.tgz?raw=true ListeEclair.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:MediaBrowserGramplet|Media Browser]]
+|<!-- Type -->Gramplet
+|<!-- Image -->[[File:MediaBrowserGramplet-detached-example-60.png|center|150px]]
+|<!-- Description -->Display shows details of a person linked media objects.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->[https://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/MediaBrowser.addon.tgz?raw=true MediaBrowser.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:MediaReport|Media Report]]
+|<!-- Type -->Report
+|<!-- Image -->[[File:Media Report Example.png|center|150px]]
+|<!-- Description -->A text report for images, which allows custom headings and custom notes as well as image data like notes, citations, tags, attributes and people references.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->[mailto:matt.familienforschung@gmail.com Matthias Kemmer]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/MediaReport.addon.tgz?raw=true MediaReport.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Media Verify Tool|Media Verify]]
+|<!-- Type -->Tool
+|<!-- Image -->[[File:MediaVerifyTool-default-51.png|center|150px]]
+|<!-- Description -->Verify a one-to-one relationship between media objects and files in the media directory. The main purpose of the tool is to locate files that have been moved and fix the paths.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/MediaVerify.addon.tgz?raw=true MediaVerify.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:MediaMerge|Merge Media]]
+|<!-- Type -->Tool
+|<!-- Image -->[[File:MediaMerge-51.png|center|150px]]
+|<!-- Description -->Searches for Media entries that point to the same media file and merges them together.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->[mailto:paulr2787@gmail.com Paul Culley]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/MediaMerge.addon.tgz?raw=true MediaMerge.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:MongoDB|MongoDB]]
+|<!-- Type -->Database
+|<!-- Image -->
+|<!-- Description -->MongoDB database backend support. For Experts only! This is an Experimental Unreleased addon.
+|<!-- Use -->Developer
+|<!-- Rating (out of 4) -->2
+|<!-- Contact -->[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->Unreleased
+|-
+|<!-- Plugin / Documentation -->[[Addon:NetworkChart|Network Chart]]
+|<!-- Type -->Report
+|<!-- Image -->[[File:Shakespeare network 1 dynamic url.svg.png|center|150px]]
+|<!-- Description -->Generate a single graph showing connectivity between individuals as a web report.
+|<!-- Use -->Expert user
+|<!-- Rating (out of 4) -->3
+|<!-- Contact -->[mailto:familynetworkchart@gmail.com Mark B.]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/NetworkChart.addon.tgz?raw=true NetworkChart.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:NoteCleanupTool|Note Cleanup]]
+|<!-- Type -->Tool
+|<!-- Image -->[[File:NoteCleanupTool-example-60-en.png|center|150px]]
+|<!-- Description -->A tool to clean up html and convert to Styled Text in notes.  Also converts Web links to Styled text.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->3
+|<!-- Contact -->[mailto:paulr2787@gmail.com Paul Culley]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/NoteCleanup.addon.tgz?raw=true NoteCleanup.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:NoteGramplet|Note Gramplet]]
+|<!-- Type -->Gramplet
+|<!-- Image -->[[File:NoteGramplet-addon-example-50.png|center|150px]]
+|<!-- Description -->A data entry gramplet for notes.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->3
+|<!-- Contact -->[mailto:doug.blank@gmail.com Doug Blank]<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/NoteGramplet.addon.tgz?raw=true NoteGramplet.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:NumberOfAncestorsQuickView|Number of ancestors]]
+|<!-- Type -->Quickview
+|<!-- Image -->[[File:NumberOfAncestors-QuickView-example-51.png|center|150px]]
+|<!-- Description -->A quickview similar to the [[Gramps 5.2 Wiki Manual - Reports - part 6#Number of Ancestors Report|Number of Ancestors text report]].
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->[mailto:matt.familienforschung@gmail.com Matthias Kemmer]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/NumberOfAncestorsQuickview.addon.tgz?raw=true NumberOfAncestorsQuickview.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Number of Descendants Quickview|Number of descendants]]
+|<!-- Type -->Quickview
+|<!-- Image -->[[File:NumberOfDescendants-QuickView-Addon-example-50.png|center|150px]]
+|<!-- Description -->Shows the number of descendants of the current active person
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->Reinhard Müller<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/NumberOfDescendantsQuickview.addon.tgz?raw=true NumberOfDescendantsQuickview.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:ParticipantsGramplet|Participants]]
+|<!-- Type -->Gramplet
+|<!-- Image -->[[File:ParticipantsGramplet-detached-example-51.png|center|150px]]
+|<!-- Description -->Display the participants in an event.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->[https://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/Participants.addon.tgz?raw=true Participants.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:PedigreeChart|Pedigree Chart]]
+|<!-- Type -->Report
+|<!-- Image -->[[File:PedigreeChart-Addon-example-50.png|center|150px]]
+|<!-- Description -->A version of the classic pedigree chart that is suitable for printing. (Can optionally use - numpy if installed)
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->1
+|<!-- Contact -->[mailto:jmodule@friant.org Jakim Friant]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/PedigreeChart.addon.tgz?raw=true PedigreeChart.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:PersonEverything Report|PersonEverything Report]]
+|<!-- Type -->Report
+|<!-- Image -->[[File:PersonEverything-example-html-51.png|center|150px]]
+|<!-- Description -->Show absolutely everything about one person, including all events, notes, citations, sources, attributes, media and the family information about the families they are involved in.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/PersonEverything.addon.tgz?raw=true PersonEverything.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Photo Tagging Gramplet|Photo Tagging]]
+|<!-- Type -->Gramplet
+|<!-- Image -->[[File:Photo-Tagging-example-51.png|center|150px]]
+|<!-- Description -->Enables tagging people in photographs, i.e. associating regions of images with Gramps persons. (Requires: OpenCV(for automatic face detection)& Numpy )
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/PhotoTaggingGramplet.addon.tgz?raw=true PhotoTaggingGramplet.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:PlaceCoordinatesGramplet|Place and Coordinates]]
+|<!-- Type -->Gramplet
+|<!-- Image -->[[File:SearchPlace.gif|center|150px]]
+|<!-- Description -->Gramplet simplifies setting the coordinates of a place; packaged with an
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->3
+|<!-- Contact -->[mailto:c.w.schulze@gmail.com Christian Schulze]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/PlaceCoordinateGramplet.addon.tgz?raw=true PlaceCoordinateGramplet.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:PlaceCoordinatesGramplet#Additional geography view with a context menu|Place Coordinate Gramplet view]]
+|<!-- Type -->View
+|<!-- Image -->[[File:MapClick4.gif|center|150px]]
+|<!-- Description -->additional Geography category [[Gramps Glossary#viewmode|View Mode]] packaged with the [[Addon:PlaceCoordinatesGramplet|Place and Coordinates]] Gramplet simplifies setting coordinates interactively.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->3
+|<!-- Contact -->[mailto:c.w.schulze@gmail.com Christian Schulze]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/PlaceCoordinateGeoView.py?raw=true PlaceCoordinateGeoView.py]
+|-
+|<!-- Plugin / Documentation -->[[Addon:PlaceCleanupGramplet|Place Cleanup]]
+|<!-- Type -->Gramplet
+|<!-- Image -->[[File:PlaceCleanupMain.png|center|150px]]
+|<!-- Description -->Place Cleanup Gramplet assists in merging places, as well as completing places from the GeoNames web database.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->3
+|<!-- Contact -->[mailto:paulr2787@gmail.com Paul Culley]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/PlaceCleanup.addon.tgz?raw=true PlaceCleanup.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Place completion tool|PlaceCompletion]]
+|<!-- Type -->Tool
+|<!-- Image -->[[File:PlaceCompletion-Tool-Addon-50.png|center|150px]]
+|<!-- Description -->A tool to fill in places.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->3
+|<!-- Contact -->[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/PlaceCompletion.addon.tgz?raw=true PlaceCompletion.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:PlaceUpdate Gramplet|PlaceUpdate]]
+|<!-- Type -->Gramplet
+|<!-- Image -->[[File:PlaceUpdate-Gramplet-Addon-103.png|center|150px]]
+|<!-- Description -->Gramplet to manipulate multiple places.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->3
+|<!-- Contact -->Kari Kujansuu<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/PlaceUpdate.addon.tgz?raw=true PlaceUpdate.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Plugin Manager|Plugin Manager Enhanced]]
+|<!-- Type -->Plugin lib
+|<!-- Image -->[[File:PlugInManager-addon-example-50.png|center|150px]]
+|<!-- Description -->A Plugin manager with additional capabilities
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->[mailto:paulr2787@gmail.com Paul Culley]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/PluginManager.addon.tgz?raw=true PluginManager.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:PostgreSQL|PostgreSQL]]
+|<!-- Type -->Database
+|<!-- Image -->[[File:Postgresql-addon-login-dialog-52.png|center|150px]]
+|<!-- Description -->PostgreSQL database backend support.
+|<!-- Use -->Expert User
+|<!-- Rating (out of 4) -->2
+|<!-- Contact -->[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/PostgreSQL.addon.tgz?raw=true PostgreSQL.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Prerequisites Checker Gramplet|Prerequisites Checker]]
+|<!-- Type -->Gramplet
+|<!-- Image -->[[File:PrerequisitesCheckerGramplet-Addon-example-60.png|center|150px]]
+|<!-- Description -->Diagnostic tool to help work out if users have the required prerequisites installed as well as the latest version of Gramps.
+|<!-- Use -->Expert user
+|<!-- Rating (out of 4) -->1
+|<!-- Contact -->[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/PrerequisitesCheckerGramplet.addon.tgz?raw=true PrerequisitesCheckerGramplet.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Python Shell Gramplet|Python Shell]]
+|<!-- Type -->Gramplet
+|<!-- Image -->[[File:PythonShellGramplet-example-60.png|center|150px]]
+|<!-- Description -->Interactive Python Shell
+|<!-- Use -->Developer
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/PythonGramplet.addon.tgz?raw=true PythonGramplet.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->Overview Gramplet<br />[[Addon:Family Overview|Family]]<br />[[Addon:Person Overview|Person]]
+|<!-- Type -->Gramplet
+|<!-- Image -->[[File:FamilyOverview-gramplet-addon-example-60.png|center|150px]]
+|<!-- Description -->Person and Family Overview gramplets shows a summary of all events for a person or family.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->1
+|<!-- Contact -->Nick Hall
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/Overview.addon.tgz?raw=true Overview.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:QueryGramplet|Query Gramplet]]
+|<!-- Type -->Gramplet and Quickview
+|<!-- Image -->[[File:QueryGramplet-default-60.png|center|150px]]
+|<!-- Description -->A SQL-like query system.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->1
+|<!-- Contact -->[mailto:doug.blank@gmail.com Doug Blank]<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[Unreleased
+|-
+|<!-- Plugin / Documentation -->[[Addon:Quilt Chart|Quilt Chart]]
+|<!-- Type -->View
+|<!-- Image -->[[File:QuiltView-addon-example-60.png|center|150px]]
+|<!-- Description -->A Graph category [[Gramps Glossary#viewmode|View Mode]] that presents your family tree in the form of a grid.
+|<!-- Use -->Expert users
+|<!-- Rating (out of 4) -->3
+|<!-- Contact -->Serge Noiraud, Nick Hall<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/QuiltView.addon.tgz?raw=true QuiltView.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:RelatedRelativesGramplet|Related Relatives]]
+|<!-- Type -->Gramplet
+|<!-- Image -->[[File:RelatedRelativesGramplet-addon-example-60.png|center|150px]]
+|<!-- Description -->Display all persons in the database with a relation to a relative.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->1
+|<!-- Contact -->[mailto:heinzbrinker@yahoo.de Heinz Brinker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/RelatedRelativesGramplet.addon.tgz?raw=true RelatedRelativesGramplet.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:RepositoriesReport|Repositories Report]]
+|<!-- Type -->Report
+|<!-- Image -->[[File:RepositoriesReport.png|center|150px]]
+|<!-- Description -->A set of Text reports to list repositories and their related sources information, useful when going to a repository (like an archive).
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->3
+|<!-- Contact -->[mailto:romjerome@yahoo.fr Jérôme Rapinat]<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/RepositoriesReport.addon.tgz?raw=true RepositoriesReport.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:RestartWhereYouWereLastWorking|Restart where you were last working]]
+|<!-- Type -->Library
+|<!-- Image -->
+|<!-- Description -->This addon causes Gramps to restart on the same view and object where Gramps was previously closed.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->[mailto:paulr2787@gmail.com Paul Culley]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/RestoreHist.addon.tgz?raw=true RestoreHist.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:SetAttributeTool|Set Attribute]]
+|<!-- Type -->Tool
+|<!-- Image -->[[File:SetAttributeTool-addon-Options-tab-example-60.png|center|150px]]
+|<!-- Description -->A tool for setting attributes and their values on people.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->2
+|<!-- Contact -->[mailto:doug.blank@gmail.com Doug Blank]<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/SetAttributeTool.addon.tgz?raw=true SetAttributeTool.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:SetPrivacyTool|Set Privacy Tool]]
+|<!-- Type -->Tool
+|<!-- Image -->[[File:SetPrivacyTool-51.png|center|150px]]
+|<!-- Description -->The Set Privacy Tool allows you to manage privacy status of people, events and media
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->[mailto:matt.familienforschung@gmail.com Matthias Kemmer]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/SetPrivacyTool.addon.tgz?raw=true SetPrivacyTool.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:BirthOrderTool|Sort Children in Birth order]]
+|<!-- Type -->Tool
+|<!-- Image -->[[File:SortChildrenInBirthOrderTool-addon-example-60.png|center|150px]]
+|<!-- Description -->Sort children in families in their birth order
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->3
+|<!-- Contact -->[mailto:paulr2787@gmail.com Paul Culley]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/BirthOrder.addon.tgz?raw=true BirthOrder.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:SourcesCitationsReport|Sources and Citations Report]]
+|<!-- Type -->Report
+|<!-- Image -->[[File:SourcesCitationsReport-ReportOptions-tab-defaults-51.png|center|150px]]
+|<!-- Description -->A text report for source and citations with notes.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->[https://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/SourcesCitationsReport.addon.tgz?raw=true SourcesCitationsReport.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:SQLite Export Import|SQLite ExportSQLite Import]]
+|<!-- Type -->Importer/Exporter
+|<!-- Image -->[[File:SQLite Export addon 51.png|center|150px]]
+|<!-- Description -->A Gramps exporter and importer that will export/import your Family Tree as a fully-relational SQLite database.
+|<!-- Use -->Expert users
+|<!-- Rating (out of 4) -->3
+|<!-- Contact -->[mailto:doug.blank@gmail.com Doug Blank]<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/Sqlite.addon.tgz?raw=true Sqlite.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:SyncAssociation|Sync Associations]]
+|<!-- Type -->Tool
+|<!-- Image -->
+|<!-- Description -->Add reciprocal Associations if missing.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->2
+|<!-- Contact -->[mailto:genealogy@garygriffin.net Gary Griffin]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/SyncAssociations.addon.tgz?raw=true SyncAssociations.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:ThemePreferences|Theme preferences]]
+|<!-- Type -->Settings
+|<!-- Image -->[[File:Preferences-addon-Themes-tab-default-60.png|center|150px]]
+|<!-- Description -->An addition to Preferences for simple Theme and Font adjustment.  Especially useful for Windows users.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->3
+|<!-- Contact -->[mailto:paulr2787@gmail.com Paul Culley]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/Themes.addon.tgz?raw=true Themes.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:This Day In Family History|This Day in Family History]]
+|<!-- Type -->Gramplet
+|<!-- Image -->[[File:ThisDayInFamilyHistoryGramplet-example-60.png|center|150px]]
+|<!-- Description -->Display the upcoming a concise report of the user defined list of events that happened on this day and month.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->1
+|<!-- Contact -->Stephen Adams
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/ThisDayInFamilyHistory.addon.tgz?raw=true ThisDayInFamilyHistory.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:ThumbnailGenerator|Thumbnail Generator]]
+|<!-- Type -->Tool
+|<!-- Image -->[[File:ThumbnailGeneratorTool-example-60.png|center|150px]]
+|<!-- Description -->Generates thumbnails for media files.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->3
+|<!-- Contact -->[mailto:nick__hall@hotmail.com Nick Hall]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/ThumbnailGenerator.addon.tgz?raw=true ThumbnailGenerator.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Timeline Quickview|Timeline]]
+|<!-- Type -->Quickview
+|<!-- Image -->[[File:Timeline-QuickView-Addon-example-50.png|center|150px]]
+|<!-- Description -->Shows timeline of events in immediate family members' lives
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->[mailto:doug.blank@gmail.com Doug Blank]<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/TimelineQuickview.addon.tgz?raw=true TimelineQuickview.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:TimelinePedigreeView|Timeline Pedigree]]
+|<!-- Type -->View
+|<!-- Image -->[[File:TimelinePedigreeView-Addon-example-60.png|center|150px]]
+|<!-- Description -->A Graph category [[Gramps Glossary#viewmode|View Mode]] showing Pedigree timeline and relationships.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->3
+|<!-- Contact -->[mailto:doug.blank@gmail.com Doug Blank]<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/TimelinePedigreeView.addon.tgz?raw=true TimelinePedigreeView.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Timeline Pedigree Report|Timeline Pedigree Report]]
+|<!-- Type -->Report
+|<!-- Image -->[[File:TimePedigreeHTML-Addon-example-52.png|center|150px]]
+|<!-- Description -->A Web Pages report which creates a webpage showing a chart of a Person and their descendants arranged vertically based on birth date.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->[mailto:gramps@ur-ahn.de Manuela Kugel]<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/TimePedigreeHTML.addon.tgz?raw=true TimePedigreeHTML.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:ToDoReport|Todo Report]]
+|<!-- Type -->Report
+|<!-- Image -->[[File:Addon-TodoReport-report-example-50.png|center|150px]]
+|<!-- Description -->Tag notes as ToDo (or anything else) and you can generate a report with the notes and the records they are attached to.  Another way of maintaining a to-do list within Gramps.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->1
+|<!-- Contact -->[mailto:jmodule@friant.org Jakim Friant]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/ToDoReport.addon.tgz?raw=true ToDoReport.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:GenealogyTree|Tree Reports:]] Ancestor Tree<br /> Descendant Tree<br /> Grandparent Tree<br /> Sandclock Tree<br /> Sandclock Tree for a Family<br />
+|<!-- Type -->Report
+|<!-- Image -->[[File:GenealogyTree-Addon-AncestorTree-example-50.png|center|150px]]
+|<!-- Description -->A group of 5 Tree reports that use LaTeX genealogytree (the Pedigree and genealogical tree diagrams package) to create professional looking trees for the active person. Four report are available. Requires: texlive/texlive-pictures and texlive-fontsextra
+|<!-- Use -->DeveloperExpert userIntermediate user
+|<!-- Rating (out of 4) -->3
+|<!-- Contact -->Nick Hall<br />[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/GenealogyTree.addon.tgz?raw=true GenealogyTree.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Types Cleanup Tool|Type Cleanup]]
+|<!-- Type -->Tool
+|<!-- Image -->[[File:TypesCleanup-Tool-Options-dialog-addon-example-51.png|center|150px]]
+|<!-- Description -->A tool to Remove unneeded custom Types.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->[mailto:paulr2787@gmail.com Paul Culley]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/TypeCleanup.addon.tgz?raw=true TypeCleanup.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Web Connect Pack|Web Connect Pack]]<br />DE Web Connect Pack<br />FR Web Connect Pack<br />NL Web Connect Pack<br />RU Web Connect Pack<br />SV Web Connect Pack<br />UA Web Connect Pack<br />UK Web Connect Pack<br />US Web Connect Pack
+|<!-- Type -->Library
+|<!-- Image -->[[File:Web-connect-pack-US-menu-example-60.png|center|150px]]
+|<!-- Description -->Collection of Web sites for various countries (DE/FR/SV/UA/UK/US) Only install the country you need. (* Requires libwebconnect)
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->[http://gramps-project.org/bugs/my_view_page.php Gramps Bugtracker]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/libwebconnect.addon.tgz?raw=true libwebconnect.addon.tgz]<br />[https://github.com/gramps-project/addons/blob/master/gramps60/download/DEWebConnectPack.addon.tgz?raw=true DEWebConnectPack.addon.tgz]<br />[https://github.com/gramps-project/addons/blob/master/gramps60/download/FRWebConnectPack.addon.tgz?raw=true FRWebConnectPack.addon.tgz]<br />[https://github.com/gramps-project/addons/blob/master/gramps60/download/SVWebConnectPack.addon.tgz?raw=true SVWebConnectPack.addon.tgz]<br />[https://github.com/gramps-project/addons/blob/master/gramps60/download/UAWebConnectPack.addon.tgz?raw=true UAWebConnectPack.addon.tgz]<br />[https://github.com/gramps-project/addons/blob/master/gramps60/download/UKWebConnectPack.addon.tgz?raw=true UKWebConnectPack.addon.tgz]<br />[https://github.com/gramps-project/addons/blob/master/gramps60/download/USWebConnectPack.addon.tgz?raw=true USWebConnectPack.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:WebSearch|WebSearch]] People<br /> Families<br /> Places<br /> Sources
+|<!-- Type -->Gramplet
+|<!-- Image -->[[File:WebSearchGramplet-Addon-detached-example-60.png|center|150px]]
+|<!-- Description -->Customized queries for online services based on the active Person, Place, Family, or Source record. Unique ID lookups, QR codes generation, and AI search support.
+|<!-- Use -->All
+|<!-- Rating (out of 4) -->4
+|<!-- Contact -->Yurii Liubymyi<br /><br />[https://github.com/jurchello/WebSearch/issues WebSearch Issues (GitHub)]
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/WebSearch.addon.tgz?raw=true WebSearch.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[https://gramps.discourse.group/t/9891 Ancestor Tree Expanded]
+|<!-- Type -->REPORT
+|<!-- Image -->
+|<!-- Description -->Expanded Ancestor Graph showing direct ancestors, siblings, cousins and spouses.
+|<!-- Use -->EVERYONE
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/ExpandedAncestorTree.addon.tgz?raw=true ExpandedAncestorTree.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Ancestor Fill Report|AncestorFill]]
+|<!-- Type -->REPORT
+|<!-- Image -->
+|<!-- Description -->Report on the filling of the tree
+|<!-- Use -->EVERYONE
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/AncestorFill.addon.tgz?raw=true AncestorFill.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->Ancestry Table
+|<!-- Type -->REPORT
+|<!-- Image -->
+|<!-- Description -->Produces a table of ancestry about a person
+|<!-- Use -->EVERYONE
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/AncestryTableReport.addon.tgz?raw=true AncestryTableReport.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[https://gramps-project.org/wiki/index.php?title=AnniversariesGramplet&action=edit&redlink=1 Anniversaries]
+|<!-- Type -->GRAMPLET
+|<!-- Image -->
+|<!-- Description -->A gramplet that displays the anniversaries of events
+|<!-- Use -->EVERYONE
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/AnniversariesGramplet.addon.tgz?raw=true AnniversariesGramplet.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:NameSuite|Audit Given and Patronymic Names]]
+|<!-- Type -->TOOL
+|<!-- Image -->
+|<!-- Description -->Tools to rename given name, audit and infer patronymic (East Slavic) names.
+|<!-- Use -->EVERYONE
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/NameSuite.addon.tgz?raw=true NameSuite.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[https://github.com/emyoulation/_BetaDashboards Beta What's Next]
+|<!-- Type -->GRAMPLET
+|<!-- Image -->
+|<!-- Description -->Beta Gramplet suggesting items to research
+|<!-- Use -->EVERYONE
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/Betawhatsnext.addon.tgz?raw=true Betawhatsnext.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:GrampsObjectQueryLanguage|Citation GOQL Filter]]
+|<!-- Type -->GRAMPLET
+|<!-- Image -->
+|<!-- Description -->Gramplet providing a gramps-object-query-language citation filter
+|<!-- Use -->EVERYONE
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/GOQLFilter.addon.tgz?raw=true GOQLFilter.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:RelID|Display relations and distances with the home person]]
+|<!-- Type -->TOOL
+|<!-- Image -->
+|<!-- Description -->Will display relational informations with the home person
+|<!-- Use -->DEVELOPER
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/RelID.addon.tgz?raw=true RelID.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[https://github.com/gramps-project/addons-source/blob/maintenance/gramps60/CiteEnhanced Cite Enhanced]
+|<!-- Type -->CITE
+|<!-- Image -->
+|<!-- Description -->An enhanced citation formatter that adds a repository and call number to the standard functionality.
+|<!-- Use -->EXPERT
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/CiteEnhanced.addon.tgz?raw=true CiteEnhanced.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Lxml Gramplet|etree]]
+|<!-- Type -->GRAMPLET
+|<!-- Image -->
+|<!-- Description -->Gramplet for testing etree with Gramps XML
+|<!-- Use -->DEVELOPER
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/lxml.addon.tgz?raw=true lxml.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:GrampsObjectQueryLanguage|Event GOQL Filter]]
+|<!-- Type -->GRAMPLET
+|<!-- Image -->
+|<!-- Description -->Gramplet providing a gramps-object-query-language event filter
+|<!-- Use -->EVERYONE
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/GOQLFilter.addon.tgz?raw=true GOQLFilter.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:GrampsObjectQueryLanguage|Family GOQL Filter]]
+|<!-- Type -->GRAMPLET
+|<!-- Image -->
+|<!-- Description -->Gramplet providing a gramps-object-query-language family filter
+|<!-- Use -->EVERYONE
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/GOQLFilter.addon.tgz?raw=true GOQLFilter.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:FamilyTree DNA|FamilyTree DNA]]
+|<!-- Type -->TOOL
+|<!-- Image -->
+|<!-- Description -->Tool to import FamilyFinder DNA data from Family Tree
+|<!-- Use -->EXPERT
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/FamilyTreeDNA.addon.tgz?raw=true FamilyTreeDNA.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[https://github.com/gramps-project/addons-source/blob/maintenance/gramps60/FixCoords Fix Place Coordinates]
+|<!-- Type -->TOOL
+|<!-- Image -->
+|<!-- Description -->Tool to correct the place coordinates for extra spaces or comma characters.
+|<!-- Use -->EVERYONE
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/FixCoords.addon.tgz?raw=true FixCoords.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:GrampsWebApiDb|Generate Gramps Web API key]]
+|<!-- Type -->TOOL
+|<!-- Image -->
+|<!-- Description -->Turn a Gramps Web API server URL, username, and password into a GRAMPS_WEB_API_KEY value for GrampsWebApiDb, and optionally create a matching, correctly-named GrampsWebApiDb Family Tree for it.
+|<!-- Use -->EVERYONE
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/GrampsWebApiDb.addon.tgz?raw=true GrampsWebApiDb.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->Generate Story
+|<!-- Type -->TOOL
+|<!-- Image -->
+|<!-- Description -->Generates the story of a person or a family (.story.zip): a slideshow of their events with dates, places and photos, for the Gramps Connect Story Viewer
+|<!-- Use -->EVERYONE
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/StoryExport.addon.tgz?raw=true StoryExport.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:GrampyScript|Gram.py Script]]
+|<!-- Type -->GRAMPLET
+|<!-- Image -->
+|<!-- Description -->Run a special Gramps Python script
+|<!-- Use -->EVERYONE
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/GrampyScript.addon.tgz?raw=true GrampyScript.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[https://github.com/gramps-project/addons-source/tree/maintenance/gramps60/GrampsChat GrampsChat]
+|<!-- Type -->GRAMPLET
+|<!-- Image -->
+|<!-- Description -->AI Chatbot Gramplet (requires connecting to an LLM service)
+|<!-- Use -->DEVELOPER
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/GrampsChat.addon.tgz?raw=true GrampsChat.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:GrampsWebApiDb|GrampsWebApiDb]]
+|<!-- Type -->DATABASE
+|<!-- Image -->
+|<!-- Description -->Use a Gramps Web API server (e.g. gramps-connect or Gramps Web) as a live database, mirrored locally for speed.
+|<!-- Use -->EVERYONE
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/GrampsWebApiDb.addon.tgz?raw=true GrampsWebApiDb.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:GWizardFileMerge Tool|GWizard File Merge]]
+|<!-- Type -->TOOL
+|<!-- Image -->
+|<!-- Description -->Family Tree Processing Tool to compare another genealogy file (GEDCOM, Gramps XML, ...) side-by-side with the open Family Tree and merge selected differences person by person.
+|<!-- Use -->EXPERT
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/GWizardFileMerge.addon.tgz?raw=true GWizardFileMerge.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:Lxml Gramplet|lxml]]
+|<!-- Type -->GRAMPLET
+|<!-- Image -->
+|<!-- Description -->Gramplet for testing lxml and XSLT
+|<!-- Use -->DEVELOPER
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/lxml.addon.tgz?raw=true lxml.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:GrampsObjectQueryLanguage|Media GOQL Filter]]
+|<!-- Type -->GRAMPLET
+|<!-- Image -->
+|<!-- Description -->Gramplet providing a gramps-object-query-language media filter
+|<!-- Use -->EVERYONE
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/GOQLFilter.addon.tgz?raw=true GOQLFilter.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:GrampsObjectQueryLanguage|Note GOQL Filter]]
+|<!-- Type -->GRAMPLET
+|<!-- Image -->
+|<!-- Description -->Gramplet providing a gramps-object-query-language note filter
+|<!-- Use -->EVERYONE
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/GOQLFilter.addon.tgz?raw=true GOQLFilter.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:NameSuite|Patronymic Suggestion]]
+|<!-- Type -->GRAMPLET
+|<!-- Image -->
+|<!-- Description -->Suggests (East Slavic) patronymic names in real-time as you navigate.
+|<!-- Use -->EVERYONE
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/NameSuite.addon.tgz?raw=true NameSuite.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[https://github.com/gramps-project/addons-source/blob/maintenance/gramps60/ExportPersonGexf Person GEXF]
+|<!-- Type -->EXPORT
+|<!-- Image -->
+|<!-- Description -->GEXF is used in many network graph applications.
+|<!-- Use -->EXPERT
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/ExportPersonGexf.addon.tgz?raw=true ExportPersonGexf.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:GrampsObjectQueryLanguage|Person GOQL Filter]]
+|<!-- Type -->GRAMPLET
+|<!-- Image -->
+|<!-- Description -->Gramplet providing a gramps-object-query-language person filter
+|<!-- Use -->EVERYONE
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/GOQLFilter.addon.tgz?raw=true GOQLFilter.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:PersonRelationshipFilter|Person Relationship Filter]]
+|<!-- Type -->GRAMPLET
+|<!-- Image -->
+|<!-- Description -->Gramplet providing a person filter on relationships
+|<!-- Use -->EVERYONE
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/PersonRelationshipFilter.addon.tgz?raw=true PersonRelationshipFilter.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:GrampsObjectQueryLanguage|Place GOQL Filter]]
+|<!-- Type -->GRAMPLET
+|<!-- Image -->
+|<!-- Description -->Gramplet providing a gramps-object-query-language place filter
+|<!-- Use -->EVERYONE
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/GOQLFilter.addon.tgz?raw=true GOQLFilter.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[https://github.com/gramps-project/addons-source/wiki/PostgreSQLEnhanced PostgreSQL Enhanced]
+|<!-- Type -->DATABASE
+|<!-- Image -->
+|<!-- Description -->Advanced PostgreSQL backend with JSONB storage, graph database support (Apache AGE), vector similarity (pgvector), and AI/ML capabilities. For advanced users. Requires PostgreSQL 15+ with extensions. Gramps Web compatible.
+|<!-- Use -->EXPERT
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/PostgreSQLEnhanced.addon.tgz?raw=true PostgreSQLEnhanced.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Output formats#Prolog|Prolog Export]]
+|<!-- Type -->EXPORT
+|<!-- Image -->
+|<!-- Description -->Exports data into a Prolog fact format.  Data is in Unicode (utf-8)
+|<!-- Use -->EVERYONE
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/ExportProlog.addon.tgz?raw=true ExportProlog.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:GrampsObjectQueryLanguage|Repository GOQL Filter]]
+|<!-- Type -->GRAMPLET
+|<!-- Image -->
+|<!-- Description -->Gramplet providing a gramps-object-query-language repository filter
+|<!-- Use -->EVERYONE
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/GOQLFilter.addon.tgz?raw=true GOQLFilter.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[https://www.grampsweb.org/install_setup/s3/ S3 Media Uploader]
+|<!-- Type -->TOOL
+|<!-- Image -->
+|<!-- Description -->Upload media files to S3 (or compatible) object-based storage via the command line.
+|<!-- Use -->EVERYONE
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/S3MediaUploader.addon.tgz?raw=true S3MediaUploader.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[https://github.com/gramps-project/addons-source/pull/541 Search]
+|<!-- Type -->GRAMPLET
+|<!-- Image -->
+|<!-- Description -->Gramplet for search objects in database.
+|<!-- Use -->EXPERT
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/SearchGramplet.addon.tgz?raw=true SearchGramplet.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[https://www.grampsweb.org/install_setup/postgres/ SharedPostgreSQL]
+|<!-- Type -->DATABASE
+|<!-- Image -->
+|<!-- Description -->Shared PostgreSQL Database
+|<!-- Use -->EVERYONE
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/SharedPostgreSQL.addon.tgz?raw=true SharedPostgreSQL.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:GrampsObjectQueryLanguage|Source GOQL Filter]]
+|<!-- Type -->GRAMPLET
+|<!-- Image -->
+|<!-- Description -->Gramplet providing a gramps-object-query-language source filter
+|<!-- Use -->EVERYONE
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/GOQLFilter.addon.tgz?raw=true GOQLFilter.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[https://gramps.discourse.group/t/timelines-map-addon-beta-testing/6130 TimeLines Map]
+|<!-- Type -->VIEW
+|<!-- Image -->
+|<!-- Description -->A view showing all the places visited by a person or persons on various date.
+|<!-- Use -->EXPERT
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/GeoTimeLines.addon.tgz?raw=true GeoTimeLines.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->[[Addon:TMGimporter|TMG Project Backup]]
+|<!-- Type -->IMPORT
+|<!-- Image -->
+|<!-- Description -->Import TMG project files
+|<!-- Use -->EVERYONE
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->[https://github.com/gramps-project/addons/blob/master/gramps60/download/TMGimporter.addon.tgz?raw=true TMGimporter.addon.tgz]
+|-
+|<!-- Plugin / Documentation -->
+|<!-- Type -->
+|<!-- Image -->
+|<!-- Description -->
+|<!-- Use -->
+|<!-- Rating (out of 4) -->
+|<!-- Contact -->
+|<!-- Download -->
+|}
