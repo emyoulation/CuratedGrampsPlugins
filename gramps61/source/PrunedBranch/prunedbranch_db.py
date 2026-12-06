@@ -301,6 +301,19 @@ class BranchDb:
     def real_db(self):
         return self._pb_real
 
+    def branch_handles(self):
+        """
+        Public, read-only: {table: frozenset(handles)} of the branch, for
+        addons that read the tree outside Gramps (e.g. the statistics
+        workers of TreeStatisticsGramplets and CardView, which open their
+        own copy of the tree and limit their counts to these handles).
+        Tables are the keys of TABLES ("person", "family", ...); tags are
+        not limited. Records added during the session are included.
+        """
+        return {
+            table: frozenset(handles) for table, handles in self._pb_keep.items()
+        }
+
     # isinstance() also consults __class__. DbState declares the
     # "database-changed" signal for DbReadBase or ProxyDbBase, and
     # Callback.emit() drops a signal whose argument fails that check (it

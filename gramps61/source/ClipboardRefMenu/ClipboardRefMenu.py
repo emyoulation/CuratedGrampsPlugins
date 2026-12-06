@@ -33,8 +33,16 @@ gramplet).
 * Place rows get "Clip Enclosing Places", which puts every place above them
   in the place hierarchy on the clipboard.
 
-The core files are not modified.  The patch wraps one method at startup
-(load_on_reg), so a full restart of Gramps is needed after installing it.
+The permanent fix is the core change in core_patch/clipboard_<branch>.py.patched:
+full copies of gramps/gui/clipboard.py from the gramps52, gramps60, gramps61
+and master branches with the change applied.  They are named .patched so that
+addon tools do not extract their strings for translation.  This addon adds
+the very same methods to the core classes at startup (load_on_reg), so the
+code here and the core change read the same.  When Gramps already has the
+core change (ClipWrapper.get_ref_target exists), the addon does nothing.
+
+The core files are not modified.  A full restart of Gramps is needed after
+installing the addon.
 """
 
 # -------------------------------------------------------------------------
@@ -42,6 +50,8 @@ The core files are not modified.  The patch wraps one method at startup
 # Python modules
 #
 # -------------------------------------------------------------------------
+from __future__ import annotations
+
 import logging
 import pickle
 
@@ -72,63 +82,76 @@ except Exception:  # pylint: disable=broad-except
 
 MARKER = "_clipboard_ref_menu_original"
 
-# Wrapper class name -> (primary object class, how to read its handle).
-REF_TARGETS = {
-    "ClipPersonRef": ("Person", lambda obj: obj.get_reference_handle()),
-    "ClipChildRef": ("Person", lambda obj: obj.get_reference_handle()),
-    "ClipEventRef": ("Event", lambda obj: obj.ref),
-    "ClipPlaceRef": ("Place", lambda obj: obj.ref),
-    "ClipMediaRef": ("Media", lambda obj: obj.get_reference_handle()),
-    "ClipRepoRef": ("Repository", lambda obj: obj.ref),
+
+# -------------------------------------------------------------------------
+#
+# ClipWrapper.get_ref_target, as in the core change
+#
+# -------------------------------------------------------------------------
+def get_ref_target(self) -> tuple[str, str] | None:
+    """
+    Return the primary object referenced by this clipboard entry.
+
+    Overridden by wrapper classes for secondary ("ref") objects, such
+    as ClipPersonRef or ClipEventRef, that wrap a reference to a primary
+    object rather than being a primary object themselves.
+
+    :returns: A tuple of the referenced object's Gramps class name
+        and handle, or ``None`` if this entry does not reference a
+        primary object.
+    """
+    return None
+
+
+setattr(get_ref_target, MARKER, True)
+
+
+def make_ref_target(objclass, uses_ref):
+    """
+    Return the get_ref_target method of one reference wrapper class.  In the
+    core change each class has it written out; uses_ref tells whether the
+    secondary object stores its handle in .ref or behind
+    get_reference_handle().
+    """
+
+    def ref_target(self) -> tuple[str, str] | None:
+        if self._obj:
+            if uses_ref:
+                return (objclass, self._obj.ref)
+            return (objclass, self._obj.get_reference_handle())
+        return None
+
+    return ref_target
+
+
+# Wrapper class name -> (primary object class, handle stored in .ref)
+REF_CLASSES = {
+    "ClipRepoRef": ("Repository", True),
+    "ClipEventRef": ("Event", True),
+    "ClipPlaceRef": ("Place", True),
+    "ClipMediaRef": ("Media", False),
+    "ClipPersonRef": ("Person", False),
+    "ClipChildRef": ("Person", False),
 }
 
 
 # -------------------------------------------------------------------------
 #
-# What a clipboard row points to, and putting it on the clipboard
+# enclosing_place_handles, as in the core change
 #
 # -------------------------------------------------------------------------
-def ref_target(wrapper):
+def enclosing_place_handles(db, handle: str) -> list[str]:
     """
-    Return (objclass, handle) of the primary object a reference row points
-    to, or None when the row is not a reference.
-    """
-    entry = REF_TARGETS.get(type(wrapper).__name__)
-    if entry is None:
-        return None
-    objclass, get_handle = entry
-    try:
-        return objclass, get_handle(wrapper._obj)
-    except AttributeError:
-        return None
+    Return the handles of every place that encloses the given place,
+    transitively, nearest first.
 
+    Walks the place hierarchy using Place.get_placeref_list, following
+    every enclosing-place reference -- a place may have more than one, for
+    example when its jurisdiction changed over time.
 
-def clip_primary(view, objclass, handle):
-    """
-    Put a primary object on the clipboard of this tree view, the same way a
-    drop would.  Return True if a row was added.
-    """
-    db = view.dbstate.db
-    wrapper_class = cbmod.obj2class(objclass)
-    model = view.get_model()
-    if wrapper_class is None or model is None:
-        return False
-    if not db.method("has_%s_handle", objclass)(handle):
-        return False
-    drag_type = wrapper_class.DRAG_TARGET.drag_type
-    clip = wrapper_class(pickle.dumps((drag_type, id(view), handle, 0)))
-    data = [drag_type, clip, None, clip._type, clip._value, clip._dbid, clip._dbname]
-    if cbmod.model_contains(model, data):
-        return False
-    model.append(data)
-    return True
-
-
-def enclosing_place_handles(db, handle):
-    """
-    Return the handles of every place above this one, nearest first.  A place
-    can have several enclosing places (for example over time), so all of them
-    are followed.
+    :param db: The database to read the places from.
+    :param handle: Handle of the place whose enclosing places are wanted.
+    :returns: The handles of the enclosing places, each listed once.
     """
     seen = {handle}
     found = []
@@ -145,12 +168,68 @@ def enclosing_place_handles(db, handle):
     return found
 
 
-def clip_enclosing_places(view, handle):
+# -------------------------------------------------------------------------
+#
+# ClipboardMultiTreeView methods, as in the core change
+#
+# -------------------------------------------------------------------------
+def clip_primary(self, objclass: str, handle: str) -> bool:
     """
-    Put every place enclosing this place on the clipboard.
+    Put a primary object on this clipboard as a new top-level entry,
+    the same way a drop would.
+
+    :param objclass: Gramps primary object class name (for example
+        ``"Person"``).
+    :param handle: Handle of the primary object.
+    :returns: ``True`` if a row was added, ``False`` if the object is
+        missing or already on the clipboard.
     """
-    for place_handle in enclosing_place_handles(view.dbstate.db, handle):
-        clip_primary(view, "Place", place_handle)
+    wrapper_class = cbmod.obj2class(objclass)
+    model = self.get_model()
+    if wrapper_class is None or model is None:
+        return False
+    if not self.dbstate.db.method("has_%s_handle", objclass)(handle):
+        return False
+    drag_type = wrapper_class.DRAG_TARGET.drag_type
+    _ob = wrapper_class(pickle.dumps((drag_type, id(self), handle, 0)))
+    data = [
+        drag_type,
+        _ob,
+        None,
+        _ob._type,
+        _ob._value,
+        _ob._dbid,
+        _ob._dbname,
+    ]
+    if cbmod.model_contains(model, data):
+        return False
+    model.append(data)
+    return True
+
+
+def cb_clip_ref_targets(self, widget, targets: list[tuple[str, str]]) -> None:
+    """
+    Clip the primary objects that the selected secondary ("ref")
+    clipboard entries point to (for example the Person referenced by
+    a PersonRef).
+
+    :param widget: The menu item that was activated.
+    :param targets: (class name, handle) of each referenced object.
+    """
+    for objclass, handle in targets:
+        self.clip_primary(objclass, handle)
+
+
+def cb_clip_enclosing_places(self, widget, handle: str) -> None:
+    """
+    Clip every place that encloses the given place, transitively.
+
+    :param widget: The menu item that was activated.
+    :param handle: Handle of the place whose enclosing places should
+        be clipped.
+    """
+    for place_handle in enclosing_place_handles(self.dbstate.db, handle):
+        self.clip_primary("Place", place_handle)
 
 
 # -------------------------------------------------------------------------
@@ -158,28 +237,31 @@ def clip_enclosing_places(view, handle):
 # The right-click menu
 #
 # -------------------------------------------------------------------------
-def add_menu_item(popup, label, callback):
+def add_menu_item(popup, label, callback, *args):
     """
     Append a menu item to the popup and show it.
     """
     menu_item = Gtk.MenuItem(label=label)
-    menu_item.connect("activate", callback)
+    menu_item.connect("activate", callback, *args)
     popup.append(menu_item)
     menu_item.show()
 
 
-def build_menu(view, store, paths):
+def build_menu(self, store, paths):
     """
-    Build the right-click menu.  The items for primary objects are what the
-    core builds; the Clip items are the additions.
+    Build the right-click menu, as the core change does.  The items for
+    primary objects are the ones the core builds (with the core translations);
+    the Clip items are the additions.
     """
     core_gettext = cbmod._
     popup = Gtk.Menu()
     node = store.get_iter(paths[0])
-    first = store.get_value(node, 1) if node else None
-    objclass = first._objclass if first else None
-    handle = first._handle if first else None
-    db = view.dbstate.db
+    _ob = store.get_value(node, 1) if node else None
+    if _ob:
+        objclass, handle = _ob._objclass, _ob._handle
+    else:
+        objclass, handle = None, None
+    db = self.dbstate.db
 
     if cbmod.obj2class(objclass):
         trans_class = glocale.trans_objclass(objclass)
@@ -187,12 +269,12 @@ def build_menu(view, store, paths):
             add_menu_item(
                 popup,
                 core_gettext("See %s details", "the object") % trans_class,
-                lambda widget: view.edit_obj(objclass, handle),
+                lambda widget: self.edit_obj(objclass, handle),
             )
             add_menu_item(
                 popup,
                 core_gettext("Make %s active", "the object") % trans_class,
-                lambda widget: view.uistate.set_active(handle, objclass),
+                lambda widget: self.uistate.set_active(handle, objclass),
             )
             if objclass == "Place":
                 place = db.get_place_from_handle(handle)
@@ -200,55 +282,89 @@ def build_menu(view, store, paths):
                     add_menu_item(
                         popup,
                         _("Clip Enclosing Places"),
-                        lambda widget: clip_enclosing_places(view, handle),
+                        self.cb_clip_enclosing_places,
+                        handle,
                     )
         gids = set()
         for path in paths:
             node = store.get_iter(path)
-            if not node:
-                continue
-            clip = store.get_value(node, 1)
-            if clip._objclass == objclass:
-                if db.method("has_%s_handle", objclass)(clip._handle):
-                    obj = db.method("get_%s_from_handle", objclass)(clip._handle)
-                    gids.add(obj.gramps_id)
+            if node:
+                clip = store.get_value(node, 1)
+                if clip._objclass == objclass:
+                    if db.method("has_%s_handle", objclass)(clip._handle):
+                        obj = db.method("get_%s_from_handle", objclass)(clip._handle)
+                        gids.add(obj.gramps_id)
         if gids:
             add_menu_item(
                 popup,
                 core_gettext("Create Filter from %s selected...", "the object")
                 % trans_class,
                 lambda widget: cbmod.make_filter(
-                    view.dbstate, view.uistate, objclass, gids, title=view.title
+                    self.dbstate, self.uistate, objclass, gids, title=self.title
                 ),
             )
-    elif first is not None:
+    elif _ob is not None:
+        # Secondary ("ref") clipboard objects: offer to clip the
+        # primary objects they point to onto the clipboard.
         targets = []
         for path in paths:
             node = store.get_iter(path)
-            target = ref_target(store.get_value(node, 1)) if node else None
-            if target and db.method("has_%s_handle", target[0])(target[1]):
-                targets.append(target)
+            if node:
+                target = store.get_value(node, 1).get_ref_target()
+                if target and db.method("has_%s_handle", target[0])(target[1]):
+                    targets.append(target)
         if targets:
+            classes = []
+            for target in targets:
+                if target[0] not in classes:
+                    classes.append(target[0])
             add_menu_item(
                 popup,
-                _("Clip %s") % glocale.trans_objclass(targets[0][0]),
-                lambda widget: [clip_primary(view, cls, hdl) for cls, hdl in targets],
+                _("Clip %s")
+                % ", ".join(glocale.trans_objclass(cls) for cls in classes),
+                self.cb_clip_ref_targets,
+                targets,
             )
     return popup
 
 
-def patch_clipboard_view():
+# -------------------------------------------------------------------------
+#
+# Install at startup (load_on_reg)
+#
+# -------------------------------------------------------------------------
+def get_view_class():
     """
-    Wrap on_button_press of the clipboard tree view.
+    Return the clipboard tree view class.  Gramps 6.0 and later call it
+    ClipboardMultiTreeView.  In 5.2 the clipboard's own MultiTreeView is the
+    class (in later versions that name is the generic widget, which must be
+    left alone).
     """
-    # Gramps 6.0 and later call it ClipboardMultiTreeView.  In 5.2 the
-    # clipboard's own MultiTreeView is the class to patch (in later versions
-    # that name is the generic widget, which must be left alone).
     view_class = getattr(cbmod, "ClipboardMultiTreeView", None)
     if view_class is None:
         view_class = getattr(cbmod, "MultiTreeView", None)
-    if view_class is None or getattr(view_class.on_button_press, MARKER, None):
-        return
+    return view_class
+
+
+def patch_wrappers():
+    """
+    Give the clip wrapper classes get_ref_target.
+    """
+    cbmod.ClipWrapper.get_ref_target = get_ref_target
+    for class_name, (objclass, uses_ref) in REF_CLASSES.items():
+        wrapper_class = getattr(cbmod, class_name, None)
+        if wrapper_class is not None:
+            wrapper_class.get_ref_target = make_ref_target(objclass, uses_ref)
+
+
+def patch_clipboard_view(view_class):
+    """
+    Add the methods of the core change to the clipboard tree view and wrap
+    its on_button_press.
+    """
+    view_class.clip_primary = clip_primary
+    view_class.cb_clip_ref_targets = cb_clip_ref_targets
+    view_class.cb_clip_enclosing_places = cb_clip_enclosing_places
     original = view_class.on_button_press
 
     def on_button_press(self, widget, event):
@@ -258,7 +374,7 @@ def patch_clipboard_view():
         if not paths:
             return None
         self.newmenu = build_menu(self, store, paths)
-        if self.newmenu.get_children():
+        if self.newmenu.get_children():  # Show the popup menu:
             self.newmenu.popup_at_pointer(event)
         return True
 
@@ -266,19 +382,22 @@ def patch_clipboard_view():
     view_class.on_button_press = on_button_press
 
 
-# -------------------------------------------------------------------------
-#
-# Install at startup (load_on_reg)
-#
-# -------------------------------------------------------------------------
 def install():
     """
-    Apply the patch.
+    Apply the patch, unless Gramps already has the core change.
     """
     if not GUI_AVAILABLE:
         return
     try:
-        patch_clipboard_view()
+        core_method = getattr(cbmod.ClipWrapper, "get_ref_target", None)
+        if core_method is not None and not getattr(core_method, MARKER, None):
+            LOG.info("Clipboard Ref Menu: Gramps already has this change")
+            return
+        view_class = get_view_class()
+        if view_class is None or getattr(view_class.on_button_press, MARKER, None):
+            return
+        patch_wrappers()
+        patch_clipboard_view(view_class)
     except Exception:  # pylint: disable=broad-except
         LOG.exception("Clipboard Ref Menu: could not patch the clipboard")
 

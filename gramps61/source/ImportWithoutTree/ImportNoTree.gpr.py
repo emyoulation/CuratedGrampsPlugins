@@ -31,7 +31,7 @@ if (5, 2, 0) <= VERSION_TUPLE < (6, 2, 0):
         description=_(
             "Makes Family Trees > Import... work when no Family Tree is "
             "loaded. A new Family Tree is created, named after the imported "
-            "file, and the file is imported into it."
+            "file, and the file is imported into it. Issue 12185"
         ),
         version="0.1.0",  # build 20261110.0013
         gramps_target_version=major_version,

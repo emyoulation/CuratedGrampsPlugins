@@ -34,7 +34,7 @@ if VERSION_TUPLE[:2] >= (5, 2):
             "Adds Clip items to the clipboard right-click menu: the object a "
             "reference row points to, and all the places enclosing a place."
         ),
-        version="0.1.0",  # build 20261115.1540
+        version="0.1.0",  # build 20261119.0114
         gramps_target_version=major_version,
         status=EXPERIMENTAL,
         fname="ClipboardRefMenu.py",

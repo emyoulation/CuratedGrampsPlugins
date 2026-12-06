@@ -60,6 +60,8 @@ import subprocess
 import importlib
 import shutil
 import logging
+import socket
+import time
 from html import escape
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -530,15 +532,37 @@ def _pip_command(package):
 
 def _addon_sort_key(addon):
     """
-    Sort key for an addon catalog entry: its name in the user's locale
-    collation (case is ignored), then its ID and project.
+    Sort key for an addon catalog entry. Listings of the same addon (the
+    same ID from two projects, or the English listing from "Include
+    English") share a group name (see _set_group_names), so they sort
+    together: by that name in the user's locale collation (case is
+    ignored), then by ID, then the user's language before the extra
+    English listing, then by project.
     """
-    name = str(addon.get("n") or addon.get("i") or "")
+    name = str(addon.get("_g") or addon.get("n") or addon.get("i") or "")
+    project = str(addon.get("_p", ""))
     return (
         glocale.sort_key(name.casefold()),
         str(addon.get("i", "")),
-        str(addon.get("_p", "")),
+        project.endswith(" + en"),  # the extra English listing goes last
+        project,
     )
+
+
+def _set_group_names(addon_list):
+    """
+    Give every listing of one addon ID the same group name ("_g"): the
+    name from a listing in the user's language, else the first name
+    found. Without it, a translated name and its English listing would
+    sort far apart.
+    """
+    names = {}
+    for addon in addon_list:
+        is_extra = str(addon.get("_p", "")).endswith(" + en")
+        if addon["i"] not in names or (not is_extra and names[addon["i"]][1]):
+            names[addon["i"]] = (addon.get("n") or addon["i"], is_extra)
+    for addon in addon_list:
+        addon["_g"] = names[addon["i"]][0]
 
 
 class _PipProgress:
@@ -2127,6 +2151,75 @@ def _catalog_label(table, value):
     return _("Unknown (%s)") % value
 
 
+class _Unreachable(Exception):
+    """
+    The catalog host cannot be reached at all (no network, name lookup
+    failed or too slow, connection refused), as opposed to a server that
+    answers "not found" for one language.
+    """
+
+    def __init__(self, reason):
+        super().__init__(reason)
+        self.reason = reason
+
+
+# host name -> time.monotonic() of its last successful name lookup
+_RESOLVED_HOSTS = {}
+_LOOKUP_SECONDS = 10
+
+
+def _check_host(url):
+    """
+    Look up the host name of *url*, waiting at most _LOOKUP_SECONDS.
+    urlopen()'s timeout does not cover the name lookup, which can block
+    for minutes on a broken network.
+
+    :raises _Unreachable: when the lookup fails or takes too long.
+    """
+    host = urlparse(url).hostname
+    if not host or time.monotonic() - _RESOLVED_HOSTS.get(host, -1e9) < 300:
+        return
+    result = {}
+
+    def lookup():
+        try:
+            socket.getaddrinfo(host, 443)
+        except OSError as err:
+            result["error"] = err
+
+    thread = threading.Thread(target=lookup, daemon=True)
+    thread.start()
+    thread.join(_LOOKUP_SECONDS)
+    if thread.is_alive():
+        raise _Unreachable("%s: timed out" % host)
+    if "error" in result:
+        raise _Unreachable(str(result["error"]))
+    _RESOLVED_HOSTS[host] = time.monotonic()
+
+
+def _open_catalog(url):
+    """
+    Open one listing file.
+
+    :raises HTTPError: the server answered, e.g. 404 for a language it
+        does not have; the caller tries the next language.
+    :raises _Unreachable: the host cannot be reached; trying other
+        languages would only wait again.
+    """
+    if url.startswith(("http://", "https://")):
+        _check_host(url)
+    try:
+        return urlopen_maybe_no_check_cert(url)
+    except HTTPError:
+        raise
+    except URLError as err:
+        if url.startswith("file://") or _is_ssl_error(err):
+            raise  # explained by _probe_listing()
+        raise _Unreachable(str(err.reason)) from err
+    except (TimeoutError, ConnectionError) as err:
+        raise _Unreachable(str(err)) from err
+
+
 def _get_addons_in(project, url, langs):
     """
     Like gramps.gen.plug.utils.get_addons(), but trying the catalogs of
@@ -2138,13 +2231,15 @@ def _get_addons_in(project, url, langs):
     if not url.startswith(("http://", "https://", "file://")):
         return []
     fptr = None
+    loaded = "en"
     for lang in list(langs) + ["en"]:
         for code in dict.fromkeys((lang, lang[:2])):
             try:
-                fptr = urlopen_maybe_no_check_cert(
-                    "%s/listings/addons-%s.json" % (url, code)
-                )
+                fptr = _open_catalog("%s/listings/addons-%s.json" % (url, code))
+                loaded = code
                 break
+            except _Unreachable:
+                raise
             except Exception:  # same broad catch as get_addons()
                 fptr = None
         if fptr is not None:
@@ -2157,6 +2252,7 @@ def _get_addons_in(project, url, langs):
     for plugin_dict in addon_list:
         plugin_dict["_p"] = project
         plugin_dict["_u"] = url
+        plugin_dict["_l"] = loaded  # language of the catalog read
         plugin = pmgr.get_plugin(plugin_dict["i"])
         if plugin:
             plugin_dict["_v"] = plugin.version
@@ -2212,6 +2308,9 @@ def _fetch_catalog(name, url, lang):
             # not Gramps' get_addons(): one bad entry there loses the
             # whole catalog; _get_addons_in() normalizes each entry
             addons = _get_addons_in(name, url, glocale.get_language_list())
+    except _Unreachable as err:
+        # no _probe_listing(): it would only wait for the same host again
+        return [], (_("cannot connect: %s") % err.reason, False)
     except Exception:  # e.g. a listing that is not valid JSON
         LOG.warning("Addon Marketplace: the %s catalog failed to load", name)
         addons = []
@@ -2307,6 +2406,8 @@ def _probe_listing(url):
         )
     listing = url.rstrip("/") + "/listings/addons-en.json"
     try:
+        if listing.startswith(("http://", "https://")):
+            _check_host(listing)
         with urlopen_maybe_no_check_cert(listing) as fptr:
             raw = fptr.read()
         if raw.lstrip()[:1] == b"<":
@@ -2326,6 +2427,8 @@ def _probe_listing(url):
         ):
             return _("the security certificate could not be verified"), True
         return _("cannot connect: %s") % reason, False
+    except _Unreachable as err:
+        return _("cannot connect: %s") % err.reason, False
     except ValueError:
         return _("catalog is not valid JSON"), False
     except OSError as err:
@@ -2501,7 +2604,8 @@ def _update_status_lozenge(label: Gtk.Label, combo: Gtk.ComboBoxText) -> None:
     :param combo: The addon-status filter combo, whose index 0 entry is
         always "All addons".
     """
-    label.set_text(combo.get_active_text())
+    # None when the combo has no active entry (e.g. while it is rebuilt)
+    label.set_text(combo.get_active_text() or "")
     ctx = label.get_style_context()
     if combo.get_active() != 0:
         ctx.add_class("lozenge-active")
@@ -2552,6 +2656,12 @@ class AddonRow(Gtk.ListBoxRow):
         self.vbox.set_spacing(6)
         self.__build_gui(self.vbox, self.addon, self.req)
         self.add(self.vbox)
+        # a translated listing: show the untranslated ID on rollover (the
+        # lozenges keep their own tooltips)
+        if not addon.get("_l", "en").startswith("en"):
+            self.set_tooltip_text(
+                _("%(str1)s: %(str2)s") % {"str1": _("ID"), "str2": addon["i"]}
+            )
         self.show_all()
 
     def __build_gui(self, vbox, addon, req):
@@ -3329,9 +3439,16 @@ class AddonMarketplace(ManagedWindow):
     def __scheduled_refresh(self):
         self._refresh_source = 0
         # the window may have been closed while the refresh was waiting
-        if self.uistate.gwm.get_item_from_id(self.window_id) is self:
+        if self.__is_open():
             self.refresh()
         return False
+
+    def __is_open(self):
+        """
+        Whether this window is still open. Background downloads and timers
+        can finish after it was closed, when its widgets are destroyed.
+        """
+        return self.uistate.gwm.get_item_from_id(self.window_id) is self
 
     def update_addon(self, addon_id):
         """
@@ -3445,11 +3562,14 @@ class AddonMarketplace(ManagedWindow):
             self._catalogs.update(fetched)  # keep them, even from an old load
         if generation is not None and generation != self._load_generation:
             return  # a newer refresh is on its way
+        if not self.__is_open():
+            return  # closed while the catalogs were loading
         selected = self.lb.get_selected_row()
         selected_key = (selected.addon["i"], selected.addon["_p"]) if selected else None
         for child in self.lb.get_children():
             self.lb.remove(child)
         self._addon_list = addon_list
+        _set_group_names(addon_list)
         for addon in addon_list:
             row = AddonRow(self, addon, self.req, self.window)
             self.lb.add(row)

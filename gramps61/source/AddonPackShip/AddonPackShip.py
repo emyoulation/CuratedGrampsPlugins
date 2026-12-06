@@ -5,6 +5,7 @@
 # Gramps - a GTK+/GNOME based genealogy program
 #
 # Copyright (C) 2026  Brian McCullough <emyoulation@yahoo.com>
+# Copyright (C) 2026  Claude AI (wish coding by Brian McCullough)
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -69,7 +70,7 @@ from gi.repository import Gtk, GObject, GLib, Gdk, GdkPixbuf, Pango
 # Gramps modules
 #
 #------------------------------------------------------------------------
-from gramps.gen.const import GRAMPS_LOCALE as glocale
+from gramps.gen.const import GRAMPS_LOCALE as glocale, USER_PLUGINS
 _ = glocale.translation.gettext
 
 
@@ -2082,6 +2083,15 @@ class AddonPackShip(tool.Tool, ManagedWindow):
                             " default '{}'.").format(GRAMPS_VERSION)),
                 False, False, 0)
 
+        listing_actions_btn = Gtk.Button(label=_("Listing actions…"))
+        listing_actions_btn.set_tooltip_text(fill_names(
+            _("Filter the addon list to the {listing} of the checked"
+              " version, find listed addons changed since they were last"
+              " packed, or open the {listing} for editing."),
+            listing="addons-en.json"))
+        listing_actions_btn.connect('clicked', self.cb_listing_actions_clicked)
+        version_row.pack_end(listing_actions_btn, False, False, 0)
+
         targets_box.pack_start(version_row, False, False, 0)
 
         vbox.pack_start(targets_frame, False, False, 0)
@@ -2248,7 +2258,11 @@ class AddonPackShip(tool.Tool, ManagedWindow):
             _("Select installed addons to package and publish.\n"
               "Right-click for listing actions (filter by / open"
               " {listing})."), listing="addons-en.json"))
-        vbox.pack_start(scrolled, True, True, 0)
+        # A labeled frame, like the other sections, so the list does not
+        # read as an unlabeled file browser.
+        addons_frame = Gtk.Frame(label=_("Installed Addons:"))
+        addons_frame.add(scrolled)
+        vbox.pack_start(addons_frame, True, True, 0)
 
         # Addon selection area, wrapped in an EventBox so right-clicks
         # anywhere in the list (not just over specific child widgets)
@@ -2522,10 +2536,28 @@ class AddonPackShip(tool.Tool, ManagedWindow):
         remove_all_btn.connect(
             "clicked", self.on_remove_all_language_listings)
 
+        # Delisting an addon (e.g. one retired or moved elsewhere) by
+        # hand means editing every addons-<lang>.json of every branch.
+        remove_addon_btn = Gtk.Button(
+            label=_("Remove an addon from listings…"))
+        remove_addon_btn.set_tooltip_text(fill_names(
+            _("Choose one addon and remove all of its entries from every"
+              " {listing} of every Gramps Version folder in the Output"
+              " Location, checked or not. Addons that are no longer"
+              " installed can be chosen too. Optionally also delete its"
+              " {tgz} packages from the {download_dir} folders. The"
+              " addon itself, and its {po_dir} translation files, are"
+              " never touched."),
+            listing="addons-<lang>.json", tgz=".addon.tgz",
+            download_dir="download/", po_dir="po/"))
+        remove_addon_btn.connect(
+            "clicked", self.on_remove_addon_from_listings)
+
         remove_row = Gtk.Box(
             orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         remove_row.pack_start(remove_untranslated_btn, False, False, 0)
         remove_row.pack_start(remove_all_btn, False, False, 0)
+        remove_row.pack_start(remove_addon_btn, False, False, 0)
         listings_box.pack_start(remove_row, False, False, 0)
 
         options_vbox.pack_start(listings_frame, False, False, 0)
@@ -3269,38 +3301,78 @@ class AddonPackShip(tool.Tool, ManagedWindow):
         if event.button != 3:
             return False
 
+        rect = Gdk.Rectangle()
+        rect.x, rect.y, rect.width, rect.height = int(event.x), int(event.y), 1, 1
+        self._show_listing_popover(widget, rect)
+        return True
+
+    def cb_listing_actions_clicked(self, button):
+        """The visible "Listing actions" button beside Gramps Versions."""
+        self._show_listing_popover(button)
+
+    def _show_listing_popover(self, widget, rect=None):
+        """
+        Pop up the listing (addons-en.json) actions next to ``widget``,
+        at ``rect`` (widget coordinates) when given.
+
+        A Gtk.Popover lives inside this window, unlike a Gtk.Menu, which
+        is a separate popup window and logs "Tried to map a popup with a
+        non-top most parent" from this dialog.
+        """
         version = self._get_single_selected_version()
         listing_path = self._listing_json_path(version) if version else None
         available = bool(listing_path and os.path.isfile(listing_path))
         label = self._version_label(version[len('gramps'):]) if version \
             else _("selected version")
 
-        menu = Gtk.Menu()
-        menu.attach_to_widget(widget, None)
+        popover = Gtk.Popover.new(widget)
+        if rect is not None:
+            popover.set_pointing_to(rect)
+        popover.set_position(Gtk.PositionType.BOTTOM)
+        column = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, margin=6)
+        if not version:
+            hint = Gtk.Label(label=_("Check exactly one Gramps version first."))
+            hint.set_xalign(0)
+            column.pack_start(hint, False, False, 0)
+        popover.add(column)
 
+        def add_item(text, sensitive, handler, arg):
+            item = Gtk.ModelButton(label=text)
+            item.set_sensitive(sensitive)
+            item.connect('clicked', lambda btn: (popover.popdown(),
+                                                 handler(btn, arg)))
+            column.pack_start(item, False, False, 0)
+
+        for text, sensitive, handler, arg in self._listing_menu_entries(
+                version, listing_path, available, label):
+            add_item(text, sensitive, handler, arg)
+
+        popover.show_all()
+        popover.popup()
+
+    def _listing_menu_entries(self, version, listing_path, available, label):
+        """
+        The listing (addons-en.json) actions, shared by the addon list's
+        right-click popover and the "Listing actions…" button beside
+        the Gramps Versions checkboxes:
+        a list of (label, sensitive, handler, handler_arg).
+        """
         if self._listing_filter_names is not None:
-            filter_item = Gtk.MenuItem(
-                label=_("Show all addons (clear listing filter)"))
-            filter_item.set_sensitive(True)
+            filter_entry = (_("Show all addons (clear listing filter)"), True,
+                            self.cb_toggle_listing_filter, listing_path)
         else:
-            filter_item = Gtk.MenuItem(
-                label=_("Filter list to addons in {}'s listing").format(
-                    label))
-            filter_item.set_sensitive(available)
-        filter_item.connect(
-            'activate', self.cb_toggle_listing_filter, listing_path)
-        menu.append(filter_item)
-
-        open_item = Gtk.MenuItem(
-            label=fill_names(_("Open the {listing} of {version} for editing"),
-                             listing="addons-en.json", version=label))
-        open_item.set_sensitive(available)
-        open_item.connect('activate', self.cb_open_listing_json, listing_path)
-        menu.append(open_item)
-
-        menu.show_all()
-        menu.popup_at_pointer(event)
-        return True
+            filter_entry = (_("Filter list to addons in {}'s listing")
+                            .format(label), available,
+                            self.cb_toggle_listing_filter, listing_path)
+        return [
+            filter_entry,
+            (_("Find listed addons changed since last packed for {}")
+             .format(label), available,
+             self.cb_find_unshipped_changes, version),
+            (fill_names(_("Open the {listing} of {version} for editing"),
+                        listing="addons-en.json", version=label), available,
+             self.cb_open_listing_json, listing_path),
+        ]
 
     @staticmethod
     def _load_listing_addon_names(path):
@@ -3377,6 +3449,100 @@ class AddonPackShip(tool.Tool, ManagedWindow):
                 _("Could Not Open File"),
                 _("Could not open {}:\n{}").format(listing_path, e),
                 parent=self.window)
+
+    # Packed files that the build makes or rewrites, so they never match
+    # the source folder and would always look changed.
+    _UNSHIPPED_SKIP_EXT = ('.mo', '.pot', '.pyc')
+
+    def _find_unshipped_changes(self, version):
+        """
+        Compare each addon in a version's addons-en.json listing with
+        its packed archive (<output>/<version>/download/<name>.addon.tgz)
+        and report the files that differ from the source folder.
+
+        Returns a dict of addon name to a list of short notes; addons
+        whose packed files all match their source are left out.
+        Note prefixes: "changed", "removed" (packed, but gone from the
+        source folder), "new" (a .py file in the source folder that
+        was never packed).
+        """
+        import tarfile  # only needed here
+        out_dir = self.get_output_parent_dir()
+        listing = self._listing_json_path(version)
+        download = os.path.join(out_dir, version, 'download')
+        results = {}
+        for name in sorted(self._load_listing_addon_names(listing)):
+            info = self.addon_info.get(name)
+            src = info['path'] if info and info.get('path') else \
+                os.path.join(USER_PLUGINS, name)
+            tgz = os.path.join(download, name + '.addon.tgz')
+            if not os.path.isdir(src):
+                results[name] = [_("no source folder in the plugins folder")]
+                continue
+            if not os.path.isfile(tgz):
+                results[name] = [_("listed, but no packed archive found")]
+                continue
+            notes = []
+            packed = set()
+            try:
+                with tarfile.open(tgz) as archive:
+                    for member in archive.getmembers():
+                        if not member.isfile():
+                            continue
+                        rel = member.name.split('/', 1)[1] \
+                            if '/' in member.name else member.name
+                        packed.add(rel)
+                        if rel.endswith(self._UNSHIPPED_SKIP_EXT):
+                            continue
+                        spath = os.path.join(src, rel)
+                        if not os.path.isfile(spath):
+                            notes.append(_("removed: {}").format(rel))
+                            continue
+                        with open(spath, 'rb') as fh:
+                            if fh.read() != archive.extractfile(member).read():
+                                notes.append(_("changed: {}").format(rel))
+            except (OSError, tarfile.TarError) as err:
+                results[name] = [_("could not read archive: {}").format(err)]
+                continue
+            for root, dirs, files in os.walk(src):
+                dirs[:] = [d for d in dirs
+                           if d not in ('__pycache__', '.claude')]
+                for fname in files:
+                    if fname.endswith('.py'):
+                        rel = os.path.relpath(os.path.join(root, fname), src)
+                        if rel not in packed:
+                            notes.append(_("new: {}").format(rel))
+            if notes:
+                results[name] = notes
+        return results
+
+    def cb_find_unshipped_changes(self, _menuitem, version):
+        """
+        Right-click menu action: list the addons in the selected
+        version's listing whose source changed since they were last
+        packed, then filter the addon list down to just those addons.
+        """
+        if not version:
+            return
+        changes = self._find_unshipped_changes(version)
+        label = self._version_label(version[len('gramps'):])
+        if not changes:
+            OkDialog(_("Nothing to ship"),
+                     _("Every addon in the {} listing matches its packed "
+                       "archive.").format(label),
+                     parent=self.window)
+            return
+        lines = []
+        for name, notes in changes.items():
+            lines.append(name)
+            lines.extend('    ' + note for note in notes)
+            lines.append('')
+        self._listing_filter_names = set(changes)
+        self.rebuild_addon_list()
+        self.show_scrollable_dialog(
+            _("{count} addons changed since last packed for {version}")
+            .format(count=len(changes), version=label),
+            '\n'.join(lines))
 
     def on_selection_changed(self, widget, pid=None):
         """
@@ -5174,6 +5340,200 @@ class AddonPackShip(tool.Tool, ManagedWindow):
                   " each addon are kept). Delete them?"),
                 en_listing="addons-en.json", files="\n".join(lines),
                 po_dir="po/"))
+
+    def on_remove_addon_from_listings(self, _widget):
+        """
+        Handle the Options tab's "Remove an addon from listings…"
+        button: let the user pick one addon found in any listing of
+        any branch folder, confirm, then remove its entries from
+        every addons-<lang>.json (and optionally its packages).
+        """
+        title = _("Remove an addon from listings")
+        make_addon = _get_make_addon_module()
+        if make_addon is None or not hasattr(
+                make_addon, 'remove_addon_from_listings'):
+            ErrorDialog(
+                title,
+                _("This needs a newer make_addon.py in the"
+                  " AddonPackShip folder."),
+                parent=self.window)
+            return
+
+        builder_dir = self.get_output_parent_dir()
+        listed = make_addon.find_listed_addons(builder_dir)
+        if not listed:
+            OkDialog(
+                title,
+                fill_names(
+                    _("No {listing} files with addon entries were found"
+                      " in the Output Location:\n{folder}"),
+                    listing="addons-<lang>.json", folder=builder_dir),
+                parent=self.window)
+            return
+
+        selected = [name for name, _path in self.get_selected_addons()]
+        preselect = selected[0] if len(selected) == 1 else None
+        choice = self._choose_listed_addon(title, listed, preselect)
+        if choice is None:
+            return
+        addon_name, delete_packages = choice
+        info = listed[addon_name]
+
+        packages = []
+        if delete_packages:
+            for version_code, _ld in make_addon.listing_branch_dirs(
+                    builder_dir):
+                tgz = os.path.join(builder_dir, version_code, 'download',
+                                   f"{addon_name}.addon.tgz")
+                if os.path.isfile(tgz):
+                    packages.append(tgz)
+
+        files = sorted(info['files'])
+        by_branch = {}
+        for path in files:
+            branch_dir = os.path.relpath(os.path.dirname(path), builder_dir)
+            by_branch.setdefault(branch_dir, []).append(
+                os.path.basename(path)[len('addons-'):-len('.json')])
+        lines = [
+            "  • " + fill_names(_("{folder}: {count} listing(s) ({langs})"),
+                                folder=branch_dir, count=len(langs),
+                                langs=", ".join(langs))
+            for branch_dir, langs in sorted(by_branch.items())]
+        lines.extend("  • " + os.path.relpath(p, builder_dir)
+                     for p in packages)
+        from gramps.gui.dialog import QuestionDialog2
+        question = QuestionDialog2(
+            _("Remove {} from listings?").format(addon_name),
+            fill_names(
+                _("The entries of {addon} will be removed from these"
+                  " listings{packages_note}:\n\n{files}\n\nA language"
+                  " listing left empty is deleted, so the Addon Manager"
+                  " falls back to {en_listing}. Continue?"),
+                addon=addon_name, files="\n".join(lines),
+                en_listing="addons-en.json",
+                packages_note=(_(", and these packages deleted")
+                               if packages else "")),
+            _("Remove"),
+            _("Cancel"),
+            parent=self.window)
+        if not question.run():
+            return
+
+        changed, deleted, failed = make_addon.remove_addon_from_listings(
+            files, addon_name)
+        removed_packages = []
+        for tgz in packages:
+            try:
+                os.remove(tgz)
+                removed_packages.append(tgz)
+            except OSError as exc:
+                failed.append(f"{tgz}: {exc}")
+
+        report = [_("Removed {count} entries of {addon} from {files}"
+                    " listing file(s).").format(
+                        count=sum(n for _p, n in changed),
+                        addon=addon_name, files=len(changed))]
+        if deleted:
+            report.append(_("Deleted emptied language listings:"))
+            report.extend("  • " + os.path.relpath(p, builder_dir)
+                          for p in deleted)
+        if removed_packages:
+            report.append(_("Deleted packages:"))
+            report.extend("  • " + os.path.relpath(p, builder_dir)
+                          for p in removed_packages)
+        if failed:
+            report.append(_("Could not change:"))
+            report.extend("  • " + line for line in failed)
+        self.show_scrollable_dialog(title, "\n".join(report))
+
+        if self._listing_filter_names is not None:
+            self._listing_filter_names.discard(addon_name)
+            self.rebuild_addon_list()
+
+    def _choose_listed_addon(self, title, listed, preselect=None):
+        """
+        Show a modal list of the addons found in listings, with the
+        branches and number of language files each appears in.
+
+        :param title: Dialog title.
+        :param listed: The dict from make_addon.find_listed_addons().
+        :param preselect: Addon name to select initially, if listed.
+        :returns: (addon_name, delete_packages) or None if cancelled.
+        """
+        dialog = Gtk.Dialog(
+            title=title, transient_for=self.window, modal=True)
+        dialog.add_button(_("Cancel"), Gtk.ResponseType.CANCEL)
+        ok_button = dialog.add_button(_("Remove…"), Gtk.ResponseType.OK)
+        dialog.set_default_size(640, 420)
+
+        content = dialog.get_content_area()
+        content.set_spacing(6)
+        content.set_border_width(6)
+        hint = Gtk.Label(label=fill_names(
+            _("Choose the addon to remove from every {listing} of every"
+              " branch. Type to search."),
+            listing="addons-<lang>.json"))
+        hint.set_halign(Gtk.Align.START)
+        hint.set_line_wrap(True)
+        content.pack_start(hint, False, False, 0)
+
+        # addon folder, shown name(s), branches, language file count
+        store = Gtk.ListStore(str, str, str, int)
+        for addon_name in sorted(listed, key=str.casefold):
+            info = listed[addon_name]
+            branches = ", ".join(
+                self._version_label(code[len('gramps'):])
+                for code in sorted(info['branches']))
+            languages = {os.path.basename(p) for p in info['files']}
+            store.append([addon_name, " / ".join(sorted(info['names'])),
+                          branches, len(languages)])
+
+        view = Gtk.TreeView(model=store)
+        view.set_search_column(0)
+        for col_num, heading in enumerate(
+                (_("Addon"), _("Name"), _("Versions"), _("Languages"))):
+            renderer = Gtk.CellRendererText()
+            column = Gtk.TreeViewColumn(heading, renderer, text=col_num)
+            column.set_sort_column_id(col_num)
+            column.set_resizable(True)
+            view.append_column(column)
+        view.connect("row-activated",
+                     lambda *_a: dialog.response(Gtk.ResponseType.OK))
+
+        scroller = Gtk.ScrolledWindow()
+        scroller.set_policy(Gtk.PolicyType.AUTOMATIC,
+                            Gtk.PolicyType.AUTOMATIC)
+        scroller.set_vexpand(True)
+        scroller.add(view)
+        content.pack_start(scroller, True, True, 0)
+
+        packages_check = Gtk.CheckButton(label=fill_names(
+            _("Also delete its {tgz} packages from {download_dir}"),
+            tgz=".addon.tgz", download_dir="download/"))
+        packages_check.set_active(False)
+        content.pack_start(packages_check, False, False, 0)
+
+        selection = view.get_selection()
+        ok_button.set_sensitive(False)
+        selection.connect(
+            "changed",
+            lambda sel: ok_button.set_sensitive(
+                sel.get_selected()[1] is not None))
+        if preselect in listed:
+            for row in store:
+                if row[0] == preselect:
+                    selection.select_iter(row.iter)
+                    view.scroll_to_cell(row.path, None, False, 0, 0)
+                    break
+
+        dialog.show_all()
+        response = dialog.run()
+        model, tree_iter = selection.get_selected()
+        result = None
+        if response == Gtk.ResponseType.OK and tree_iter is not None:
+            result = (model[tree_iter][0], packages_check.get_active())
+        dialog.destroy()
+        return result
 
     def _confirm_and_remove_listings(self, found, builder_dir, title,
                                      question_title, question_text):

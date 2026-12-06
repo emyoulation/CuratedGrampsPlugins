@@ -1146,6 +1146,132 @@ def find_untranslated_listings(listings_dir):
     return untranslated
 
 
+LISTING_BRANCH_RE = re.compile(r'^gramps\d{2,3}$')
+
+
+def _read_listing_entries(path):
+    """
+    Read one addons-<lang>.json file. Returns the list of entries,
+    or None if the file cannot be read as a JSON list.
+    """
+    try:
+        with open(path, 'r', encoding='utf-8') as fh:
+            content = fh.read().strip()
+    except OSError:
+        return None
+    if not content:
+        return []
+    try:
+        entries = json.loads(content)
+    except ValueError:
+        return None
+    return entries if isinstance(entries, list) else None
+
+
+def _entry_addon_name(entry):
+    """
+    Return the addon (package folder) name of a listing entry, from
+    its 'z' field minus '.addon.tgz', or None.
+    """
+    z = entry.get('z') if isinstance(entry, dict) else None
+    if isinstance(z, str) and z.endswith('.addon.tgz'):
+        return z[:-len('.addon.tgz')]
+    return None
+
+
+def listing_branch_dirs(builder_dir):
+    """
+    Return every <builder_dir>/gramps<NN>/listings/ folder that exists,
+    whether or not its Gramps Version is checked or still has a
+    make<NN>.py script -- "all branches" means everything on disk.
+
+    :param builder_dir: The output parent folder.
+    :returns: A sorted list of (version_code, listings_dir) tuples.
+    """
+    try:
+        names = os.listdir(builder_dir)
+    except OSError:
+        return []
+    found = []
+    for name in sorted(names):
+        listings_dir = os.path.join(builder_dir, name, 'listings')
+        if LISTING_BRANCH_RE.match(name) and os.path.isdir(listings_dir):
+            found.append((name, listings_dir))
+    return found
+
+
+def find_listed_addons(builder_dir):
+    """
+    Collect every addon listed in any addons-<lang>.json of any
+    branch under builder_dir. Addons that are no longer installed
+    are included -- removing those is the usual reason to ask.
+
+    :param builder_dir: The output parent folder.
+    :returns: A dict of addon name -> {'names': set of 'n' values
+        from the addons-en.json files, 'branches': set of version
+        codes, 'files': set of listing file paths}.
+    """
+    listed = {}
+    for version_code, listings_dir in listing_branch_dirs(builder_dir):
+        pattern = os.path.join(listings_dir, 'addons-*.json')
+        for path in sorted(glob.glob(pattern)):
+            entries = _read_listing_entries(path)
+            if not entries:
+                continue
+            is_english = os.path.basename(path) == 'addons-en.json'
+            for entry in entries:
+                addon_name = _entry_addon_name(entry)
+                if addon_name is None:
+                    continue
+                info = listed.setdefault(addon_name, {
+                    'names': set(), 'branches': set(), 'files': set()})
+                info['branches'].add(version_code)
+                info['files'].add(path)
+                if is_english and entry.get('n'):
+                    info['names'].add(str(entry['n']))
+    return listed
+
+
+def remove_addon_from_listings(paths, addon_name):
+    """
+    Remove every entry of one addon (all of its plugins, matched by
+    the 'z' package filename) from the given addons-<lang>.json files.
+
+    A non-English file left with no entries is deleted: an empty
+    addons-<lang>.json would make the Addon Manager show nothing in
+    that language, while a missing one falls back to addons-en.json.
+    An emptied addons-en.json is kept as an empty list.
+
+    :param paths: Listing file paths to edit.
+    :param addon_name: Addon folder name ('<addon_name>.addon.tgz').
+    :returns: A tuple (changed, deleted, failed): lists of
+        (path, removed entry count), deleted paths, and
+        "path: reason" strings.
+    """
+    changed, deleted, failed = [], [], []
+    for path in paths:
+        entries = _read_listing_entries(path)
+        if entries is None:
+            failed.append(f"{path}: not a readable listing")
+            continue
+        kept = [e for e in entries if _entry_addon_name(e) != addon_name]
+        removed = len(entries) - len(kept)
+        if not removed:
+            continue
+        try:
+            if not kept and os.path.basename(path) != 'addons-en.json':
+                os.remove(path)
+                deleted.append(path)
+            else:
+                with open(path, 'w', encoding='utf-8') as fh:
+                    json.dump(kept, fh, indent=2, ensure_ascii=False)
+                    fh.write('\n')
+            changed.append((path, removed))
+        except OSError as exc:
+            failed.append(f"{path}: {exc}")
+    return changed, deleted, failed
+
+
 def _log_session_command(session_id, command_line, note=None):
     """
     Append one CLI-equivalent command line to this session's teaching
