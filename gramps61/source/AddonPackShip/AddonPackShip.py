@@ -2539,15 +2539,16 @@ class AddonPackShip(tool.Tool, ManagedWindow):
         # Delisting an addon (e.g. one retired or moved elsewhere) by
         # hand means editing every addons-<lang>.json of every branch.
         remove_addon_btn = Gtk.Button(
-            label=_("Remove an addon from listings…"))
+            label=_("Remove an addon from the repo…"))
         remove_addon_btn.set_tooltip_text(fill_names(
             _("Choose one addon and remove all of its entries from every"
               " {listing} of every Gramps Version folder in the Output"
               " Location, checked or not. Addons that are no longer"
-              " installed can be chosen too. Optionally also delete its"
-              " {tgz} packages from the {download_dir} folders. The"
-              " addon itself, and its {po_dir} translation files, are"
-              " never touched."),
+              " installed can be chosen too, and so can addons that are"
+              " packed but not listed (for example a retired beta fork)."
+              " Optionally also delete its {tgz} packages from the"
+              " {download_dir} folders. The addon itself, and its"
+              " {po_dir} translation files, are never touched."),
             listing="addons-<lang>.json", tgz=".addon.tgz",
             download_dir="download/", po_dir="po/"))
         remove_addon_btn.connect(
@@ -3511,14 +3512,13 @@ class AddonPackShip(tool.Tool, ManagedWindow):
             except (OSError, tarfile.TarError) as err:
                 results[name] = [_("could not read archive: {}").format(err)]
                 continue
-            for root, dirs, files in os.walk(src):
-                dirs[:] = [d for d in dirs
-                           if d not in ('__pycache__', '.claude')]
-                for fname in files:
-                    if fname.endswith('.py'):
-                        rel = os.path.relpath(os.path.join(root, fname), src)
-                        if rel not in packed:
-                            notes.append(_("new: {}").format(rel))
+            # Only top-level .py files are always packed; files in
+            # subfolders are packed only when the MANIFEST names them,
+            # so an unpacked one there is usually deliberate.
+            for fname in sorted(os.listdir(src)):
+                if (fname.endswith('.py') and fname not in packed
+                        and os.path.isfile(os.path.join(src, fname))):
+                    notes.append(_("new: {}").format(fname))
             if name not in listed:
                 notes.insert(0, fill_names(
                     _("packed, but not in the {listing}"),
@@ -5388,6 +5388,23 @@ class AddonPackShip(tool.Tool, ManagedWindow):
 
         builder_dir = self.get_output_parent_dir()
         listed = make_addon.find_listed_addons(builder_dir)
+        # Also offer addons that are packed but in no listing, such as a
+        # beta fork whose changes went back into the original addon.
+        for version_code, _ld in make_addon.listing_branch_dirs(builder_dir):
+            download = os.path.join(builder_dir, version_code, 'download')
+            try:
+                tgz_names = [f for f in os.listdir(download)
+                             if f.endswith('.addon.tgz')]
+            except OSError:
+                continue
+            for fname in tgz_names:
+                name = fname[:-len('.addon.tgz')]
+                if name in listed and listed[name]['files']:
+                    continue
+                info = listed.setdefault(name, {
+                    'names': {_("(packed, not listed)")},
+                    'branches': set(), 'files': set()})
+                info['branches'].add(version_code)
         if not listed:
             OkDialog(
                 title,
@@ -5405,6 +5422,10 @@ class AddonPackShip(tool.Tool, ManagedWindow):
             return
         addon_name, delete_packages = choice
         info = listed[addon_name]
+        if not info['files']:
+            # Packed but not listed: deleting the packages is the only
+            # thing to do, whatever the checkbox says.
+            delete_packages = True
 
         packages = []
         if delete_packages:

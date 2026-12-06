@@ -85,6 +85,7 @@ The **Filter Addons** frame at the top contains all controls that stay visible w
 Directly below the addon filters, the **Package Targets** frame controls which installed Gramps releases to build and list packages for:
 
 - **Gramps Versions** — one checkbox per bundled packaging script (e.g. `5.2`, `6.0`). Check as many as you want to target in one pass; the same `.addon.tgz` is reused across every checked version, so nothing is rebuilt twice. By default, only the Gramps version you are currently running is checked — tick additional boxes to also package for other installed versions.
+- **Listing actions…** — a button at the right end of the Gramps Versions row. It opens the actions for the listing (`addons-en.json`) of the one checked Gramps Version: filter the addon list to that listing, find the addons changed since they were last packed, or open the listing for editing. The same actions are on the right-click menu of the addon list (see [Addon List](#addon-list-scrollable)).
 
 > ⚠ **Check more than one Gramps Version only for addons with an adaptive `.gpr.py`.** Packing an addon whose `.gpr.py` has no version check for several Gramps versions lists it in every one of them as compatible, although it was written for one version. Users of the other versions can then install an addon that fails to load or does not work. Addon Pack and Ship warns and asks before it does this. See [Packing for Several Gramps Versions](#packing-for-several-gramps-versions).
 
@@ -105,6 +106,7 @@ The **Listings:** frame (on the **Options** tab) holds:
 - **Remove untranslated listings…** — a button that, for every checked Gramps Version, finds each `addons-<lang>.json` in which every name and description is identical to `addons-en.json`. Such a file only repeats the English catalog: the Addon Manager already uses `addons-en.json` for any language without its own file. The files found are listed, and deleted only after you confirm. Files with any translated name or description are kept, and no `po/` or `locale/` translation files are touched. This is a separate action, not part of Pack and Ship, so nothing is deleted unless you ask.
 
 - **Remove all language listings…** — a button next to **Remove untranslated listings…** that, for every checked Gramps Version, lists every `addons-<lang>.json` except `addons-en.json`, including files with translated names and descriptions, and deletes them only after you confirm. Files that contain translations are marked ⚠ in the list. Use it to return a listings folder to English only: listing runs never delete a language listing that already exists. No `po/` or `locale/` translation files are touched, and a later listing run with **Multilingual** on can create the language files again.
+- **Remove an addon from the repo…** — a button that removes one addon from the published repository in your Output location: its entries in every `addons-<lang>.json` of every Gramps Version folder, checked or not, and optionally its `.addon.tgz` packages in the `download/` folders. The list also offers addons that are no longer installed, and addons that are packed but in no listing (marked "(packed, not listed)"); for those, the packages are always deleted. The installed addon and its `po/` files are never touched. Use it to retire an addon or a beta fork (see [Retire an addon or a beta fork](#retire-an-addon-or-a-beta-fork)).
 
 The first time you open AddonPackShip (before `APS.ini` exists), the window opens on the **Options** tab, so you can review these settings before your first build.
 
@@ -133,11 +135,14 @@ Each addon row (or, for addons that register several plugins in one folder, each
 - A **version tag** (e.g. `1.2.3`) — click it to flag that addon for a patch-version bump (e.g. `1.2.3` → `1.2.4`) in its `.gpr.py` the next time it is built; click again to cancel
 - A **📂 folder icon button** — click to create or open the MANIFEST/MANIFEST.beta for that addon in your text editor. For a bundle, this button is on the bundle header row, because one MANIFEST controls the whole folder, which becomes one `.addon.tgz`. The version tags are on the rows of the addons inside the bundle.
 
-**Right-click menu.** Right-click anywhere in the addon list for two actions on the listing (`addons-en.json`) of one Gramps Version in the Output location (the menu names that version, for example Gramps 6.0):
-- **Filter list to addons in Gramps 6.0's listing** — shows only the addons that this listing already contains. Then click **Select All Visible** to select exactly those addons, for example to rebuild everything you have published. Right-click again and choose **Show all addons (clear listing filter)** to see the full list.
+The list sits in the **Installed Addons:** frame.
+
+**Listing actions.** Click **Listing actions…** (at the end of the Gramps Versions row), or right-click anywhere in the addon list, for three actions on the listing (`addons-en.json`) of one Gramps Version in the Output location (the menu names that version, for example Gramps 6.0):
+- **Filter list to addons in Gramps 6.0's listing** — shows only the addons that this listing already contains. Then click **Select All Visible** to select exactly those addons, for example to rebuild everything you have published. Choose **Show all addons (clear listing filter)** to see the full list again.
+- **Find addons changed since last packed for Gramps 6.0** — compares each packed `.addon.tgz` in the `download/` folder of that version with the installed addon, file by file, and opens a report window that lists each addon that differs and why: **changed** (the installed file differs from the packed one), **removed** (packed, but no longer in the installed addon), **new** (a top-level `.py` file that was never packed), or **packed, but not in the addons-en.json** (often a failed listing step: see the session log). The addon list is filtered to those addons, so **Select All Visible** selects them for the next **📦 Pack and Ship**. The report is a Gramps window of its own: drag it aside and keep it open while you select addons, or reach it from the Gramps **Windows** menu. Translation files that every build rebuilds (`.mo`, `.pot`) are not compared, and files in subfolders are packed only when the MANIFEST names them, so an unpacked file there is not reported.
 - **Open Gramps 6.0's addons-en.json for editing** — opens the listing file in your text editor.
 
-Both actions need exactly one Gramps Version checked under **Package Targets**, and that listing file must already exist; otherwise they are dimmed.
+The actions need exactly one Gramps Version checked under **Package Targets**, and that listing file must already exist; otherwise they are dimmed.
 
 ### Bottom Bar
 - **❓ Help icon** — leftmost. Opens the documentation for this tool, preferring to show `README.md` directly if the Markdown Dash gramplet is installed, otherwise opening the online help page in your browser
@@ -614,15 +619,27 @@ When an installed addon does not appear in the addon list, start Gramps from a t
 
 ### Rebuild everything already published
 1. Under **Package Targets**, check exactly one Gramps Version.
-2. Right-click the addon list and choose **Filter list to addons in Gramps 6.0's listing** (the menu names the checked version).
+2. Click **Listing actions…** and choose **Filter list to addons in Gramps 6.0's listing** (the menu names the checked version).
 3. Click **Select All Visible**, check any other Gramps Versions you need, and click **📦 Pack and Ship**.
-4. Right-click again and choose **Show all addons (clear listing filter)** to see the full list.
+4. Click **Listing actions…** again and choose **Show all addons (clear listing filter)** to see the full list.
+
+### Ship only what changed
+1. Under **Package Targets**, check exactly one Gramps Version.
+2. Click **Listing actions…** and choose **Find addons changed since last packed for Gramps 6.0**. A report window lists each addon that differs from its packed `.addon.tgz`, and the addon list is filtered to those addons.
+3. Read the report, then click **Select All Visible**, or check only the addons to ship. Check any other Gramps Versions you need.
+4. Click **📦 Pack and Ship**, then publish with GitHub Desktop.
+5. Run the check again. An addon that still shows **packed, but not in the addons-en.json** was packed but not listed: open the newest session log (**Session Logs** on the **Options** tab) and look for a failed `listing` line for that addon.
 
 ### Remove an addon from the listings
-**Amend Listings** adds and updates entries but never removes them.
-1. Delete the `gramps<NN>/listings/` folder in your **Output location**.
-2. Select only the addons that should stay listed.
-3. Click **Amend Listings** (or **📦 Pack and Ship**).
+**Amend Listings** adds and updates entries but never removes them. Use **Remove an addon from the repo…** on the **Options** tab (see [Retire an addon or a beta fork](#retire-an-addon-or-a-beta-fork)).
+
+### Retire an addon or a beta fork
+A beta fork is a copy of an addon, under another folder name, used to try changes before they go into the original. Once its changes are in the original, retire the fork from the JSON listings, from GitHub and from your plugins folder. The same steps retire any addon you no longer publish.
+1. **Ship the original.** Select the original addon and click **📦 Pack and Ship**. Then use **Listing actions…** → **Find addons changed since last packed** to confirm that the original is not reported.
+2. **Remove the fork from the JSON listings and the download folders.** On the **Options** tab, click **Remove an addon from the repo…**, choose the fork, and check the option to delete its packages. This removes the fork from every `addons-<lang>.json` of every Gramps Version folder, and deletes its `.addon.tgz` from every `download/` folder. A fork that was packed but never listed is shown as "(packed, not listed)"; for it, only the packages are deleted.
+3. **Retire the fork from GitHub.** In GitHub Desktop, the **Changes** list shows the deleted `.addon.tgz` files and the changed `addons-<lang>.json` files. Commit them with a summary such as "Retire <fork name>: changes merged into <original name>", then click **Push origin**. Until you push, users can still install the fork from GitHub. If the fork has its own source folder in the repository, delete that folder before you commit.
+4. **Take the fork out of your plugins folder.** Move the folder of the fork out of the Gramps plugins folder (not into a subfolder of it: Gramps loads every `.gpr.py` anywhere under the plugins folder). A fork usually registers the same plugin id as the original, and when two installed plugins share one id, Gramps uses only one of them, which may be the fork. Restart Gramps.
+5. **Check.** Click **Listing actions…** → **Find addons changed since last packed** once more: the fork must no longer be reported.
 
 ---
 

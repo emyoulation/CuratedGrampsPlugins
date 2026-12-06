@@ -64,11 +64,11 @@ except (ImportError, ValueError, AttributeError) as err:
 # ------------------------
 # Addon root goes on sys.path so ``DataEntryGramplet.DataEntryGramplet``
 # resolves to the addon module. The fully-qualified form matters: when
-# unittest loads this file as ``DataEntryGramplet.tests.test_...``, the
+# unittest loads this file as ``DataEntryGramplet.test.test_...``, the
 # outer ``DataEntryGramplet`` is already a namespace package in
 # ``sys.modules``, so a bare ``from DataEntryGramplet import
 # DataEntryGramplet`` would bind the submodule instead of the class. The
-# ``tests/`` directory lacks an __init__.py, so this ``__file__``-based
+# ``test/`` directory lacks an __init__.py, so this ``__file__``-based
 # hack is still the right way to make the addon importable during local
 # and CI runs.
 ADDON_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
