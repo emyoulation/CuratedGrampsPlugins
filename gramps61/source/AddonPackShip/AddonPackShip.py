@@ -3366,7 +3366,7 @@ class AddonPackShip(tool.Tool, ManagedWindow):
                             self.cb_toggle_listing_filter, listing_path)
         return [
             filter_entry,
-            (_("Find listed addons changed since last packed for {}")
+            (_("Find addons changed since last packed for {}")
              .format(label), available,
              self.cb_find_unshipped_changes, version),
             (fill_names(_("Open the {listing} of {version} for editing"),
@@ -3456,9 +3456,10 @@ class AddonPackShip(tool.Tool, ManagedWindow):
 
     def _find_unshipped_changes(self, version):
         """
-        Compare each addon in a version's addons-en.json listing with
-        its packed archive (<output>/<version>/download/<name>.addon.tgz)
-        and report the files that differ from the source folder.
+        Compare the packed archive (<output>/<version>/download/
+        <name>.addon.tgz) of each addon in a version's addons-en.json
+        listing, and of each archive packed there but not listed, with
+        its source folder, and report the files that differ.
 
         Returns a dict of addon name to a list of short notes; addons
         whose packed files all match their source are left out.
@@ -3471,7 +3472,13 @@ class AddonPackShip(tool.Tool, ManagedWindow):
         listing = self._listing_json_path(version)
         download = os.path.join(out_dir, version, 'download')
         results = {}
-        for name in sorted(self._load_listing_addon_names(listing)):
+        listed = self._load_listing_addon_names(listing)
+        try:
+            packed_names = {f[:-len('.addon.tgz')] for f in os.listdir(download)
+                            if f.endswith('.addon.tgz')}
+        except OSError:
+            packed_names = set()
+        for name in sorted(listed | packed_names):
             info = self.addon_info.get(name)
             src = info['path'] if info and info.get('path') else \
                 os.path.join(USER_PLUGINS, name)
@@ -3512,6 +3519,10 @@ class AddonPackShip(tool.Tool, ManagedWindow):
                         rel = os.path.relpath(os.path.join(root, fname), src)
                         if rel not in packed:
                             notes.append(_("new: {}").format(rel))
+            if name not in listed:
+                notes.insert(0, fill_names(
+                    _("packed, but not in the {listing}"),
+                    listing="addons-en.json"))
             if notes:
                 results[name] = notes
         return results
@@ -3539,10 +3550,26 @@ class AddonPackShip(tool.Tool, ManagedWindow):
             lines.append('')
         self._listing_filter_names = set(changes)
         self.rebuild_addon_list()
-        self.show_scrollable_dialog(
+        self._show_unshipped_report(
             _("{count} addons changed since last packed for {version}")
             .format(count=len(changes), version=label),
             '\n'.join(lines))
+
+    def _show_unshipped_report(self, title, text):
+        """
+        Show the changed-addons report in its own movable window.
+
+        Not a dialog and not transient for this tool's window: on GNOME a
+        transient window is attached centered over its parent and moves
+        with it, which hides the addon list it is meant to be read
+        beside. This window can be dragged aside and kept open while
+        addons are selected. Running the check again replaces it.
+        """
+        old = getattr(self, '_unshipped_report_window', None)
+        if old is not None and old.opened:
+            old.close()
+        self._unshipped_report_window = UnshippedReportWindow(
+            self.uistate, self.track, title, text)
 
     def on_selection_changed(self, widget, pid=None):
         """
@@ -6089,6 +6116,50 @@ class AddonPackShip(tool.Tool, ManagedWindow):
         """
         self._save_last_used_config_name()
         ManagedWindow.close(self, *args)
+
+
+class UnshippedReportWindow(ManagedWindow):
+    """
+    The "changed since last packed" report, as a Gramps managed window.
+
+    A non-modal child of Addon Pack and Ship: it is listed in the Gramps
+    Windows menu, stays above Addon Pack and Ship instead of falling
+    behind Gramps, and (being non-modal) is not attached over its parent
+    by GNOME, so it can be moved aside and read while addons are
+    selected. Gramps closes it with Addon Pack and Ship.
+    """
+
+    def __init__(self, uistate, track, title, text):
+        self.title = title
+        ManagedWindow.__init__(self, uistate, track, self.__class__)
+        win = Gtk.Window()
+        win.set_default_size(520, 480)
+        self.set_window(win, None, title)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6,
+                      margin=8)
+        win.add(box)
+        hint = Gtk.Label(label=_("The addon list is now filtered to these "
+                                 "addons. Use Select All Visible, or check "
+                                 "the ones to ship."))
+        hint.set_line_wrap(True)
+        hint.set_xalign(0)
+        box.pack_start(hint, False, False, 0)
+        scroller = Gtk.ScrolledWindow()
+        scroller.set_vexpand(True)
+        view = Gtk.TextView()
+        view.set_editable(False)
+        view.set_monospace(True)
+        view.get_buffer().set_text(text)
+        scroller.add(view)
+        box.pack_start(scroller, True, True, 0)
+        close_btn = Gtk.Button(label=_("_Close"), use_underline=True)
+        close_btn.connect('clicked', self.close)
+        close_btn.set_halign(Gtk.Align.END)
+        box.pack_start(close_btn, False, False, 0)
+        self.show()
+
+    def build_menu_names(self, obj):
+        return (self.title, None)
 
 #------------------------------------------------------------------------
 #
