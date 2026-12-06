@@ -1,8 +1,8 @@
 # What's Next? - Seeded addons
 
-[README.md](README.md) ● [CHANGELOG.md](CHANGELOG.md) ● [SEEDED_ADDONS.md](SEEDED_ADDONS.md)
+[README.md](README.md) ● [CHANGELOG.md](CHANGELOG.md) ● [SEEDED_ADDONS.md](SEEDED_ADDONS.md) ● [CORE_MIGRATION.md](CORE_MIGRATION.md)
 
-This document is for developers. It describes a way to ship most of the plugins that come with Gramps as addons, placed in the user plugins folder (for example `gramps62/plugins`), instead of as built-in plugins in the protected program folder. A user can then update, replace, or change them like any other addon. The What's Next gramplet is the first trial. It replaces CORE_MIGRATION.md, which planned to merge the gramplet back into the built-ins; that plan was dropped.
+This document is for developers. It describes a way to ship most of the plugins that come with Gramps as addons, placed in the user plugins folder (for example `gramps62/plugins`), instead of as built-in plugins in the protected program folder. A user can then update, replace, or change them like any other addon. The What's Next gramplet is the first trial. This is a longer-term idea; the near-term route, committing the addon as the built-in gramplet for the 6.1 or 6.2 release, is described in [CORE_MIGRATION.md](CORE_MIGRATION.md).
 
 ## Decisions so far
 - **Most plugins become seeded addons.** Only the plugins that are needed for the basic operation of Gramps stay built in (see "Plugins that stay built in").

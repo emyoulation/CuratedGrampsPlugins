@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Virtual Keyboard 1.4.0\n"
 "Report-Msgid-Bugs-To: E\n"
-"POT-Creation-Date: 2026-08-30 09:29-0500\n"
+"POT-Creation-Date: 2026-12-06 13:24-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,11 +17,11 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: virtualkeyboard.gpr.py:39 virtualkeyboard.gpr.py:54 virtualkeyboard.py:971
+#: virtualkeyboard.gpr.py:40 virtualkeyboard.gpr.py:55 virtualkeyboard.py:971
 msgid "Virtual Keyboard"
 msgstr ""
 
-#: virtualkeyboard.gpr.py:41
+#: virtualkeyboard.gpr.py:42
 msgid ""
 "Touch-friendly on-screen keyboard for clipboarding characters, or typing "
 "them directly into another Gramps field"

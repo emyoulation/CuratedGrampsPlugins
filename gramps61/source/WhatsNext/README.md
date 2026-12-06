@@ -1,6 +1,6 @@
 # What's Next?
 
-[README.md](README.md) ● [CHANGELOG.md](CHANGELOG.md)
+[README.md](README.md) ● [CHANGELOG.md](CHANGELOG.md) ● [SEEDED_ADDONS.md](SEEDED_ADDONS.md) ● [CORE_MIGRATION.md](CORE_MIGRATION.md)
 
 **What's Next?** suggests the next research or documentation tasks for a family tree. It starts at the Home Person, works outward through ancestors, descendants and their partners, and lists the people and families that have missing or incomplete information. This addon is an improved version of the "What's Next?" gramplet that is built into Gramps, and it takes the place of that gramplet.
 

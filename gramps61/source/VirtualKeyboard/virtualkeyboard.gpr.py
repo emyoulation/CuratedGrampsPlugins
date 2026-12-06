@@ -29,7 +29,8 @@
 # Default: Special (accented) layout
 
 from gramps.gen.const import GRAMPS_LOCALE as glocale
-from gramps.gui import plug
+# No gramps.gui imports here: the build scripts run this file without a
+# GTK window, and gramps.gui then loads GTK 4 and crashes the listing step.
 from gramps.version import major_version, VERSION_TUPLE
 
 if (5, 2, 0) <= VERSION_TUPLE <= (6, 2, 0):
@@ -52,7 +53,7 @@ if (5, 2, 0) <= VERSION_TUPLE <= (6, 2, 0):
         expand=False,
         gramplet="VirtualKeyboard",
         gramplet_title=_("Virtual Keyboard"),
-        version="1.4.0",
+        version="1.4.0",  # build 20261206.1924
         gramps_target_version=major_version,
         navtypes=[
             "Dashboard",

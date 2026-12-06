@@ -3485,7 +3485,9 @@ class AddonPackShip(tool.Tool, ManagedWindow):
                 os.path.join(USER_PLUGINS, name)
             tgz = os.path.join(download, name + '.addon.tgz')
             if not os.path.isdir(src):
-                results[name] = [_("no source folder in the plugins folder")]
+                results[name] = [_("not installed: if it is retired, remove it"
+                                   " with Remove an addon from the repo…"
+                                   " (Options tab)")]
                 continue
             if not os.path.isfile(tgz):
                 results[name] = [_("listed, but no packed archive found")]

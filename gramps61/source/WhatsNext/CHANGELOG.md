@@ -1,6 +1,6 @@
 # What's Next? - Changelog
 
-[README.md](README.md) ● [CHANGELOG.md](CHANGELOG.md)
+[README.md](README.md) ● [CHANGELOG.md](CHANGELOG.md) ● [SEEDED_ADDONS.md](SEEDED_ADDONS.md) ● [CORE_MIGRATION.md](CORE_MIGRATION.md)
 
 All notable differences between this addon and the built-in "What's Next" gramplet in Gramps.
 
