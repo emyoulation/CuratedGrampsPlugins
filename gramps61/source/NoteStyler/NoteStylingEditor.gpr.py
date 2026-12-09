@@ -53,7 +53,7 @@ if (5, 2, 0) <= VERSION_TUPLE <= (6, 2, 0):
         maintainers=["Brian McCullough"],
         status=EXPERIMENTAL,
         audience=EVERYONE,
-        version="0.0.2",
+        version="0.0.3",  # build 20261209.0104
         gramps_target_version=major_version,
         # height=400,
         expand=True,

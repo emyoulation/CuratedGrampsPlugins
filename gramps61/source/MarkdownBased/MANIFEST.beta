@@ -20,6 +20,7 @@ media/*
 PluginMgrPlus/*.py
 PluginMgrPlus/*.md
 PluginMgrPlus/media/*
+PluginMgrPlus/media/wiki_cache/*
 MarkdownDash/*.py
 MarkdownDash/*.md
 MarkdownDash/locale/*

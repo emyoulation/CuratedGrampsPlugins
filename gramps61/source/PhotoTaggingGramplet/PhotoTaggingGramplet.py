@@ -919,7 +919,8 @@ def save_config():
 
 # -------------------------------------------------------------------------
 #
-# Help button (see HelpDocButton.md)
+# Help button fallback, used when MarkdownUtils is not available (see
+# HelpDocButton.md in MarkdownBased)
 #
 # -------------------------------------------------------------------------
 
@@ -3223,9 +3224,21 @@ class PhotoTaggingGramplet(Gramplet):
         """
         Show the closest documentation available for this addon: its own
         local README.md via Markdown Dash when available, else its
-        registered help_url in the default browser (see HelpDocButton.md).
+        registered help_url in the default browser (see HelpDocButton.md
+        in MarkdownBased).
+
+        MarkdownUtils does this when it is available (it also finds
+        translated READMEs); the functions above are the fallback.
         """
         pdata = PluginRegister.get_instance().get_plugin(MY_PLUGIN_ID)
+        try:
+            # pylint: disable-next=import-outside-toplevel,import-error
+            from MarkdownUtils import cb_show_help
+        except Exception:  # pylint: disable=broad-except
+            cb_show_help = None
+        if cb_show_help is not None:
+            cb_show_help(widget, self.uistate, pdata)
+            return
         readme_path = find_local_readme(pdata)
         if readme_path is not None:
             open_markdown_file = resolve_markdown_dash_opener()

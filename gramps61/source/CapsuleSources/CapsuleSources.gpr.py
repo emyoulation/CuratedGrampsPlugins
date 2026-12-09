@@ -22,7 +22,7 @@ if VERSION_TUPLE >= (5, 2, 0):
             "extension as Sources, Citations and Media, and links each one to "
             "the person you choose"
         ),
-        version="0.2.0",  # build 20261031.1937
+        version="0.2.1",  # build 20261209.0104
         gramps_target_version=major_version,
         status=EXPERIMENTAL,
         fname="CapsuleSources.py",

@@ -1,7 +1,10 @@
 # Changelog: Plugin Manager plus
-## Unreleased
+## 2.1.8 - 2026-12-08
 ### Added
 - Bundled the Gramps wiki's `Template:Addons6.0` table and its 103 addon images (in `media/wiki_cache`), so Preview thumbnails show without network access. The wiki now refuses script downloads, so the on-demand image fetch was failing.
+
+### Fixed
+- The 103 addon images now ship in the released addon. The MarkdownBased MANIFEST listed only `PluginMgrPlus/media/*`, which does not include files in the `wiki_cache` subfolder, so the 6.0 table was released without its images.
 
 ### Changed
 - Gramps 6.0 and later read `Template_Addons6.0.txt`; Gramps 5.2 still reads `Template_Addons5.2.txt`. Each table has its own parsed catalog, `addons_wiki_catalog<series>.json`.

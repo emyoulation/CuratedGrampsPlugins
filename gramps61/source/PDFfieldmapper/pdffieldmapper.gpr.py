@@ -31,7 +31,7 @@ if (5, 2, 0) <= VERSION_TUPLE <= (6, 2, 0):
             "Map the form fields of a PDF media object to GEDCOM-style names, "
             "reorder the tab sequence, and embed the mapping in the PDF"
         ),
-        version="0.0.2",
+        version="0.0.3",  # build 20261209.0104
         gramps_target_version=major_version,
         status=EXPERIMENTAL,
         fname="pdffieldmapper.py",

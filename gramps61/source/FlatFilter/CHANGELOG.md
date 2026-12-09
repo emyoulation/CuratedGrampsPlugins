@@ -4,6 +4,9 @@
 
 All notable changes to this gramplet. Newest first.
 
+## 2.0.4
+- The Help button had no icon with some icon themes, probably including the icon theme of Gramps for Windows. It now uses the Help button of Markdown Utils, which brings its own icon and opens translated READMEs. Without Markdown Utils, a plain "Help" button opens the help page in the browser.
+
 ## 2.0.2
 - A filter rule named "Flat Filter rule" (class `FlatFilterRule`), registered in `FlatFilter.gpr.py` for Gramps 6.0 and later. Saved Flat Filter searches use it to stand in for each Flat Filter rule. It also appears in the Filter Editor, but it is not meant to be added by hand.
 

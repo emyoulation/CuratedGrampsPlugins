@@ -3,6 +3,9 @@
 [README.md](README.md) ● [CHANGELOG.md](CHANGELOG.md) ● [PLAN.md](PLAN.md)
 
 Capsule Sources imports captures made with [Genealogy Capsule](https://github.com/mjlawless/capsule-genealogy) ([announcement](https://www.reddit.com/r/GenealogySoftwareDevs/comments/1xioiq6/new_chrome_extension_released_for_saving/), [release notes](https://github.com/mjlawless/capsule-genealogy/releases)) into Gramps.
+## 0.2.1
+- The Help button is now the shared Help button of Markdown Utils, the same as in other addons: a color icon with the word "Help". The README opens beside the Gramps main window instead of inside the Capsule Sources window, so it stays open when Capsule Sources closes, and translated READMEs are found. Without Markdown Utils, a plain "Help" button opens the help page in the browser.
+
 ## 0.2.0
 New Repository, Source and Citation structure, person linking, and easier access to the saved files. Suggested in the [Capsule Sources topic on the Gramps Discourse forum](https://gramps.discourse.group/t/capsule-source-a-genealogy-capsule-integration-addon-family-tree-processing-tool/10175).
 - Changed structure: one Repository, "Genealogy Capsule captures", stands for the captures archive; each web site is a Source in it; each capture is a Citation of that Source, dated with the day of the capture. Before, each site was a Repository and each source list entry a Source.

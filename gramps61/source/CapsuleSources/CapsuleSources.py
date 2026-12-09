@@ -17,19 +17,18 @@ import logging
 import os
 import pickle
 
-from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk, Pango
+from gi.repository import Gdk, Gio, GLib, Gtk, Pango
 
 from gramps.gen.config import config as configman
 from gramps.gen.const import GRAMPS_LOCALE as glocale
 from gramps.gen.display.name import displayer as name_displayer
 from gramps.gen.lib import Name, Person, Surname
 from gramps.gen.plug import BasePluginManager, PluginRegister
-from gramps.gui.display import display_help, display_url
+from gramps.gui.display import display_url
 from gramps.gen.errors import WindowActiveError
 from gramps.gui.dialog import ErrorDialog, OkDialog, WarningDialog
 from gramps.gui.editors import EditCitation, EditFamily, EditPerson
 from gramps.gui.managedwindow import ManagedWindow
-from gramps.gui.pluginmanager import GuiPluginManager
 from gramps.gui.plug import tool
 from gramps.gui.selectors import SelectorFactory
 from gramps.gui.utils import open_file_with_default_application
@@ -52,116 +51,40 @@ except ValueError:
 LOG = logging.getLogger(".CapsuleSources")
 
 PLUGIN_ID = "CapsuleSources"  # id= in CapsuleSources.gpr.py
-
-# ======================================================================
-# BEGIN HELP BUTTON BLOCK -- smart Help button, modeled on the one in
-# Addon Pack and Ship (AddonPackShip.py, on_help_icon_clicked()).
-# Prefers this addon's README.md in Markdown Dash; falls back to the
-# help_url from CapsuleSources.gpr.py in a browser.
-# ======================================================================
-_MARKDOWNDASH_ID = "markdowndash"
-_HELP_ICON_NAME = "help-browser"
 _MEDIA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "media")
-_HELP_ICON_SVG = os.path.join(_MEDIA_DIR, "Gnome-help-browser.svg")
 
+# ======================================================================
+# BEGIN HELP BUTTON BLOCK -- from help_doc_button.py (recipe:
+# HelpDocButton.md). Uses this module's own `_`.
+# ======================================================================
+# Help button: the color Help button of MarkdownUtils (README.md in
+# Markdown Dash, else help_url), or a plain text Help button that opens
+# help_url when MarkdownUtils is missing, too old, or fails to load.
+try:
+    # pylint: disable-next=import-error
+    from MarkdownUtils import add_help_button
+except Exception:  # pylint: disable=broad-except
 
-def resolve_help_icon(size=32):
-    """Color help icon: icon theme first (keeps theming), then the bundled
-    media/Gnome-help-browser.svg. Never a black-and-white symbolic icon."""
-    theme = Gtk.IconTheme.get_default()
-    info = theme.lookup_icon(_HELP_ICON_NAME, size, Gtk.IconLookupFlags.FORCE_SIZE)
-    if info is not None and not info.is_symbolic():
-        try:
-            return Gtk.Image.new_from_pixbuf(info.load_icon())
-        except GLib.Error:
-            pass
-    try:
-        pixbuf = GdkPixbuf.Pixbuf.new_from_file_at_scale(
-            _HELP_ICON_SVG, size, size, True
-        )
-        return Gtk.Image.new_from_pixbuf(pixbuf)
-    except GLib.Error:
-        LOG.warning("help button: no color help icon (missing %s?)", _HELP_ICON_SVG)
-    return None
-
-
-def find_local_readme(pdata):
-    """Path of the addon's own README.md, or None."""
-    if pdata is None or not pdata.fpath:
-        return None
-    path = os.path.join(pdata.fpath, "README.md")
-    return path if os.path.isfile(path) else None
-
-
-def resolve_markdown_dash_opener():
-    """Markdown Dash open_markdown_file(), or None (logged) if unavailable."""
-    gpm = GuiPluginManager.get_instance()
-    if _MARKDOWNDASH_ID in gpm.get_hidden_plugin_ids():
-        LOG.warning("help button: Markdown Dash is deactivated")
-        return None
-    pdata = PluginRegister.get_instance().get_plugin(_MARKDOWNDASH_ID)
-    if pdata is None or not pdata.fpath:
-        LOG.warning("help button: no plugin registered as '%s'", _MARKDOWNDASH_ID)
-        return None
-    mod = gpm.load_plugin(pdata)
-    if not mod:
-        LOG.warning("help button: Markdown Dash at %s failed to load", pdata.fpath)
-        return None
-    opener = getattr(mod, "open_markdown_file", None)
-    if opener is None:
-        LOG.warning(
-            "help button: Markdown Dash at %s has no open_markdown_file()",
-            pdata.fpath,
-        )
-    return opener
-
-
-def open_help_url(pdata, parent):
-    """Open the registered help_url; a bare wiki title goes to the wiki."""
-    url = getattr(pdata, "help_url", None) if pdata else None
-    if not url:
-        OkDialog(
-            _("No help available"),
-            _("This addon has no README.md and no help_url."),
-            parent=parent,
-        )
-    elif url.startswith(("http://", "https://")):
-        display_url(url)
-    else:
-        display_help(webpage=url)
-
-
-def cb_show_help(_button, uistate, plugin_id, parent):
-    pdata = PluginRegister.get_instance().get_plugin(plugin_id)
-    readme = find_local_readme(pdata)
-    if readme:
-        opener = resolve_markdown_dash_opener()
-        if opener:
-            try:
-                opener(readme, uistate, parent=parent, addon_name=_("Capsule Sources"))
-                return
-            except Exception:  # pylint: disable=broad-except
-                LOG.warning("help button: Markdown Dash could not open %s", readme)
-    open_help_url(pdata, parent)
-
-
-def add_help_button(container, uistate, plugin_id, parent):
-    """Pack the flat 32 px Help icon button at the start (left) of container."""
-    button = Gtk.Button()
-    image = resolve_help_icon(32)
-    if image is not None:
-        button.set_image(image)
-    else:
-        button.set_label(_("Help"))
-    button.set_relief(Gtk.ReliefStyle.NONE)
-    button.set_tooltip_text(_("Open the Capsule Sources documentation."))
-    button.connect("clicked", cb_show_help, uistate, plugin_id, parent)
-    container.pack_start(button, False, False, 0)
-    return button
+    def add_help_button(container, uistate, plugin, *, size=16):
+        """
+        Pack a plain text "Help" button that opens the help_url of the
+        plugin. Stand-in for MarkdownUtils.add_help_button(); *size* is
+        accepted for the same call signature and not used.
+        """
+        if isinstance(plugin, str):
+            plugin = PluginRegister.get_instance().get_plugin(plugin)
+        button = Gtk.Button(label=_("Help"))
+        help_url = getattr(plugin, "help_url", None)
+        if help_url:
+            button.connect("clicked", lambda _btn: display_url(help_url))
+        else:
+            button.set_sensitive(False)
+        container.pack_start(button, False, False, 0)
+        button.show()
+        return button
 
 
 # END HELP BUTTON BLOCK
-# ======================================================================
 # ------------------------------------------------------------
 # settings: CapsuleSources.ini next to this module
 # ------------------------------------------------------------
@@ -543,7 +466,7 @@ class CapsuleSources(tool.Tool, ManagedWindow):
 
         # bottom row: Help (lower left) ... Close, Import selected
         bbox = Gtk.Box(spacing=6)
-        add_help_button(bbox, self.uistate, PLUGIN_ID, self.window)  # lower left
+        add_help_button(bbox, self.uistate, PLUGIN_ID)  # lower left
         for label, handler in (
             (_("Select all new"), self.on_select_new),
             (_("Select none"), self.on_select_none),

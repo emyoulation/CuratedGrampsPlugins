@@ -1,4 +1,4 @@
-# Translation template for the 0.2.0 Capsule Sources tool addon for Gramps.
+# Translation template for the 0.2.1 Capsule Sources tool addon for Gramps.
 # Copyright (C) 2026 Claude AI, Brian McCullough
 # This file is distributed under the same license as the Capsule Sources package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Capsule Sources 0.2.0\n"
+"Project-Id-Version: Capsule Sources 0.2.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 15:20-0500\n"
+"POT-Creation-Date: 2026-12-08 19:04-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: CapsuleSources.gpr.py:19 CapsuleSources.py:141 CapsuleSources.py:427
+#: CapsuleSources.gpr.py:19 CapsuleSources.py:350
 msgid "Capsule Sources"
 msgstr ""
 
@@ -27,451 +27,439 @@ msgid ""
 "Sources, Citations and Media, and links each one to the person you choose"
 msgstr ""
 
-#: CapsuleSources.py:124
-msgid "No help available"
-msgstr ""
-
-#: CapsuleSources.py:125
-msgid "This addon has no README.md and no help_url."
-msgstr ""
-
-#: CapsuleSources.py:155
+#: CapsuleSources.py:76
 msgid "Help"
 msgstr ""
 
-#: CapsuleSources.py:157
-msgid "Open the Capsule Sources documentation."
-msgstr ""
-
-#: CapsuleSources.py:187
+#: CapsuleSources.py:110
 msgid "Link"
 msgstr ""
 
-#: CapsuleSources.py:188
+#: CapsuleSources.py:111
 msgid "Add a new person"
 msgstr ""
 
-#: CapsuleSources.py:189
+#: CapsuleSources.py:112
 msgid "Clear Reference"
 msgstr ""
 
-#: CapsuleSources.py:351
+#: CapsuleSources.py:274
 msgid "Clear"
 msgstr ""
 
-#: CapsuleSources.py:474
+#: CapsuleSources.py:397
 msgid "Refresh"
 msgstr ""
 
-#: CapsuleSources.py:478
+#: CapsuleSources.py:401
 msgid ""
 "Refresh: read the Capsule captures folder again, to show captures made since "
 "this window opened."
 msgstr ""
 
-#: CapsuleSources.py:484
+#: CapsuleSources.py:407
 msgid "Capsule captures folder:"
 msgstr ""
 
-#: CapsuleSources.py:486
+#: CapsuleSources.py:409
 msgid "Select the Capsule captures folder"
 msgstr ""
 
-#: CapsuleSources.py:506
+#: CapsuleSources.py:429
 msgid "Filter captures…"
 msgstr ""
 
-#: CapsuleSources.py:509
+#: CapsuleSources.py:432
 msgid ""
 "Matches record type, person, site, status, citation, capture id, address, "
 "referenced documents and your notes."
 msgstr ""
 
-#: CapsuleSources.py:515
+#: CapsuleSources.py:438
 msgid "All records"
 msgstr ""
 
-#: CapsuleSources.py:515
+#: CapsuleSources.py:438
 msgid "record types"
 msgstr ""
 
-#: CapsuleSources.py:516
+#: CapsuleSources.py:439
 msgid "All sites"
 msgstr ""
 
-#: CapsuleSources.py:516
+#: CapsuleSources.py:439
 msgid "sites"
 msgstr ""
 
-#: CapsuleSources.py:517
+#: CapsuleSources.py:440
 msgid "All statuses"
 msgstr ""
 
-#: CapsuleSources.py:518
+#: CapsuleSources.py:441
 msgid "Read or not"
 msgstr ""
 
-#: CapsuleSources.py:519
+#: CapsuleSources.py:442
 msgid "In tree or not"
 msgstr ""
 
-#: CapsuleSources.py:525
+#: CapsuleSources.py:448
 msgid "Show superseded"
 msgstr ""
 
-#: CapsuleSources.py:548
+#: CapsuleSources.py:471
 msgid "Select all new"
 msgstr ""
 
-#: CapsuleSources.py:549
+#: CapsuleSources.py:472
 msgid "Select none"
 msgstr ""
 
-#: CapsuleSources.py:554
+#: CapsuleSources.py:477
 msgid "Import selected"
 msgstr ""
 
-#: CapsuleSources.py:596
+#: CapsuleSources.py:519
 msgid "Import"
 msgstr ""
 
-#: CapsuleSources.py:606
+#: CapsuleSources.py:529
 msgid "Status"
 msgstr ""
 
-#: CapsuleSources.py:607
+#: CapsuleSources.py:530
 msgid "Record"
 msgstr ""
 
-#: CapsuleSources.py:608
+#: CapsuleSources.py:531
 msgid "Person"
 msgstr ""
 
-#: CapsuleSources.py:609
+#: CapsuleSources.py:532
 msgid "Site"
 msgstr ""
 
-#: CapsuleSources.py:610 CapsuleSources.py:727
+#: CapsuleSources.py:533 CapsuleSources.py:650
 msgid "Captured"
 msgstr ""
 
-#: CapsuleSources.py:611 CapsuleSources.py:757
+#: CapsuleSources.py:534 CapsuleSources.py:680
 msgid "Files"
 msgstr ""
 
-#: CapsuleSources.py:708
+#: CapsuleSources.py:631
 #, python-brace-format
 msgid "Copy the {section}"
 msgstr ""
 
-#: CapsuleSources.py:723
+#: CapsuleSources.py:646
 msgid "Primary person"
 msgstr ""
 
-#: CapsuleSources.py:724
+#: CapsuleSources.py:647
 msgid "Source"
 msgstr ""
 
-#: CapsuleSources.py:725
+#: CapsuleSources.py:648
 msgid "Record type"
 msgstr ""
 
-#: CapsuleSources.py:726
+#: CapsuleSources.py:649
 msgid "Local"
 msgstr ""
 
-#: CapsuleSources.py:728
+#: CapsuleSources.py:651
 msgid "Accessed"
 msgstr ""
 
-#: CapsuleSources.py:729
+#: CapsuleSources.py:652
 msgid "Gating"
 msgstr ""
 
-#: CapsuleSources.py:730
+#: CapsuleSources.py:653
 msgid "Copyright"
 msgstr ""
 
-#: CapsuleSources.py:731
+#: CapsuleSources.py:654
 msgid "Media"
 msgstr ""
 
-#: CapsuleSources.py:732
+#: CapsuleSources.py:655
 msgid "Transcribed"
 msgstr ""
 
-#: CapsuleSources.py:733 CapsuleSources.py:885
+#: CapsuleSources.py:656 CapsuleSources.py:808
 msgid "In this tree"
 msgstr ""
 
-#: CapsuleSources.py:762
+#: CapsuleSources.py:685
 msgid "Citation"
 msgstr ""
 
-#: CapsuleSources.py:763
+#: CapsuleSources.py:686
 msgid "Reference note"
 msgstr ""
 
-#: CapsuleSources.py:766
+#: CapsuleSources.py:689
 msgid "Short note"
 msgstr ""
 
-#: CapsuleSources.py:770
+#: CapsuleSources.py:693
 msgid "Source list entry"
 msgstr ""
 
-#: CapsuleSources.py:775
+#: CapsuleSources.py:698
 msgid "People on this record"
 msgstr ""
 
-#: CapsuleSources.py:780
+#: CapsuleSources.py:703
 msgid "Your notes"
 msgstr ""
 
-#: CapsuleSources.py:833
+#: CapsuleSources.py:756
 #, python-brace-format
 msgid "Captures: {n}"
 msgstr ""
 
-#: CapsuleSources.py:834
+#: CapsuleSources.py:757
 #, python-brace-format
 msgid "Sites: {n}"
 msgstr ""
 
-#: CapsuleSources.py:840
+#: CapsuleSources.py:763
 #, python-brace-format
 msgid "In this tree: {n}"
 msgstr ""
 
-#: CapsuleSources.py:841
+#: CapsuleSources.py:764
 #, python-brace-format
 msgid "Not yet in this tree: {n}"
 msgstr ""
 
-#: CapsuleSources.py:842
+#: CapsuleSources.py:765
 #, python-brace-format
 msgid "Superseded: {n}"
 msgstr ""
 
-#: CapsuleSources.py:843
+#: CapsuleSources.py:766
 #, python-brace-format
 msgid "Not read yet: {n}"
 msgstr ""
 
-#: CapsuleSources.py:844
+#: CapsuleSources.py:767
 #, python-brace-format
 msgid "Private (subscription or copyright): {n}"
 msgstr ""
 
-#: CapsuleSources.py:845
+#: CapsuleSources.py:768
 #, python-brace-format
 msgid "Linked to a person in this tree: {n}"
 msgstr ""
 
-#: CapsuleSources.py:847
+#: CapsuleSources.py:770
 #, python-brace-format
 msgid "Captured: {span}"
 msgstr ""
 
-#: CapsuleSources.py:848
+#: CapsuleSources.py:771
 #, python-brace-format
 msgid "Size on disk: {size}"
 msgstr ""
 
-#: CapsuleSources.py:885
+#: CapsuleSources.py:808
 msgid "Not in this tree"
 msgstr ""
 
-#: CapsuleSources.py:899
+#: CapsuleSources.py:822
 msgid "in tree"
 msgstr ""
 
-#: CapsuleSources.py:902
+#: CapsuleSources.py:825
 msgid "superseded"
 msgstr ""
 
-#: CapsuleSources.py:904
+#: CapsuleSources.py:827
 msgid "not read yet"
 msgstr ""
 
-#: CapsuleSources.py:906
+#: CapsuleSources.py:829
 msgid "incomplete"
 msgstr ""
 
-#: CapsuleSources.py:914
+#: CapsuleSources.py:837
 msgid "source"
 msgstr ""
 
-#: CapsuleSources.py:945
+#: CapsuleSources.py:868
 #, python-brace-format
 msgid "Record type: {type}"
 msgstr ""
 
-#: CapsuleSources.py:950
+#: CapsuleSources.py:873
 #, python-brace-format
 msgid "Genealogy Capsule read: {name}"
 msgstr ""
 
-#: CapsuleSources.py:952
+#: CapsuleSources.py:875
 msgid "Double-click to edit its Citation."
 msgstr ""
 
-#: CapsuleSources.py:973
+#: CapsuleSources.py:896
 #, python-brace-format
 msgid "{n} of {total} shown"
 msgstr ""
 
-#: CapsuleSources.py:976
+#: CapsuleSources.py:899
 #, python-brace-format
 msgid "{new} of the captures shown are not yet in this tree."
 msgstr ""
 
-#: CapsuleSources.py:985
+#: CapsuleSources.py:908
 msgid "No captures match these filters."
 msgstr ""
 
-#: CapsuleSources.py:987
+#: CapsuleSources.py:910
 msgid "Please select a Capsule Captures folder."
 msgstr ""
 
-#: CapsuleSources.py:1002
+#: CapsuleSources.py:925
 msgid "No capture selected"
 msgstr ""
 
-#: CapsuleSources.py:1029
+#: CapsuleSources.py:952
 msgid "Click to edit the Person."
 msgstr ""
 
-#: CapsuleSources.py:1034
+#: CapsuleSources.py:957
 msgid "(not linked)"
 msgstr ""
 
-#: CapsuleSources.py:1039
+#: CapsuleSources.py:962
 msgid "Right-click the row in the list to link a person."
 msgstr ""
 
-#: CapsuleSources.py:1053
+#: CapsuleSources.py:976
 #, python-brace-format
 msgid ""
 "Click to open the capture folder.\n"
 "{path}"
 msgstr ""
 
-#: CapsuleSources.py:1057
+#: CapsuleSources.py:980
 msgid "The capture folder is missing."
 msgstr ""
 
-#: CapsuleSources.py:1062
+#: CapsuleSources.py:985
 msgid "flagged"
 msgstr ""
 
-#: CapsuleSources.py:1062
+#: CapsuleSources.py:985
 msgid "not flagged"
 msgstr ""
 
-#: CapsuleSources.py:1070
+#: CapsuleSources.py:993
 #, python-brace-format
 msgid "yes, citation {id}"
 msgstr ""
 
-#: CapsuleSources.py:1071
+#: CapsuleSources.py:994
 msgid "Click to edit the Citation."
 msgstr ""
 
-#: CapsuleSources.py:1073
+#: CapsuleSources.py:996
 msgid "no"
 msgstr ""
 
-#: CapsuleSources.py:1080
+#: CapsuleSources.py:1003
 #, python-brace-format
 msgid "Superseded by {id}."
 msgstr ""
 
-#: CapsuleSources.py:1082
+#: CapsuleSources.py:1005
 msgid "Superseded."
 msgstr ""
 
-#: CapsuleSources.py:1086
+#: CapsuleSources.py:1009
 #, python-brace-format
 msgid "Incomplete: {why}"
 msgstr ""
 
-#: CapsuleSources.py:1088
+#: CapsuleSources.py:1011
 msgid "the capture does not hold the record"
 msgstr ""
 
-#: CapsuleSources.py:1215
+#: CapsuleSources.py:1138
 msgid "See the person details"
 msgstr ""
 
-#: CapsuleSources.py:1216
+#: CapsuleSources.py:1139
 msgid "See ancestor family details"
 msgstr ""
 
-#: CapsuleSources.py:1219
+#: CapsuleSources.py:1142
 msgid "See descendant family details"
 msgstr ""
 
-#: CapsuleSources.py:1222
+#: CapsuleSources.py:1145
 msgid "Make the person active"
 msgstr ""
 
-#: CapsuleSources.py:1227
+#: CapsuleSources.py:1150
 msgid "Fuzzy Match Lookup…"
 msgstr ""
 
-#: CapsuleSources.py:1229
+#: CapsuleSources.py:1152
 msgid "Edit the Citation"
 msgstr ""
 
-#: CapsuleSources.py:1230
+#: CapsuleSources.py:1153
 msgid "Clipboard the Citation"
 msgstr ""
 
-#: CapsuleSources.py:1231
+#: CapsuleSources.py:1154
 msgid "Open the capture folder"
 msgstr ""
 
-#: CapsuleSources.py:1232
+#: CapsuleSources.py:1155
 msgid "Copy the reference note"
 msgstr ""
 
-#: CapsuleSources.py:1262
+#: CapsuleSources.py:1185
 msgid "Needs the Fuzzy Matching addon."
 msgstr ""
 
-#: CapsuleSources.py:1319
+#: CapsuleSources.py:1242
 msgid "Select the primary person"
 msgstr ""
 
-#: CapsuleSources.py:1432
+#: CapsuleSources.py:1355
 msgid "Open"
 msgstr ""
 
-#: CapsuleSources.py:1432
+#: CapsuleSources.py:1355
 msgid "Open with…"
 msgstr ""
 
-#: CapsuleSources.py:1459
+#: CapsuleSources.py:1382
 msgid ""
 "Choose a program to show this kind of file. Capsule Sources will use it for "
 "these files from now on."
 msgstr ""
 
-#: CapsuleSources.py:1495
+#: CapsuleSources.py:1418
 msgid "Could not open the file"
 msgstr ""
 
-#: CapsuleSources.py:1716
+#: CapsuleSources.py:1639
 #, python-brace-format
 msgid "{n} were already in the tree."
 msgstr ""
 
-#: CapsuleSources.py:1724
+#: CapsuleSources.py:1647
 msgid "Imported with problems"
 msgstr ""
 
-#: CapsuleSources.py:1729
+#: CapsuleSources.py:1652
 msgid "Import finished"
 msgstr ""
 

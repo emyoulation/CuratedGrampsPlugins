@@ -2,6 +2,12 @@
 [ReadMe](README.md) ● [Change Log](CHANGELOG.md) ● [XMP data](XMP_Region_Name.md) ● [Icon List](media/icons/ICONLIST.md) 
 
 ## What's New
+Version 1.3.1 - Dec 2026
+
+#### Help
+- Help now opens the README through Markdown Utils when it is installed, so a translated README is found. Without Markdown Utils, Help works as before.
+- The HelpButton folder, reference material for developers, is no longer included in the addon.
+
 Version 1.2.4 - Oct 2026
 
 #### Precise marquees

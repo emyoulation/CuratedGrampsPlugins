@@ -48,10 +48,10 @@ reparents the existing widget, it never changes ``self.gui.pane`` --
 so an undocked instance keeps tracking the category it was originally
 placed in, regardless of what the main window later navigates to.
 
-See ``help_doc_button.py`` / ``HelpDocButton.md`` (distributed
-alongside this file) for the Help button in the lower-left corner: it
-prefers an undocked Markdown Dash window for this addon's own
-``README.md``, falling back to the ``help_url`` wiki page in a browser.
+The Help button in the lower-left corner comes from MarkdownUtils
+(recipe: HelpDocButton.md in MarkdownBased): it prefers an undocked
+Markdown Dash window for this addon's own ``README.md``, falling back to
+the ``help_url`` wiki page in a browser.
 
 .. note::
    This file must be named ``NoteStylingEditor.py`` and this class must
@@ -88,13 +88,45 @@ from gramps.gen.lib import StyledText
 from gramps.gen.lib import StyledTextTag
 from gramps.gen.plug import Gramplet
 from gramps.gen.plug import PluginRegister
+from gramps.gui.display import display_url
 from gramps.gui.editors import EditNote
 from gramps.gui.widgets import StyledTextEditor
 
 # ------------------------
 # Gramps specific
 # ------------------------
-from help_doc_button import add_help_button
+# ======================================================================
+# BEGIN HELP BUTTON BLOCK -- from help_doc_button.py (recipe:
+# HelpDocButton.md). Uses this module's own `_`.
+# ======================================================================
+# Help button: the color Help button of MarkdownUtils (README.md in
+# Markdown Dash, else help_url), or a plain text Help button that opens
+# help_url when MarkdownUtils is missing, too old, or fails to load.
+try:
+    # pylint: disable-next=import-error
+    from MarkdownUtils import add_help_button
+except Exception:  # pylint: disable=broad-except
+
+    def add_help_button(container, uistate, plugin, *, size=16):
+        """
+        Pack a plain text "Help" button that opens the help_url of the
+        plugin. Stand-in for MarkdownUtils.add_help_button(); *size* is
+        accepted for the same call signature and not used.
+        """
+        if isinstance(plugin, str):
+            plugin = PluginRegister.get_instance().get_plugin(plugin)
+        button = Gtk.Button(label=_("Help"))
+        help_url = getattr(plugin, "help_url", None)
+        if help_url:
+            button.connect("clicked", lambda _btn: display_url(help_url))
+        else:
+            button.set_sensitive(False)
+        container.pack_start(button, False, False, 0)
+        button.show()
+        return button
+
+
+# END HELP BUTTON BLOCK
 
 try:
     _trans = glocale.get_addon_translator(__file__)
@@ -328,9 +360,7 @@ class NoteStylingEditor(Gramplet):
 
         button_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=4)
 
-        # Help button, lower-left -- see help_doc_button.py / HelpDocButton.md.
-        # size=16 (not the function's 48px default, which suits a dialog's
-        # own action area) to match the height of the text buttons beside it.
+        # Help button, lower-left (recipe: HelpDocButton.md in MarkdownBased).
         pdata = PluginRegister.get_instance().get_plugin(MY_PLUGIN_ID)
         add_help_button(button_row, self.uistate, pdata, size=16)
 

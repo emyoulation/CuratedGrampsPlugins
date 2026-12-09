@@ -48,7 +48,6 @@ The rest of this page is for anyone maintaining or reviewing the addon's code ra
 | --- | --- |
 | `NoteStylingEditor.gpr.py` | Gramps addon registration. Also where the supported Gramps version range and the list of views it can be added to are set. |
 | `NoteStylingEditor.py` | The gramplet itself. |
-| `help_doc_button.py` | Shared Help-button widget (icon lookup, README-vs-browser routing); not specific to this addon. |
 | `test/note_styling_editor_test.py` | Dev-only unit tests for the pure tag-filtering logic (`build_row_data`, `kept_tags_after_clear`); no GTK/Gramps dependency, run with `python3 -m unittest discover -p "*_test.py"` from this folder. |
 | `README.md` | This file. |
 
@@ -58,12 +57,12 @@ Gramps tracks each view's "active object" independently, so the gramplet works o
 ### AI-generated-code disclosure
 - **Tool, provider, version:**
   - `NoteStylingEditor.py`, `NoteStylingEditor.gpr.py`, `note_styling_editor_test.py`, and this README: Claude (Anthropic), model "Claude Sonnet 5", web chat (claude.ai). Generated 2026-09-18.
-  - `help_doc_button.py` (companion module, reused as-is by this addon): Claude (Anthropic), model "Claude Sonnet 4.6", web chat (claude.ai); see that module's own `HelpDocButton.md` for its disclosure.
+  - The Help button comes from MarkdownUtils, through the short import block of `help_doc_button.py`; see `HelpDocButton.md` in MarkdownBased for its disclosure. Switched from a bundled copy of `help_doc_button.py` on 2026-12-09 by Claude (Anthropic), model "Claude Opus 5.5", Claude Code in VS Code.
 - **Prompts used (summarized across the conversation):**
   Convert Kari Kujansuu's SuperTool `note-markup.py` script into a Gramps Note/Citation gramplet with a scrolling checklist and Clear Markup/Undo buttons; add a Help button following the `help_doc_button.py` sample; a follow-up pass to make internal naming consistent throughout (dropping a redundant "Gramplet" suffix from file and class names to match the addon's own title); write a README crediting the original script's author and disclosing AI assistance; several rounds of bug fixes and features (a resizable divider, selectable/highlighted rows, a settings `.ini` file, working across every note-holding category, a friendly no-notes message); reorganize this README to be end-user-oriented with the technical/policy material moved to this section.
 - **Constraint documents worked under:**
   [Gramps AGENTS.md](https://github.com/gramps-project/gramps/blob/master/AGENTS.md) and the "AI generated code" wiki section linked above. This addon's Python files have been brought to full AGENTS.md style compliance (type hints, Sphinx docstrings, Black/Pylint, GPL license-header boilerplate, import-group headers) at the requester's ask; re-run Black/Pylint/mypy after any further change before treating the `.py` files as commit-ready.
 - **Provenance:**
-  `NoteStylingEditor.py`'s core logic (the tag-per-range checklist, and the Clear/Undo semantics of keeping unchecked tags or reverting to a snapshot) is adapted directly from Kari Kujansuu's `note-markup.py`. Its Help button is reused from `help_doc_button.py`, which carries its own separate AI disclosure.
+  `NoteStylingEditor.py`'s core logic (the tag-per-range checklist, and the Clear/Undo semantics of keeping unchecked tags or reverting to a snapshot) is adapted directly from Kari Kujansuu's `note-markup.py`. Its Help button comes from MarkdownUtils (see `HelpDocButton.md` in MarkdownBased), which carries its own separate AI disclosure.
 - **Verification:**
   The pure, GTK-free logic (`build_row_data`, `kept_tags_after_clear`) has passing `unittest` coverage in `test/note_styling_editor_test.py`. The GTK/Gramps-specific parts of `NoteStylingEditor.py` (signal wiring, the view-detection in `resolve_primary_navtype()`, `DbTxn` commits, the highlight animation, etc.) have **not** been exercised against a real Gramps install -- test in a live Gramps environment before relying on this addon.

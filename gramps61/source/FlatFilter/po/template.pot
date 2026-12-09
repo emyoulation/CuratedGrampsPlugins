@@ -1,4 +1,4 @@
-# Translation template for the 2.0.3 Flat Filter gramplet addon for Gramps.
+# Translation template for the 2.0.4 Flat Filter gramplet addon for Gramps.
 # Copyright (C) 2026 Brian McCullough
 # This file is distributed under the same license as the Flat Filter package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Flat Filter 2.0.3\n"
+"Project-Id-Version: Flat Filter 2.0.4\n"
 "Report-Msgid-Bugs-To: doug.blank@gmail.com\n"
-"POT-Creation-Date: 2026-10-28 22:27-0500\n"
+"POT-Creation-Date: 2026-12-08 19:04-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -27,7 +27,7 @@ msgid ""
 "phonetic matching systems"
 msgstr ""
 
-#: FlatFilter.gpr.py:78 FlatFilter.py:1686
+#: FlatFilter.gpr.py:78 FlatFilter.py:1520
 msgid "Flat Filter rule"
 msgstr ""
 
@@ -37,203 +37,191 @@ msgid ""
 "Filter gramplet"
 msgstr ""
 
-#: FlatFilter.py:190
-msgid "No documentation available"
-msgstr ""
-
-#: FlatFilter.py:191
-msgid "This plugin has neither a README.md nor a registered help_url."
-msgstr ""
-
-#: FlatFilter.py:260
+#: FlatFilter.py:92
 msgid "Help"
 msgstr ""
 
-#: FlatFilter.py:262
-msgid "Show documentation for this plugin"
-msgstr ""
-
-#: FlatFilter.py:365
+#: FlatFilter.py:199
 msgid "Soundex"
 msgstr ""
 
-#: FlatFilter.py:368
+#: FlatFilter.py:202
 msgid ""
 "Gramps' built-in Soundex. Install the Fuzzy Matching addon to choose other "
 "phonetic systems."
 msgstr ""
 
-#: FlatFilter.py:570
+#: FlatFilter.py:404
 msgid "Text:"
 msgstr ""
 
-#: FlatFilter.py:571
+#: FlatFilter.py:405
 msgid "People with a name matching <text>"
 msgstr ""
 
-#: FlatFilter.py:573
+#: FlatFilter.py:407
 msgid ""
 "Matches people's names containing a substring, matching a regular "
 "expression, or matching a phonetic code"
 msgstr ""
 
-#: FlatFilter.py:576
+#: FlatFilter.py:410
 msgid "General filters"
 msgstr ""
 
-#: FlatFilter.py:749
+#: FlatFilter.py:583
 msgid "Filter name:"
 msgstr ""
 
-#: FlatFilter.py:750
+#: FlatFilter.py:584
 msgid "Children of name match"
 msgstr ""
 
-#: FlatFilter.py:751
+#: FlatFilter.py:585
 msgid "Family filters"
 msgstr ""
 
-#: FlatFilter.py:752
+#: FlatFilter.py:586
 msgid "Matches children of anybody with a given name"
 msgstr ""
 
-#: FlatFilter.py:972
+#: FlatFilter.py:806
 msgid "given"
 msgstr ""
 
-#: FlatFilter.py:974
+#: FlatFilter.py:808
 msgid "surname"
 msgstr ""
 
-#: FlatFilter.py:1159
+#: FlatFilter.py:993
 msgid "Title"
 msgstr ""
 
-#: FlatFilter.py:1160
+#: FlatFilter.py:994
 msgid "Given"
 msgstr ""
 
-#: FlatFilter.py:1161
+#: FlatFilter.py:995
 msgid "Call"
 msgstr ""
 
-#: FlatFilter.py:1162
+#: FlatFilter.py:996
 msgid "Nick"
 msgstr ""
 
-#: FlatFilter.py:1163 FlatFilter.py:1173
+#: FlatFilter.py:997 FlatFilter.py:1007
 msgid "Alternatives"
 msgstr ""
 
-#: FlatFilter.py:1169
+#: FlatFilter.py:1003
 msgid "Prefix"
 msgstr ""
 
-#: FlatFilter.py:1170 FlatFilter.py:1549
+#: FlatFilter.py:1004 FlatFilter.py:1383
 msgid "Surname"
 msgstr ""
 
-#: FlatFilter.py:1171
+#: FlatFilter.py:1005
 msgid "Suffix"
 msgstr ""
 
-#: FlatFilter.py:1172
+#: FlatFilter.py:1006
 msgid "Clan"
 msgstr ""
 
-#: FlatFilter.py:1177
+#: FlatFilter.py:1011
 msgid "Use pattern matching (Regular expressions)"
 msgstr ""
 
-#: FlatFilter.py:1179
+#: FlatFilter.py:1013
 msgid "Use fuzzy matching"
 msgstr ""
 
-#: FlatFilter.py:1206
+#: FlatFilter.py:1040
 msgid "Person"
 msgstr ""
 
-#: FlatFilter.py:1211
+#: FlatFilter.py:1045
 msgid "Father"
 msgstr ""
 
-#: FlatFilter.py:1212
+#: FlatFilter.py:1046
 msgid "Mother"
 msgstr ""
 
-#: FlatFilter.py:1213
+#: FlatFilter.py:1047
 msgid "Spouse"
 msgstr ""
 
-#: FlatFilter.py:1214
+#: FlatFilter.py:1048
 msgid "Sibling 1"
 msgstr ""
 
-#: FlatFilter.py:1215
+#: FlatFilter.py:1049
 msgid "Sibling 2"
 msgstr ""
 
-#: FlatFilter.py:1216
+#: FlatFilter.py:1050
 msgid "Child 1"
 msgstr ""
 
-#: FlatFilter.py:1217
+#: FlatFilter.py:1051
 msgid "Child 2"
 msgstr ""
 
-#: FlatFilter.py:1279
+#: FlatFilter.py:1113
 msgid "The Define Filter is not yet compatible with Fuzzy Matching options."
 msgstr ""
 
-#: FlatFilter.py:1391
+#: FlatFilter.py:1225
 msgid ""
 "The view uses a phonetic system that this menu does not offer (for example "
 "None). Fuzzy matching here uses Soundex. Choose a system to use it here and "
 "in the view."
 msgstr ""
 
-#: FlatFilter.py:1437
+#: FlatFilter.py:1271
 msgid "Probably Alive"
 msgstr ""
 
-#: FlatFilter.py:1439
+#: FlatFilter.py:1273
 #, python-format
 msgid "example: '%(msg1)s' or '%(msg2)s'"
 msgstr ""
 
-#: FlatFilter.py:1475
+#: FlatFilter.py:1309
 msgid "Save settings"
 msgstr ""
 
-#: FlatFilter.py:1633
+#: FlatFilter.py:1467
 msgid "Supply at least one value"
 msgstr ""
 
-#: FlatFilter.py:1652
+#: FlatFilter.py:1486
 #, python-brace-format
 msgid "Created by the Flat Filter gramplet on {today}"
 msgstr ""
 
-#: FlatFilter.py:1800
+#: FlatFilter.py:1634
 msgid "Find"
 msgstr ""
 
-#: FlatFilter.py:1801
+#: FlatFilter.py:1635
 msgid "_Find"
 msgstr ""
 
-#: FlatFilter.py:1802
+#: FlatFilter.py:1636
 msgid "Reset"
 msgstr ""
 
-#: FlatFilter.py:1803
+#: FlatFilter.py:1637
 msgid "_Reset"
 msgstr ""
 
-#: FlatFilter.py:1804
+#: FlatFilter.py:1638
 msgid "Clear"
 msgstr ""
 
-#: FlatFilter.py:1805
+#: FlatFilter.py:1639
 msgid "_Clear"
 msgstr ""
