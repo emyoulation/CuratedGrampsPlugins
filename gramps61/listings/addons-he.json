@@ -519,7 +519,7 @@
     "i": "VirtualKeyboard",
     "t": 10,
     "d": "Touch-friendly on-screen keyboard for clipboarding characters, or typing them directly into another Gramps field",
-    "v": "1.4.0",
+    "v": "1.4.1",
     "g": "6.1",
     "s": 2,
     "z": "VirtualKeyboard.addon.tgz",

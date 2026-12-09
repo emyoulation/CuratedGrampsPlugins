@@ -57,6 +57,9 @@ Available for docking in all views except: Relationships, Charts, and Geography
 - French sample layouts `fr.c2sv` and `fr(rev).cs2v` renamed so they no longer load by default
 - New illustrated guides: `CustomLayouts.md`, `README.html`, `media/` screenshots
 
+1.4.1
+- Opening the undocked Virtual Keyboard from a second text field, while it is already open, now brings the open window to the front and types into the new field. Before, an error went to the terminal and the window kept typing into the first field.
+
 Not Yet Implemented
 - Mixed input : hardware Keyboard and virtual keyboard
 - Toggle (using Shift/CapsLock) between Upper and Lower keymaps 

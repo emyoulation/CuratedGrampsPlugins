@@ -26,6 +26,7 @@ from gi.repository import Gdk, Gtk, GObject
 from gramps.gen.const import GRAMPS_LOCALE as glocale
 from gramps.gen.plug import Gramplet
 from gramps.gen.config import config
+from gramps.gen.errors import WindowActiveError
 from gramps.gui.dialog import OkDialog
 from gramps.gui.managedwindow import ManagedWindow
 
@@ -977,6 +978,7 @@ class VirtualKeyboardWindow(ManagedWindow):
         self.setup_configs("interface.virtualkeyboard-undocked", 420, 320)
 
         panel = VirtualKeyboardPanel(target, uistate=uistate)
+        self.panel = panel
         dialog.vbox.pack_start(panel, True, True, 0)
         self.show()
 
@@ -1055,7 +1057,15 @@ def open_virtual_keyboard_window(
             parent=uistate.window,
         )
         return None
-    return VirtualKeyboardWindow(uistate, track or [], target)
+    try:
+        return VirtualKeyboardWindow(uistate, track or [], target)
+    except WindowActiveError:
+        # Already open: ManagedWindow has brought it to the front.
+        # Point it at the field it was asked for this time.
+        existing = uistate.gwm.get_item_from_id(VirtualKeyboardWindow)
+        if existing is not None and hasattr(existing, "panel"):
+            existing.panel.target = target
+        return existing
 
 
 class VirtualKeyboard(Gramplet):

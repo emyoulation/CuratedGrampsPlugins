@@ -1,4 +1,4 @@
-# Translation template for the 1.4.0 Virtual Keyboard gramplet addon for Gramps.
+# Translation template for the 1.4.1 Virtual Keyboard gramplet addon for Gramps.
 # Copyright (C) 2026 B, r, i, a, n,  , M, c, C, u, l, l, o, u, g, h
 # This file is distributed under the same license as the Virtual Keyboard package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Virtual Keyboard 1.4.0\n"
+"Project-Id-Version: Virtual Keyboard 1.4.1\n"
 "Report-Msgid-Bugs-To: E\n"
-"POT-Creation-Date: 2026-12-06 13:24-0600\n"
+"POT-Creation-Date: 2026-12-09 16:47-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: virtualkeyboard.gpr.py:40 virtualkeyboard.gpr.py:55 virtualkeyboard.py:971
+#: virtualkeyboard.gpr.py:40 virtualkeyboard.gpr.py:55 virtualkeyboard.py:972
 msgid "Virtual Keyboard"
 msgstr ""
 
@@ -27,145 +27,145 @@ msgid ""
 "them directly into another Gramps field"
 msgstr ""
 
-#: virtualkeyboard.py:168
+#: virtualkeyboard.py:169
 msgid "⚠  Layout Set Invalid"
 msgstr ""
 
-#: virtualkeyboard.py:169
+#: virtualkeyboard.py:170
 msgid "The selected keyboard layout set could not be loaded"
 msgstr ""
 
-#: virtualkeyboard.py:190
+#: virtualkeyboard.py:191
 msgid "QWERTY"
 msgstr ""
 
-#: virtualkeyboard.py:191
+#: virtualkeyboard.py:192
 msgid "Most common English-language keyboard layout"
 msgstr ""
 
-#: virtualkeyboard.py:196
+#: virtualkeyboard.py:197
 msgid "Shift QWERTY"
 msgstr ""
 
-#: virtualkeyboard.py:197
+#: virtualkeyboard.py:198
 msgid "Uppercase letters and shifted symbols"
 msgstr ""
 
-#: virtualkeyboard.py:202 virtualkeyboard.py:291
+#: virtualkeyboard.py:203 virtualkeyboard.py:292
 msgid "Composed / Dead Keys"
 msgstr ""
 
-#: virtualkeyboard.py:203 virtualkeyboard.py:292
+#: virtualkeyboard.py:204 virtualkeyboard.py:293
 msgid "Mashup of diacritics, extended, and composed characters"
 msgstr ""
 
-#: virtualkeyboard.py:208 virtualkeyboard.py:235 virtualkeyboard.py:285
+#: virtualkeyboard.py:209 virtualkeyboard.py:236 virtualkeyboard.py:286
 msgid "Special"
 msgstr ""
 
-#: virtualkeyboard.py:209 virtualkeyboard.py:286
+#: virtualkeyboard.py:210 virtualkeyboard.py:287
 msgid "Mashup of special characters"
 msgstr ""
 
-#: virtualkeyboard.py:211
+#: virtualkeyboard.py:212
 msgid "Math"
 msgstr ""
 
-#: virtualkeyboard.py:211
+#: virtualkeyboard.py:212
 msgid "Mashup of mathematical operators"
 msgstr ""
 
-#: virtualkeyboard.py:228
+#: virtualkeyboard.py:229
 msgid "azerty"
 msgstr ""
 
-#: virtualkeyboard.py:228
+#: virtualkeyboard.py:229
 msgid "Disposition française standard"
 msgstr ""
 
-#: virtualkeyboard.py:232
+#: virtualkeyboard.py:233
 msgid "AZERTY"
 msgstr ""
 
-#: virtualkeyboard.py:233
+#: virtualkeyboard.py:234
 msgid "Majuscules et chiffres"
 msgstr ""
 
-#: virtualkeyboard.py:235
+#: virtualkeyboard.py:236
 msgid "Caractères spéciaux"
 msgstr ""
 
-#: virtualkeyboard.py:239
+#: virtualkeyboard.py:240
 msgid "Compose"
 msgstr ""
 
-#: virtualkeyboard.py:240
+#: virtualkeyboard.py:241
 msgid "Caractères composés et diacritiques"
 msgstr ""
 
-#: virtualkeyboard.py:261
+#: virtualkeyboard.py:262
 msgid "qwertz"
 msgstr ""
 
-#: virtualkeyboard.py:262
+#: virtualkeyboard.py:263
 msgid "Standard German keyboard layout"
 msgstr ""
 
-#: virtualkeyboard.py:267
+#: virtualkeyboard.py:268
 msgid "Shift QWERTZ"
 msgstr ""
 
-#: virtualkeyboard.py:268
+#: virtualkeyboard.py:269
 msgid "German uppercase letters and shifted symbols"
 msgstr ""
 
-#: virtualkeyboard.py:273
+#: virtualkeyboard.py:274
 msgid "AltGr"
 msgstr ""
 
-#: virtualkeyboard.py:274
+#: virtualkeyboard.py:275
 msgid "Alternate characters, symbols, and currency"
 msgstr ""
 
-#: virtualkeyboard.py:279
+#: virtualkeyboard.py:280
 msgid "Shift AltGr"
 msgstr ""
 
-#: virtualkeyboard.py:280
+#: virtualkeyboard.py:281
 msgid "Shifted alternate characters, symbols, and currency"
 msgstr ""
 
-#: virtualkeyboard.py:579
+#: virtualkeyboard.py:580
 #, python-format
 msgid "Virtual Keyboard: %s failed to load -- see the log for details."
 msgstr ""
 
-#: virtualkeyboard.py:760 virtualkeyboard.py:1138
+#: virtualkeyboard.py:761 virtualkeyboard.py:1148
 msgid "␣ Space"
 msgstr ""
 
-#: virtualkeyboard.py:761 virtualkeyboard.py:1139
+#: virtualkeyboard.py:762 virtualkeyboard.py:1149
 msgid "⇥ Tab"
 msgstr ""
 
-#: virtualkeyboard.py:974
+#: virtualkeyboard.py:975
 msgid "_Close"
 msgstr ""
 
-#: virtualkeyboard.py:1049
+#: virtualkeyboard.py:1051
 msgid "Virtual Keyboard: core patch not installed"
 msgstr ""
 
-#: virtualkeyboard.py:1051
+#: virtualkeyboard.py:1053
 msgid ""
 "This feature needs gramps.gui.widgets.textinsertion, part of the unmerged "
 "core patch described in Hacking.md. It isn't installed on this system yet."
 msgstr ""
 
-#: virtualkeyboard.py:1137
+#: virtualkeyboard.py:1147
 msgid "⌧ Clear"
 msgstr ""
 
-#: virtualkeyboard.py:1141
+#: virtualkeyboard.py:1151
 msgid "📋 Copy"
 msgstr ""

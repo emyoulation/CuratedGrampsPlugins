@@ -54,6 +54,7 @@ from gi.repository.GLib import markup_escape_text
 
 from gramps.cli.grampscli import CLIManager
 from gramps.gen.config import config
+from gramps.gen.errors import WindowActiveError
 from gramps.gen.const import GRAMPS_LOCALE as glocale
 from gramps.gen.const import PLUGINS_DIR, VERSION_TUPLE
 from gramps.gen.plug import (
@@ -1072,7 +1073,12 @@ class PluginStatus(tool.Tool, ManagedWindow):
         # already defaults to True for a Gtk.Dialog, set explicitly here
         # so that stays true regardless of GTK's own default.
         self.window.set_resizable(True)
-        ManagedWindow.__init__(self, uistate, track, self.__class__)
+        try:
+            ManagedWindow.__init__(self, uistate, track, self.__class__)
+        except WindowActiveError:
+            # already open and brought to the front; drop the unused dialog
+            self.window.destroy()
+            raise
         self.set_window(self.window, None, TITLE, None)
         self._pmgr = GuiPluginManager.get_instance()
         self._preg = PluginRegister.get_instance()
