@@ -1,4 +1,8 @@
 # Changelog: Plugin Manager plus
+## 2.1.9 - 2026-12-09
+### Fixed
+- Opening **Help → Plugin Manager** while Plugin Manager plus is already open now brings the open window to the front. Before, the "window is already active" signal was treated as a failure: an error went to the terminal and Gramps' own Plugin Manager opened as a second window.
+
 ## 2.1.8 - 2026-12-08
 ### Added
 - Bundled the Gramps wiki's `Template:Addons6.0` table and its 103 addon images (in `media/wiki_cache`), so Preview thumbnails show without network access. The wiki now refuses script downloads, so the on-demand image fetch was failing.

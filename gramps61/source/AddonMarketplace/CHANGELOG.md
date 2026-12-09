@@ -4,6 +4,10 @@
 
 All notable changes to the Addon Marketplace addon are listed here, newest first. Changes are compared with the Addon Manager of Gramps.
 
+## 0.1.5 - 2026-12-09
+### Fixed
+- Opening **Help → Addon Manager** while the Addon Marketplace is already open now brings the open window to the front. Before, the "window is already active" signal was treated as a failure: an error went to the terminal and Gramps' own Addon Manager opened as a second window.
+
 ## 0.1.2 - 2026-11-06
 Shows what is missing in the list of new and updated addons, copes with changes in the catalogs of projects, and stops update offers that came back at every start of Gramps.
 

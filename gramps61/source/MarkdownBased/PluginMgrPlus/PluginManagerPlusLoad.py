@@ -44,6 +44,8 @@ import logging
 import sys
 import os
 
+from gramps.gen.errors import WindowActiveError
+
 LOG = logging.getLogger(".PluginManagerPlus")
 
 #: Gramps' own Plugin Manager window, kept for the fallback below
@@ -68,6 +70,10 @@ def _lazy_plugin_status(*args, **kwargs):
         from PluginManagerPlus import PluginStatus
 
         return PluginStatus(*args, **kwargs)
+    except WindowActiveError:
+        # already open: ManagedWindow has brought it to the front;
+        # Gramps' Help menu handler expects and ignores this error
+        raise
     except Exception:  # pylint: disable=broad-except
         LOG.exception("Plugin Manager plus failed; using the Plugin Manager")
         if _CORE_PLUGIN_STATUS is None:

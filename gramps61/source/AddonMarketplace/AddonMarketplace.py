@@ -84,6 +84,7 @@ from gi.repository import Gtk, Gdk, GdkPixbuf, Gio, GLib, Pango
 from gramps.gen.const import GRAMPS_LOCALE as glocale
 from gramps.gen.const import COLON, USER_PLUGINS, LIB_PATH
 from gramps.gen.config import config
+from gramps.gen.errors import WindowActiveError
 from gramps.gen.utils.configmanager import ConfigManager
 from gramps.gen.constfunc import win
 from gramps.gen.plug import PluginRegister, PTYPE_STR, load_addon_file
@@ -4949,6 +4950,10 @@ def _open_addon_manager(dbstate, uistate, track):
     """
     try:
         return AddonMarketplace(dbstate, uistate, track)
+    except WindowActiveError:
+        # already open: ManagedWindow has brought it to the front;
+        # Gramps' Help menu handler expects and ignores this error
+        raise
     except Exception:  # pylint: disable=broad-except
         LOG.exception("Addon Marketplace failed to open; using the Addon Manager")
         return _CORE_ADDON_MANAGER(dbstate, uistate, track)
