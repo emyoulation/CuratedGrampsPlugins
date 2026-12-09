@@ -3,8 +3,15 @@
 
 **Reference material, for the developer and for any AI assistant. Neither this file nor `help_doc_button.py` ships inside an addon.** The Help button lives in `MarkdownUtils` (`add_help_button()` and the functions it uses, with the color icon in the `media` folder of MarkdownUtils). An addon pastes only the short import block of `help_doc_button.py`, which falls back to a plain text Help button when MarkdownUtils is missing, so an addon folder gains no extra files beyond the `README.md` it should have anyway.
 
+Which recipe to follow:
+- **A gramplet, tool or report:** "Recipe: add a Help button to a gramplet or tool", next.
+- **A view** (a Gramps category view, with an icon on the main toolbar): "[Recipe: add a Help icon to a view toolbar](#view-toolbar)". A view cannot use `add_help_button()`, and it must ship one icon file of its own.
+- **An addon that already has a Help button:** first read "[Upgrading a host that has the older pasted block](#upgrade-old-block)". An addon that defines its own `resolve_help_icon()` shows an empty button where the icon theme has no color `help-browser` icon (likely on Windows).
+
 ## Recipe: add a Help button to a gramplet or tool
 1. **Paste the import block.** Copy everything from the `BEGIN HELP BUTTON BLOCK` marker to the `END HELP BUTTON BLOCK` marker of `help_doc_button.py` into the host module, after the host's own imports (about 25 lines). It imports `add_help_button()` from MarkdownUtils inside `try`/`except Exception`, and otherwise defines a plain text "Help" button with the same name and call signature that opens the `help_url` of the addon. It uses the host's own `_`, and needs `Gtk`, `PluginRegister` and `display_url`; add whichever of those imports the host lacks. Do not add MarkdownUtils to `depends_on` or `requires_mod` of the addon: it is an optional dependency (see the registration notes in `MarkdownUtils.gpr.py`).
+
+   **Exception: a module Gramps imports at startup** (its registration has `load_on_reg=True`, or it is a GENERAL plugin imported early, such as a monkey-patch addon). Gramps loads startup modules in folder-scan order, so MarkdownUtils may not be importable yet when the host is imported, and the import block would then choose the plain button for the whole session. Such a host imports MarkdownUtils inside `add_help_button()` instead, when the button is made. EditDateCalculator (`editdatecalculator.py`) has this variant of the block; copy it from there.
 2. **Make one call**, where the host builds its buttons:
    ```python
    add_help_button(button_row, self.uistate, MY_PLUGIN_ID)
@@ -27,6 +34,100 @@
 **Also covered by the same code:** a popup built directly on `MarkdownUtils` (see "Using MarkdownUtils directly" below) gets the same behavior by calling `resolve_localized_path(readme_path).path` before `render_markdown()`, and `resolve_localized_asset(base_dir, rel_path)` for localized images.
 
 **After pasting:** re-run Black and Pylint on the *host* file. The Help button code itself is in MarkdownUtils, so a fix there reaches every addon without touching the hosts.
+
+**A Help button inside a modal dialog** (such as the Date selection dialog that EditDateCalculator extends) needs nothing extra. Two things would otherwise tie the README window to the dialog. First, Gramps' `ManagedWindow` sees the open modal dialog, makes the new window modal in its place and transient for that dialog, and GNOME then attaches it to the dialog, so it cannot be moved aside for reference. Second, the dialog's modal grab blocks input to every window in its window group, so the README window would ignore the mouse and keyboard. `cb_show_help()` in MarkdownUtils 0.2.6 and later undoes both with `release_from_modal_grab()`: the README window becomes non-modal, transient for the main Gramps window, and gets a window group of its own; the dialog gets its modality back.
+
+<a id="upgrade-old-block"></a>
+## Upgrading a host that has the older pasted block
+Until the Help button moved into MarkdownUtils (5 November 2026), the whole Help button, about 200 lines, was pasted into each host. Those copies were not updated when the code moved into MarkdownUtils, and they have a known fault: their `resolve_help_icon()` takes the color `help-browser` icon from the icon theme and, when the theme has none, leaves the button with **no icon at all**. Current Adwaita has only the symbolic `help-browser`; the color one is in the separate AdwaitaLegacy icon set. A system with Adwaita but without AdwaitaLegacy, probably including the Gramps for Windows AIO install, shows an empty button. Fedora installs AdwaitaLegacy, and other Linux desktops often have a full-color icon theme, so the developer may not see the problem. Installing MarkdownUtils does not fix it either, because the old copy never calls MarkdownUtils for the icon.
+
+**How to recognize the old block:** the host module defines any of `resolve_help_icon`, `find_local_readme`, `resolve_markdown_dash_opener`, `open_help_url` or `cb_show_help` itself, or has a constant `_HELP_ICON_NAME`.
+
+**How to upgrade:**
+1. Delete the host's copy, from its `BEGIN HELP BUTTON BLOCK` marker to its `END HELP BUTTON BLOCK` marker (or the functions listed above, if it has no markers).
+2. Paste the current import block of `help_doc_button.py` in its place (step 1 of the recipe above), or its startup variant if Gramps imports the host at startup.
+3. Keep the host's calls to `add_help_button()`: the call signature has not changed.
+4. Look for host changes inside the old block before deleting it, such as comments marked `HOST CHANGE`. Each one either goes into MarkdownUtils, so every addon gets it, or stays in the host outside the block.
+5. Remove imports that only the old block used (often `Gio`, `GLib`, `quote`, `OkDialog`, `GuiPluginManager`, `PluginData`, `Callable`), then re-run Black and Pylint.
+6. Check that the Help button has its icon, with MarkdownUtils active, and again with it deactivated (then the plain "Help" text button appears). If possible, also check on a system without a color `help-browser` icon (Adwaita without AdwaitaLegacy, as on Windows). `GTK_THEME=Adwaita` does not test this: it changes the GTK theme, not the icon theme.
+
+<a id="view-toolbar"></a>
+## Recipe: add a Help icon to a view toolbar
+A view puts its Help on the main Gramps toolbar, next to Configure, instead of in a button row. The toolbar is not a `Gtk.Box`, so `add_help_button()` cannot be used: the toolbar is rebuilt from XML every time the view or the toolbar changes, and anything packed into it from code disappears at the next rebuild. Everything about the toolbar item must therefore be in the view's XML fragment.
+
+The recipe below has two requirements that are easy to miss. Each was missed in a real addon:
+- **The item must be a `GtkToolButton` with a `label`.** Only a `GtkToolButton` follows the Toolbar Style setting (Preferences, General tab). With a style that shows text, Gramps' own buttons show their label, and a `GtkToolButton` without a `label`, or a `GtkButton` wrapped in a `GtkToolItem`, shows the icon alone.
+- **The view must ship its own icon file.** The XML can only name an icon, and the name is looked up in the icon theme. A view cannot borrow the icon of MarkdownUtils by name, because MarkdownUtils may be missing. If the view names `help-browser`, current Adwaita shows its symbolic (monochrome) variant, and a theme without the name shows the "missing image" icon.
+
+Steps:
+1. **Ship the icon.** Copy `media/Gnome-help-browser.svg` from MarkdownUtils into the view's own folder, under a **name unique to the view**, for example `media/myview-help.svg`. A unique name is the point: no icon theme has it, and no `-symbolic` file exists for it, so GTK can only show this color file. List the file in the addon's `MANIFEST` (if it has one); a file missing from the MANIFEST is missing from the released addon, and the release then falls back to the "missing image" icon. Check the released archive, not only the development folder.
+2. **Paste this block into the view's module**, after its imports, and change the three names at the top:
+   ```python
+   # Help icon on the view toolbar -- recipe: HelpDocButton.md
+   MY_PLUGIN_ID = "myview"  # the id= of this view in its .gpr.py
+   HELP_ACTION = "MyViewHelp"  # an action name no other view uses
+   HELP_ICON = "myview-help"  # media/myview-help.svg, without ".svg"
+
+   _MEDIA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "media")
+   _THEME = Gtk.IconTheme.get_default()
+   if _MEDIA_DIR not in _THEME.get_search_path():
+       _THEME.append_search_path(_MEDIA_DIR)
+
+   try:
+       # pylint: disable-next=import-error
+       from MarkdownUtils import cb_show_help
+   except Exception:  # pylint: disable=broad-except
+       cb_show_help = None  # MarkdownUtils missing: open help_url instead
+
+
+   def help_toolbar_ui(placeholder: str = "MoreButtons") -> str:
+       """The toolbar XML fragment with the Help icon."""
+       return f"""
+       <placeholder id="{placeholder}">
+       <child>
+         <object class="GtkToolButton">
+           <property name="icon-name">{HELP_ICON}</property>
+           <property name="action-name">win.{HELP_ACTION}</property>
+           <property name="tooltip_text">{escape(_("Show the documentation of this view"))}</property>
+           <property name="label">{escape(_("_Help"))}</property>
+           <property name="use-underline">True</property>
+         </object>
+         <packing>
+           <property name="homogeneous">False</property>
+         </packing>
+       </child>
+       </placeholder>
+       """
+
+
+   def show_view_help(uistate) -> None:
+       """README.md in Markdown Dash if possible, else the help_url."""
+       pdata = PluginRegister.get_instance().get_plugin(MY_PLUGIN_ID)
+       if cb_show_help is not None:
+           cb_show_help(None, uistate, pdata)
+       elif pdata is not None and pdata.help_url:
+           display_url(pdata.help_url)
+   ```
+   It needs `os`, `Gtk`, `escape` (`from xml.sax.saxutils import escape`), `PluginRegister`, `display_url` and the addon's own `_`. Do not use `translatable="yes"` in the XML: Gramps' builder translates with the Gramps catalog, not the addon's, so the addon passes its own translated text in, escaped.
+3. **Hook it into the view class:**
+   ```python
+   def __init__(self, pagename, dbstate, uistate, *args, **kwargs):
+       super().__init__(pagename, dbstate, uistate, *args, **kwargs)
+       self.additional_uis.append([help_toolbar_ui()])
+
+   def define_actions(self):
+       super().define_actions()
+       self._add_action(HELP_ACTION, self.cb_view_help)
+
+   def cb_view_help(self, *_args):
+       show_view_help(self.uistate)
+   ```
+   Use the actual `__init__` signature of the view's base class. Gramps adds the fragment when the view is shown and removes it when another view is shown.
+4. **Check the placeholder.** A fragment *replaces* the placeholder of the same id; it does not add to it. `MoreButtons` is empty in Gramps' toolbar and used by no core view except the Media view. If the view (or a base class) already fills `MoreButtons`, put the Help `<child>` inside that same fragment, or the Help icon replaces those buttons (or they replace it). To place the icon directly to the right of Configure instead, Descendants Timeline and the Fuzzy Grouping view insert their own `AfterConfigView` placeholder into the toolbar XML once (`ensure_after_config_anchor()` in Descendants Timeline).
+5. **Give the view its documentation**, as in step 4 of the gramplet recipe: `README.md` and `help_url=`.
+6. **Test every Toolbar Style** (Preferences, General tab): with each text option the Help icon must show "Help" like its neighbors, and with icons only it must show the color icon. If possible, also check on a system without a color `help-browser` icon, such as Windows.
+
+**Following the icon theme (optional).** The fixed icon file above looks the same under every theme. Descendants Timeline and the Fuzzy Grouping view go further: they use the theme's color `help-browser` when there is one and the bundled SVG otherwise, by copying the chosen file under a private name to a cache folder (`help_icon_name()` in Descendants Timeline). That code is longer and must handle theme changes; the fixed file is enough for most views.
 
 ## What it does, and the gotchas it works around
 Adds a color "Help" button to a gramplet/report/tool dialog. Clicking it opens a plugin's own local `README.md` in an undocked, Windows-menu-registered Markdown Dash window when one exists and Markdown Dash is available, parented to the main Gramps window (never the calling dialog); otherwise it falls back to opening the plugin's registered `help_url` in the desktop's default browser.
@@ -70,6 +171,8 @@ Per the ["AI generated code"](https://www.gramps-project.org/wiki/index.php/Howt
 - **Seventh follow-up revision (2026-10-08):** Claude (Anthropic), model "Claude Opus 5.5", web chat (claude.ai). Prompted to freshen this document after a day of MarkdownUtils 0.2.0 work. Documentation only; `help_doc_button.py` itself was not changed. Checked against the current `MarkdownUtils.py`, `MarkdownDash.py` and `PluginManagerPlus.py`: corrected which addons call `resolve_localized_path()` (not the README pane of Plugin Manager plus); recorded that the translation invitation of Markdown Dash appears only on its "File Not Found" page; found that the reader window of Markdown Dash did not set `Gdk.WindowTypeHint.NORMAL`, then added it there (checklist item 9 is done) and corrected the earlier claim that the `DIALOG` hint breaks Windows-menu tracking -- it affects window-manager behavior (buttons, stacking, taskbar), not the Gramps Windows menu; re-confirmed the missing hidden-state check in `_cb_open_doc_reader`; described the bundled `plugins/MarkdownBased/` layout and the preliminary core proposal; and reformatted the "Using MarkdownUtils directly" section to one line per paragraph.
 - **Eighth follow-up revision (2026-10-21):** Claude (Anthropic), model "Claude Opus 5.5", web chat (claude.ai). Prompted by a Help button in Flat Filter that opened the browser instead of the README on a fresh Fedora 44 install with Gramps 6.0.8. Cause: Markdown Dash failed to load because `MarkdownUtils` was not importable; it had only worked earlier when another addon happened to import MarkdownUtils first. Fixed in MarkdownUtils 0.2.1 with `load_on_reg=True`, confirmed by a live test (clicking Load on Markdown Utils in Plugin Manager plus, then Help, opened the README). Changes here: `resolve_markdown_dash_opener()` logs a warning at each of its four exits; comments and this document now give `load_on_reg` as the reason MarkdownUtils is importable. Verified with Black, `py_compile` and pyflakes; the warnings were **not** run in a live Gramps. The same block was also pasted into `FlatFilter.py`, replacing the older separate `help_doc_button.py` that Flat Filter had shipped.
 - **Ninth follow-up revision (2026-11-05):** Claude (Anthropic), model "Claude Opus 5.5", web chat (claude.ai). Prompted, after field feedback on Addon Marketplace (a terminal warning "theme has no 'help-browser' icon at size 16" on Debian), to build the Help button logic and icon into MarkdownUtils, with addons falling back to a standard Help button when the import fails. Changes: the block moved into `MarkdownUtils.py` as public functions and constants; `resolve_help_icon()` falls back to the bundled color SVG; the tooltip names the addon; `help_doc_button.py` is now the short import block with a plain fallback button. Verified with Black, `py_compile`, and a test under a virtual display against the Gramps 6.0 source: on Adwaita (no color `help-browser`) the button showed the bundled icon and the addon-name tooltip, and with MarkdownUtils not importable the host got the plain text button. **Not** run in a live Gramps.
+
+- **Tenth follow-up revision (2026-12-09):** Claude (Anthropic), model "Claude Opus 5.5", Claude Code in VS Code. Prompted by two field reports. (1) EditDateCalculator showed a Help button without an icon for a forum user: it still contained the older pasted block, whose `resolve_help_icon()` leaves the image empty on current Adwaita. Added "Upgrading a host that has the older pasted block". (2) The Descendants Timeline view built its toolbar Help icon from the Fuzzy Grouping view, because `help_doc_button.py` pointed to a view-toolbar recipe that did not exist. Its icon had no label with the text Toolbar Styles (a `GtkButton` inside a `GtkToolItem` ignores the style), and the released addon lacked the bundled SVG. Added "Recipe: add a Help icon to a view toolbar" and the "Which recipe to follow" list. Added the startup variant of the import block (MarkdownUtils imported when the button is made), because EditDateCalculator is imported at startup, possibly before MarkdownUtils. Also moved `release_from_modal_grab()` from EditDateCalculator into `cb_show_help()` of MarkdownUtils. The view recipe's XML follows the `GtkToolButton` items of Gramps 6.0.8 (`grampsgui.py`, `mediaview.py`) and the placeholder merge of `uimanager.py`; it was **not** run in a live Gramps.
 
 ## Where each piece came from
 - **README discovery** (`find_local_readme`) -- the `pdata.fpath`/`README.md` check from `doc_reader_integration.md` section 1, also used in `PluginManagerPlus.py`'s `_cb_populate_info_pane_popup`.
@@ -162,7 +265,7 @@ Opens `pdata`'s registered `help_url` in the desktop's default browser; a bare w
 
 <a id="cb_show_help-parameters"></a>
 ### `cb_show_help(_button, uistate, pdata)`
-Shows the closest documentation available for `pdata`: local `README.md` via Markdown Dash when available, else `open_help_url`. **_button** -- the clicked `Gtk.Button` (unused). **uistate** -- the Gramps `UiState`, used for window parenting. **pdata** -- the calling plugin's own `PluginData`.
+Shows the closest documentation available for `pdata`: local `README.md` via Markdown Dash when available, else `open_help_url`. When Help was clicked in a modal dialog, `release_from_modal_grab()` makes the README window an ordinary window that can be moved aside and takes input. **_button** -- the clicked `Gtk.Button` (unused; a view's toolbar action passes `None`). **uistate** -- the Gramps `UiState`, used for window parenting. **pdata** -- the calling plugin's own `PluginData`.
 
 <a id="add_help_button-parameters"></a>
 ### `add_help_button(container, uistate, plugin, *, size=16)`

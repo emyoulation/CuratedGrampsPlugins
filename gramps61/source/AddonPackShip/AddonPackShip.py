@@ -3571,7 +3571,31 @@ class AddonPackShip(tool.Tool, ManagedWindow):
         if old is not None and old.opened:
             old.close()
         self._unshipped_report_window = UnshippedReportWindow(
-            self.uistate, self.track, title, text)
+            self.uistate, self.track, title, text,
+            names=sorted(self._listing_filter_names or ()),
+            cb_select=self.select_only_addon_dirs)
+
+    def select_only_addon_dirs(self, names):
+        """
+        Make the selection exactly the addons named, and nothing else.
+
+        Every plugin of each named addon directory is checked, hidden
+        ones (outside the current filter) included; all other plugins
+        are unchecked.
+
+        :param names: addon directory names, as in the changed-addons
+            report.
+        """
+        wanted = set(names)
+        for pid in set(self.all_selections) | set(self.plugin_to_dir):
+            self.all_selections[pid] = self.plugin_to_dir.get(pid) in wanted
+        self._gang_in_progress = True
+        try:
+            for pid, checkbox in self.checkboxes.items():
+                checkbox.set_active(self.all_selections.get(pid, False))
+        finally:
+            self._gang_in_progress = False
+        self.on_selection_changed(None)
 
     def on_selection_changed(self, widget, pid=None):
         """
@@ -6152,7 +6176,12 @@ class UnshippedReportWindow(ManagedWindow):
     selected. Gramps closes it with Addon Pack and Ship.
     """
 
-    def __init__(self, uistate, track, title, text):
+    def __init__(self, uistate, track, title, text, names=(), cb_select=None):
+        """
+        :param names: the addon directory names the report lists.
+        :param cb_select: called with *names* by the "Select only these
+            addons" button; None leaves the button out.
+        """
         self.title = title
         ManagedWindow.__init__(self, uistate, track, self.__class__)
         win = Gtk.Window()
@@ -6162,8 +6191,8 @@ class UnshippedReportWindow(ManagedWindow):
                       margin=8)
         win.add(box)
         hint = Gtk.Label(label=_("The addon list is now filtered to these "
-                                 "addons. Use Select All Visible, or check "
-                                 "the ones to ship."))
+                                 "addons. Click Select Only These Addons, "
+                                 "or check the ones to ship."))
         hint.set_line_wrap(True)
         hint.set_xalign(0)
         box.pack_start(hint, False, False, 0)
@@ -6175,10 +6204,21 @@ class UnshippedReportWindow(ManagedWindow):
         view.get_buffer().set_text(text)
         scroller.add(view)
         box.pack_start(scroller, True, True, 0)
+        button_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL,
+                             spacing=6)
+        if cb_select is not None and names:
+            select_btn = Gtk.Button(label=_("_Select Only These Addons"),
+                                    use_underline=True)
+            select_btn.set_tooltip_text(
+                _("Check every addon in this report in the addon list, "
+                  "and uncheck all others"))
+            select_btn.connect('clicked',
+                               lambda _btn: cb_select(list(names)))
+            button_row.pack_start(select_btn, False, False, 0)
         close_btn = Gtk.Button(label=_("_Close"), use_underline=True)
         close_btn.connect('clicked', self.close)
-        close_btn.set_halign(Gtk.Align.END)
-        box.pack_start(close_btn, False, False, 0)
+        button_row.pack_end(close_btn, False, False, 0)
+        box.pack_start(button_row, False, False, 0)
         self.show()
 
     def build_menu_names(self, obj):

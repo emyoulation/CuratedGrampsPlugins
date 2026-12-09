@@ -4,6 +4,11 @@
 
 All notable changes to the Edit Date Calculator addon are listed here, newest first.
 
+## 0.1.4 - 2026-12-08
+### Fixed
+- The Help button in the Date selection dialog had no icon with some icon themes, probably including the icon theme of Gramps for Windows. It now uses the Help button of Markdown Utils, which brings its own icon. Without Markdown Utils, a plain "Help" button opens the help page in the browser.
+- With Markdown Utils 0.2.6 or later, the README that Help opens is an ordinary window: you can move it beside the Date selection dialog and read it while you edit the date.
+
 ## 0.1.3 - 2026-11-25
 ### Fixed
 - Gramps no longer prints an error about the icon theme ("stock_link") in the terminal when Gramps runs without its window, for example an export from the command line, or a background helper of another addon that opens the Family Tree. This addon now loads the Gramps Clipboard code only when you copy an evaluated date to the Gramps Clipboard.

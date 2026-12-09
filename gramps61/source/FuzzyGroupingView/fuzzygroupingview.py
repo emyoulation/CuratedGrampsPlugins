@@ -2493,7 +2493,9 @@ class FuzzyGroupingView(BasePersonView):
         """
         The toolbar XML with the Help icon, placed immediately right of
         the Configure button (the phonetic system is set in Configure or in
-        the right-click menu).
+        the right-click menu). A GtkToolButton with a label, like the
+        Configure button, so it follows the Toolbar Style of Preferences
+        (a GtkButton inside a GtkToolItem showed the icon alone).
 
         :returns: The toolbar XML, as a one-element list.
         """
@@ -2501,22 +2503,16 @@ class FuzzyGroupingView(BasePersonView):
         toolbar = f"""
     <placeholder id="{self._help_placeholder}">
     <child>
-      <object class="GtkToolItem">
-        <child>
-          <object class="GtkButton" id="FuzzyGroupingHelpButton">
-            <property name="action-name">win.FuzzyGroupingHelp</property>
-            <property name="tooltip_text">{escape(self._help_tooltip_text)}</property>
-            <property name="relief">GTK_RELIEF_NONE</property>
-            <child>
-              <object class="GtkImage">
-                <property name="visible">True</property>
-                <property name="icon-name">{escape(help_icon_name())}</property>
-                <property name="icon_size">3</property>
-              </object>
-            </child>
-          </object>
-        </child>
+      <object class="GtkToolButton" id="FuzzyGroupingHelpButton">
+        <property name="icon-name">{escape(help_icon_name())}</property>
+        <property name="action-name">win.FuzzyGroupingHelp</property>
+        <property name="tooltip_text">{escape(self._help_tooltip_text)}</property>
+        <property name="label">{escape(_("_Help"))}</property>
+        <property name="use-underline">True</property>
       </object>
+      <packing>
+        <property name="homogeneous">False</property>
+      </packing>
     </child>
     </placeholder>
     """

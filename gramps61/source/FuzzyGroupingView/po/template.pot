@@ -1,4 +1,4 @@
-# Translation template for the 0.2.1 Fuzzy Grouping view addon for Gramps.
+# Translation template for the 0.2.2 Fuzzy Grouping view addon for Gramps.
 # Copyright (C) 2026 Brian McCullough
 # This file is distributed under the same license as the Fuzzy Grouping package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Fuzzy Grouping 0.2.1\n"
+"Project-Id-Version: Fuzzy Grouping 0.2.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 14:17-0600\n"
+"POT-Creation-Date: 2026-12-08 18:38-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -159,14 +159,18 @@ msgstr ""
 msgid "Column Name"
 msgstr ""
 
-#: fuzzygroupingview.py:2593
+#: fuzzygroupingview.py:2510
+msgid "_Help"
+msgstr ""
+
+#: fuzzygroupingview.py:2589
 msgid "Expand all Nodes"
 msgstr ""
 
-#: fuzzygroupingview.py:2597
+#: fuzzygroupingview.py:2593
 msgid "Collapse all Nodes"
 msgstr ""
 
-#: fuzzygroupingview.py:2600
+#: fuzzygroupingview.py:2596
 msgid "Grouping (Phonetic encoding)"
 msgstr ""

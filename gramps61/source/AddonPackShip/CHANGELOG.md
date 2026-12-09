@@ -1,6 +1,9 @@
 # Change log (AddonPackShip — Gramps Addon Packaging Tool)
 [**QuickStart.md**](QuickStart.md) ● [**README.md**](README.md) ● [**Change Log**](CHANGELOG.md)
 
+## 1.9.24
+- **"Select Only These Addons" button in the changed-addons report.** One click checks every addon the report lists, including any hidden by the current filter, and unchecks all others, ready for the next Pack and Ship. Addons listed as removed (no longer installed) have nothing to check and are skipped. New method: `select_only_addon_dirs()`.
+
 ## 1.9.22
 - **New "Find addons changed since last packed" check.** For the one checked Gramps Version, each packed `.addon.tgz` in its `download/` folder is compared, file by file, with the installed addon. A report lists each addon that differs and why: **changed**, **removed** (packed, but no longer installed), **new** (a top-level `.py` file that was never packed), or **packed, but not in the addons-en.json** (usually a failed listing step). The addon list is filtered to those addons, so **Select All Visible** selects them for the next Pack and Ship. File contents are compared, not dates, so copying files or cloning the repository does not cause false reports. `.mo` and `.pot` files, which every build rebuilds, are skipped, and so are unpacked files in subfolders, which are packed only when the MANIFEST names them. New functions: `_find_unshipped_changes()`, `cb_find_unshipped_changes()`.
 - **The report is a Gramps managed window** (`UnshippedReportWindow`), a non-modal child of Addon Pack and Ship. It is listed in the Gramps **Windows** menu, stays in front of Addon Pack and Ship, and can be moved aside and kept open while addons are selected; on GNOME a modal dialog is pinned over its parent, which hid the addon list. Running the check again replaces the report, and closing Addon Pack and Ship closes it.

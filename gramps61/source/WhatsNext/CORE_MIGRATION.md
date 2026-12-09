@@ -37,7 +37,7 @@ Copy `WhatsNext.py` over `gramps/plugins/gramplet/whatsnext.py`. Keep the lower-
 Also remove anything that only makes sense in an addon, such as notes about replacing the built-in gramplet and the version-range check (core always matches its own version).
 
 ### 4. Update the registration
-In `gramps/plugins/gramplet/gramplet.gpr.py`, keep the `"What's Next"` entry, with its `id`, `fname="whatsnext.py"` and `gramplet="WhatNextGramplet"`. Update the fields that changed in the addon, such as `height`, and raise `version` (for example from `1.0.0` to `1.1.0`). Keep `help_url=GRAMPLET_HELP`, the wiki page of the built-in gramplets.
+In `gramps/plugins/gramplet/gramplet.gpr.py`, keep the `"What's Next"` entry, with its `id`, `fname="whatsnext.py"` and `gramplet="WhatNextGramplet"`. Update the fields that changed in the addon, such as `height`, and raise `version` (for example from `1.0.0` to `2.0.0`). Keep `help_url=GRAMPLET_HELP`, the wiki page of the built-in gramplets.
 
 ### 5. Move the tests
 Copy `test/whatsnext_test.py` to `gramps/plugins/gramplet/test/whatsnext_test.py` (create the folder if it does not exist), and change its imports from the addon module to `gramps.plugins.gramplet.whatsnext`. Run the tests from the root of the checkout:

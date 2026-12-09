@@ -1,4 +1,4 @@
-# Translation template for the 0.1.3 Edit Date Calculator general addon for Gramps.
+# Translation template for the 0.1.4 Edit Date Calculator general addon for Gramps.
 # Copyright (C) 2026 Brian McCullough
 # This file is distributed under the same license as the Edit Date Calculator package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Edit Date Calculator 0.1.3\n"
+"Project-Id-Version: Edit Date Calculator 0.1.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 16:09-0600\n"
+"POT-Creation-Date: 2026-12-08 18:38-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -82,7 +82,7 @@ msgstr ""
 msgid "Date selection"
 msgstr ""
 
-#: editdate.py:365 editdatecalculator.py:522 editdatecalculatorOrig.py:406
+#: editdate.py:365 editdatecalculator.py:338 editdatecalculatorOrig.py:406
 msgid "Show or hide the date calculator"
 msgstr ""
 
@@ -266,89 +266,77 @@ msgstr ""
 msgid "Error: could not calculate a result"
 msgstr ""
 
-#: editdatecalculator.py:263 editdatecalculatorOrig.py:201
-msgid "No documentation available"
-msgstr ""
-
-#: editdatecalculator.py:264 editdatecalculatorOrig.py:202
-msgid "This plugin has neither a README.md nor a registered help_url."
-msgstr ""
-
-#: editdatecalculator.py:356 editdatecalculatorOrig.py:294
+#: editdatecalculator.py:170 editdatecalculatorOrig.py:294
 msgid "Help"
 msgstr ""
 
-#: editdatecalculator.py:358 editdatecalculatorOrig.py:296
-msgid "Show documentation for this plugin"
-msgstr ""
-
-#: editdatecalculator.py:1057 editdatecalculator.py:2088
+#: editdatecalculator.py:873 editdatecalculator.py:1904
 #: editdatecalculatorOrig.py:930 editdatecalculatorOrig.py:1530
 msgid "Start date"
 msgstr ""
 
-#: editdatecalculator.py:1057 editdatecalculator.py:2088
+#: editdatecalculator.py:873 editdatecalculator.py:1904
 #: editdatecalculatorOrig.py:930 editdatecalculatorOrig.py:1530
 msgid "End date"
 msgstr ""
 
-#: editdatecalculator.py:1075 editdatecalculatorOrig.py:948
+#: editdatecalculator.py:891 editdatecalculatorOrig.py:948
 #, python-format
 msgid "Click to use this month and year as the %s; drag to copy them"
 msgstr ""
 
-#: editdatecalculator.py:1081 editdatecalculatorOrig.py:954
+#: editdatecalculator.py:897 editdatecalculatorOrig.py:954
 #, python-format
 msgid "Click to use this year as the %s; drag to copy it"
 msgstr ""
 
-#: editdatecalculator.py:1088 editdatecalculatorOrig.py:961
+#: editdatecalculator.py:904 editdatecalculatorOrig.py:961
 msgid "Previous month"
 msgstr ""
 
-#: editdatecalculator.py:1090 editdatecalculatorOrig.py:963
+#: editdatecalculator.py:906 editdatecalculatorOrig.py:963
 msgid "Next month"
 msgstr ""
 
-#: editdatecalculator.py:1091 editdatecalculatorOrig.py:964
+#: editdatecalculator.py:907 editdatecalculatorOrig.py:964
 msgid "Next year"
 msgstr ""
 
-#: editdatecalculator.py:1093 editdatecalculatorOrig.py:966
+#: editdatecalculator.py:909 editdatecalculatorOrig.py:966
 msgid "Previous year"
 msgstr ""
 
-#: editdatecalculator.py:1711
+#: editdatecalculator.py:1527
 msgid ""
 "Parsing is live: the Text comment is read as a date while you type.\n"
 "Click to stop parsing."
 msgstr ""
 
-#: editdatecalculator.py:1716
+#: editdatecalculator.py:1532
 msgid ""
 "Parsing is off: the Text comment is kept as text.\n"
 "Click to read it as a date now, and while you type."
 msgstr ""
 
-#: editdatecalculator.py:2101 editdatecalculatorOrig.py:1543
+#: editdatecalculator.py:1917 editdatecalculatorOrig.py:1543
 msgid "Range (Between)"
 msgstr ""
 
-#: editdatecalculator.py:2103 editdatecalculatorOrig.py:1545
+#: editdatecalculator.py:1919 editdatecalculatorOrig.py:1545
 msgid "Span (From-To)"
 msgstr ""
 
-#: editdatecalculator.py:2115 editdatecalculatorOrig.py:1557
+#: editdatecalculator.py:1931 editdatecalculatorOrig.py:1557
 msgid "Text only: not evaluated as a date"
 msgstr ""
 
-#: editdatecalculator.py:2161
+#: editdatecalculator.py:1977
 msgid ""
 "The limit from the Limits tab of the Gramps Preferences that widens this "
 "date when Gramps compares it with other dates."
 msgstr ""
 
-#: editdatecalculator.py:2176
+#: editdatecalculator.py:1992
 msgid ""
 "How Gramps reads this date when comparing it with other dates, using the "
 "About, Before and After ranges set in Preferences.\n"
@@ -356,32 +344,44 @@ msgid ""
 "to the Gramps Clipboard."
 msgstr ""
 
-#: editdatecalculator.py:2270 editdatecalculator.py:2355
+#: editdatecalculator.py:2086 editdatecalculator.py:2171
 #: editdatecalculatorOrig.py:1654
 #, python-format
 msgid "Evaluates to: %s"
 msgstr ""
 
-#: editdatecalculator.py:2270
+#: editdatecalculator.py:2086
 msgid "(Copied to the clipboard)"
 msgstr ""
 
-#: editdatecalculator.py:2404
+#: editdatecalculator.py:2220
 #, python-format
 msgid "%d year"
 msgid_plural "%d years"
 msgstr[0] ""
 msgstr[1] ""
 
-#: editdatecalculator.py:2418
+#: editdatecalculator.py:2234
 msgid "Keep Text only dates as text in editor date fields"
 msgstr ""
 
-#: editdatecalculator.py:2421
+#: editdatecalculator.py:2237
 msgid ""
 "When on, a Text only date stays Text only in the Date field of an editor "
 "(such as Edit Event), even if its text reads as a date, until you change "
 "that text. When off, the Date field reads the text as a date, as Gramps does."
+msgstr ""
+
+#: editdatecalculatorOrig.py:201
+msgid "No documentation available"
+msgstr ""
+
+#: editdatecalculatorOrig.py:202
+msgid "This plugin has neither a README.md nor a registered help_url."
+msgstr ""
+
+#: editdatecalculatorOrig.py:296
+msgid "Show documentation for this plugin"
 msgstr ""
 
 #: editdatecalculatorOrig.py:1595

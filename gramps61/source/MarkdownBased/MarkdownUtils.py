@@ -3992,11 +3992,53 @@ def open_help_url(pdata, parent: Gtk.Window | None) -> None:
         LOG.exception("help button: could not open help_url: %s", full_url)
 
 
-def cb_show_help(_button: Gtk.Button, uistate, pdata) -> None:
+def release_from_modal_grab(reader, main_window: Gtk.Window | None = None) -> None:
+    """
+    Make a reader window opened from a modal dialog an ordinary window.
+
+    A Help button inside a modal dialog, such as the Date selection
+    dialog, opens the reader while that dialog is modal. Two things then
+    tie the reader to the dialog:
+
+    * Gramps' ManagedWindow sees the open modal dialog, makes the reader
+      modal in its place, and makes it transient for that dialog. GNOME
+      then attaches the reader to the dialog, so it cannot be moved
+      aside. The reader is made non-modal again and transient for the
+      main Gramps window, and the dialog gets its modality back.
+    * The modal grab of the dialog blocks input to every window in its
+      window group. A window group of its own puts the reader outside
+      that grab, so it takes the mouse and keyboard.
+
+    :param reader: what open_markdown_file() returned: the Gtk.Window of
+        the reader, or an object with a ``window`` attribute.
+    :param main_window: the main Gramps window (``uistate.window``);
+        None leaves the reader's transient parent alone.
+    """
+    window = reader
+    if not isinstance(window, Gtk.Window):
+        window = getattr(reader, "window", None)
+    if not isinstance(window, Gtk.Window):
+        return
+    Gtk.WindowGroup().add_window(window)  # the window keeps a reference
+    dialog = window.get_transient_for()
+    if not window.get_modal() or dialog is None or dialog is main_window:
+        return
+    window.set_modal(False)
+    dialog.set_modal(True)  # ManagedWindow took it away for the reader
+    if main_window is not None:
+        window.set_transient_for(main_window)
+
+
+def cb_show_help(_button: Gtk.Button | None, uistate, pdata) -> None:
     """
     Show the best documentation available: the README.md of the plugin in
     a Markdown Dash window if possible, else its help_url in a browser.
 
+    The reader window takes input even when Help was clicked inside a
+    modal dialog (see :func:`release_from_modal_grab`).
+
+    :param _button: the clicked button, unused; a view toolbar action
+        passes None.
     :param uistate: the Gramps UiState (its main window parents the reader).
     :param pdata: the PluginData of the calling plugin.
     """
@@ -4004,12 +4046,13 @@ def cb_show_help(_button: Gtk.Button, uistate, pdata) -> None:
     if open_markdown_file is not None:
         readme_path = find_local_readme(pdata)
         if readme_path is not None:
-            open_markdown_file(
+            reader = open_markdown_file(
                 readme_path,
                 uistate,
                 parent=uistate.window,
                 addon_name=pdata.name,
             )
+            release_from_modal_grab(reader, uistate.window)
             return
     open_help_url(pdata, uistate.window)
 

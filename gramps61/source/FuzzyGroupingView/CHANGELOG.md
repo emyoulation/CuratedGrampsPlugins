@@ -2,6 +2,10 @@
 <!-- undocked=false -->
 [README.md](README.md) ● [CHANGELOG.md](CHANGELOG.md)
 
+## 0.2.2
+### Fixed
+- The Help icon on the toolbar now shows the word "Help" when the Toolbar Style in Preferences (General tab) shows text, like the Configure button beside it.
+
 ## 0.2.0
 Changes since the 0.1.2 release.
 

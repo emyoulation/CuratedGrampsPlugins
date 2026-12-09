@@ -2,6 +2,13 @@
 
 [README.md](README.md) ● [CHANGELOG.md](CHANGELOG.md) ● [MarkdownUtils_PLAN.md](MarkdownUtils_PLAN.md) ● [MarkdownUtils_DEVELOPER.md](MarkdownUtils_DEVELOPER.md) ● [HelpDocButton.md](HelpDocButton.md)
 
+## v0.2.6
+### Fixed
+- A README opened from a Help button inside a modal dialog, such as the Date selection dialog, is now an ordinary window: it takes the mouse and keyboard, and on GNOME it can be moved beside the dialog for reference. Before, it ignored input until the dialog was closed, and Gramps made it a modal child of the dialog. New public function: `release_from_modal_grab()`, called by `cb_show_help()`.
+
+### Documentation
+- HelpDocButton.md has a new recipe for a Help icon on the toolbar of a view, and a section on upgrading an addon that still contains the older pasted Help button.
+
 ## v0.2.1
 ### Added
 - Fixed-size thumbnails. A new `image_max_height` argument of `render_markdown()` (and `max_height` of `insert_image_into_buffer()`) fits each image inside an `image_max_width` × `image_max_height` box and keeps its proportions, the same way Gramps fits its own 96 px "normal" and 180 px "large" thumbnails into a square. Images are never enlarged. A box thumbnail is cached once at the box size, under a different cache key than the width-step copies. Plugin Manager plus uses a 260 × 260 box in its Preview pane. The default (`None`) scales by width only, as before.
