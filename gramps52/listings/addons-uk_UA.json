@@ -436,6 +436,17 @@
     "h": "https://gramps.discourse.group/t/10178"
   },
   {
+    "n": "Tag Menu Colors",
+    "i": "TagMenuColors",
+    "t": 6,
+    "d": "Shows each tag in its own tag color in the Edit > Tag menu and the toolbar Tag button menu.",
+    "v": "0.1.0",
+    "g": "5.2",
+    "s": 1,
+    "z": "TagMenuColors.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/TagMenuColors"
+  },
+  {
     "n": "Translation Updater",
     "i": "TranslationUpdater",
     "t": 2,
