@@ -22,7 +22,7 @@ Package your Gramps addons for distribution with a simple checkbox interface. Cr
 ✅ **Per-Addon Version Bump** — Click the version tag of an addon to flag a patch-version bump on its next build
 ✅ **Named Configurations** — Save and reload your build mode, target versions, output folder, filters, and selections by name
 ✅ **Built-in Documentation** — Help icon opens this README directly, no browser required (when Markdown Dash is installed)
-✅ **Progress window** — long operations show each step as it runs, so Gramps stays responsive
+✅ **Progress bar** — when a run takes more than a few seconds, a bar in the bottom status row names each step as it runs, so Gramps stays responsive
 ✅ **Session Logs** — a button on the **Options** tab opens the `logs/` folder: a plain-text record of the exact command each action ran, for learning how the `make.py` build scripts work (see [Learning from the Session Logs](#learning-from-the-session-logs))
 ✅ **GitHub Desktop button** — when GitHub Desktop is installed, an icon next to **Output location** starts it or brings it to the front, ready to publish what you just packaged (see [Publishing with GitHub Desktop](#publishing-with-github-desktop))
 
@@ -235,7 +235,7 @@ The right-click menu always uses the listing of the running Gramps version, beca
 - One button for complete packaging across every checked Gramps Version
 - Validates the `.gpr.py` of every selected addon first and reports any that are malformed
 - Confirms before a Release build, since it is intentionally lossy
-- Shows a progress window naming each build and listing step as it runs
+- If the run takes more than a few seconds, shows a progress bar in the bottom status row, naming each build and listing step as it runs. The rest of the window is disabled until the run ends
 - Creates both `download/` and `listings/` folders
 - Ready to upload to GitHub
 

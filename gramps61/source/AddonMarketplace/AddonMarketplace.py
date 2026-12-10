@@ -59,6 +59,8 @@ import threading
 import subprocess
 import importlib
 import shutil
+import signal
+import contextlib
 import logging
 import socket
 import time
@@ -2838,13 +2840,11 @@ class AddonRow(Gtk.ListBoxRow):
                     if not self._install_python_deps(button, dep):
                         return
                     importlib.invalidate_caches()
-                    dep_path = _download_url(dep)
-                    if load_addon_file(dep_path):
-                        self.manager.install_addon(dep_id)
+                    if self.__download_and_unpack(dep):
+                        self.__register(dep)
 
         # Install addon
-        path = _download_url(addon)
-        if not load_addon_file(path, callback=LOG.debug):
+        if not self.__download_and_unpack(addon):
             InfoDialog(
                 _("Addon installation failed"),
                 _("Gramps was unable to install '%s'.") % addon["n"],
@@ -2852,8 +2852,41 @@ class AddonRow(Gtk.ListBoxRow):
             )
             return
         _remember_installed_offers({addon["i"]: addon["v"]})
-        self.manager.install_addon(addon["i"])
+        self.__register(addon)
         self.manager.refresh()
+
+    def __download_and_unpack(self, addon):
+        """
+        Download the addon and unpack it into the plugins folder, in a
+        background thread behind the busy bar. Returns True on success.
+        """
+        name = addon.get("n") or addon["i"]
+        self.manager.busy_start(_("Downloading %s...") % name)
+        try:
+            return self.manager.busy_thread(
+                load_addon_file, _download_url(addon), LOG.debug
+            )
+        except Exception:  # pylint: disable=broad-except
+            LOG.exception("Addon Marketplace: download of %s failed", name)
+            return False
+        finally:
+            self.manager.busy_end()
+
+    def __register(self, addon, update=False):
+        """
+        Register and load the unpacked addon behind the busy bar. Loading
+        runs the addon's own module code, which can take a long time.
+        """
+        name = addon.get("n") or addon["i"]
+        self.manager.busy_start(_("Loading %s...") % name)
+        try:
+            with self.manager.busy_responsive():
+                if update:
+                    self.manager.update_addon(addon["i"])
+                else:
+                    self.manager.install_addon(addon["i"])
+        finally:
+            self.manager.busy_end()
 
     def __on_wiki_clicked(self, button, url):
         """
@@ -2879,7 +2912,7 @@ class AddonRow(Gtk.ListBoxRow):
         repository currently offers.
         """
         path = _download_url(addon)
-        if not load_addon_file(path, callback=LOG.debug):
+        if not self.__download_and_unpack(addon):
             InfoDialog(
                 _("Addon download failed"),
                 _(
@@ -2892,7 +2925,7 @@ class AddonRow(Gtk.ListBoxRow):
             )
             return
         _remember_installed_offers({addon["i"]: addon["v"]})
-        self.manager.update_addon(addon["i"])
+        self.__register(addon, update=True)
         self.manager.refresh()
 
     def __create_status_lozenge(self):
@@ -3054,6 +3087,19 @@ class AddonMarketplace(ManagedWindow):
         action_area = dialog.get_action_area()
         action_area.pack_start(self._count_label, False, False, 0)
         action_area.reorder_child(self._count_label, 0)
+        # Busy bar for installs and updates: it takes the place of the
+        # count label when a step takes more than a moment (see busy_start)
+        self._busy_bar = Gtk.ProgressBar()
+        self._busy_bar.set_show_text(True)
+        self._busy_bar.set_ellipsize(Pango.EllipsizeMode.END)
+        self._busy_bar.set_valign(Gtk.Align.CENTER)
+        self._busy_bar.set_size_request(320, -1)
+        self._busy_bar.set_no_show_all(True)
+        action_area.pack_start(self._busy_bar, False, False, 0)
+        action_area.reorder_child(self._busy_bar, 1)
+        self._busy_timer = None
+        self._busy_disabled = []
+        self._busy_pumping = False
         dialog.add_button(_("Refresh"), RELOAD)
         dialog.add_button(_("_Close"), Gtk.ResponseType.CLOSE)
         self.set_window(dialog, None, self.title)
@@ -3456,6 +3502,137 @@ class AddonMarketplace(ManagedWindow):
         Register the freshly downloaded version of an addon.
         """
         self.__register(addon_id)
+
+    # ------------------------------------------------------------------
+    # Busy bar: keeps the window drawn and answering during installs
+    # ------------------------------------------------------------------
+    BUSY_SHOW_AFTER_MS = 1500
+
+    def busy_start(self, text):
+        """
+        Start a busy period: disable the window except the busy bar, and
+        show the bar with *text* if the work takes more than a moment.
+        End it with :meth:`busy_end`.
+        """
+        self._busy_bar.set_text(text)
+        content = self.window.get_content_area()
+        widgets = [content] + [
+            w for w in self.window.get_action_area().get_children()
+            if w is not self._busy_bar
+        ]
+        for widget in widgets:
+            if widget.get_sensitive():
+                widget.set_sensitive(False)
+                self._busy_disabled.append(widget)
+        if self._busy_timer is None and not self._busy_bar.get_visible():
+            self._busy_timer = GLib.timeout_add(
+                self.BUSY_SHOW_AFTER_MS, self.__busy_show
+            )
+        self.__busy_pump()
+
+    def __busy_show(self):
+        self._busy_timer = None
+        self._count_label.hide()
+        self._busy_bar.show()
+        return False
+
+    def busy_text(self, text):
+        """Name the step now running."""
+        self._busy_bar.set_text(text)
+        self.__busy_pump()
+
+    def busy_end(self):
+        """End the busy period: hide the bar and enable the window."""
+        if self._busy_timer is not None:
+            GLib.source_remove(self._busy_timer)
+            self._busy_timer = None
+        self._busy_bar.hide()
+        self._count_label.show()
+        for widget in self._busy_disabled:
+            widget.set_sensitive(True)
+        self._busy_disabled = []
+
+    def __busy_pump(self):
+        """Pulse the bar and let GTK handle waiting events."""
+        if self._busy_pumping:
+            return
+        self._busy_pumping = True
+        try:
+            self._busy_bar.pulse()
+            while Gtk.events_pending():
+                Gtk.main_iteration_do(False)
+        finally:
+            self._busy_pumping = False
+
+    def close(self, *obj):
+        """
+        Close the window, but not while an install is running: its code
+        still needs the window.
+        """
+        if self._busy_disabled:
+            return True  # stops the window manager's close, too
+        ManagedWindow.close(self, *obj)
+        return None
+
+    def busy_thread(self, func, *args):
+        """
+        Run *func(*args)* in a background thread, for work that touches no
+        GTK widgets (downloading and unpacking an addon), while the window
+        stays drawn and answering. Returns its result, or raises its
+        exception.
+        """
+        result = {}
+
+        def work():
+            try:
+                result["value"] = func(*args)
+            except Exception as err:  # pylint: disable=broad-except
+                result["error"] = err
+
+        thread = threading.Thread(target=work, daemon=True)
+        thread.start()
+        while thread.is_alive():
+            self.__busy_pump()
+            thread.join(0.1)
+        if "error" in result:
+            raise result["error"]
+        return result.get("value")
+
+    @contextlib.contextmanager
+    def busy_responsive(self):
+        """
+        Keep the window answering during work that must run in the main
+        thread, such as importing a new addon's module. Some addons
+        install Python modules with pip while they are imported, which
+        can take a minute; without this, the desktop offers to close
+        Gramps as "not responding".
+
+        A timer signal interrupts the work ten times a second, between
+        Python steps, to pulse the bar and handle waiting GTK events.
+        Where there is no such timer (Windows), the work runs as before.
+        """
+        if not hasattr(signal, "setitimer") or (
+            threading.current_thread() is not threading.main_thread()
+        ):
+            yield
+            return
+
+        def on_alarm(_signum, _frame):
+            try:
+                self.__busy_pump()
+            except Exception:  # pylint: disable=broad-except
+                # never let the pump break the work it interrupted
+                LOG.exception("Addon Marketplace: busy pump failed")
+
+        old_handler = signal.signal(signal.SIGALRM, on_alarm)
+        # restart system calls instead of failing them with EINTR
+        signal.siginterrupt(signal.SIGALRM, False)
+        signal.setitimer(signal.ITIMER_REAL, 0.1, 0.1)
+        try:
+            yield
+        finally:
+            signal.setitimer(signal.ITIMER_REAL, 0)
+            signal.signal(signal.SIGALRM, old_handler)
 
     def install_addon(self, addon_id):
         """

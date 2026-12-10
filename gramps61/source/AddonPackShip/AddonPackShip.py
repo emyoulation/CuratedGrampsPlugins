@@ -111,7 +111,7 @@ from gramps.version import major_version
 from gramps.gui.plug import tool
 from gramps.gui.dialog import OkDialog, ErrorDialog
 from gramps.gui.managedwindow import ManagedWindow
-from gramps.gui.utils import open_file_with_default_application, ProgressMeter
+from gramps.gui.utils import open_file_with_default_application
 from gramps.gen.simple import SimpleDoc, SimpleTable
 # Import directly from _pluginreg so VIEW is always present (same as PluginManager Enhanced)
 from gramps.gen.plug._pluginreg import PluginRegister, PTYPE_STR
@@ -2427,6 +2427,17 @@ class AddonPackShip(tool.Tool, ManagedWindow):
         self.bottom_status_label.set_halign(Gtk.Align.START)
         bottom_box.pack_start(self.bottom_status_label, True, True, 0)
 
+        # Progress bar for packaging runs, in place of the status label.
+        # Hidden until a run has taken a few seconds (see
+        # StatusBarProgress), so short runs don't flash it.
+        self.bottom_progress_bar = Gtk.ProgressBar()
+        self.bottom_progress_bar.set_show_text(True)
+        self.bottom_progress_bar.set_ellipsize(Pango.EllipsizeMode.END)
+        self.bottom_progress_bar.set_valign(Gtk.Align.CENTER)
+        self.bottom_progress_bar.set_no_show_all(True)
+        bottom_box.pack_start(self.bottom_progress_bar, True, True, 0)
+        self._bottom_box = bottom_box
+
         # Pack and Ship centred
         github_btn = Gtk.Button(label=_("📦 Pack and Ship"))
         github_btn.get_style_context().add_class('suggested-action')
@@ -2724,6 +2735,8 @@ class AddonPackShip(tool.Tool, ManagedWindow):
         options_vbox.pack_start(maintenance_frame, False, False, 0)
 
         notebook = Gtk.Notebook()
+        self._build_vbox = vbox
+        self._options_vbox = options_vbox
         notebook.append_page(vbox, Gtk.Label(_("Build")))
         options_page = notebook.append_page(
             options_vbox, Gtk.Label(_("Options")))
@@ -5776,34 +5789,32 @@ class AddonPackShip(tool.Tool, ManagedWindow):
         redraw during a long packaging step instead of freezing until
         it ends (which made the desktop offer to force-quit Gramps as
         "not responding"). Passed to make_addon.run_command() as its
-        wait_callback; ProgressMeter itself does the same between
-        steps.
+        wait_callback; StatusBarProgress does the same between steps.
         """
         while Gtk.events_pending():
             Gtk.main_iteration()
 
     def _start_progress(self, operation, total_steps):
         """
-        Open Gramps' standard progress window (ProgressMeter) for a
-        packaging run. It is modal to this tool's window, so nothing
-        else can be clicked while the run is in progress.
+        Start the progress bar in the bottom status row for a packaging
+        run. The bar appears only if the run takes more than a few
+        seconds. Until the run ends, the rest of the window is disabled,
+        so nothing else can be clicked.
 
-        :param operation: Window title, e.g. "Pack and Ship".
+        :param operation: Name of the run, e.g. "Pack and Ship".
         :param total_steps: Number of ``progress.step()`` calls the
             run will make (one per build or listing step).
-        :returns: The ProgressMeter; close it with ``.close()``.
+        :returns: A StatusBarProgress; close it with ``.close()``.
         """
-        progress = ProgressMeter(operation, "", parent=self.window)
-        progress.set_pass(_("Preparing..."), max(1, total_steps))
-        return progress
+        return StatusBarProgress(self, operation, total_steps)
 
     @staticmethod
     def _progress_note(progress, text):
         """
-        Show in the progress window what the next step is doing. Call
+        Show in the progress bar what the next step is doing. Call
         ``progress.step()`` once that step has finished.
 
-        :param progress: The ProgressMeter from :meth:`_start_progress`.
+        :param progress: The StatusBarProgress from :meth:`_start_progress`.
         :param text: e.g. "Listing PhotoTaggingGramplet for gramps52".
         """
         progress.set_header(text)
@@ -6287,6 +6298,84 @@ class AddonPackShip(tool.Tool, ManagedWindow):
         """
         self._save_last_used_config_name()
         ManagedWindow.close(self, *args)
+
+
+class StatusBarProgress:
+    """
+    Progress for a packaging run, shown as a bar in the bottom status
+    row of Addon Pack and Ship instead of a separate progress window.
+
+    The bar stays hidden for the first SHOW_AFTER_MS milliseconds, so a
+    quick run doesn't flash it. It shows "operation: current step" and
+    how many steps are done. While the run lasts, the rest of the window
+    is disabled (as the modal progress window used to do), and it is
+    enabled again by close().
+
+    Same calls as Gramps' ProgressMeter, as used by this tool:
+    set_header(), step(), close().
+    """
+
+    SHOW_AFTER_MS = 2000
+
+    def __init__(self, tool_window, operation, total_steps):
+        self._tool = tool_window
+        self._bar = tool_window.bottom_progress_bar
+        self._label = tool_window.bottom_status_label
+        self._operation = operation
+        self._total = max(1, total_steps)
+        self._done = 0
+        self._header = _("Preparing...")
+        self._disabled = []
+        self._disable_window()
+        self._update_bar()
+        self._timer = GLib.timeout_add(self.SHOW_AFTER_MS, self._show)
+
+    def _disable_window(self):
+        """Disable everything in the window except the progress bar."""
+        widgets = [w for w in self._tool._build_vbox.get_children()
+                   if w is not self._tool._bottom_box]
+        widgets += [w for w in self._tool._bottom_box.get_children()
+                    if w is not self._bar]
+        widgets.append(self._tool._options_vbox)
+        for widget in widgets:
+            if widget.get_sensitive():
+                widget.set_sensitive(False)
+                self._disabled.append(widget)
+
+    def _show(self):
+        """Timer callback: show the bar once the run is taking a while."""
+        self._timer = None
+        self._label.hide()
+        self._bar.show()
+        return False
+
+    def _update_bar(self):
+        self._bar.set_fraction(min(1.0, self._done / self._total))
+        self._bar.set_text("{}: {}  ({}/{})".format(
+            self._operation, self._header, self._done, self._total))
+        while Gtk.events_pending():
+            Gtk.main_iteration()
+
+    def set_header(self, text):
+        """Show what the next step is doing."""
+        self._header = text
+        self._update_bar()
+
+    def step(self):
+        """Mark one step as finished."""
+        self._done += 1
+        self._update_bar()
+
+    def close(self):
+        """Hide the bar and enable the window again."""
+        if self._timer is not None:
+            GLib.source_remove(self._timer)
+            self._timer = None
+        self._bar.hide()
+        self._label.show()
+        for widget in self._disabled:
+            widget.set_sensitive(True)
+        self._disabled = []
 
 
 #------------------------------------------------------------------------

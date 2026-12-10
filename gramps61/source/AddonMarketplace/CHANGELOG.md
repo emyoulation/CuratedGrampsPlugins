@@ -4,6 +4,10 @@
 
 All notable changes to the Addon Marketplace addon are listed here, newest first. Changes are compared with the Addon Manager of Gramps.
 
+## 0.1.6 - 2026-12-10
+### Fixed
+- **No more "Not responding" during a slow Install or Update.** The addon is downloaded and unpacked in the background, and while its code loads (some addons install Python modules with pip at that moment, which can take a minute), the window keeps answering. When a step takes more than a moment, a busy bar at the bottom of the window, in place of the addon count, names the step: "Downloading …" or "Loading …". The window is disabled, and cannot be closed, until the install ends. On Windows, the loading step still runs as before.
+
 ## 0.1.5 - 2026-12-09
 ### Fixed
 - Opening **Help → Addon Manager** while the Addon Marketplace is already open now brings the open window to the front. Before, the "window is already active" signal was treated as a failure: an error went to the terminal and Gramps' own Addon Manager opened as a second window.
