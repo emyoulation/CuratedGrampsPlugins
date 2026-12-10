@@ -1,4 +1,4 @@
-# Translation template for the 1.9.24 Addon Pack and Ship tool addon for Gramps.
+# Translation template for the 1.9.25 Addon Pack and Ship tool addon for Gramps.
 # Copyright (C) 2026 Brian McCullough
 # This file is distributed under the same license as the Addon Pack and Ship package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Addon Pack and Ship 1.9.24\n"
+"Project-Id-Version: Addon Pack and Ship 1.9.25\n"
 "Report-Msgid-Bugs-To: emyoulation@yahoo.com\n"
-"POT-Creation-Date: 2026-12-08 18:44-0600\n"
+"POT-Creation-Date: 2026-12-10 11:57-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,8 +17,8 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: AddonPackShip.gpr.py:43 AddonPackShip.py:1899 AddonPackShip.py:1900
-#: AddonPackShip.py:6078 AddonPackShip.py:6155
+#: AddonPackShip.gpr.py:43 AddonPackShip.py:2016 AddonPackShip.py:2017
+#: AddonPackShip.py:6202 AddonPackShip.py:6279
 msgid "Addon Pack and Ship"
 msgstr ""
 
@@ -28,150 +28,154 @@ msgid ""
 "packages and listings for GitHub publishing"
 msgstr ""
 
-#: AddonPackShip.py:401
+#: AddonPackShip.py:406
 msgid "No Addons Found"
 msgstr ""
 
-#: AddonPackShip.py:402
+#: AddonPackShip.py:407
 msgid "No third-party addons found. Install some addons first."
 msgstr ""
 
-#: AddonPackShip.py:946
+#: AddonPackShip.py:954
 msgid "Could Not Save Configuration"
 msgstr ""
 
-#: AddonPackShip.py:1216
+#: AddonPackShip.py:1224
 msgid "No source folder is kept."
 msgstr ""
 
-#: AddonPackShip.py:1220
+#: AddonPackShip.py:1228
 msgid "Not inside a local GitHub clone."
 msgstr ""
 
-#: AddonPackShip.py:1253 AddonPackShip.py:1282 AddonPackShip.py:6146
+#: AddonPackShip.py:1261 AddonPackShip.py:1290 AddonPackShip.py:6270
 msgid "Folder Not Found"
 msgstr ""
 
-#: AddonPackShip.py:1254
+#: AddonPackShip.py:1262
 #, python-brace-format
 msgid ""
 "Output location folder does not exist yet:\n"
 "{}"
 msgstr ""
 
-#: AddonPackShip.py:1283
+#: AddonPackShip.py:1291
 #, python-brace-format
 msgid ""
 "Addon folder does not exist:\n"
 "{}"
 msgstr ""
 
-#: AddonPackShip.py:1605
+#: AddonPackShip.py:1622
 msgid ""
 "GitHub Desktop was not found on this computer. Install it from https://"
 "desktop.github.com/ (on Linux, the community-maintained build at https://"
 "github.com/shiftkey/desktop)."
 msgstr ""
 
-#: AddonPackShip.py:1631
+#: AddonPackShip.py:1648
 #, python-brace-format
 msgid "Could not start GitHub Desktop: {}"
 msgstr ""
 
-#: AddonPackShip.py:1643
+#: AddonPackShip.py:1755
 msgid "Could Not Open GitHub Desktop"
 msgstr ""
 
-#: AddonPackShip.py:1645
+#: AddonPackShip.py:1759
+msgid "Brought GitHub Desktop to the front."
+msgstr ""
+
+#: AddonPackShip.py:1762
 msgid "Launched GitHub Desktop."
 msgstr ""
 
-#: AddonPackShip.py:1684
+#: AddonPackShip.py:1801
 msgid "GitHub Desktop"
 msgstr ""
 
-#: AddonPackShip.py:1704
+#: AddonPackShip.py:1821
 #, python-brace-format
 msgid ""
 "Start GitHub Desktop, or bring it to the front if it's already running.\n"
 "Detected local repositories: {}"
 msgstr ""
 
-#: AddonPackShip.py:1710
+#: AddonPackShip.py:1827
 msgid "Start GitHub Desktop, or bring it to the front if it's already running."
 msgstr ""
 
-#: AddonPackShip.py:1813
+#: AddonPackShip.py:1930
 msgid "No Versions Found"
 msgstr ""
 
-#: AddonPackShip.py:1814
+#: AddonPackShip.py:1931
 msgid ""
 "Could not find any local make<NN>.py to update, and the GitHub branch list "
 "could not be reached (check your network connection)."
 msgstr ""
 
-#: AddonPackShip.py:1823
+#: AddonPackShip.py:1940
 msgid "Update existing scripts:"
 msgstr ""
 
-#: AddonPackShip.py:1829
+#: AddonPackShip.py:1946
 msgid "Add newly available scripts:"
 msgstr ""
 
-#: AddonPackShip.py:1835
+#: AddonPackShip.py:1952
 msgid "Existing files are backed up (.bak) before being overwritten. Continue?"
 msgstr ""
 
-#: AddonPackShip.py:1840
+#: AddonPackShip.py:1957
 msgid "Update Scripts from GitHub?"
 msgstr ""
 
-#: AddonPackShip.py:1842
+#: AddonPackShip.py:1959
 msgid "Yes, Update"
 msgstr ""
 
-#: AddonPackShip.py:1843 AddonPackShip.py:4157 AddonPackShip.py:4966
-#: AddonPackShip.py:5491 AddonPackShip.py:5539 AddonPackShip.py:5630
+#: AddonPackShip.py:1960 AddonPackShip.py:4281 AddonPackShip.py:5090
+#: AddonPackShip.py:5615 AddonPackShip.py:5663 AddonPackShip.py:5754
 msgid "Cancel"
 msgstr ""
 
-#: AddonPackShip.py:1886
+#: AddonPackShip.py:2003
 msgid "Update Scripts Results"
 msgstr ""
 
-#: AddonPackShip.py:1887
+#: AddonPackShip.py:2004
 msgid "Checked gramps-project/addons-source on GitHub:"
 msgstr ""
 
-#: AddonPackShip.py:1889
+#: AddonPackShip.py:2006
 msgid ""
 "Restart Addon Pack and Ship (or re-open this tool) to see any newly added "
 "Gramps version checkboxes."
 msgstr ""
 
-#: AddonPackShip.py:1940
+#: AddonPackShip.py:2057
 msgid "Filter Addons:"
 msgstr ""
 
-#: AddonPackShip.py:1948
+#: AddonPackShip.py:2065
 msgid "Select All Visible"
 msgstr ""
 
-#: AddonPackShip.py:1952
+#: AddonPackShip.py:2069
 msgid "Deselect All"
 msgstr ""
 
-#: AddonPackShip.py:1961 AddonPackShip.py:2789 AddonPackShip.py:2813
-#: AddonPackShip.py:2826
+#: AddonPackShip.py:2078 AddonPackShip.py:2906 AddonPackShip.py:2930
+#: AddonPackShip.py:2943
 msgid "All Types"
 msgstr ""
 
-#: AddonPackShip.py:1963 AddonPackShip.py:2785
+#: AddonPackShip.py:2080 AddonPackShip.py:2902
 msgid "Selected"
 msgstr ""
 
-#: AddonPackShip.py:1973
+#: AddonPackShip.py:2090
 msgid ""
 "Filter list by plugin type.\n"
 "Selected = only the plugins that are checked now\n"
@@ -179,31 +183,31 @@ msgid ""
 "TOOL = tools  REPORT = reports  GENERAL = utilities"
 msgstr ""
 
-#: AddonPackShip.py:1984
+#: AddonPackShip.py:2101
 msgid "Search bundles and plugins…"
 msgstr ""
 
-#: AddonPackShip.py:1986
+#: AddonPackShip.py:2103
 msgid ""
 "Search across all plugin fields: name, type, id, path, authors, version, "
 "category, and more.\n"
 "All words must match (order ignored, case-insensitive)."
 msgstr ""
 
-#: AddonPackShip.py:1997
+#: AddonPackShip.py:2114
 msgid "Build Selected"
 msgstr ""
 
-#: AddonPackShip.py:2001
+#: AddonPackShip.py:2118
 msgid "Compile Translations"
 msgstr ""
 
-#: AddonPackShip.py:2009
+#: AddonPackShip.py:2126
 #, python-brace-format
 msgid "{tool} missing"
 msgstr ""
 
-#: AddonPackShip.py:2012
+#: AddonPackShip.py:2129
 #, python-brace-format
 msgid ""
 "The gettext translation tools are not installed, so translations cannot be "
@@ -215,11 +219,11 @@ msgid ""
 "Then close and reopen Addon Pack and Ship (on Windows, restart Gramps)."
 msgstr ""
 
-#: AddonPackShip.py:2026
+#: AddonPackShip.py:2143
 msgid "Amend Listings"
 msgstr ""
 
-#: AddonPackShip.py:2028
+#: AddonPackShip.py:2145
 #, python-brace-format
 msgid ""
 "Create or amend the {listing} listing(s) for selected addons, for each "
@@ -230,15 +234,15 @@ msgid ""
 "then rebuild only the addons you want listed."
 msgstr ""
 
-#: AddonPackShip.py:2046
+#: AddonPackShip.py:2163
 msgid "Package Targets:"
 msgstr ""
 
-#: AddonPackShip.py:2054
+#: AddonPackShip.py:2171
 msgid "<b>Gramps Versions:</b>"
 msgstr ""
 
-#: AddonPackShip.py:2067
+#: AddonPackShip.py:2184
 #, python-brace-format
 msgid ""
 "Build and list packages for Gramps {label} (using {script}).\n"
@@ -249,16 +253,16 @@ msgid ""
 "automatically."
 msgstr ""
 
-#: AddonPackShip.py:2082
+#: AddonPackShip.py:2199
 #, python-brace-format
 msgid "No make<NN>.py scripts found — using default '{}'."
 msgstr ""
 
-#: AddonPackShip.py:2086
+#: AddonPackShip.py:2203
 msgid "Listing actions…"
 msgstr ""
 
-#: AddonPackShip.py:2088
+#: AddonPackShip.py:2205
 #, python-brace-format
 msgid ""
 "Filter the addon list to the {listing} of the checked version, find listed "
@@ -266,19 +270,19 @@ msgid ""
 "editing."
 msgstr ""
 
-#: AddonPackShip.py:2124
+#: AddonPackShip.py:2241
 msgid "<b>Output location:</b>"
 msgstr ""
 
-#: AddonPackShip.py:2127
+#: AddonPackShip.py:2244
 msgid "Open the output location folder in your file browser."
 msgstr ""
 
-#: AddonPackShip.py:2139
+#: AddonPackShip.py:2256
 msgid "Choose a parent folder for the generated version folders"
 msgstr ""
 
-#: AddonPackShip.py:2144
+#: AddonPackShip.py:2261
 #, python-brace-format
 msgid ""
 "Where the {version_dirs} output folders (each with {download_dir} and "
@@ -290,25 +294,25 @@ msgid ""
 "GitHub Desktop."
 msgstr ""
 
-#: AddonPackShip.py:2164
+#: AddonPackShip.py:2281
 msgid "(pick a detected Git repo folder…)"
 msgstr ""
 
-#: AddonPackShip.py:2169
+#: AddonPackShip.py:2286
 msgid ""
 "Local Git repository clones found under common GitHub Desktop / developer "
 "folders (e.g. ~/Documents/GitHub). Selecting one sets the parent folder on "
 "the right."
 msgstr ""
 
-#: AddonPackShip.py:2191
+#: AddonPackShip.py:2308
 msgid ""
 "Save the current settings under the name typed in the box to the right (same "
 "as pressing Enter there). Overwrites a configuration of that name if one "
 "already exists."
 msgstr ""
 
-#: AddonPackShip.py:2207
+#: AddonPackShip.py:2324
 #, python-brace-format
 msgid ""
 "Named configurations, saved to {ini} in the folder of this tool. Each one "
@@ -320,42 +324,42 @@ msgid ""
 "automatically the next time this tool is opened."
 msgstr ""
 
-#: AddonPackShip.py:2219
+#: AddonPackShip.py:2336
 msgid "Configuration name…"
 msgstr ""
 
-#: AddonPackShip.py:2258
+#: AddonPackShip.py:2375
 #, python-brace-format
 msgid ""
 "Select installed addons to package and publish.\n"
 "Right-click for listing actions (filter by / open {listing})."
 msgstr ""
 
-#: AddonPackShip.py:2263
+#: AddonPackShip.py:2380
 msgid "Installed Addons:"
 msgstr ""
 
-#: AddonPackShip.py:2304
+#: AddonPackShip.py:2421
 msgid "Open this tool's documentation."
 msgstr ""
 
-#: AddonPackShip.py:2314
+#: AddonPackShip.py:2431
 msgid "📦 Pack and Ship"
 msgstr ""
 
-#: AddonPackShip.py:2323
+#: AddonPackShip.py:2440
 msgid "Close"
 msgstr ""
 
-#: AddonPackShip.py:2339
+#: AddonPackShip.py:2456
 msgid "Build Mode:"
 msgstr ""
 
-#: AddonPackShip.py:2345
+#: AddonPackShip.py:2462
 msgid "β  Beta"
 msgstr ""
 
-#: AddonPackShip.py:2347
+#: AddonPackShip.py:2464
 #, python-brace-format
 msgid ""
 "Beta build — includes everything for testers and translators:\n"
@@ -370,11 +374,11 @@ msgid ""
 "Uses {manifest_beta} if present, otherwise auto-includes all extras."
 msgstr ""
 
-#: AddonPackShip.py:2364
+#: AddonPackShip.py:2481
 msgid "Δ  Release"
 msgstr ""
 
-#: AddonPackShip.py:2367
+#: AddonPackShip.py:2484
 #, python-brace-format
 msgid ""
 "Release build — clean end-user package:\n"
@@ -388,19 +392,19 @@ msgid ""
 "Uses {manifest} if present."
 msgstr ""
 
-#: AddonPackShip.py:2385
+#: AddonPackShip.py:2502
 msgid "Source:"
 msgstr ""
 
-#: AddonPackShip.py:2394
+#: AddonPackShip.py:2511
 msgid "Source location:"
 msgstr ""
 
-#: AddonPackShip.py:2396
+#: AddonPackShip.py:2513
 msgid "Choose a parent folder for the uncompressed addon source folders"
 msgstr ""
 
-#: AddonPackShip.py:2400
+#: AddonPackShip.py:2517
 #, python-brace-format
 msgid ""
 "Each build also copies the files it packs, uncompressed, into {addon_dir} in "
@@ -412,11 +416,11 @@ msgid ""
 "Empty (the default): no source folder is kept."
 msgstr ""
 
-#: AddonPackShip.py:2424
+#: AddonPackShip.py:2541
 msgid "Empty the source location: no source folder is kept."
 msgstr ""
 
-#: AddonPackShip.py:2436
+#: AddonPackShip.py:2553
 #, python-brace-format
 msgid ""
 "GitHub web address of the source location. The source folder of an addon "
@@ -424,15 +428,15 @@ msgid ""
 "development."
 msgstr ""
 
-#: AddonPackShip.py:2446
+#: AddonPackShip.py:2563
 msgid "Listings:"
 msgstr ""
 
-#: AddonPackShip.py:2459
+#: AddonPackShip.py:2576
 msgid "Multilingual"
 msgstr ""
 
-#: AddonPackShip.py:2462
+#: AddonPackShip.py:2579
 #, python-brace-format
 msgid ""
 "Every {listing} that already exists is always updated with the selected "
@@ -442,11 +446,11 @@ msgid ""
 "the addon is actually translated into that language."
 msgstr ""
 
-#: AddonPackShip.py:2485
+#: AddonPackShip.py:2602
 msgid "Duplicate into unverified/incompatible versions anyway"
 msgstr ""
 
-#: AddonPackShip.py:2488
+#: AddonPackShip.py:2605
 #, python-brace-format
 msgid ""
 "Off (default): an addon with an adaptive {gpr} (one with a version check) is "
@@ -458,11 +462,11 @@ msgid ""
 "warns and asks first. Nothing about the {gpr} itself is ever changed."
 msgstr ""
 
-#: AddonPackShip.py:2504
+#: AddonPackShip.py:2621
 msgid "Remove untranslated listings…"
 msgstr ""
 
-#: AddonPackShip.py:2507
+#: AddonPackShip.py:2624
 #, python-brace-format
 msgid ""
 "For each checked Gramps Version, find every {listing} whose names and "
@@ -473,11 +477,11 @@ msgid ""
 "translation files are touched."
 msgstr ""
 
-#: AddonPackShip.py:2524
+#: AddonPackShip.py:2641
 msgid "Remove all language listings…"
 msgstr ""
 
-#: AddonPackShip.py:2526
+#: AddonPackShip.py:2643
 #, python-brace-format
 msgid ""
 "For each checked Gramps Version, offer to delete every {listing} except "
@@ -488,11 +492,11 @@ msgid ""
 "listing run with Multilingual on can create the files again."
 msgstr ""
 
-#: AddonPackShip.py:2542
+#: AddonPackShip.py:2659
 msgid "Remove an addon from the repo…"
 msgstr ""
 
-#: AddonPackShip.py:2544
+#: AddonPackShip.py:2661
 #, python-brace-format
 msgid ""
 "Choose one addon and remove all of its entries from every {listing} of every "
@@ -503,15 +507,15 @@ msgid ""
 "{po_dir} translation files, are never touched."
 msgstr ""
 
-#: AddonPackShip.py:2567
+#: AddonPackShip.py:2684
 msgid "Maintenance:"
 msgstr ""
 
-#: AddonPackShip.py:2573
+#: AddonPackShip.py:2690
 msgid "Update Scripts…"
 msgstr ""
 
-#: AddonPackShip.py:2580
+#: AddonPackShip.py:2697
 msgid ""
 "Fetch the current Gramps 5.2+ packaging scripts from gramps-project/addons-"
 "source on GitHub, overwriting this tool's bundled copies (a timestamped "
@@ -521,33 +525,40 @@ msgid ""
 "automatically."
 msgstr ""
 
-#: AddonPackShip.py:2602
+#: AddonPackShip.py:2719
 msgid "Session Logs"
 msgstr ""
 
-#: AddonPackShip.py:2603
+#: AddonPackShip.py:2720
 msgid "Open the session logs folder."
 msgstr ""
 
-#: AddonPackShip.py:2610
+#: AddonPackShip.py:2727
 msgid "Build"
 msgstr ""
 
-#: AddonPackShip.py:2612
+#: AddonPackShip.py:2729
 msgid "Options"
 msgstr ""
 
-#: AddonPackShip.py:2977
+#: AddonPackShip.py:3094
 #, python-brace-format
 msgid "Will bump {} to {} on next build. Click to cancel."
 msgstr ""
 
-#: AddonPackShip.py:2985
+#: AddonPackShip.py:3102
 #, python-brace-format
 msgid "Click to flag {} for a patch version bump ({} → {}) on its next build."
 msgstr ""
 
-#: AddonPackShip.py:3095
+#: AddonPackShip.py:3183
+#, python-brace-format
+msgid ""
+"Listed or packed, but not installed (not shown): {}. If an addon is retired, "
+"remove it with Remove an addon from the repo… (Options tab)."
+msgstr ""
+
+#: AddonPackShip.py:3228
 #, python-brace-format
 msgid ""
 "Open {} for {}\n"
@@ -558,7 +569,7 @@ msgid ""
 "Path: {}"
 msgstr ""
 
-#: AddonPackShip.py:3101
+#: AddonPackShip.py:3234
 #, python-brace-format
 msgid ""
 "Create {} for {}\n"
@@ -569,99 +580,94 @@ msgid ""
 "Folder: {}"
 msgstr ""
 
-#: AddonPackShip.py:3172 AddonPackShip.py:3240
+#: AddonPackShip.py:3308 AddonPackShip.py:3376
 #, python-brace-format
 msgid "Open the folder for {} in your file browser."
 msgstr ""
 
-#: AddonPackShip.py:3327
+#: AddonPackShip.py:3480
 msgid "selected version"
 msgstr ""
 
-#: AddonPackShip.py:3335
+#: AddonPackShip.py:3488
 msgid "Check exactly one Gramps version first."
 msgstr ""
 
-#: AddonPackShip.py:3362
+#: AddonPackShip.py:3515
 msgid "Show all addons (clear listing filter)"
 msgstr ""
 
-#: AddonPackShip.py:3365
+#: AddonPackShip.py:3518
 #, python-brace-format
 msgid "Filter list to addons in {}'s listing"
 msgstr ""
 
-#: AddonPackShip.py:3370
+#: AddonPackShip.py:3523
 #, python-brace-format
 msgid "Find addons changed since last packed for {}"
 msgstr ""
 
-#: AddonPackShip.py:3373
+#: AddonPackShip.py:3526
 #, python-brace-format
 msgid "Open the {listing} of {version} for editing"
 msgstr ""
 
-#: AddonPackShip.py:3450
+#: AddonPackShip.py:3604
 msgid "Could Not Open File"
 msgstr ""
 
-#: AddonPackShip.py:3451
+#: AddonPackShip.py:3605
 #, python-brace-format
 msgid ""
 "Could not open {}:\n"
 "{}"
 msgstr ""
 
-#: AddonPackShip.py:3488
+#: AddonPackShip.py:3642
 msgid ""
 "not installed: if it is retired, remove it with Remove an addon from the "
 "repo… (Options tab)"
 msgstr ""
 
-#: AddonPackShip.py:3493
+#: AddonPackShip.py:3647
 msgid "listed, but no packed archive found"
 msgstr ""
 
-#: AddonPackShip.py:3509
+#: AddonPackShip.py:3663
 #, python-brace-format
 msgid "removed: {}"
 msgstr ""
 
-#: AddonPackShip.py:3513
+#: AddonPackShip.py:3667
 #, python-brace-format
 msgid "changed: {}"
 msgstr ""
 
-#: AddonPackShip.py:3515
+#: AddonPackShip.py:3669
 #, python-brace-format
 msgid "could not read archive: {}"
 msgstr ""
 
-#: AddonPackShip.py:3523
+#: AddonPackShip.py:3677
 #, python-brace-format
 msgid "new: {}"
 msgstr ""
 
-#: AddonPackShip.py:3526
+#: AddonPackShip.py:3680
 #, python-brace-format
 msgid "packed, but not in the {listing}"
 msgstr ""
 
-#: AddonPackShip.py:3543
+#: AddonPackShip.py:3699
 msgid "Nothing to ship"
 msgstr ""
 
-#: AddonPackShip.py:3544
+#: AddonPackShip.py:3700
 #, python-brace-format
 msgid "Every addon in the {} listing matches its packed archive."
 msgstr ""
 
-#: AddonPackShip.py:3556
-#, python-brace-format
-msgid "{count} addons changed since last packed for {version}"
-msgstr ""
-
-#: AddonPackShip.py:3690
+#: AddonPackShip.py:3814
 #, python-brace-format
 msgid ""
 "The {gpr} of the selected addon is not adaptive: it has no version check. "
@@ -669,68 +675,68 @@ msgid ""
 "check. Pack and Ship asks before doing so."
 msgstr ""
 
-#: AddonPackShip.py:3830
+#: AddonPackShip.py:3954
 #, python-brace-format
 msgid ""
 "<small>Found <b>{bundle_count}</b> bundles (<b>{plugin_count}</b> registered "
 "plugins) in your Gramps installation.</small>"
 msgstr ""
 
-#: AddonPackShip.py:3956
+#: AddonPackShip.py:4080
 msgid "make_addon.py not found in AddonPackShip directory"
 msgstr ""
 
-#: AddonPackShip.py:4068
+#: AddonPackShip.py:4192
 #, python-brace-format
 msgid ""
 "  Not packed or listed for {versions}: the version check in the {gpr} of "
 "this addon rejects them."
 msgstr ""
 
-#: AddonPackShip.py:4076
+#: AddonPackShip.py:4200
 #, python-brace-format
 msgid "its {gpr} names one Gramps version in {target}"
 msgstr ""
 
-#: AddonPackShip.py:4081
+#: AddonPackShip.py:4205
 #, python-brace-format
 msgid "its {gpr} has no version check"
 msgstr ""
 
-#: AddonPackShip.py:4095
+#: AddonPackShip.py:4219
 #, python-brace-format
 msgid ""
 "  ⚠ Packed for every checked Gramps version on request, although its {gpr} "
 "is not adaptive. Make sure that the code really works in each of them."
 msgstr ""
 
-#: AddonPackShip.py:4104
+#: AddonPackShip.py:4228
 #, python-brace-format
 msgid "  Packed and listed only for {versions}: its {gpr} is not adaptive."
 msgstr ""
 
-#: AddonPackShip.py:4109
+#: AddonPackShip.py:4233
 #, python-brace-format
 msgid ""
 "  Skipped: its {gpr} is not adaptive, and the Gramps version it was written "
 "for is not checked."
 msgstr ""
 
-#: AddonPackShip.py:4129
+#: AddonPackShip.py:4253
 msgid "none of the checked versions"
 msgstr ""
 
-#: AddonPackShip.py:4130
+#: AddonPackShip.py:4254
 #, python-brace-format
 msgid "  • {addon}: {reason}. Safe: {target}"
 msgstr ""
 
-#: AddonPackShip.py:4138
+#: AddonPackShip.py:4262
 msgid ""
 "Packing these addons for several Gramps versions can break them for users"
 msgstr ""
 
-#: AddonPackShip.py:4141
+#: AddonPackShip.py:4265
 #, python-brace-format
 msgid ""
 "You checked Gramps {checked}. These addons are not adaptive:\n"
@@ -749,27 +755,27 @@ msgid ""
 "checked version."
 msgstr ""
 
-#: AddonPackShip.py:4159
+#: AddonPackShip.py:4283
 msgid "All checked versions anyway"
 msgstr ""
 
-#: AddonPackShip.py:4162
+#: AddonPackShip.py:4286
 msgid "Only the safe versions"
 msgstr ""
 
-#: AddonPackShip.py:4226
+#: AddonPackShip.py:4350
 #, python-brace-format
 msgid ""
 "  Version not bumped for {}: no plain version string found in its "
 "registration"
 msgstr ""
 
-#: AddonPackShip.py:4231
+#: AddonPackShip.py:4355
 #, python-brace-format
 msgid "  Version bumped in {} ({}): {} → {}"
 msgstr ""
 
-#: AddonPackShip.py:4261
+#: AddonPackShip.py:4385
 #, python-brace-format
 msgid ""
 "  Skipped {version}: the {gpr} of this addon does not register under that "
@@ -778,14 +784,14 @@ msgid ""
 "if you know it is actually compatible."
 msgstr ""
 
-#: AddonPackShip.py:4272
+#: AddonPackShip.py:4396
 #, python-brace-format
 msgid ""
 "  Warning: duplicating for {version} anyway (forced) — the {gpr} of this "
 "addon does not register under that version."
 msgstr ""
 
-#: AddonPackShip.py:4288
+#: AddonPackShip.py:4412
 #, python-brace-format
 msgid ""
 "  Note: the {gpr} of {addon} has no version-range gate, so compatibility "
@@ -793,31 +799,31 @@ msgid ""
 "of the addon supports that Gramps version before publishing."
 msgstr ""
 
-#: AddonPackShip.py:4309
+#: AddonPackShip.py:4433
 #, python-brace-format
 msgid "  Duplicated package for {}"
 msgstr ""
 
-#: AddonPackShip.py:4312
+#: AddonPackShip.py:4436
 #, python-brace-format
 msgid "  Could not duplicate package for {}: {}"
 msgstr ""
 
-#: AddonPackShip.py:4316
+#: AddonPackShip.py:4440
 #, python-brace-format
 msgid "  Warning: built package not found — nothing to duplicate for {}"
 msgstr ""
 
-#: AddonPackShip.py:4639
+#: AddonPackShip.py:4763
 msgid "Single Selection Required"
 msgstr ""
 
-#: AddonPackShip.py:4640
+#: AddonPackShip.py:4764
 #, python-brace-format
 msgid "Please select exactly one addon to edit its {manifest}."
 msgstr ""
 
-#: AddonPackShip.py:4818
+#: AddonPackShip.py:4942
 #, python-brace-format
 msgid ""
 "{file} is ready for {addon}.\n"
@@ -832,7 +838,7 @@ msgid ""
 "Copy any lines you want to include into the body above."
 msgstr ""
 
-#: AddonPackShip.py:4836
+#: AddonPackShip.py:4960
 #, python-brace-format
 msgid ""
 "{file} is ready for {addon}.\n"
@@ -844,21 +850,21 @@ msgid ""
 "Please open the file manually."
 msgstr ""
 
-#: AddonPackShip.py:4852 AddonPackShip.py:4955 AddonPackShip.py:5021
-#: AddonPackShip.py:5036 AddonPackShip.py:5119 AddonPackShip.py:5175
+#: AddonPackShip.py:4976 AddonPackShip.py:5079 AddonPackShip.py:5145
+#: AddonPackShip.py:5160 AddonPackShip.py:5243 AddonPackShip.py:5299
 msgid "No Selection"
 msgstr ""
 
-#: AddonPackShip.py:4853
+#: AddonPackShip.py:4977
 msgid "Please select at least one addon to build."
 msgstr ""
 
-#: AddonPackShip.py:4867
+#: AddonPackShip.py:4991
 #, python-brace-format
 msgid "Cannot build - the following addon(s) have malformed {gpr} files:"
 msgstr ""
 
-#: AddonPackShip.py:4872 AddonPackShip.py:5056 AddonPackShip.py:5195
+#: AddonPackShip.py:4996 AddonPackShip.py:5180 AddonPackShip.py:5319
 msgid ""
 "\n"
 "\n"
@@ -866,43 +872,43 @@ msgid ""
 "\n"
 msgstr ""
 
-#: AddonPackShip.py:4873 AddonPackShip.py:5057 AddonPackShip.py:5196
+#: AddonPackShip.py:4997 AddonPackShip.py:5181 AddonPackShip.py:5320
 msgid "Wrong:"
 msgstr ""
 
-#: AddonPackShip.py:4874 AddonPackShip.py:5058 AddonPackShip.py:5197
+#: AddonPackShip.py:4998 AddonPackShip.py:5182 AddonPackShip.py:5321
 msgid "Correct:"
 msgstr ""
 
-#: AddonPackShip.py:4876 AddonPackShip.py:5060 AddonPackShip.py:5199
+#: AddonPackShip.py:5000 AddonPackShip.py:5184 AddonPackShip.py:5323
 #, python-brace-format
 msgid "Please fix the {gpr} file(s) and try again."
 msgstr ""
 
-#: AddonPackShip.py:4880 AddonPackShip.py:5064 AddonPackShip.py:5203
+#: AddonPackShip.py:5004 AddonPackShip.py:5188 AddonPackShip.py:5327
 #, python-brace-format
 msgid "Malformed {gpr} File"
 msgstr ""
 
-#: AddonPackShip.py:4900
+#: AddonPackShip.py:5024
 msgid "Translation:"
 msgstr ""
 
-#: AddonPackShip.py:4903
+#: AddonPackShip.py:5027
 msgid "Choose a language"
 msgstr ""
 
-#: AddonPackShip.py:4920
+#: AddonPackShip.py:5044
 #, python-brace-format
 msgid ""
 "Language of the translation to edit. The file name uses this code: {po_file}"
 msgstr ""
 
-#: AddonPackShip.py:4924
+#: AddonPackShip.py:5048
 msgid "Edit translation…"
 msgstr ""
 
-#: AddonPackShip.py:4926
+#: AddonPackShip.py:5050
 #, python-brace-format
 msgid ""
 "For each selected addon, open {po_file} in the default editor for {po_ext} "
@@ -913,66 +919,66 @@ msgid ""
 "result."
 msgstr ""
 
-#: AddonPackShip.py:4956
+#: AddonPackShip.py:5080
 msgid "Please select at least one addon to translate."
 msgstr ""
 
-#: AddonPackShip.py:4962
+#: AddonPackShip.py:5086
 msgid "Open Many Files?"
 msgstr ""
 
-#: AddonPackShip.py:4963
+#: AddonPackShip.py:5087
 #, python-brace-format
 msgid "This opens {count} translation files, one for each selected addon."
 msgstr ""
 
-#: AddonPackShip.py:4965
+#: AddonPackShip.py:5089
 msgid "Open them"
 msgstr ""
 
-#: AddonPackShip.py:4974
+#: AddonPackShip.py:5098
 msgid "Missing make_addon.py"
 msgstr ""
 
-#: AddonPackShip.py:4975
+#: AddonPackShip.py:5099
 msgid "make_addon.py was not found next to this tool."
 msgstr ""
 
-#: AddonPackShip.py:4993
+#: AddonPackShip.py:5117
 msgid ""
 "Next steps: translate and save each file, then click Compile Translations."
 msgstr ""
 
-#: AddonPackShip.py:4996
+#: AddonPackShip.py:5120
 msgid ""
 "⚠ Restart Gramps to see the new translations. Gramps keeps the translations "
 "cached until it restarts. Reloading the plugin is not enough to see updated "
 "strings."
 msgstr ""
 
-#: AddonPackShip.py:4999
+#: AddonPackShip.py:5123
 msgid "Edit Translation"
 msgstr ""
 
-#: AddonPackShip.py:5022
+#: AddonPackShip.py:5146
 msgid "Please select at least one addon to compile."
 msgstr ""
 
-#: AddonPackShip.py:5037
+#: AddonPackShip.py:5161
 msgid "Please select at least one addon to list."
 msgstr ""
 
-#: AddonPackShip.py:5051
+#: AddonPackShip.py:5175
 #, python-brace-format
 msgid ""
 "Cannot create listing - the following addon(s) have malformed {gpr} files:"
 msgstr ""
 
-#: AddonPackShip.py:5088
+#: AddonPackShip.py:5212
 msgid "Missing Package Files"
 msgstr ""
 
-#: AddonPackShip.py:5090
+#: AddonPackShip.py:5214
 #, python-brace-format
 msgid ""
 "The following addons do not have {tgz} files yet:\n"
@@ -984,23 +990,23 @@ msgid ""
 "• Try creating listings anyway (may result in empty entries)"
 msgstr ""
 
-#: AddonPackShip.py:5098
+#: AddonPackShip.py:5222
 msgid "Build First"
 msgstr ""
 
-#: AddonPackShip.py:5099
+#: AddonPackShip.py:5223
 msgid "Create Anyway"
 msgstr ""
 
-#: AddonPackShip.py:5120
+#: AddonPackShip.py:5244
 msgid "Please select at least one addon to clean."
 msgstr ""
 
-#: AddonPackShip.py:5131
+#: AddonPackShip.py:5255
 msgid "Clean Selected Addons?"
 msgstr ""
 
-#: AddonPackShip.py:5133
+#: AddonPackShip.py:5257
 #, python-brace-format
 msgid ""
 "This will remove Python cache files from:\n"
@@ -1028,28 +1034,28 @@ msgid ""
 "Continue with Clean?"
 msgstr ""
 
-#: AddonPackShip.py:5153
+#: AddonPackShip.py:5277
 msgid "Yes, Clean Cache"
 msgstr ""
 
-#: AddonPackShip.py:5154 AddonPackShip.py:5244
+#: AddonPackShip.py:5278 AddonPackShip.py:5368
 msgid "No, Cancel"
 msgstr ""
 
-#: AddonPackShip.py:5176
+#: AddonPackShip.py:5300
 msgid "Please select at least one addon to package."
 msgstr ""
 
-#: AddonPackShip.py:5190
+#: AddonPackShip.py:5314
 #, python-brace-format
 msgid "Cannot package - the following addon(s) have malformed {gpr} files:"
 msgstr ""
 
-#: AddonPackShip.py:5216
+#: AddonPackShip.py:5340
 msgid "Δ Release Build — Intentionally Lossy"
 msgstr ""
 
-#: AddonPackShip.py:5218
+#: AddonPackShip.py:5342
 #, python-brace-format
 msgid ""
 "You are about to create a RELEASE package for:\n"
@@ -1080,28 +1086,28 @@ msgid ""
 "Continue with Release build?"
 msgstr ""
 
-#: AddonPackShip.py:5243
+#: AddonPackShip.py:5367
 msgid "Yes, Build Release"
 msgstr ""
 
-#: AddonPackShip.py:5305 AddonPackShip.py:5319 AddonPackShip.py:5328
+#: AddonPackShip.py:5429 AddonPackShip.py:5443 AddonPackShip.py:5452
 msgid "Remove untranslated listings"
 msgstr ""
 
-#: AddonPackShip.py:5306 AddonPackShip.py:5355 AddonPackShip.py:5410
+#: AddonPackShip.py:5430 AddonPackShip.py:5479 AddonPackShip.py:5534
 msgid "This needs a newer make_addon.py in the AddonPackShip folder."
 msgstr ""
 
-#: AddonPackShip.py:5320
+#: AddonPackShip.py:5444
 msgid ""
 "No untranslated language listings were found for the checked Gramps Versions."
 msgstr ""
 
-#: AddonPackShip.py:5329
+#: AddonPackShip.py:5453
 msgid "Remove untranslated listings?"
 msgstr ""
 
-#: AddonPackShip.py:5331
+#: AddonPackShip.py:5455
 #, python-brace-format
 msgid ""
 "These language listings contain no translated names or descriptions -- every "
@@ -1113,26 +1119,26 @@ msgid ""
 "Delete them?"
 msgstr ""
 
-#: AddonPackShip.py:5349
+#: AddonPackShip.py:5473
 msgid "Remove all language listings"
 msgstr ""
 
-#: AddonPackShip.py:5372
+#: AddonPackShip.py:5496
 #, python-brace-format
 msgid ""
 "No language listings other than {en_listing} were found for the checked "
 "Gramps Versions."
 msgstr ""
 
-#: AddonPackShip.py:5378
+#: AddonPackShip.py:5502
 msgid "contains translations"
 msgstr ""
 
-#: AddonPackShip.py:5387
+#: AddonPackShip.py:5511
 msgid "Remove all language listings?"
 msgstr ""
 
-#: AddonPackShip.py:5389
+#: AddonPackShip.py:5513
 #, python-brace-format
 msgid ""
 "These language listings will be deleted, so that only {en_listing} remains:\n"
@@ -1144,32 +1150,32 @@ msgid ""
 "them?"
 msgstr ""
 
-#: AddonPackShip.py:5404
+#: AddonPackShip.py:5528
 msgid "Remove an addon from listings"
 msgstr ""
 
-#: AddonPackShip.py:5431
+#: AddonPackShip.py:5555
 msgid "(packed, not listed)"
 msgstr ""
 
-#: AddonPackShip.py:5438
+#: AddonPackShip.py:5562
 #, python-brace-format
 msgid ""
 "No {listing} files with addon entries were found in the Output Location:\n"
 "{folder}"
 msgstr ""
 
-#: AddonPackShip.py:5472
+#: AddonPackShip.py:5596
 #, python-brace-format
 msgid "{folder}: {count} listing(s) ({langs})"
 msgstr ""
 
-#: AddonPackShip.py:5480
+#: AddonPackShip.py:5604
 #, python-brace-format
 msgid "Remove {} from listings?"
 msgstr ""
 
-#: AddonPackShip.py:5482
+#: AddonPackShip.py:5606
 #, python-brace-format
 msgid ""
 "The entries of {addon} will be removed from these listings{packages_note}:\n"
@@ -1180,167 +1186,148 @@ msgid ""
 "{en_listing}. Continue?"
 msgstr ""
 
-#: AddonPackShip.py:5488
+#: AddonPackShip.py:5612
 msgid ", and these packages deleted"
 msgstr ""
 
-#: AddonPackShip.py:5490
+#: AddonPackShip.py:5614
 msgid "Remove"
 msgstr ""
 
-#: AddonPackShip.py:5506
+#: AddonPackShip.py:5630
 #, python-brace-format
 msgid "Removed {count} entries of {addon} from {files} listing file(s)."
 msgstr ""
 
-#: AddonPackShip.py:5511
+#: AddonPackShip.py:5635
 msgid "Deleted emptied language listings:"
 msgstr ""
 
-#: AddonPackShip.py:5515
+#: AddonPackShip.py:5639
 msgid "Deleted packages:"
 msgstr ""
 
-#: AddonPackShip.py:5519
+#: AddonPackShip.py:5643
 msgid "Could not change:"
 msgstr ""
 
-#: AddonPackShip.py:5540
+#: AddonPackShip.py:5664
 msgid "Remove…"
 msgstr ""
 
-#: AddonPackShip.py:5547
+#: AddonPackShip.py:5671
 #, python-brace-format
 msgid ""
 "Choose the addon to remove from every {listing} of every branch. Type to "
 "search."
 msgstr ""
 
-#: AddonPackShip.py:5568
+#: AddonPackShip.py:5692
 msgid "Addon"
 msgstr ""
 
-#: AddonPackShip.py:5568
+#: AddonPackShip.py:5692
 msgid "Name"
 msgstr ""
 
-#: AddonPackShip.py:5568
+#: AddonPackShip.py:5692
 msgid "Versions"
 msgstr ""
 
-#: AddonPackShip.py:5568
+#: AddonPackShip.py:5692
 msgid "Languages"
 msgstr ""
 
-#: AddonPackShip.py:5585
+#: AddonPackShip.py:5709
 #, python-brace-format
 msgid "Also delete its {tgz} packages from {download_dir}"
 msgstr ""
 
-#: AddonPackShip.py:5629
+#: AddonPackShip.py:5753
 msgid "Delete"
 msgstr ""
 
-#: AddonPackShip.py:5642
+#: AddonPackShip.py:5766
 #, python-brace-format
 msgid "Removed {} file(s)."
 msgstr ""
 
-#: AddonPackShip.py:5644
+#: AddonPackShip.py:5768
 msgid "Could not remove:"
 msgstr ""
 
-#: AddonPackShip.py:5673
+#: AddonPackShip.py:5797
 msgid "Preparing..."
 msgstr ""
 
-#: AddonPackShip.py:5730
+#: AddonPackShip.py:5854
 #, python-brace-format
 msgid "– {}: skipped (see the notes below)"
 msgstr ""
 
-#: AddonPackShip.py:5737 AddonPackShip.py:5883
+#: AddonPackShip.py:5861 AddonPackShip.py:6007
 #, python-brace-format
 msgid "Building {}"
 msgstr ""
 
-#: AddonPackShip.py:5752 AddonPackShip.py:5926
+#: AddonPackShip.py:5876 AddonPackShip.py:6050
 #, python-brace-format
 msgid "Listing {} for {}"
 msgstr ""
 
-#: AddonPackShip.py:5773
+#: AddonPackShip.py:5897
 #, python-brace-format
 msgid "{} completed:"
 msgstr ""
 
-#: AddonPackShip.py:5783 AddonPackShip.py:5990
+#: AddonPackShip.py:5907 AddonPackShip.py:6114
 #, python-brace-format
 msgid "{} Complete"
 msgstr ""
 
-#: AddonPackShip.py:5818
+#: AddonPackShip.py:5942
 msgid "OK"
 msgstr ""
 
-#: AddonPackShip.py:5878
+#: AddonPackShip.py:6002
 #, python-brace-format
 msgid "– Build: {}: skipped (see the notes below)"
 msgstr ""
 
-#: AddonPackShip.py:5970
+#: AddonPackShip.py:6094
 #, python-brace-format
 msgid "Build mode: {}"
 msgstr ""
 
-#: AddonPackShip.py:5980
+#: AddonPackShip.py:6104
 msgid "📁 Output location(s):"
 msgstr ""
 
-#: AddonPackShip.py:5987
+#: AddonPackShip.py:6111
 msgid "Your addons are ready to share!"
 msgstr ""
 
-#: AddonPackShip.py:6093
+#: AddonPackShip.py:6217
 msgid "No Help URL"
 msgstr ""
 
-#: AddonPackShip.py:6095
+#: AddonPackShip.py:6219
 #, python-brace-format
 msgid "This tool has no {field} registered in its {gpr}."
 msgstr ""
 
-#: AddonPackShip.py:6107
+#: AddonPackShip.py:6231
 msgid "Could Not Open Browser"
 msgstr ""
 
-#: AddonPackShip.py:6108
+#: AddonPackShip.py:6232
 #, python-brace-format
 msgid "Could not open {}"
 msgstr ""
 
-#: AddonPackShip.py:6147
+#: AddonPackShip.py:6271
 #, python-brace-format
 msgid ""
 "No session logs yet — nothing has been run in this session:\n"
 "{}"
-msgstr ""
-
-#: AddonPackShip.py:6193
-msgid ""
-"The addon list is now filtered to these addons. Click Select Only These "
-"Addons, or check the ones to ship."
-msgstr ""
-
-#: AddonPackShip.py:6210
-msgid "_Select Only These Addons"
-msgstr ""
-
-#: AddonPackShip.py:6213
-msgid ""
-"Check every addon in this report in the addon list, and uncheck all others"
-msgstr ""
-
-#: AddonPackShip.py:6218
-msgid "_Close"
 msgstr ""

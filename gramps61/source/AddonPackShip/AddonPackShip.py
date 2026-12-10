@@ -63,7 +63,7 @@ import urllib.error
 # GTK modules
 #
 #------------------------------------------------------------------------
-from gi.repository import Gtk, GObject, GLib, Gdk, GdkPixbuf, Pango
+from gi.repository import Gtk, GObject, GLib, Gio, Gdk, GdkPixbuf, Pango
 
 #------------------------------------------------------------------------
 #
@@ -363,7 +363,11 @@ class AddonPackShip(tool.Tool, ManagedWindow):
         Initialize the Addon Pack and Ship tool
         """
         tool.Tool.__init__(self, dbstate, options_class, name)
-        ManagedWindow.__init__(self, user.uistate, [], self)
+        # The class is the window ID, so only one Addon Pack and Ship
+        # window can be open. A second launch brings the open window to
+        # the front and raises WindowActiveError, which Gramps' tool
+        # launcher catches.
+        ManagedWindow.__init__(self, user.uistate, [], self.__class__)
 
         self.user = user
         self.addon_info = {}  # Maps addon_dir_name to metadata
@@ -376,6 +380,7 @@ class AddonPackShip(tool.Tool, ManagedWindow):
         self.pending_version_bumps = set()  # plugin ids flagged to bump
         self.version_bump_widgets = {}      # plugin id -> widget info dict
         self._listing_filter_names = None   # addon names to show, or None
+        self._listing_filter_notes = {}     # addon name -> why it is shown
 
         # One session ID per tool window, used to group every
         # make_addon.py/make<NN>.py command run during this session
@@ -402,6 +407,9 @@ class AddonPackShip(tool.Tool, ManagedWindow):
                 _("No third-party addons found. Install some addons first."),
                 parent=user.uistate.window
             )
+            # No window was built: unregister, or the next launch would
+            # find this entry and try to bring a missing window forward.
+            self.uistate.gwm.close_track(self.track)
             return
 
         # Build the GUI
@@ -1599,6 +1607,15 @@ class AddonPackShip(tool.Tool, ManagedWindow):
             issued, or ``(False, message)`` if GitHub Desktop could
             not be found or started.
         """
+        was_running = self.is_github_desktop_running()
+        on_linux = not (
+            sys.platform.startswith('win') or sys.platform == 'darwin'
+        )
+        if on_linux and self._launch_github_desktop_desktop_file():
+            if was_running:
+                self._schedule_github_desktop_raise()
+            return True, ""
+
         target = self.find_github_desktop_executable()
         if target is None:
             return False, _(
@@ -1629,7 +1646,101 @@ class AddonPackShip(tool.Tool, ManagedWindow):
                 )
         except OSError as exc:
             return False, _("Could not start GitHub Desktop: {}").format(exc)
+        if on_linux and was_running:
+            self._schedule_github_desktop_raise()
         return True, ""
+
+    # Linux: bringing a running GitHub Desktop to the front.
+    #
+    # Starting GitHub Desktop a second time only tells the running copy
+    # to show its window. Desktops with focus-stealing prevention (GNOME
+    # in particular, and every Wayland session) refuse that request
+    # unless it carries an activation token, and show a "GitHub Desktop
+    # is ready" notification instead. Launching through the .desktop
+    # file with GTK's app launch context passes a token and timestamp,
+    # the same as clicking the dock icon. On X11 (and XWayland windows)
+    # wmctrl or xdotool, when installed, raise the window as well.
+
+    @staticmethod
+    def _launch_github_desktop_desktop_file() -> bool:
+        """
+        Start (or signal) GitHub Desktop through its .desktop file, with
+        a GTK app launch context so the desktop lets it take the focus.
+
+        :returns: ``True`` if the launch was issued, ``False`` if no
+            .desktop file was found or the launch failed.
+        """
+        info = None
+        for desktop_id in (
+            'github-desktop.desktop',
+            GITHUB_DESKTOP_LINUX_FLATPAK_ID + '.desktop',
+            'GitHubDesktop.desktop',
+        ):
+            try:
+                info = Gio.DesktopAppInfo.new(desktop_id)
+            except TypeError:  # PyGObject: "constructor returned NULL"
+                info = None
+            if info is not None:
+                break
+        if info is None:
+            return False
+        context = None
+        display = Gdk.Display.get_default()
+        if display is not None:
+            context = display.get_app_launch_context()
+            context.set_timestamp(Gtk.get_current_event_time())
+        try:
+            # Send GitHub Desktop's own startup messages to /dev/null,
+            # like the subprocess launch in launch_or_focus_github_desktop.
+            with open(os.devnull, 'wb') as devnull:
+                fd = devnull.fileno()
+                info.launch_uris_as_manager_with_fds(
+                    [], context, GLib.SpawnFlags.SEARCH_PATH,
+                    None, None, None, None, -1, fd, fd,
+                )
+            return True
+        except (AttributeError, TypeError):
+            # GLib older than 2.58: no _with_fds variant.
+            try:
+                return info.launch([], context)
+            except GLib.Error:
+                return False
+        except GLib.Error as exc:
+            LOG.debug("GitHub Desktop .desktop launch failed: %s", exc)
+            return False
+
+    def _schedule_github_desktop_raise(self) -> None:
+        """Raise the GitHub Desktop window once it has had time to react."""
+        GLib.timeout_add(400, self._raise_github_desktop_window)
+
+    @staticmethod
+    def _raise_github_desktop_window() -> bool:
+        """
+        Ask the window manager to activate the GitHub Desktop window,
+        using wmctrl or xdotool when either is installed. Works for X11
+        sessions and XWayland windows; a native Wayland window cannot be
+        raised by another program, so nothing happens there.
+
+        :returns: ``False``, so GLib runs this only once.
+        """
+        commands = []
+        if shutil.which('wmctrl'):
+            commands.append(['wmctrl', '-a', 'GitHub Desktop'])
+        if shutil.which('xdotool'):
+            commands.append(
+                ['xdotool', 'search', '--onlyvisible', '--name',
+                 'GitHub Desktop', 'windowactivate']
+            )
+        for args in commands:
+            try:
+                result = subprocess.run(
+                    args, capture_output=True, check=False, timeout=5
+                )
+                if result.returncode == 0:
+                    break
+            except (OSError, subprocess.SubprocessError):
+                continue
+        return False
 
     def cb_activate_github_desktop(self, _button) -> None:
         """
@@ -1638,11 +1749,17 @@ class AddonPackShip(tool.Tool, ManagedWindow):
         :meth:`launch_or_focus_github_desktop`). Does not open a
         specific repository or tab.
         """
+        was_running = self.is_github_desktop_running()
         success, message = self.launch_or_focus_github_desktop()
         if not success:
             ErrorDialog(_("Could Not Open GitHub Desktop"), message, parent=self.window)
             return
-        self.bottom_status_label.set_text(_("Launched GitHub Desktop."))
+        if was_running:
+            self.bottom_status_label.set_text(
+                _("Brought GitHub Desktop to the front.")
+            )
+        else:
+            self.bottom_status_label.set_text(_("Launched GitHub Desktop."))
 
     def _build_github_desktop_icon_button(self) -> Gtk.Widget:
         """
@@ -3057,6 +3174,22 @@ class AddonPackShip(tool.Tool, ManagedWindow):
 
         filtered_plugin_count = 0
 
+        missing = sorted(n for n in self._listing_filter_notes
+                         if n not in self.addon_info)
+        if missing:
+            missing_label = Gtk.Label()
+            missing_label.set_markup('<small>{}</small>'.format(
+                GLib.markup_escape_text(
+                    _("Listed or packed, but not installed (not shown): {}."
+                      " If an addon is retired, remove it with Remove an"
+                      " addon from the repo… (Options tab).")
+                    .format(', '.join(missing)))))
+            missing_label.set_halign(Gtk.Align.START)
+            missing_label.set_xalign(0)
+            missing_label.set_line_wrap(True)
+            self.addon_box.pack_start(missing_label, False, False, 0)
+            self.addon_box.pack_start(Gtk.Separator(), False, False, 3)
+
         for addon_name in sorted(self.addon_info.keys()):
             if (self._listing_filter_names is not None
                     and addon_name not in self._listing_filter_names):
@@ -3134,6 +3267,9 @@ class AddonPackShip(tool.Tool, ManagedWindow):
                     orientation=Gtk.Orientation.VERTICAL, spacing=1)
                 hdr_vbox.pack_start(hdr_label,  False, False, 0)
                 hdr_vbox.pack_start(path_label, False, False, 0)
+                notes_label = self._filter_notes_label(addon_name)
+                if notes_label is not None:
+                    hdr_vbox.pack_start(notes_label, False, False, 0)
 
                 hdr_hbox.pack_start(hdr_vbox,          True,  True,  0)
                 hdr_hbox.pack_start(_make_folder_btn(), False, False, 0)
@@ -3257,6 +3393,9 @@ class AddonPackShip(tool.Tool, ManagedWindow):
                         ', '.join(sorted(info['types'])), info['path']))
                 detail.set_halign(Gtk.Align.START)
                 cb_vbox.pack_start(detail, False, False, 0)
+                notes_label = self._filter_notes_label(addon_name)
+                if notes_label is not None:
+                    cb_vbox.pack_start(notes_label, False, False, 0)
 
                 version_widget = self._build_version_increment_widget(pdata)
 
@@ -3280,12 +3419,12 @@ class AddonPackShip(tool.Tool, ManagedWindow):
         down to just what's already in that listing, and opening the
         file directly for editing.
 
-        Both actions require exactly one "Gramps Versions" checkbox
-        to be checked (see :meth:`_get_single_selected_version`) and
-        that version's addons-en.json to already exist -- with none
-        or several versions checked, or a version that hasn't been
-        listed yet, there's no single unambiguous file for either
-        action to act on, so both menu items are shown but disabled.
+        The addon list shows only the addons installed in the running
+        Gramps, so these actions use the running Gramps version's
+        addons-en.json, whatever "Gramps Versions" boxes are checked.
+        They are disabled when that listing doesn't exist yet. (The
+        "Listing actions…" button beside the checkboxes uses the one
+        checked version instead.)
 
         :param widget: the widget the right-click landed on (the
             addon list's EventBox); used to anchor the menu via
@@ -3304,23 +3443,37 @@ class AddonPackShip(tool.Tool, ManagedWindow):
 
         rect = Gdk.Rectangle()
         rect.x, rect.y, rect.width, rect.height = int(event.x), int(event.y), 1, 1
-        self._show_listing_popover(widget, rect)
+        self._show_listing_popover(widget, rect,
+                                   version=self._running_version_code())
         return True
+
+    @staticmethod
+    def _running_version_code():
+        """
+        Return the version code of the running Gramps, e.g. 'gramps60'
+        for Gramps 6.0 -- the version whose installed addons the addon
+        list shows.
+        """
+        return 'gramps' + major_version.replace('.', '')
 
     def cb_listing_actions_clicked(self, button):
         """The visible "Listing actions" button beside Gramps Versions."""
         self._show_listing_popover(button)
 
-    def _show_listing_popover(self, widget, rect=None):
+    def _show_listing_popover(self, widget, rect=None, version=None):
         """
         Pop up the listing (addons-en.json) actions next to ``widget``,
         at ``rect`` (widget coordinates) when given.
+
+        ``version`` is the Gramps version code to act on; when None,
+        the one checked "Gramps Versions" box is used.
 
         A Gtk.Popover lives inside this window, unlike a Gtk.Menu, which
         is a separate popup window and logs "Tried to map a popup with a
         non-top most parent" from this dialog.
         """
-        version = self._get_single_selected_version()
+        if version is None:
+            version = self._get_single_selected_version()
         listing_path = self._listing_json_path(version) if version else None
         available = bool(listing_path and os.path.isfile(listing_path))
         label = self._version_label(version[len('gramps'):]) if version \
@@ -3413,6 +3566,7 @@ class AddonPackShip(tool.Tool, ManagedWindow):
         :param listing_path: path to the addons-en.json listing file
             to filter by, as resolved when the menu was opened.
         """
+        self._listing_filter_notes = {}
         if self._listing_filter_names is not None:
             self._listing_filter_names = None
         elif listing_path and os.path.isfile(listing_path):
@@ -3531,71 +3685,41 @@ class AddonPackShip(tool.Tool, ManagedWindow):
 
     def cb_find_unshipped_changes(self, _menuitem, version):
         """
-        Right-click menu action: list the addons in the selected
-        version's listing whose source changed since they were last
-        packed, then filter the addon list down to just those addons.
+        Right-click menu action: filter the addon list down to the
+        addons in the version's listing whose source changed since they
+        were last packed. Each shown addon gets a line saying why; addons
+        that are not installed are named at the top of the list.
+        "Select All Visible" then selects exactly these addons.
         """
         if not version:
             return
         changes = self._find_unshipped_changes(version)
-        label = self._version_label(version[len('gramps'):])
         if not changes:
+            label = self._version_label(version[len('gramps'):])
             OkDialog(_("Nothing to ship"),
                      _("Every addon in the {} listing matches its packed "
                        "archive.").format(label),
                      parent=self.window)
             return
-        lines = []
-        for name, notes in changes.items():
-            lines.append(name)
-            lines.extend('    ' + note for note in notes)
-            lines.append('')
         self._listing_filter_names = set(changes)
+        self._listing_filter_notes = changes
         self.rebuild_addon_list()
-        self._show_unshipped_report(
-            _("{count} addons changed since last packed for {version}")
-            .format(count=len(changes), version=label),
-            '\n'.join(lines))
 
-    def _show_unshipped_report(self, title, text):
+    def _filter_notes_label(self, addon_name):
         """
-        Show the changed-addons report in its own movable window.
-
-        Not a dialog and not transient for this tool's window: on GNOME a
-        transient window is attached centered over its parent and moves
-        with it, which hides the addon list it is meant to be read
-        beside. This window can be dragged aside and kept open while
-        addons are selected. Running the check again replaces it.
+        Return a small label with the reasons ``addon_name`` is shown by
+        "Find addons changed since last packed", or None.
         """
-        old = getattr(self, '_unshipped_report_window', None)
-        if old is not None and old.opened:
-            old.close()
-        self._unshipped_report_window = UnshippedReportWindow(
-            self.uistate, self.track, title, text,
-            names=sorted(self._listing_filter_names or ()),
-            cb_select=self.select_only_addon_dirs)
-
-    def select_only_addon_dirs(self, names):
-        """
-        Make the selection exactly the addons named, and nothing else.
-
-        Every plugin of each named addon directory is checked, hidden
-        ones (outside the current filter) included; all other plugins
-        are unchecked.
-
-        :param names: addon directory names, as in the changed-addons
-            report.
-        """
-        wanted = set(names)
-        for pid in set(self.all_selections) | set(self.plugin_to_dir):
-            self.all_selections[pid] = self.plugin_to_dir.get(pid) in wanted
-        self._gang_in_progress = True
-        try:
-            for pid, checkbox in self.checkboxes.items():
-                checkbox.set_active(self.all_selections.get(pid, False))
-        finally:
-            self._gang_in_progress = False
-        self.on_selection_changed(None)
+        notes = self._listing_filter_notes.get(addon_name)
+        if not notes:
+            return None
+        label = Gtk.Label()
+        label.set_markup('<small>{}</small>'.format(
+            '\n'.join('   ' + GLib.markup_escape_text(n) for n in notes)))
+        label.set_halign(Gtk.Align.START)
+        label.set_xalign(0)
+        label.set_line_wrap(True)
+        return label
 
     def on_selection_changed(self, widget, pid=None):
         """
@@ -6164,65 +6288,6 @@ class AddonPackShip(tool.Tool, ManagedWindow):
         self._save_last_used_config_name()
         ManagedWindow.close(self, *args)
 
-
-class UnshippedReportWindow(ManagedWindow):
-    """
-    The "changed since last packed" report, as a Gramps managed window.
-
-    A non-modal child of Addon Pack and Ship: it is listed in the Gramps
-    Windows menu, stays above Addon Pack and Ship instead of falling
-    behind Gramps, and (being non-modal) is not attached over its parent
-    by GNOME, so it can be moved aside and read while addons are
-    selected. Gramps closes it with Addon Pack and Ship.
-    """
-
-    def __init__(self, uistate, track, title, text, names=(), cb_select=None):
-        """
-        :param names: the addon directory names the report lists.
-        :param cb_select: called with *names* by the "Select only these
-            addons" button; None leaves the button out.
-        """
-        self.title = title
-        ManagedWindow.__init__(self, uistate, track, self.__class__)
-        win = Gtk.Window()
-        win.set_default_size(520, 480)
-        self.set_window(win, None, title)
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6,
-                      margin=8)
-        win.add(box)
-        hint = Gtk.Label(label=_("The addon list is now filtered to these "
-                                 "addons. Click Select Only These Addons, "
-                                 "or check the ones to ship."))
-        hint.set_line_wrap(True)
-        hint.set_xalign(0)
-        box.pack_start(hint, False, False, 0)
-        scroller = Gtk.ScrolledWindow()
-        scroller.set_vexpand(True)
-        view = Gtk.TextView()
-        view.set_editable(False)
-        view.set_monospace(True)
-        view.get_buffer().set_text(text)
-        scroller.add(view)
-        box.pack_start(scroller, True, True, 0)
-        button_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL,
-                             spacing=6)
-        if cb_select is not None and names:
-            select_btn = Gtk.Button(label=_("_Select Only These Addons"),
-                                    use_underline=True)
-            select_btn.set_tooltip_text(
-                _("Check every addon in this report in the addon list, "
-                  "and uncheck all others"))
-            select_btn.connect('clicked',
-                               lambda _btn: cb_select(list(names)))
-            button_row.pack_start(select_btn, False, False, 0)
-        close_btn = Gtk.Button(label=_("_Close"), use_underline=True)
-        close_btn.connect('clicked', self.close)
-        button_row.pack_end(close_btn, False, False, 0)
-        box.pack_start(button_row, False, False, 0)
-        self.show()
-
-    def build_menu_names(self, obj):
-        return (self.title, None)
 
 #------------------------------------------------------------------------
 #

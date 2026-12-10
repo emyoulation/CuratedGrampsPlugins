@@ -85,7 +85,7 @@ The **Filter Addons** frame at the top contains all controls that stay visible w
 Directly below the addon filters, the **Package Targets** frame controls which installed Gramps releases to build and list packages for:
 
 - **Gramps Versions** — one checkbox per bundled packaging script (e.g. `5.2`, `6.0`). Check as many as you want to target in one pass; the same `.addon.tgz` is reused across every checked version, so nothing is rebuilt twice. By default, only the Gramps version you are currently running is checked — tick additional boxes to also package for other installed versions.
-- **Listing actions…** — a button at the right end of the Gramps Versions row. It opens the actions for the listing (`addons-en.json`) of the one checked Gramps Version: filter the addon list to that listing, find the addons changed since they were last packed, or open the listing for editing. The same actions are on the right-click menu of the addon list (see [Addon List](#addon-list-scrollable)).
+- **Listing actions…** — a button at the right end of the Gramps Versions row. It opens the actions for the listing (`addons-en.json`) of the one checked Gramps Version: filter the addon list to that listing, find the addons changed since they were last packed, or open the listing for editing. The same actions are on the right-click menu of the addon list, which always uses the running Gramps version (see [Addon List](#addon-list-scrollable)).
 
 > ⚠ **Check more than one Gramps Version only for addons with an adaptive `.gpr.py`.** Packing an addon whose `.gpr.py` has no version check for several Gramps versions lists it in every one of them as compatible, although it was written for one version. Users of the other versions can then install an addon that fails to load or does not work. Addon Pack and Ship warns and asks before it does this. See [Packing for Several Gramps Versions](#packing-for-several-gramps-versions).
 
@@ -139,10 +139,10 @@ The list sits in the **Installed Addons:** frame.
 
 **Listing actions.** Click **Listing actions…** (at the end of the Gramps Versions row), or right-click anywhere in the addon list, for three actions on the listing (`addons-en.json`) of one Gramps Version in the Output location (the menu names that version, for example Gramps 6.0):
 - **Filter list to addons in Gramps 6.0's listing** — shows only the addons that this listing already contains. Then click **Select All Visible** to select exactly those addons, for example to rebuild everything you have published. Choose **Show all addons (clear listing filter)** to see the full list again.
-- **Find addons changed since last packed for Gramps 6.0** — compares each packed `.addon.tgz` in the `download/` folder of that version with the installed addon, file by file, and opens a report window that lists each addon that differs and why: **changed** (the installed file differs from the packed one), **removed** (packed, but no longer in the installed addon), **new** (a top-level `.py` file that was never packed), or **packed, but not in the addons-en.json** (often a failed listing step: see the session log). The addon list is filtered to those addons, so **Select All Visible** selects them for the next **📦 Pack and Ship**. The report is a Gramps window of its own: drag it aside and keep it open while you select addons, or reach it from the Gramps **Windows** menu. Translation files that every build rebuilds (`.mo`, `.pot`) are not compared, and files in subfolders are packed only when the MANIFEST names them, so an unpacked file there is not reported.
+- **Find addons changed since last packed for Gramps 6.0** — compares each packed `.addon.tgz` in the `download/` folder of that version with the installed addon, file by file, and filters the addon list to the addons that differ. Under each one, a short line says why: **changed** (the installed file differs from the packed one), **removed** (packed, but no longer in the installed addon), **new** (a top-level `.py` file that was never packed), or **packed, but not in the addons-en.json** (often a failed listing step: see the session log). Listed or packed addons that are no longer installed are named at the top of the list. Click **Deselect All**, then **Select All Visible**, to select exactly these addons for the next **📦 Pack and Ship**. Translation files that every build rebuilds (`.mo`, `.pot`) are not compared, and files in subfolders are packed only when the MANIFEST names them, so an unpacked file there is not reported.
 - **Open Gramps 6.0's addons-en.json for editing** — opens the listing file in your text editor.
 
-The actions need exactly one Gramps Version checked under **Package Targets**, and that listing file must already exist; otherwise they are dimmed.
+The right-click menu always uses the listing of the running Gramps version, because the addon list shows the addons installed in the running Gramps. **Listing actions…** uses the Gramps Version checked under **Package Targets**, and needs exactly one checked. Either way, the listing file must already exist; otherwise the actions are dimmed.
 
 ### Bottom Bar
 - **❓ Help icon** — leftmost. Opens the documentation for this tool, preferring to show `README.md` directly if the Markdown Dash gramplet is installed, otherwise opening the online help page in your browser
@@ -625,8 +625,8 @@ When an installed addon does not appear in the addon list, start Gramps from a t
 
 ### Ship only what changed
 1. Under **Package Targets**, check exactly one Gramps Version.
-2. Click **Listing actions…** and choose **Find addons changed since last packed for Gramps 6.0**. A report window lists each addon that differs from its packed `.addon.tgz`, and the addon list is filtered to those addons.
-3. Read the report, then click **Select All Visible**, or check only the addons to ship. Check any other Gramps Versions you need.
+2. Click **Listing actions…** and choose **Find addons changed since last packed for Gramps 6.0**. The addon list is filtered to the addons that differ from their packed `.addon.tgz`, with a line under each one saying why.
+3. Read the reasons, then click **Deselect All** and **Select All Visible**, or check only the addons to ship. Check any other Gramps Versions you need.
 4. Click **📦 Pack and Ship**, then publish with GitHub Desktop.
 5. Run the check again. An addon that still shows **packed, but not in the addons-en.json** was packed but not listed: open the newest session log (**Session Logs** on the **Options** tab) and look for a failed `listing` line for that addon.
 
