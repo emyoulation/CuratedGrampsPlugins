@@ -1,0 +1,85 @@
+{
+ "addons": {
+  "AttachSourceTool": {
+   "path": "addons/AttachSourceTool.mo",
+   "sha256": "78f10b92d3f6a460ab2494534ad5399ada3b8a881572089132d6c7f88e0b728b",
+   "size": 743,
+   "translated": 1
+  },
+  "AvatarGenerator": {
+   "path": "addons/AvatarGenerator.mo",
+   "sha256": "78f10b92d3f6a460ab2494534ad5399ada3b8a881572089132d6c7f88e0b728b",
+   "size": 743,
+   "translated": 1
+  },
+  "CalculateEstimatedDates": {
+   "path": "addons/CalculateEstimatedDates.mo",
+   "sha256": "41bcd27b225e9761e21d53a6a73cbec2270cf76bbb87cde2990f3332d3e66bb5",
+   "size": 1522,
+   "translated": 10
+  },
+  "CheckPlaceTitles": {
+   "path": "addons/CheckPlaceTitles.mo",
+   "sha256": "26a551f08ace84536beb901473f7ff50fc5f092f2c2d7b883c747032cd527ff5",
+   "size": 789,
+   "translated": 2
+  },
+  "ExtractCity": {
+   "path": "addons/ExtractCity.mo",
+   "sha256": "26a551f08ace84536beb901473f7ff50fc5f092f2c2d7b883c747032cd527ff5",
+   "size": 789,
+   "translated": 2
+  },
+  "RelID": {
+   "path": "addons/RelID.mo",
+   "sha256": "78f10b92d3f6a460ab2494534ad5399ada3b8a881572089132d6c7f88e0b728b",
+   "size": 743,
+   "translated": 1
+  },
+  "SetAttributeTool": {
+   "path": "addons/SetAttributeTool.mo",
+   "sha256": "78f10b92d3f6a460ab2494534ad5399ada3b8a881572089132d6c7f88e0b728b",
+   "size": 743,
+   "translated": 1
+  },
+  "SetPrivacyTool": {
+   "path": "addons/SetPrivacyTool.mo",
+   "sha256": "78f10b92d3f6a460ab2494534ad5399ada3b8a881572089132d6c7f88e0b728b",
+   "size": 743,
+   "translated": 1
+  }
+ },
+ "branch": "gramps60",
+ "bundle": {
+  "path": "pack.zip",
+  "sha256": "35e869894e277a5f3e7ffc1f19b2e6dd8259b3f95841509ebfd42c84c963cbe6",
+  "size": 73128
+ },
+ "core": {
+  "path": "core/gramps.mo",
+  "sha256": "cb698983516813af3e2133a53438455c174ef87c9577dd7b6e1db0204a6caebc",
+  "size": 222673,
+  "translated": 2571
+ },
+ "format": 1,
+ "generated": "2026-12-11T23:29:19+00:00",
+ "lang": "sq",
+ "sources": {
+  "addons": {
+   "commit": "16dd5eaf9d0393f95adbdd4f1d99420ec3a7729d",
+   "date": "2026-12-05T12:36:35-08:00"
+  },
+  "donor_addons": {
+   "commit": "304f5a53b1a92863636fe27897525c762d2c1b62",
+   "date": "2026-12-05T12:57:01-08:00"
+  },
+  "donor_gramps": {
+   "commit": "9374be0bc379fd490cd237f640665a090afba7c2",
+   "date": "2026-12-10T11:37:56Z"
+  },
+  "gramps": {
+   "commit": "7416b4b4200a00f1c24e0bb1584840a019cb18ae",
+   "date": "2026-12-08T23:30:33Z"
+  }
+ }
+}

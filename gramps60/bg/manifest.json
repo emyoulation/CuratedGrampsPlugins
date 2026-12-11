@@ -1,0 +1,109 @@
+{
+ "addons": {
+  "AllNamesQuickview": {
+   "path": "addons/AllNamesQuickview.mo",
+   "sha256": "d1ea97dda0f37ed858a9e5d74da8d029cc33046566c2ef8779def21f6e28e828",
+   "size": 958,
+   "translated": 5
+  },
+  "AncestorFill": {
+   "path": "addons/AncestorFill.mo",
+   "sha256": "f9ed2bafa8a5d9a34eca800135882774487d9b4746734675ae66a885fd0b93f8",
+   "size": 932,
+   "translated": 4
+  },
+  "AttachSourceTool": {
+   "path": "addons/AttachSourceTool.mo",
+   "sha256": "f1f917e4b805b6f6cae5867f27bf1faef2b94bd028a5b26ab7e88426560a2886",
+   "size": 834,
+   "translated": 3
+  },
+  "AvatarGenerator": {
+   "path": "addons/AvatarGenerator.mo",
+   "sha256": "a624828b00c810cb9a050d0bcf5c040a7dd71caf204aa0aafea6facd9dcbb207",
+   "size": 709,
+   "translated": 1
+  },
+  "CalculateEstimatedDates": {
+   "path": "addons/CalculateEstimatedDates.mo",
+   "sha256": "85df1a3266839cf3a217bb923edd98d6a0c69a4475c261c06489868b58310353",
+   "size": 8489,
+   "translated": 56
+  },
+  "CheckPlaceTitles": {
+   "path": "addons/CheckPlaceTitles.mo",
+   "sha256": "73a736a06976421ed3e57ceb66bb43228e03cdd5699328d89e08d23b274de06b",
+   "size": 757,
+   "translated": 2
+  },
+  "ExtractCity": {
+   "path": "addons/ExtractCity.mo",
+   "sha256": "73a736a06976421ed3e57ceb66bb43228e03cdd5699328d89e08d23b274de06b",
+   "size": 757,
+   "translated": 2
+  },
+  "NameSuite": {
+   "path": "addons/NameSuite.mo",
+   "sha256": "84243cd43171b225a5db63608b4bcc95998314ac0847e92b2712915e376f82db",
+   "size": 631,
+   "translated": 1
+  },
+  "PlaceCleanup": {
+   "path": "addons/PlaceCleanup.mo",
+   "sha256": "9edb7eff6e3da371f7a8cc5d05c08b19faaa229f06012539835fc568ffe9e957",
+   "size": 624,
+   "translated": 1
+  },
+  "RelID": {
+   "path": "addons/RelID.mo",
+   "sha256": "a624828b00c810cb9a050d0bcf5c040a7dd71caf204aa0aafea6facd9dcbb207",
+   "size": 709,
+   "translated": 1
+  },
+  "SetAttributeTool": {
+   "path": "addons/SetAttributeTool.mo",
+   "sha256": "4834ed3c4c264c8490566f3f46823f2388790fd55942ce8e7e764ada97ae1b3f",
+   "size": 772,
+   "translated": 2
+  },
+  "SetPrivacyTool": {
+   "path": "addons/SetPrivacyTool.mo",
+   "sha256": "a624828b00c810cb9a050d0bcf5c040a7dd71caf204aa0aafea6facd9dcbb207",
+   "size": 709,
+   "translated": 1
+  }
+ },
+ "branch": "gramps60",
+ "bundle": {
+  "path": "pack.zip",
+  "sha256": "336a2e9b1c445ad0ef4f64504ed3f6c164761596f45eb1da713c5123d31c02df",
+  "size": 264527
+ },
+ "core": {
+  "path": "core/gramps.mo",
+  "sha256": "96b24c6c1f4b4b2518c42ceddc3f6b7feff276acc460ca9e9c412f816da4f5e7",
+  "size": 946530,
+  "translated": 7038
+ },
+ "format": 1,
+ "generated": "2026-12-11T23:29:19+00:00",
+ "lang": "bg",
+ "sources": {
+  "addons": {
+   "commit": "16dd5eaf9d0393f95adbdd4f1d99420ec3a7729d",
+   "date": "2026-12-05T12:36:35-08:00"
+  },
+  "donor_addons": {
+   "commit": "304f5a53b1a92863636fe27897525c762d2c1b62",
+   "date": "2026-12-05T12:57:01-08:00"
+  },
+  "donor_gramps": {
+   "commit": "9374be0bc379fd490cd237f640665a090afba7c2",
+   "date": "2026-12-10T11:37:56Z"
+  },
+  "gramps": {
+   "commit": "7416b4b4200a00f1c24e0bb1584840a019cb18ae",
+   "date": "2026-12-08T23:30:33Z"
+  }
+ }
+}

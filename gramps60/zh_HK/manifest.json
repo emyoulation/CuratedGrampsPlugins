@@ -1,0 +1,49 @@
+{
+ "addons": {
+  "CheckPlaceTitles": {
+   "path": "addons/CheckPlaceTitles.mo",
+   "sha256": "09bab93701d48c84ccb4f5e331c698653d4acf9444f898587b04963bb30e0304",
+   "size": 516,
+   "translated": 2
+  },
+  "ExtractCity": {
+   "path": "addons/ExtractCity.mo",
+   "sha256": "09bab93701d48c84ccb4f5e331c698653d4acf9444f898587b04963bb30e0304",
+   "size": 516,
+   "translated": 2
+  }
+ },
+ "branch": "gramps60",
+ "bundle": {
+  "path": "pack.zip",
+  "sha256": "58d9443dcd1952b8143977fd5fb120002107fb8f8204a225044e0e459a71aa80",
+  "size": 137377
+ },
+ "core": {
+  "path": "core/gramps.mo",
+  "sha256": "ab1ce75a46e3398b4d0673f6d896e41ae6ea0a759199b5c313b6fa84a9e81bef",
+  "size": 415632,
+  "translated": 4654
+ },
+ "format": 1,
+ "generated": "2026-12-11T23:29:19+00:00",
+ "lang": "zh_HK",
+ "sources": {
+  "addons": {
+   "commit": "16dd5eaf9d0393f95adbdd4f1d99420ec3a7729d",
+   "date": "2026-12-05T12:36:35-08:00"
+  },
+  "donor_addons": {
+   "commit": "304f5a53b1a92863636fe27897525c762d2c1b62",
+   "date": "2026-12-05T12:57:01-08:00"
+  },
+  "donor_gramps": {
+   "commit": "9374be0bc379fd490cd237f640665a090afba7c2",
+   "date": "2026-12-10T11:37:56Z"
+  },
+  "gramps": {
+   "commit": "7416b4b4200a00f1c24e0bb1584840a019cb18ae",
+   "date": "2026-12-08T23:30:33Z"
+  }
+ }
+}
