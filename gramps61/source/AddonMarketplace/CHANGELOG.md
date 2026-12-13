@@ -7,6 +7,7 @@ All notable changes to the Addon Marketplace addon are listed here, newest first
 ## 0.1.6 - 2026-12-10
 ### Fixed
 - **No more "Not responding" during a slow Install or Update.** The addon is downloaded and unpacked in the background, and while its code loads (some addons install Python modules with pip at that moment, which can take a minute), the window keeps answering. When a step takes more than a moment, a busy bar at the bottom of the window, in place of the addon count, names the step: "Downloading …" or "Loading …". The window is disabled, and cannot be closed, until the install ends. On Windows, the loading step still runs as before.
+- **Install and Update failures now say why.** The error dialog shows the address tried and the reason: for example, that the project lists the addon but its file is not on the server (HTTP 404), that the connection failed, or Gramps' own report (such as an addon made for another Gramps version). Before, Install only said that it failed.
 
 ## 0.1.5 - 2026-12-09
 ### Fixed

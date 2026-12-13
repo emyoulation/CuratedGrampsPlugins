@@ -1,7 +1,10 @@
 # Change log (AddonPackShip — Gramps Addon Packaging Tool)
 [**QuickStart.md**](QuickStart.md) ● [**README.md**](README.md) ● [**Change Log**](CHANGELOG.md)
 
-## Unreleased
+## 1.9.26
+- **The search entry's clear icon now also clears a listing filter.** While **Find addons changed since last packed** or **Filter list to addons in the listing** is on, the search entry says so (for example "Showing addons changed since last packed for 6.0") and shows its ✕ clear icon even with no search text. Clicking ✕ clears the search text and the filter, and shows all addons again. Before, the filter could only be cleared from the right-click menu. New methods: `clear_listing_filter()`, `_update_filter_mode_indicator()`, `cb_search_icon_release()`.
+- **Pack and Ship refreshes the listing filter.** After Pack and Ship, **Find addons changed since last packed** runs again, so the addons just shipped drop out of the list; a listing filter is reloaded from its `addons-en.json`. New method: `refresh_listing_filter()`.
+- **"Nothing to ship" can clear the filter.** When a filter is already on, the **Nothing to ship** message offers **Show All Addons** (clears the filter) and **Keep Filter**. This is the usual case after the refresh above has shipped everything.
 - **Progress bar in the bottom status row instead of a progress window.** When a build, listing or Pack and Ship run takes more than 2 seconds, a progress bar replaces the status text, naming the current step and counting steps done. The rest of the window is disabled until the run ends, as the modal progress window did. New class: `StatusBarProgress`.
 
 ## 1.9.25

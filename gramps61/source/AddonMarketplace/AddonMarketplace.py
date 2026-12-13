@@ -2618,6 +2618,43 @@ def _update_status_lozenge(label: Gtk.Label, combo: Gtk.ComboBoxText) -> None:
         label.set_tooltip_text(_("Addons are not filtered by status"))
 
 
+def _download_and_unpack(url):
+    """
+    Download an addon archive and unpack it into the plugins folder with
+    Gramps' load_addon_file(), collecting what it reports. When it fails
+    to open the address, ask the server why (load_addon_file() hides the
+    HTTP status). Touches no GTK widgets, so it can run in a thread.
+
+    :returns: (success, list of messages)
+    """
+    notes = []
+    ok = load_addon_file(url, callback=notes.append)
+    if ok:
+        return True, notes
+    try:
+        urlopen_maybe_no_check_cert(url).close()
+    except HTTPError as err:
+        if err.code == 404:
+            notes.insert(
+                0,
+                _(
+                    "The file is not on the server (HTTP 404). The project "
+                    "lists this addon in its catalog but has not uploaded "
+                    "the file, or uploaded it under another name. Only the "
+                    "project's maintainer can fix this."
+                ),
+            )
+        else:
+            notes.insert(0, _("The server answered HTTP %d.") % err.code)
+    except (URLError, OSError) as err:
+        notes.insert(
+            0,
+            _("Could not connect: %s. Check your internet connection.")
+            % getattr(err, "reason", err),
+        )
+    return False, notes
+
+
 def _download_url(addon):
     """
     The download address of an addon: its project address (without a
@@ -2847,7 +2884,9 @@ class AddonRow(Gtk.ListBoxRow):
         if not self.__download_and_unpack(addon):
             InfoDialog(
                 _("Addon installation failed"),
-                _("Gramps was unable to install '%s'.") % addon["n"],
+                self.__failure_message(
+                    addon, _("Gramps was unable to install '%s'.") % addon["n"]
+                ),
                 parent=self.window,
             )
             return
@@ -2858,19 +2897,31 @@ class AddonRow(Gtk.ListBoxRow):
     def __download_and_unpack(self, addon):
         """
         Download the addon and unpack it into the plugins folder, in a
-        background thread behind the busy bar. Returns True on success.
+        background thread behind the busy bar. Returns True on success;
+        on failure, self._failure holds the reason, for the error dialog.
         """
         name = addon.get("n") or addon["i"]
+        self._failure = ""
         self.manager.busy_start(_("Downloading %s...") % name)
         try:
-            return self.manager.busy_thread(
-                load_addon_file, _download_url(addon), LOG.debug
+            ok, notes = self.manager.busy_thread(
+                _download_and_unpack, _download_url(addon)
             )
-        except Exception:  # pylint: disable=broad-except
+        except Exception as err:  # pylint: disable=broad-except
             LOG.exception("Addon Marketplace: download of %s failed", name)
-            return False
+            ok, notes = False, [str(err)]
         finally:
             self.manager.busy_end()
+        if not ok:
+            self._failure = "\n".join(n.strip() for n in notes if n.strip())
+        return ok
+
+    def __failure_message(self, addon, intro):
+        """The error dialog text: *intro*, the address tried, the reason."""
+        text = intro + "\n\n" + _("Address tried:") + "\n" + _download_url(addon)
+        if self._failure:
+            text += "\n\n" + _("Reason:") + "\n" + self._failure
+        return text
 
     def __register(self, addon, update=False):
         """
@@ -2911,16 +2962,14 @@ class AddonRow(Gtk.ListBoxRow):
         the addon is re-downloaded and replaced with whatever version the
         repository currently offers.
         """
-        path = _download_url(addon)
         if not self.__download_and_unpack(addon):
             InfoDialog(
                 _("Addon download failed"),
-                _(
-                    "Could not download or install '{name}'.\n\n"
-                    "URL tried:\n{url}\n\n"
-                    "Check that the project URL is correct and that "
-                    "you have a working internet connection."
-                ).format(name=addon.get("n", addon["i"]), url=path),
+                self.__failure_message(
+                    addon,
+                    _("Could not download or install '%s'.")
+                    % addon.get("n", addon["i"]),
+                ),
                 parent=self.window,
             )
             return

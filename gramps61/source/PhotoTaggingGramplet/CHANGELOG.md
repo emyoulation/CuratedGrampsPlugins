@@ -2,6 +2,11 @@
 [ReadMe](README.md) ● [Change Log](CHANGELOG.md) ● [XMP data](XMP_Region_Name.md) ● [Icon List](media/icons/ICONLIST.md) 
 
 ## What's New
+Version 1.3.2 - Dec 2026
+
+#### Fixes
+- Fixed an error (`AttributeError: 'PreciseSelectionWidget' object has no attribute 'original_image_size'`) when clicking the Preview panel before any photo was shown, for example after Gramps starts with the gramplet open and no tree loaded. Clicks on an empty Preview panel are now ignored.
+
 Version 1.3.1 - Dec 2026
 
 #### Help

@@ -381,6 +381,12 @@ class AddonPackShip(tool.Tool, ManagedWindow):
         self.version_bump_widgets = {}      # plugin id -> widget info dict
         self._listing_filter_names = None   # addon names to show, or None
         self._listing_filter_notes = {}     # addon name -> why it is shown
+        # What set _listing_filter_names, so Pack and Ship can refresh
+        # it: the listing file of "Filter list to addons in ...'s
+        # listing", or the version code of "Find addons changed since
+        # last packed". At most one is set.
+        self._listing_filter_path = None
+        self._unshipped_filter_version = None
 
         # One session ID per tool window, used to group every
         # make_addon.py/make<NN>.py command run during this session
@@ -2104,6 +2110,12 @@ class AddonPackShip(tool.Tool, ManagedWindow):
               "authors, version, category, and more.\n"
               "All words must match (order ignored, case-insensitive)."))
         self.author_filter_entry.connect("search-changed", self.on_filter_changed)
+        # While a listing filter is on, the entry's clear icon also
+        # clears that filter (see _update_filter_mode_indicator()).
+        self.author_filter_entry.connect(
+            "icon-release", self.cb_search_icon_release)
+        self.author_filter_entry.connect_after(
+            "changed", lambda _entry: self._update_filter_mode_indicator())
         select_mode_box.pack_start(self.author_filter_entry, True, True, 0)
 
         filter_box.pack_start(select_mode_box, False, False, 0)
@@ -3165,6 +3177,8 @@ class AddonPackShip(tool.Tool, ManagedWindow):
         directories named in that set are shown at all, on top of
         (not instead of) the text/type filters above.
         """
+        self._update_filter_mode_indicator()
+
         # Flush current visible checkbox states
         for pid, checkbox in self.checkboxes.items():
             self.all_selections[pid] = checkbox.get_active()
@@ -3579,13 +3593,83 @@ class AddonPackShip(tool.Tool, ManagedWindow):
         :param listing_path: path to the addons-en.json listing file
             to filter by, as resolved when the menu was opened.
         """
-        self._listing_filter_notes = {}
         if self._listing_filter_names is not None:
-            self._listing_filter_names = None
-        elif listing_path and os.path.isfile(listing_path):
+            self.clear_listing_filter()
+            return
+        self._listing_filter_notes = {}
+        self._unshipped_filter_version = None
+        if listing_path and os.path.isfile(listing_path):
             self._listing_filter_names = self._load_listing_addon_names(
                 listing_path)
+            self._listing_filter_path = listing_path
         self.rebuild_addon_list()
+
+    def clear_listing_filter(self):
+        """
+        Turn off the listing filter or the "changed since last packed"
+        filter, and show all addons again.
+        """
+        self._listing_filter_names = None
+        self._listing_filter_notes = {}
+        self._listing_filter_path = None
+        self._unshipped_filter_version = None
+        self.rebuild_addon_list()
+
+    def refresh_listing_filter(self):
+        """
+        Run the active listing filter again, after Pack and Ship has
+        changed the packed archives and listings it was based on.
+        """
+        if self._unshipped_filter_version:
+            self.cb_find_unshipped_changes(
+                None, self._unshipped_filter_version)
+        elif self._listing_filter_path:
+            if os.path.isfile(self._listing_filter_path):
+                self._listing_filter_names = self._load_listing_addon_names(
+                    self._listing_filter_path)
+            self.rebuild_addon_list()
+
+    def _update_filter_mode_indicator(self):
+        """
+        Show in the search entry whether a listing filter is on.
+
+        Gtk.SearchEntry shows its clear icon only while it holds text.
+        While a listing filter is on, the placeholder names the filter
+        and the clear icon stays visible even with no text; clicking it
+        clears the filter (see cb_search_icon_release()).
+        """
+        entry = getattr(self, 'author_filter_entry', None)
+        if entry is None:
+            return
+        pos = Gtk.EntryIconPosition.SECONDARY
+        if self._listing_filter_names is None:
+            entry.set_placeholder_text(_("Search bundles and plugins…"))
+            if not entry.get_text():
+                entry.set_icon_from_icon_name(pos, None)
+            entry.set_icon_tooltip_text(pos, None)
+            return
+        if self._unshipped_filter_version:
+            label = self._version_label(
+                self._unshipped_filter_version[len('gramps'):])
+            text = _("Showing addons changed since last packed for {}"
+                     ).format(label)
+        else:
+            text = fill_names(_("Showing addons in the {listing}"),
+                              listing="addons-en.json")
+        entry.set_placeholder_text(text)
+        entry.set_icon_from_icon_name(pos, "edit-clear-symbolic")
+        entry.set_icon_tooltip_text(
+            pos, _("Clear the search text and show all addons"))
+
+    def cb_search_icon_release(self, _entry, icon_pos, _event):
+        """
+        The search entry's clear icon was clicked: besides the search
+        text, which Gtk.SearchEntry clears itself, clear any listing
+        filter.
+        """
+        if (icon_pos == Gtk.EntryIconPosition.SECONDARY
+                and self._listing_filter_names is not None):
+            self.clear_listing_filter()
 
     def cb_open_listing_json(self, _menuitem, listing_path):
         """
@@ -3709,13 +3793,29 @@ class AddonPackShip(tool.Tool, ManagedWindow):
         changes = self._find_unshipped_changes(version)
         if not changes:
             label = self._version_label(version[len('gramps'):])
-            OkDialog(_("Nothing to ship"),
-                     _("Every addon in the {} listing matches its packed "
-                       "archive.").format(label),
-                     parent=self.window)
+            message = _("Every addon in the {} listing matches its packed "
+                        "archive.").format(label)
+            if self._listing_filter_names is None:
+                OkDialog(_("Nothing to ship"), message, parent=self.window)
+                return
+            from gramps.gui.dialog import QuestionDialog2
+            question = QuestionDialog2(
+                _("Nothing to ship"),
+                message,
+                _("Show All Addons"),
+                _("Keep Filter"),
+                parent=self.window)
+            if question.run():
+                self.clear_listing_filter()
+            else:
+                # Nothing is left to ship, so the reasons are stale.
+                self._listing_filter_notes = {}
+                self.rebuild_addon_list()
             return
         self._listing_filter_names = set(changes)
         self._listing_filter_notes = changes
+        self._listing_filter_path = None
+        self._unshipped_filter_version = version
         self.rebuild_addon_list()
 
     def _filter_notes_label(self, addon_name):
@@ -5385,6 +5485,9 @@ class AddonPackShip(tool.Tool, ManagedWindow):
                 return
 
         self.show_combined_results("Pack and Ship", selected, build_mode)
+        # The packed archives and listings changed, so a listing filter
+        # may now show the wrong addons.
+        self.refresh_listing_filter()
 
     def _collect_command_result(self, results, details, addon_name,
                                  version_tag, command, addon_path,

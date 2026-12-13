@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Addon Marketplace 0.1.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 12:33-0600\n"
+"POT-Creation-Date: 2026-12-10 12:41-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: AddonMarketplace.gpr.py:31 AddonMarketplace.py:3072
+#: AddonMarketplace.gpr.py:31 AddonMarketplace.py:3121
 msgid "Addon Marketplace"
 msgstr ""
 
@@ -84,7 +84,7 @@ msgid ""
 msgstr ""
 
 #: AddonMarketplace.py:941 AddonMarketplace.py:954 AddonMarketplace.py:969
-#: AddonMarketplace.py:1019 AddonMarketplace.py:4221 AddonMarketplace.py:4241
+#: AddonMarketplace.py:1019 AddonMarketplace.py:4270 AddonMarketplace.py:4290
 #, python-format
 msgid "%s: "
 msgstr ""
@@ -590,7 +590,7 @@ msgstr ""
 msgid "Select from published list of %s."
 msgstr ""
 
-#: AddonMarketplace.py:2615 AddonMarketplace.py:3040 AddonMarketplace.py:4004
+#: AddonMarketplace.py:2615 AddonMarketplace.py:3089 AddonMarketplace.py:4053
 msgid "Click to clear this filter"
 msgstr ""
 
@@ -598,184 +598,202 @@ msgstr ""
 msgid "Addons are not filtered by status"
 msgstr ""
 
-#: AddonMarketplace.py:2666 AddonMarketplace.py:4913
+#: AddonMarketplace.py:2641
+msgid ""
+"The file is not on the server (HTTP 404). The project lists this addon in "
+"its catalog but has not uploaded the file, or uploaded it under another "
+"name. Only the project's maintainer can fix this."
+msgstr ""
+
+#: AddonMarketplace.py:2648
+#, python-format
+msgid "The server answered HTTP %d."
+msgstr ""
+
+#: AddonMarketplace.py:2652
+#, python-format
+msgid "Could not connect: %s. Check your internet connection."
+msgstr ""
+
+#: AddonMarketplace.py:2703 AddonMarketplace.py:4962
 #, python-format
 msgid "%(str1)s: %(str2)s"
 msgstr ""
 
-#: AddonMarketplace.py:2666
+#: AddonMarketplace.py:2703
 msgid "ID"
 msgstr ""
 
-#: AddonMarketplace.py:2689
+#: AddonMarketplace.py:2726
 msgid "Project"
 msgstr ""
 
-#: AddonMarketplace.py:2693 AddonMarketplace.py:4876
+#: AddonMarketplace.py:2730 AddonMarketplace.py:4925
 msgid "Type"
 msgstr ""
 
-#: AddonMarketplace.py:2697
+#: AddonMarketplace.py:2734
 msgid "Audience"
 msgstr ""
 
-#: AddonMarketplace.py:2703
+#: AddonMarketplace.py:2740
 msgid "Status"
 msgstr ""
 
-#: AddonMarketplace.py:2721
+#: AddonMarketplace.py:2758
 msgid "Repository version"
 msgstr ""
 
-#: AddonMarketplace.py:2736 AddonMarketplace.py:2743
+#: AddonMarketplace.py:2773 AddonMarketplace.py:2780
 msgid "Installed version"
 msgstr ""
 
-#: AddonMarketplace.py:2739 AddonMarketplace.py:3162 AddonMarketplace.py:4042
+#: AddonMarketplace.py:2776 AddonMarketplace.py:3211 AddonMarketplace.py:4091
 msgid "Updates"
 msgstr ""
 
-#: AddonMarketplace.py:2761 AddonMarketplace.py:2762
+#: AddonMarketplace.py:2798 AddonMarketplace.py:2799
 msgid "Install"
 msgstr ""
 
-#: AddonMarketplace.py:2767
+#: AddonMarketplace.py:2804
 msgid "Wiki"
 msgstr ""
 
-#: AddonMarketplace.py:2772 AddonMarketplace.py:4604
+#: AddonMarketplace.py:2809 AddonMarketplace.py:4653
 msgid "Requires"
 msgstr ""
 
-#: AddonMarketplace.py:2777
+#: AddonMarketplace.py:2814
 msgid "Update"
 msgstr ""
 
-#: AddonMarketplace.py:2781
+#: AddonMarketplace.py:2818
 msgid "Downgrade"
 msgstr ""
 
-#: AddonMarketplace.py:2808 AddonMarketplace.py:2827
+#: AddonMarketplace.py:2845 AddonMarketplace.py:2864
 msgid "Module installation failed"
 msgstr ""
 
-#: AddonMarketplace.py:2828
+#: AddonMarketplace.py:2865
 msgid "Gramps was unable to install the required modules"
 msgstr ""
 
-#: AddonMarketplace.py:2849
+#: AddonMarketplace.py:2886
 msgid "Addon installation failed"
 msgstr ""
 
-#: AddonMarketplace.py:2850
+#: AddonMarketplace.py:2888
 #, python-format
 msgid "Gramps was unable to install '%s'."
 msgstr ""
 
-#: AddonMarketplace.py:2864
+#: AddonMarketplace.py:2905
 #, python-format
 msgid "Downloading %s..."
 msgstr ""
 
-#: AddonMarketplace.py:2881
+#: AddonMarketplace.py:2921
+msgid "Address tried:"
+msgstr ""
+
+#: AddonMarketplace.py:2923
+msgid "Reason:"
+msgstr ""
+
+#: AddonMarketplace.py:2932
 #, python-format
 msgid "Loading %s..."
 msgstr ""
 
-#: AddonMarketplace.py:2917
+#: AddonMarketplace.py:2967
 msgid "Addon download failed"
 msgstr ""
 
-#: AddonMarketplace.py:2919
-#, python-brace-format
-msgid ""
-"Could not download or install '{name}'.\n"
-"\n"
-"URL tried:\n"
-"{url}\n"
-"\n"
-"Check that the project URL is correct and that you have a working internet "
-"connection."
+#: AddonMarketplace.py:2970
+#, python-format
+msgid "Could not download or install '%s'."
 msgstr ""
 
-#: AddonMarketplace.py:3043 AddonMarketplace.py:4007
+#: AddonMarketplace.py:3092 AddonMarketplace.py:4056
 #, python-format
 msgid "Click to filter by \"%s\""
 msgstr ""
 
-#: AddonMarketplace.py:3103
+#: AddonMarketplace.py:3152
 msgid "Refresh"
 msgstr ""
 
-#: AddonMarketplace.py:3104
+#: AddonMarketplace.py:3153
 msgid "_Close"
 msgstr ""
 
-#: AddonMarketplace.py:3153
+#: AddonMarketplace.py:3202
 msgid "Filters"
 msgstr ""
 
-#: AddonMarketplace.py:3159
+#: AddonMarketplace.py:3208
 msgid "All addons"
 msgstr ""
 
-#: AddonMarketplace.py:3160 AddonMarketplace.py:4036
+#: AddonMarketplace.py:3209 AddonMarketplace.py:4085
 msgid "Not installed"
 msgstr ""
 
-#: AddonMarketplace.py:3161 AddonMarketplace.py:4039
+#: AddonMarketplace.py:3210 AddonMarketplace.py:4088
 msgid "Installed"
 msgstr ""
 
-#: AddonMarketplace.py:3163 AddonMarketplace.py:4050
+#: AddonMarketplace.py:3212 AddonMarketplace.py:4099
 msgid "New or Updated"
 msgstr ""
 
-#: AddonMarketplace.py:3182
+#: AddonMarketplace.py:3231
 msgid "All types"
 msgstr ""
 
-#: AddonMarketplace.py:3190
+#: AddonMarketplace.py:3239
 msgid "All audiences"
 msgstr ""
 
-#: AddonMarketplace.py:3197
+#: AddonMarketplace.py:3246
 msgid "All statuses"
 msgstr ""
 
-#: AddonMarketplace.py:3205
+#: AddonMarketplace.py:3254
 msgid "Reset addon filters to defaults"
 msgstr ""
 
-#: AddonMarketplace.py:3224
+#: AddonMarketplace.py:3273
 msgid "Show the warnings that Gramps logged"
 msgstr ""
 
-#: AddonMarketplace.py:3229
+#: AddonMarketplace.py:3278
 msgid "Certificate help"
 msgstr ""
 
-#: AddonMarketplace.py:3232 AddonMarketplace.py:3779 AddonMarketplace.py:3789
+#: AddonMarketplace.py:3281 AddonMarketplace.py:3828 AddonMarketplace.py:3838
 msgid "Open Projects tab"
 msgstr ""
 
-#: AddonMarketplace.py:3243
+#: AddonMarketplace.py:3292
 msgid "Addons"
 msgstr ""
 
-#: AddonMarketplace.py:3246
+#: AddonMarketplace.py:3295
 msgid "Settings"
 msgstr ""
 
-#: AddonMarketplace.py:3249
+#: AddonMarketplace.py:3298
 msgid "Projects"
 msgstr ""
 
-#: AddonMarketplace.py:3312 AddonMarketplace.py:4055
+#: AddonMarketplace.py:3361 AddonMarketplace.py:4104
 msgid "All projects"
 msgstr ""
 
-#: AddonMarketplace.py:3398
+#: AddonMarketplace.py:3447
 #, python-format
 msgid ""
 "Add projects from the %(file)s file of the Addon Marketplace (%(count)d "
@@ -786,20 +804,20 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: AddonMarketplace.py:3409
+#: AddonMarketplace.py:3458
 #, python-format
 msgid "Every project in the %s file of the Addon Marketplace is in your list"
 msgstr ""
 
-#: AddonMarketplace.py:3464
+#: AddonMarketplace.py:3513
 msgid "Loading..."
 msgstr ""
 
-#: AddonMarketplace.py:3664
+#: AddonMarketplace.py:3713
 msgid "Addon Requirements Missing"
 msgstr ""
 
-#: AddonMarketplace.py:3666
+#: AddonMarketplace.py:3715
 #, python-format
 msgid ""
 "The addon '%(addon_id)s' was installed, but Gramps cannot use it until these "
@@ -809,11 +827,11 @@ msgid ""
 "or remove them?"
 msgstr ""
 
-#: AddonMarketplace.py:3672
+#: AddonMarketplace.py:3721
 msgid "Addon Version Mismatch"
 msgstr ""
 
-#: AddonMarketplace.py:3674
+#: AddonMarketplace.py:3723
 #, python-format
 msgid ""
 "The addon '%(addon_id)s' was downloaded, but Gramps %(major_version)s cannot "
@@ -824,81 +842,81 @@ msgid ""
 "them?"
 msgstr ""
 
-#: AddonMarketplace.py:3684
+#: AddonMarketplace.py:3733
 msgid "Keep the files"
 msgstr ""
 
-#: AddonMarketplace.py:3685
+#: AddonMarketplace.py:3734
 msgid "Remove the files"
 msgstr ""
 
-#: AddonMarketplace.py:3696
+#: AddonMarketplace.py:3745
 msgid "Addon files not removed"
 msgstr ""
 
-#: AddonMarketplace.py:3697
+#: AddonMarketplace.py:3746
 #, python-format
 msgid "Could not remove %(folder)s: %(error)s"
 msgstr ""
 
-#: AddonMarketplace.py:3759
+#: AddonMarketplace.py:3808
 #, python-format
 msgid "%(bad)d of %(all)d enabled projects gave no addons:"
 msgstr ""
 
-#: AddonMarketplace.py:3777
+#: AddonMarketplace.py:3826
 msgid "No projects are turned on."
 msgstr ""
 
-#: AddonMarketplace.py:3778
+#: AddonMarketplace.py:3827
 msgid "Turn on at least one project on the Projects tab."
 msgstr ""
 
-#: AddonMarketplace.py:3784
+#: AddonMarketplace.py:3833
 msgid "No addon catalogs could be loaded."
 msgstr ""
 
-#: AddonMarketplace.py:3786
+#: AddonMarketplace.py:3835
 msgid "Check the project addresses on the Projects tab, then click Refresh."
 msgstr ""
 
-#: AddonMarketplace.py:3796
+#: AddonMarketplace.py:3845
 #, python-format
 msgid "The %d addon listed does not match the filters."
 msgid_plural "None of the %d addons listed match the filters."
 msgstr[0] ""
 msgstr[1] ""
 
-#: AddonMarketplace.py:3802
+#: AddonMarketplace.py:3851
 msgid "Clear all filters"
 msgstr ""
 
-#: AddonMarketplace.py:3835
+#: AddonMarketplace.py:3884
 msgid "Warnings Not Available"
 msgstr ""
 
-#: AddonMarketplace.py:3837
+#: AddonMarketplace.py:3886
 msgid ""
 "Could not find the warning button of the status bar, so the Gramps Warnings "
 "dialog could not be opened."
 msgstr ""
 
-#: AddonMarketplace.py:3851
+#: AddonMarketplace.py:3900
 #, python-brace-format
 msgid "{filtered} of {total} addon"
 msgid_plural "{filtered} of {total} addons"
 msgstr[0] ""
 msgstr[1] ""
 
-#: AddonMarketplace.py:4104
+#: AddonMarketplace.py:4153
 msgid "Include"
 msgstr ""
 
-#: AddonMarketplace.py:4104
+#: AddonMarketplace.py:4153
 msgid "English"
 msgstr ""
 
-#: AddonMarketplace.py:4108
+#: AddonMarketplace.py:4157
 msgid ""
 "For each project below that is read in another language (its own language "
 "code, or the language of Gramps), also load its English catalog, so English "
@@ -906,144 +924,144 @@ msgid ""
 "name followed by \"+ en\"."
 msgstr ""
 
-#: AddonMarketplace.py:4141
+#: AddonMarketplace.py:4190
 msgid "Insert a project"
 msgstr ""
 
-#: AddonMarketplace.py:4143
+#: AddonMarketplace.py:4192
 msgid "Remove the selected project"
 msgstr ""
 
-#: AddonMarketplace.py:4145
+#: AddonMarketplace.py:4194
 msgid "Move project upwards in the list"
 msgstr ""
 
-#: AddonMarketplace.py:4147
+#: AddonMarketplace.py:4196
 msgid "Move project downwards in the list"
 msgstr ""
 
-#: AddonMarketplace.py:4149
+#: AddonMarketplace.py:4198
 msgid "Revert to the project defaults"
 msgstr ""
 
-#: AddonMarketplace.py:4172
+#: AddonMarketplace.py:4221
 msgid "General"
 msgstr ""
 
-#: AddonMarketplace.py:4186
+#: AddonMarketplace.py:4235
 msgid "Allow Gramps to install required Python modules"
 msgstr ""
 
-#: AddonMarketplace.py:4188
+#: AddonMarketplace.py:4237
 msgid "Where possible, try to install any missing prerequisite Python modules"
 msgstr ""
 
-#: AddonMarketplace.py:4196
+#: AddonMarketplace.py:4245
 msgid "Scheduled update checks"
 msgstr ""
 
-#: AddonMarketplace.py:4211
+#: AddonMarketplace.py:4260
 msgid "Never"
 msgstr ""
 
-#: AddonMarketplace.py:4212
+#: AddonMarketplace.py:4261
 msgid "Once a month"
 msgstr ""
 
-#: AddonMarketplace.py:4213
+#: AddonMarketplace.py:4262
 msgid "Once a week"
 msgstr ""
 
-#: AddonMarketplace.py:4214
+#: AddonMarketplace.py:4263
 msgid "Once a day"
 msgstr ""
 
-#: AddonMarketplace.py:4215
+#: AddonMarketplace.py:4264
 msgid "Always"
 msgstr ""
 
-#: AddonMarketplace.py:4221
+#: AddonMarketplace.py:4270
 msgid "Check for addon updates"
 msgstr ""
 
-#: AddonMarketplace.py:4228
+#: AddonMarketplace.py:4277
 msgid "Updated addons only"
 msgstr ""
 
-#: AddonMarketplace.py:4229
+#: AddonMarketplace.py:4278
 msgid "New addons only"
 msgstr ""
 
-#: AddonMarketplace.py:4230
+#: AddonMarketplace.py:4279
 msgid "New and updated addons"
 msgstr ""
 
-#: AddonMarketplace.py:4241
+#: AddonMarketplace.py:4290
 msgid "What to check"
 msgstr ""
 
-#: AddonMarketplace.py:4247
+#: AddonMarketplace.py:4296
 msgid "Do not ask about previously notified addons"
 msgstr ""
 
-#: AddonMarketplace.py:4254
+#: AddonMarketplace.py:4303
 msgid "Check for updated addons now"
 msgstr ""
 
-#: AddonMarketplace.py:4267
+#: AddonMarketplace.py:4316
 msgid "New Project"
 msgstr ""
 
-#: AddonMarketplace.py:4269
+#: AddonMarketplace.py:4318
 msgid "Edit Project"
 msgstr ""
 
-#: AddonMarketplace.py:4355
+#: AddonMarketplace.py:4404
 msgid "Restore project defaults"
 msgstr ""
 
-#: AddonMarketplace.py:4356
+#: AddonMarketplace.py:4405
 msgid "Are you sure?"
 msgstr ""
 
-#: AddonMarketplace.py:4357
+#: AddonMarketplace.py:4406
 msgid "Yes"
 msgstr ""
 
-#: AddonMarketplace.py:4358
+#: AddonMarketplace.py:4407
 msgid "No"
 msgstr ""
 
-#: AddonMarketplace.py:4382
+#: AddonMarketplace.py:4431
 msgid "Checking Addons Failed"
 msgstr ""
 
-#: AddonMarketplace.py:4384
+#: AddonMarketplace.py:4433
 msgid "The addon repository appears to be unavailable. Please try again later."
 msgstr ""
 
-#: AddonMarketplace.py:4401
+#: AddonMarketplace.py:4450
 msgid "There are no available addons of this type"
 msgstr ""
 
-#: AddonMarketplace.py:4402
+#: AddonMarketplace.py:4451
 #, python-format
 msgid "Checked for '%s'"
 msgstr ""
 
-#: AddonMarketplace.py:4402
+#: AddonMarketplace.py:4451
 msgid "' and '"
 msgstr ""
 
-#: AddonMarketplace.py:4408
+#: AddonMarketplace.py:4457
 msgid "new"
 msgstr ""
 
-#: AddonMarketplace.py:4408
+#: AddonMarketplace.py:4457
 msgid "update"
 msgstr ""
 
-#: AddonMarketplace.py:4674
+#: AddonMarketplace.py:4723
 msgid ""
 "Gramps can try to install this module: check the addon in the list of new "
 "and updated addons and click Install Selected Addons, or click Install on "
@@ -1051,112 +1069,112 @@ msgid ""
 "commands:"
 msgstr ""
 
-#: AddonMarketplace.py:4681
+#: AddonMarketplace.py:4730
 msgid ""
 "Turn on “Allow Gramps to install required Python modules” on the Settings "
 "tab, so that Gramps can install it. You can also install it yourself:"
 msgstr ""
 
-#: AddonMarketplace.py:4700
+#: AddonMarketplace.py:4749
 #, python-format
 msgid "%s (Python module)"
 msgstr ""
 
-#: AddonMarketplace.py:4717
+#: AddonMarketplace.py:4766
 #, python-format
 msgid "%s (GObject library)"
 msgstr ""
 
-#: AddonMarketplace.py:4719 AddonMarketplace.py:4737
+#: AddonMarketplace.py:4768 AddonMarketplace.py:4786
 msgid ""
 "Install it with the package manager of your system. Gramps cannot install it."
 msgstr ""
 
-#: AddonMarketplace.py:4735
+#: AddonMarketplace.py:4784
 #, python-format
 msgid "%s (program)"
 msgstr ""
 
-#: AddonMarketplace.py:4752
+#: AddonMarketplace.py:4801
 #, python-format
 msgid "What %s needs"
 msgstr ""
 
-#: AddonMarketplace.py:4753
+#: AddonMarketplace.py:4802
 msgid "Close"
 msgstr ""
 
-#: AddonMarketplace.py:4769
+#: AddonMarketplace.py:4818
 msgid "Everything this addon requires is installed."
 msgstr ""
 
-#: AddonMarketplace.py:4783
+#: AddonMarketplace.py:4832
 msgid "Copy"
 msgstr ""
 
-#: AddonMarketplace.py:4792
+#: AddonMarketplace.py:4841
 msgid ""
 "A dnf provides command shows the name of the package that has the file; "
 "install that package with sudo dnf install <package name>."
 msgstr ""
 
-#: AddonMarketplace.py:4798
+#: AddonMarketplace.py:4847
 msgid ""
 "An apt command shows the name of the package that has the file; install that "
 "package with sudo apt install <package name>. apt-file may need to be "
 "installed and updated first."
 msgstr ""
 
-#: AddonMarketplace.py:4805
+#: AddonMarketplace.py:4854
 msgid "Restart Gramps after installing system packages."
 msgstr ""
 
-#: AddonMarketplace.py:4854
+#: AddonMarketplace.py:4903
 msgid "Available Gramps Updates for Addons"
 msgstr ""
 
-#: AddonMarketplace.py:4870
+#: AddonMarketplace.py:4919
 msgid "Select"
 msgstr ""
 
-#: AddonMarketplace.py:4877
+#: AddonMarketplace.py:4926
 msgid "Name"
 msgstr ""
 
-#: AddonMarketplace.py:4878
+#: AddonMarketplace.py:4927
 msgid "Description"
 msgstr ""
 
-#: AddonMarketplace.py:4923
+#: AddonMarketplace.py:4972
 #, python-format
 msgid "Missing: %s"
 msgstr ""
 
-#: AddonMarketplace.py:4929
+#: AddonMarketplace.py:4978
 msgid "Installed, not active."
 msgstr ""
 
-#: AddonMarketplace.py:4931
+#: AddonMarketplace.py:4980
 msgid "Installed."
 msgstr ""
 
-#: AddonMarketplace.py:4936
+#: AddonMarketplace.py:4985
 msgid ""
 "Gramps cannot use this addon until what it requires is installed. Click the "
 "warning icon for what to do."
 msgstr ""
 
-#: AddonMarketplace.py:5049
+#: AddonMarketplace.py:5098
 msgid "Some Python modules could not be installed"
 msgstr ""
 
-#: AddonMarketplace.py:5051
+#: AddonMarketplace.py:5100
 msgid ""
 "The addons are installed anyway, but stay inactive until these modules are "
 "installed. Click the warning icon of an addon in this list, or its Requires "
 "button in the Addon Marketplace, for what to do."
 msgstr ""
 
-#: AddonMarketplace.py:5110
+#: AddonMarketplace.py:5159
 msgid "_Addon Marketplace..."
 msgstr ""

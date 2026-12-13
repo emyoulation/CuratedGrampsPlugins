@@ -5240,6 +5240,12 @@ class PhotoTaggingGramplet(Gramplet):
             self._release_ended_drag = False
             self._preview_last_release_us = 0
             return False
+        if not self.selection_widget.is_image_loaded():
+            # No photo is shown yet (for example, Gramps started with
+            # this gramplet open and no tree loaded). The widget has no
+            # image size until one loads, so there is nothing to click.
+            self._preview_last_release_us = 0
+            return False
         if self._click_is_in_preview_gutter(event.x, event.y):
             self.button_marquees.set_active(not self.button_marquees.get_active())
             return False

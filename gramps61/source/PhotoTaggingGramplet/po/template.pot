@@ -1,4 +1,4 @@
-# Translation template for the 1.3.1 Photo Tagging gramplet addon for Gramps.
+# Translation template for the 1.3.2 Photo Tagging gramplet addon for Gramps.
 # Copyright (C) 2026 Brian McCullough
 # This file is distributed under the same license as the Photo Tagging package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Photo Tagging 1.3.1\n"
+"Project-Id-Version: Photo Tagging 1.3.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 19:04-0600\n"
+"POT-Creation-Date: 2026-12-13 10:53-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -210,98 +210,98 @@ msgstr ""
 msgid "Show the Metadata clues column"
 msgstr ""
 
-#: PhotoTaggingGramplet.py:5352
+#: PhotoTaggingGramplet.py:5358
 msgid ""
 "No Caption note for this media (double-click to create one from the region "
 "list)"
 msgstr ""
 
-#: PhotoTaggingGramplet.py:5356
+#: PhotoTaggingGramplet.py:5362
 msgid "Hide the Caption panel"
 msgstr ""
 
-#: PhotoTaggingGramplet.py:5358
+#: PhotoTaggingGramplet.py:5364
 msgid "Show the Caption panel"
 msgstr ""
 
-#: PhotoTaggingGramplet.py:5557
+#: PhotoTaggingGramplet.py:5563
 msgid "Hide face marquees"
 msgstr ""
 
-#: PhotoTaggingGramplet.py:5560
+#: PhotoTaggingGramplet.py:5566
 msgid "Show face marquees"
 msgstr ""
 
-#: PhotoTaggingGramplet.py:5682
+#: PhotoTaggingGramplet.py:5688
 msgid ""
 "Quick draw mode: on -- draw several marquees in a row with no popup in "
 "between (click to turn off)"
 msgstr ""
 
-#: PhotoTaggingGramplet.py:5687
+#: PhotoTaggingGramplet.py:5693
 msgid ""
 "Quick draw mode: off -- draw several marquees in a row with no popup in "
 "between (click to turn on)"
 msgstr ""
 
-#: PhotoTaggingGramplet.py:5706
+#: PhotoTaggingGramplet.py:5712
 msgid "Face marquee ID: hidden (click for Row ID)"
 msgstr ""
 
-#: PhotoTaggingGramplet.py:5712
+#: PhotoTaggingGramplet.py:5718
 msgid "Face marquee ID: Row ID (click for Person ID)"
 msgstr ""
 
-#: PhotoTaggingGramplet.py:5714
+#: PhotoTaggingGramplet.py:5720
 msgid "Face marquee ID: Person ID (click to hide)"
 msgstr ""
 
-#: PhotoTaggingGramplet.py:5955
+#: PhotoTaggingGramplet.py:5961
 #, python-brace-format
 msgid "Swap with {0}"
 msgstr ""
 
-#: PhotoTaggingGramplet.py:6444
+#: PhotoTaggingGramplet.py:6450
 msgid "Detecting faces..."
 msgstr ""
 
-#: PhotoTaggingGramplet.py:6469
+#: PhotoTaggingGramplet.py:6475
 msgid "Detection finished"
 msgstr ""
 
-#: PhotoTaggingGramplet.py:6476
+#: PhotoTaggingGramplet.py:6482
 msgid "Photo Tagging Settings"
 msgstr ""
 
-#: PhotoTaggingGramplet.py:6525
+#: PhotoTaggingGramplet.py:6531
 #, python-brace-format
 msgid "Another region of this image is associated with {name}. Remove it?"
 msgstr ""
 
-#: PhotoTaggingGramplet.py:6530
+#: PhotoTaggingGramplet.py:6536
 #, python-brace-format
 msgid ""
 "{count} other regions of this image are associated with {name}. Remove them?"
 msgstr ""
 
-#: PhotoTaggingGramplet.py:6705 PhotoTaggingGramplet.py:7746
+#: PhotoTaggingGramplet.py:6711 PhotoTaggingGramplet.py:7752
 msgid "undefined date"
 msgstr ""
 
-#: PhotoTaggingGramplet.py:6800
+#: PhotoTaggingGramplet.py:6806
 msgid "Add Note"
 msgstr ""
 
-#: PhotoTaggingGramplet.py:7686
+#: PhotoTaggingGramplet.py:7692
 #, python-format
 msgid "%s (whole photo, no region)"
 msgstr ""
 
-#: PhotoTaggingGramplet.py:7747
+#: PhotoTaggingGramplet.py:7753
 msgid "Name"
 msgstr ""
 
-#: PhotoTaggingGramplet.py:7747
+#: PhotoTaggingGramplet.py:7753
 #, python-format
 msgid "Age on %s"
 msgstr ""
