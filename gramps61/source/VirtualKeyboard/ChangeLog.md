@@ -60,6 +60,9 @@ Available for docking in all views except: Relationships, Charts, and Geography
 1.4.1
 - Opening the undocked Virtual Keyboard from a second text field, while it is already open, now brings the open window to the front and types into the new field. Before, an error went to the terminal and the window kept typing into the first field.
 
+1.4.2
+- Fixed the gramplet loading empty in a language it has no translation for, such as French. Gramps raises an error when an addon has no translation for the session language; the 1.4.0 rewrite dropped the guard that falls back to Gramps' own translation, so the addon did not load at all. The guard is back, also in the `Gtk3patches/virtualkeyboard.py` copy.
+
 Not Yet Implemented
 - Mixed input : hardware Keyboard and virtual keyboard
 - Toggle (using Shift/CapsLock) between Upper and Lower keymaps 

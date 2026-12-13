@@ -1,6 +1,9 @@
 # Change log (Environment Inspector)
 [README.md](README.md) ● [CHANGELOG.md](CHANGELOG.md) ● [Constants](media/EfficientConstants.md)
 
+## 2.2.1 (2026-12)
+- **Fewer false alarms in the addon translation check.** A `get_addon_translator()` call that names English in its `languages` list, such as `languages=[lang, "en.UTF-8"]`, is no longer reported: Gramps then uses English instead of raising the error, so the call cannot fail. Gramps' own `make.py` scripts do this, so Addon Pack and Ship is no longer listed among the addons that would fail in a language they lack. New function: `_names_english_fallback()`.
+
 ## 2.2.0 (2026-11)
 - **Restart now works on macOS.** Gramps quit but did not start again when it was run from the Gramps application bundle. It now starts again the way the Finder starts it, in the chosen language. **Later** on macOS sets the language of Gramps in the macOS settings for applications (the same setting as System Settings > General > Language & Region > Applications) for the next start from the Finder or the Dock. Environment Inspector puts the earlier setting back when Gramps starts the next time.
 - **Restart now works on Windows.** Gramps waits until the old Gramps has closed, because Gramps for Windows lets only one Gramps run at a time, and then starts the same program again. Folders with spaces, such as "Program Files", are no problem. Windows has no way to prepare the next start from the Start menu, so the dialog shows **Cancel** instead of **Later**.

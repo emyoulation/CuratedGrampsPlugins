@@ -88,8 +88,14 @@ if TYPE_CHECKING:
 # The addon translator checks the core catalog first, then this addon's own
 # catalog (locale/<lang>/LC_MESSAGES/addon.mo), so strings Gramps already
 # translates keep their core translations and new strings come from the
-# consolidated addon catalog.
-_ = glocale.get_addon_translator(__file__).sgettext
+# consolidated addon catalog. get_addon_translator() raises ValueError
+# when this addon has no translation for the session language; without
+# the fallback the module would not load at all in that language.
+try:
+    _trans = glocale.get_addon_translator(__file__)
+except ValueError:
+    _trans = glocale.translation
+_ = _trans.sgettext
 LOG = logging.getLogger(__name__)
 
 # ======================================================================

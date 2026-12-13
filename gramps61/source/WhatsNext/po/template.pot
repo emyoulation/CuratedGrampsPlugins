@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: What's Next 2.0.0\n"
 "Report-Msgid-Bugs-To: jmodule@friant.org\n"
-"POT-Creation-Date: 2026-12-06 18:31-0600\n"
+"POT-Creation-Date: 2026-12-13 12:59-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -29,281 +29,281 @@ msgstr ""
 msgid "What's Next?"
 msgstr ""
 
-#: WhatsNext.py:129
+#: WhatsNext.py:135
 msgid "Help"
 msgstr ""
 
-#: WhatsNext.py:206
+#: WhatsNext.py:212
 msgid "People"
 msgstr ""
 
-#: WhatsNext.py:210
+#: WhatsNext.py:216
 msgid "Unknown first name"
 msgstr ""
 
-#: WhatsNext.py:211
+#: WhatsNext.py:217
 msgid "Report a person without a first name"
 msgstr ""
 
-#: WhatsNext.py:213
+#: WhatsNext.py:219
 msgid "Unknown surname"
 msgstr ""
 
-#: WhatsNext.py:213
+#: WhatsNext.py:219
 msgid "Report a person without a surname"
 msgstr ""
 
-#: WhatsNext.py:216
+#: WhatsNext.py:222
 msgid "Missing Birth event"
 msgstr ""
 
-#: WhatsNext.py:217
+#: WhatsNext.py:223
 msgid "Report a person without a Birth event"
 msgstr ""
 
-#: WhatsNext.py:221
+#: WhatsNext.py:227
 msgid "Birth date and place"
 msgstr ""
 
-#: WhatsNext.py:222
+#: WhatsNext.py:228
 msgid "Check the date and place of the Birth event"
 msgstr ""
 
-#: WhatsNext.py:226
+#: WhatsNext.py:232
 msgid "Missing Death event"
 msgstr ""
 
-#: WhatsNext.py:228
+#: WhatsNext.py:234
 msgid ""
 "Report a person without a Death event, when Gramps judges from the dates of "
 "the person and relatives that the person is no longer alive"
 msgstr ""
 
-#: WhatsNext.py:235
+#: WhatsNext.py:241
 msgid "Death date and place"
 msgstr ""
 
-#: WhatsNext.py:236
+#: WhatsNext.py:242
 msgid "Check the date and place of the Death event"
 msgstr ""
 
-#: WhatsNext.py:241
+#: WhatsNext.py:247
 msgid "Families"
 msgstr ""
 
-#: WhatsNext.py:245
+#: WhatsNext.py:251
 msgid "Unknown relationship type"
 msgstr ""
 
-#: WhatsNext.py:246
+#: WhatsNext.py:252
 msgid "Report a family with the relationship type \"Unknown\""
 msgstr ""
 
-#: WhatsNext.py:250
+#: WhatsNext.py:256
 msgid "Missing Marriage event"
 msgstr ""
 
-#: WhatsNext.py:251
+#: WhatsNext.py:257
 msgid "Report a family of the \"Married\" type without a Marriage event"
 msgstr ""
 
-#: WhatsNext.py:255
+#: WhatsNext.py:261
 msgid "Marriage date and place"
 msgstr ""
 
-#: WhatsNext.py:256
+#: WhatsNext.py:262
 msgid "Check the date and place of the Marriage event"
 msgstr ""
 
-#: WhatsNext.py:260
+#: WhatsNext.py:266
 msgid "Divorce date and place"
 msgstr ""
 
-#: WhatsNext.py:261
+#: WhatsNext.py:267
 msgid "Check the date and place of the Divorce event"
 msgstr ""
 
-#: WhatsNext.py:266
+#: WhatsNext.py:272
 msgid "Relationships"
 msgstr ""
 
-#: WhatsNext.py:270
+#: WhatsNext.py:276
 msgid "Missing parent family"
 msgstr ""
 
-#: WhatsNext.py:271
+#: WhatsNext.py:277
 msgid "List each person who has no parent family"
 msgstr ""
 
-#: WhatsNext.py:275
+#: WhatsNext.py:281
 msgid "Missing partner"
 msgstr ""
 
-#: WhatsNext.py:276
+#: WhatsNext.py:282
 msgid "Report a family with only one partner"
 msgstr ""
 
-#: WhatsNext.py:280
+#: WhatsNext.py:286
 msgid "Missing father"
 msgstr ""
 
-#: WhatsNext.py:281
+#: WhatsNext.py:287
 msgid "Report a person whose parent family has no father"
 msgstr ""
 
-#: WhatsNext.py:285
+#: WhatsNext.py:291
 msgid "Missing mother"
 msgstr ""
 
-#: WhatsNext.py:286
+#: WhatsNext.py:292
 msgid "Report a person whose parent family has no mother"
 msgstr ""
 
-#: WhatsNext.py:291
+#: WhatsNext.py:297
 msgid "Events"
 msgstr ""
 
-#: WhatsNext.py:293
+#: WhatsNext.py:299
 msgid "Unknown date"
 msgstr ""
 
-#: WhatsNext.py:293
+#: WhatsNext.py:299
 msgid "Report an event without a date"
 msgstr ""
 
-#: WhatsNext.py:296
+#: WhatsNext.py:302
 msgid "Date is text only"
 msgstr ""
 
-#: WhatsNext.py:297
+#: WhatsNext.py:303
 msgid "Report a date that Gramps could not read as a date"
 msgstr ""
 
-#: WhatsNext.py:301
+#: WhatsNext.py:307
 msgid "Inexact date"
 msgstr ""
 
-#: WhatsNext.py:303
+#: WhatsNext.py:309
 msgid ""
 "Report a range, a span, or a date with \"before\", \"after\", \"about\", "
 "\"estimated\" or \"calculated\""
 msgstr ""
 
-#: WhatsNext.py:309
+#: WhatsNext.py:315
 msgid "Incomplete date"
 msgstr ""
 
-#: WhatsNext.py:310
+#: WhatsNext.py:316
 msgid "Report a single date without its day or month"
 msgstr ""
 
-#: WhatsNext.py:312
+#: WhatsNext.py:318
 msgid "Unknown place"
 msgstr ""
 
-#: WhatsNext.py:312
+#: WhatsNext.py:318
 msgid "Report an event without a place"
 msgstr ""
 
-#: WhatsNext.py:330
+#: WhatsNext.py:336
 msgid "Enter the missing name in the Edit Person dialog."
 msgstr ""
 
-#: WhatsNext.py:331
+#: WhatsNext.py:337
 msgid "Add via the Events tab of the Edit Person dialog."
 msgstr ""
 
-#: WhatsNext.py:333
+#: WhatsNext.py:339
 msgid ""
 "Open the event on the Events tab of the Edit Person dialog, and complete its "
 "date and place."
 msgstr ""
 
-#: WhatsNext.py:337
+#: WhatsNext.py:343
 msgid ""
 "Open the event on the Events tab of the Edit Family dialog, and complete its "
 "date and place."
 msgstr ""
 
-#: WhatsNext.py:340
+#: WhatsNext.py:346
 msgid "Add a Marriage event on the Events tab of the Edit Family dialog."
 msgstr ""
 
-#: WhatsNext.py:341
+#: WhatsNext.py:347
 msgid "Choose the relationship \"Type\" in the Edit Family dialog."
 msgstr ""
 
-#: WhatsNext.py:342
+#: WhatsNext.py:348
 msgid "Add the missing partner in the Edit Family dialog."
 msgstr ""
 
-#: WhatsNext.py:343
+#: WhatsNext.py:349
 msgid "Add the father in the Edit Family dialog of the parent family."
 msgstr ""
 
-#: WhatsNext.py:344
+#: WhatsNext.py:350
 msgid "Add the mother in the Edit Family dialog of the parent family."
 msgstr ""
 
-#: WhatsNext.py:346
+#: WhatsNext.py:352
 msgid ""
 "In the Relationships view, choose \"Add New Parents...\" or \"Add Existing "
 "Parents...\" from the Edit menu."
 msgstr ""
 
-#: WhatsNext.py:400
+#: WhatsNext.py:406
 msgid "Completed"
 msgstr ""
 
-#: WhatsNext.py:402
+#: WhatsNext.py:408
 msgid "Ignored"
 msgstr ""
 
-#: WhatsNext.py:404
+#: WhatsNext.py:410
 msgid "Pruned"
 msgstr ""
 
-#: WhatsNext.py:546
+#: WhatsNext.py:552
 msgid ""
 "\n"
 " ⛔ A local Genealogical Tree database has not yet been loaded.\n"
 "\n"
 msgstr ""
 
-#: WhatsNext.py:548
+#: WhatsNext.py:554
 msgid " 👣 Next Steps:\n"
 msgstr ""
 
-#: WhatsNext.py:549
+#: WhatsNext.py:555
 msgid "  •  From the \"Family Trees\" menu,"
 msgstr ""
 
-#: WhatsNext.py:550
+#: WhatsNext.py:556
 msgid " use the \"Manage Family Trees...\" option to"
 msgstr ""
 
-#: WhatsNext.py:551
+#: WhatsNext.py:557
 msgid " create a New (or to select an existing) Tree database.\n"
 msgstr ""
 
-#: WhatsNext.py:552
+#: WhatsNext.py:558
 msgid "  •  Click the \"Load Family Tree\" button to begin"
 msgstr ""
 
-#: WhatsNext.py:553
+#: WhatsNext.py:559
 msgid ""
 " working with the selected genealogical tree.\n"
 "\n"
 msgstr ""
 
-#: WhatsNext.py:556
+#: WhatsNext.py:562
 msgid ""
 "To use a backup from Gramps, or a GEDCOM file from another genealogical "
 "tool, choose \"Import...\" in the \"Family Trees\" menu.\n"
 "\n"
 msgstr ""
 
-#: WhatsNext.py:562
+#: WhatsNext.py:568
 msgid ""
 "To use a backup from Gramps, or a GEDCOM file from another genealogical "
 "tool, first create and load a new, empty tree. Then choose \"Import...\" in "
@@ -311,130 +311,130 @@ msgid ""
 "\n"
 msgstr ""
 
-#: WhatsNext.py:622
+#: WhatsNext.py:628
 msgid ""
 "Use the \"Configure\" in the \"View\" menu to change the Gramplet options."
 msgstr ""
 
-#: WhatsNext.py:680 WhatsNext.py:1297
+#: WhatsNext.py:686 WhatsNext.py:1303
 msgid "Organize Tags"
 msgstr ""
 
-#: WhatsNext.py:719
+#: WhatsNext.py:725
 msgid "Complete"
 msgstr ""
 
-#: WhatsNext.py:720
+#: WhatsNext.py:726
 msgid "Tag listed People and Families as Completed"
 msgstr ""
 
-#: WhatsNext.py:729
+#: WhatsNext.py:735
 msgid "Ignore"
 msgstr ""
 
-#: WhatsNext.py:730
+#: WhatsNext.py:736
 msgid "Tag to Ignore People and Families"
 msgstr ""
 
-#: WhatsNext.py:739
+#: WhatsNext.py:745
 msgid "Prune"
 msgstr ""
 
-#: WhatsNext.py:741
+#: WhatsNext.py:747
 msgid "Tag to Prune (exclude) listed People and Families from testing"
 msgstr ""
 
-#: WhatsNext.py:820
+#: WhatsNext.py:826
 msgid "Search Quota "
 msgstr ""
 
-#: WhatsNext.py:824
+#: WhatsNext.py:830
 msgid ""
 "The least number of lines to show. The search stops once this many problems "
 "are found"
 msgstr ""
 
-#: WhatsNext.py:832
+#: WhatsNext.py:838
 msgid "Depth per loop"
 msgstr ""
 
-#: WhatsNext.py:836
+#: WhatsNext.py:842
 msgid ""
 "How many generations of descendants to check before going up one more "
 "generation of ancestors"
 msgstr ""
 
-#: WhatsNext.py:844
+#: WhatsNext.py:850
 msgid "Pause search expansion"
 msgstr ""
 
-#: WhatsNext.py:848
+#: WhatsNext.py:854
 msgid ""
 "How many extra rounds to wait after checking an ancestor before checking the "
 "descendants of that ancestor"
 msgstr ""
 
-#: WhatsNext.py:856
+#: WhatsNext.py:862
 msgid "Complete tag"
 msgstr ""
 
-#: WhatsNext.py:857
+#: WhatsNext.py:863
 msgid "Finished. Hide the object, and keep searching through it"
 msgstr ""
 
-#: WhatsNext.py:862
+#: WhatsNext.py:868
 msgid "Ignore tag"
 msgstr ""
 
-#: WhatsNext.py:864
+#: WhatsNext.py:870
 msgid "Set aside for now. Hide the object, and keep searching through it"
 msgstr ""
 
-#: WhatsNext.py:870
+#: WhatsNext.py:876
 msgid "Prune tag"
 msgstr ""
 
-#: WhatsNext.py:871
+#: WhatsNext.py:877
 msgid "Dead end. Hide the object, and stop searching through it"
 msgstr ""
 
-#: WhatsNext.py:888
+#: WhatsNext.py:894
 msgid "Show suggested 👣 Next Steps"
 msgstr ""
 
-#: WhatsNext.py:891
+#: WhatsNext.py:897
 msgid ""
 "Show the guidance steps and the 👣 suggestions. Turn off for a shorter list"
 msgstr ""
 
-#: WhatsNext.py:1277
+#: WhatsNext.py:1283
 msgid "_Review (open editor)"
 msgstr ""
 
-#: WhatsNext.py:1287
+#: WhatsNext.py:1293
 msgid "Tag as Complete"
 msgstr ""
 
-#: WhatsNext.py:1288
+#: WhatsNext.py:1294
 msgid "Tag to Ignore"
 msgstr ""
 
-#: WhatsNext.py:1289
+#: WhatsNext.py:1295
 msgid "Tag to Prune"
 msgstr ""
 
-#: WhatsNext.py:1529
+#: WhatsNext.py:1535
 #, python-format
 msgid "Tag as %s"
 msgstr ""
 
-#: WhatsNext.py:1613
+#: WhatsNext.py:1619
 msgid ""
 "\n"
 " ⛔ The current Tree database contains no people.\n"
 msgstr ""
 
-#: WhatsNext.py:1616
+#: WhatsNext.py:1622
 msgid ""
 "\n"
 " 👣 Next Steps:\n"
@@ -448,13 +448,13 @@ msgid ""
 "the \"Family Trees\" menu."
 msgstr ""
 
-#: WhatsNext.py:1632
+#: WhatsNext.py:1638
 msgid ""
 "\n"
 " ⛔ No Person has been chosen as the focal \"Home Person\".\n"
 msgstr ""
 
-#: WhatsNext.py:1635
+#: WhatsNext.py:1641
 msgid ""
 "\n"
 " 👣 Next Steps:\n"
@@ -466,102 +466,102 @@ msgid ""
 " This sets them as the focal \"Home Person\"."
 msgstr ""
 
-#: WhatsNext.py:1645
+#: WhatsNext.py:1651
 msgid "Double-click color text to edit details"
 msgstr ""
 
-#: WhatsNext.py:1664
+#: WhatsNext.py:1670
 msgid "focal Home Person"
 msgstr ""
 
-#: WhatsNext.py:1847 WhatsNext.py:1858
+#: WhatsNext.py:1853 WhatsNext.py:1864
 msgid "(person with unknown name)"
 msgstr ""
 
-#: WhatsNext.py:1857
+#: WhatsNext.py:1863
 msgid "(unknown person)"
 msgstr ""
 
-#: WhatsNext.py:1870
+#: WhatsNext.py:1876
 #, python-format
 msgid "%(name1)s and %(name2)s"
 msgstr ""
 
-#: WhatsNext.py:1951
+#: WhatsNext.py:1957
 #, python-format
 msgid ": %(list)s\n"
 msgstr ""
 
-#: WhatsNext.py:1951 WhatsNext.py:2188
+#: WhatsNext.py:1957 WhatsNext.py:2194
 msgid ", "
 msgstr ""
 
-#: WhatsNext.py:1990
+#: WhatsNext.py:1996
 msgid "first name unknown"
 msgstr ""
 
-#: WhatsNext.py:1994
+#: WhatsNext.py:2000
 msgid "surname unknown"
 msgstr ""
 
-#: WhatsNext.py:2000
+#: WhatsNext.py:2006
 msgid "Birth event missing"
 msgstr ""
 
-#: WhatsNext.py:2011
+#: WhatsNext.py:2017
 msgid "Death event missing"
 msgstr ""
 
-#: WhatsNext.py:2129
+#: WhatsNext.py:2135
 msgid "marriage event missing"
 msgstr ""
 
-#: WhatsNext.py:2133
+#: WhatsNext.py:2139
 msgid "relationship type unknown"
 msgstr ""
 
-#: WhatsNext.py:2167
+#: WhatsNext.py:2173
 msgid "date unknown"
 msgstr ""
 
-#: WhatsNext.py:2170
+#: WhatsNext.py:2176
 msgid "date is text only"
 msgstr ""
 
-#: WhatsNext.py:2175
+#: WhatsNext.py:2181
 msgid "date inexact"
 msgstr ""
 
-#: WhatsNext.py:2178
+#: WhatsNext.py:2184
 msgid "date incomplete"
 msgstr ""
 
-#: WhatsNext.py:2181
+#: WhatsNext.py:2187
 msgid "place unknown for the Event"
 msgstr ""
 
-#: WhatsNext.py:2187
+#: WhatsNext.py:2193
 #, python-format
 msgid "%(str1)s: %(str2)s"
 msgstr ""
 
-#: WhatsNext.py:2204
+#: WhatsNext.py:2210
 msgid "A partner relationship exists but the spouse is missing"
 msgstr ""
 
-#: WhatsNext.py:2216
+#: WhatsNext.py:2222
 msgid "Father missing from the parent family"
 msgstr ""
 
-#: WhatsNext.py:2227
+#: WhatsNext.py:2233
 msgid "Mother missing from the parent family"
 msgstr ""
 
-#: WhatsNext.py:2237
+#: WhatsNext.py:2243
 msgid "Parent family is unknown."
 msgstr ""
 
-#: WhatsNext.py:2254
+#: WhatsNext.py:2260
 #, python-format
 msgid ": %s\n"
 msgstr ""

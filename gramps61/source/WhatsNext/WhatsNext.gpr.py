@@ -51,7 +51,7 @@ if (5, 2, 0) <= VERSION_TUPLE <= (6, 2, 0):
         id="What's Next",
         name=_("What's Next"),
         description=_("Gramplet suggesting items to research"),
-        version="2.0.0",  # build 20261207.0030
+        version="2.0.0",  # build 20261213.1859
         gramps_target_version=major_version,
         status=STABLE,
         audience=EVERYONE,

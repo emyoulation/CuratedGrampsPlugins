@@ -66,10 +66,34 @@ def _catches_value_error(handler):
     return any(name in ("ValueError", "Exception", "BaseException") for name in names)
 
 
+def _names_english_fallback(call):
+    """
+    True if a get_addon_translator() call passes a languages list that
+    includes English, such as languages=[lang, "en.UTF-8"]. Gramps then
+    uses English when the addon has no translation, instead of raising
+    ValueError, so the call cannot fail (Gramps' own make.py does this).
+    """
+    languages = None
+    for keyword in call.keywords:
+        if keyword.arg == "languages":
+            languages = keyword.value
+    if languages is None and len(call.args) >= 3:
+        languages = call.args[2]  # (filename, domain, languages)
+    if not isinstance(languages, (ast.List, ast.Tuple)):
+        return False
+    return any(
+        isinstance(item, ast.Constant)
+        and isinstance(item.value, str)
+        and item.value.startswith(("en", "C"))
+        for item in languages.elts
+    )
+
+
 def unguarded_calls(path):
     """
     Line numbers of get_addon_translator() calls in a Python file that no
-    enclosing try/except catches ValueError for.
+    enclosing try/except catches ValueError for. Calls that name English
+    in their languages list are left out: they cannot raise ValueError.
 
     :returns: (lines, error): error is a message if the file cannot be read.
     """
@@ -93,6 +117,7 @@ def unguarded_calls(path):
             and isinstance(node.func, ast.Attribute)
             and node.func.attr == "get_addon_translator"
             and not guarded
+            and not _names_english_fallback(node)
         ):
             lines.append(node.lineno)
         for child in ast.iter_child_nodes(node):

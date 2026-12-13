@@ -53,7 +53,7 @@ if (5, 2, 0) <= VERSION_TUPLE <= (6, 2, 0):
         expand=False,
         gramplet="VirtualKeyboard",
         gramplet_title=_("Virtual Keyboard"),
-        version="1.4.1",  # build 20261209.2247
+        version="1.4.2",  # build 20261213.1857
         gramps_target_version=major_version,
         navtypes=[
             "Dashboard",

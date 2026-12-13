@@ -694,6 +694,19 @@ authors = ["Smith", "John"]  # ✅ Correct
 
 ---
 
+## Known Issues
+
+### The results dialog steals the keyboard focus
+**What happens**: When a long run (Build Selected, Amend Listings or Pack and Ship) ends while you are typing in another window, the results dialog (for example **Pack and Ship Complete**) opens and takes the keyboard focus. Your next keystrokes go to the dialog instead of the window you were typing in, and **Enter** or **Space** closes the dialog before you have read it.
+
+**Why**: The dialog is modal and belongs to the Addon Pack and Ship window. Desktops usually stop a program from taking the focus from another program (focus-stealing prevention), but GNOME lets a new dialog of an existing Gramps window through.
+
+**Workaround**: Stay in the Addon Pack and Ship window, or stop typing elsewhere, until the run ends. If the dialog closed before you read it, the session log still shows whether each step succeeded or failed (see [Learning from the Session Logs](#learning-from-the-session-logs)).
+
+**Not fixed on purpose**: Holding the dialog back until you return to the window would avoid this, but it adds a click to every run.
+
+---
+
 ## Tips and Best Practices
 ### For Addon Developers
 ✅ Start with **β Beta** mode for all development and testing
