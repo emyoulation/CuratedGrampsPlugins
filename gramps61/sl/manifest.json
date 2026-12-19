@@ -1,0 +1,83 @@
+{
+ "addons": {
+  "AttachSourceTool": {
+   "path": "addons/AttachSourceTool.mo",
+   "sha256": "dc4422c25e89546d81de6f3fbb7c22745fc09983611503380f4d14583f6c558e",
+   "size": 643,
+   "translated": 1
+  },
+  "AvatarGenerator": {
+   "path": "addons/AvatarGenerator.mo",
+   "sha256": "dc4422c25e89546d81de6f3fbb7c22745fc09983611503380f4d14583f6c558e",
+   "size": 643,
+   "translated": 1
+  },
+  "CalculateEstimatedDates": {
+   "path": "addons/CalculateEstimatedDates.mo",
+   "sha256": "c10a646a722419d539491cc8e38d0658b17f4d4744fc58c626a8d90038b80b51",
+   "size": 1416,
+   "translated": 10
+  },
+  "CheckPlaceTitles": {
+   "path": "addons/CheckPlaceTitles.mo",
+   "sha256": "0b80a03204f49adecdaedc94435aea8bf88a3f6a45d0c0109afb7feb5bc6fa91",
+   "size": 691,
+   "translated": 2
+  },
+  "EditExifMetadata": {
+   "path": "addons/EditExifMetadata.mo",
+   "sha256": "1a4cdc077b9bade850bab9ac026b783e2d50e8e65d5e04ceb37cc652bd4dc8f8",
+   "size": 2131,
+   "translated": 12
+  },
+  "ExtractCity": {
+   "path": "addons/ExtractCity.mo",
+   "sha256": "0b80a03204f49adecdaedc94435aea8bf88a3f6a45d0c0109afb7feb5bc6fa91",
+   "size": 691,
+   "translated": 2
+  },
+  "RelID": {
+   "path": "addons/RelID.mo",
+   "sha256": "dc4422c25e89546d81de6f3fbb7c22745fc09983611503380f4d14583f6c558e",
+   "size": 643,
+   "translated": 1
+  },
+  "SetAttributeTool": {
+   "path": "addons/SetAttributeTool.mo",
+   "sha256": "dc4422c25e89546d81de6f3fbb7c22745fc09983611503380f4d14583f6c558e",
+   "size": 643,
+   "translated": 1
+  },
+  "SetPrivacyTool": {
+   "path": "addons/SetPrivacyTool.mo",
+   "sha256": "dc4422c25e89546d81de6f3fbb7c22745fc09983611503380f4d14583f6c558e",
+   "size": 643,
+   "translated": 1
+  }
+ },
+ "branch": "gramps61",
+ "bundle": {
+  "path": "pack.zip",
+  "sha256": "926c131d8d825c4c08de3c64571849e812a4a6855cb08c4e3a5559031a6eeafa",
+  "size": 217986
+ },
+ "core": {
+  "path": "core/gramps.mo",
+  "sha256": "ff4430b8248f9c5a6bd9c8a757cfbf3db1b9b267d715aeac6e40bfc39cde656e",
+  "size": 661837,
+  "translated": 6726
+ },
+ "format": 1,
+ "generated": "2026-12-19T12:01:27+00:00",
+ "lang": "sl",
+ "sources": {
+  "addons": {
+   "commit": "8f4c0d0fe1db8488820405f0dd37a3c3e02ea5d4",
+   "date": "2026-12-18T13:20:22-08:00"
+  },
+  "gramps": {
+   "commit": "ce123f4d12c32a4a3d745d43fc3f81956dacbac6",
+   "date": "2026-12-19T01:43:28Z"
+  }
+ }
+}
