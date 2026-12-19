@@ -35,7 +35,7 @@ if (5, 2) <= VERSION_TUPLE < (6, 2):
             "Person and the first created Person the Home Person, if they "
             "are not set yet."
         ),
-        version="0.1.0",  # build 20261122.2215
+        version="0.1.1",  # build 20261219.0658
         gramps_target_version=major_version,
         status=EXPERIMENTAL,
         fname="AutoActiveHome.py",

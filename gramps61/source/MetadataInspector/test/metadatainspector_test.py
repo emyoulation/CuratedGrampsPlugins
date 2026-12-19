@@ -852,6 +852,19 @@ class FormattingTests(InspectorTestCase):
         self.assertEqual(mi._format_pdf_date("D:193006"), "1930-6")
         self.assertEqual(mi._format_pdf_date("not a date"), "not a date")
 
+    def test_json_values_become_rows(self) -> None:
+        """A JSON value is split into one row per part, under its own group."""
+        rows = mi._json_rows(
+            "pdf", "Rec", '{"a": 1, "b": {"c": "x"}, "d": [1, 2], "e": [{"f": 3}]}', "/Rec"
+        )
+        self.assertEqual(
+            [(r.group, r.label, r.value) for r in rows],
+            [("Rec", "a", "1"), ("Rec", "b / c", "x"), ("Rec", "d", "1, 2"),
+             ("Rec", "e / 1 / f", "3")],
+        )
+        self.assertEqual(mi._json_rows("pdf", "T", "Plain text", "/T"), [])
+        self.assertEqual(mi._json_rows("pdf", "T", "{not json", "/T"), [])
+
     def test_rationals(self) -> None:
         """Exif rationals become floats; bad ones become None."""
         self.assertEqual(mi._rational_to_float("200558/1000"), 200.558)

@@ -3,6 +3,8 @@
 [README.md](README.md) ● [CHANGELOG.md](CHANGELOG.md)
 
 ## 0.1.3
+- Fixed: Esc in an undocked window removed the gramplet from its sidebar, bottombar or Dashboard, as the "x" of the title bar does, instead of docking it. Esc now docks the gramplet, as the Dock button does, once GTK has finished handling the key. Esc still leaves full screen first, and a gramplet that uses Esc itself still gets it first.
+- Fixed: after docking, a sidebar or bottombar gramplet went back to its old place among the tabs but another gramplet stayed on top. The docked gramplet is now the one shown.
 - Undocked windows (sidebar, bottombar and Dashboard) get a window menu button at the lower left, after Help. Full Screen (F11) shows only the gramplet, with no title bar, frame or button row, for presentations; F11 or Esc leaves it. On Windows and macOS, where the system gives these windows no title bar menu, the menu also offers Minimize and Maximize/Restore. Docking while in full screen keeps the window size from before full screen.
 - The sidebar no longer raises "IndexError: list index out of range" in PageView.set_page_slider (Gramps core) when it has no tab at its first drawing; a warning describing the bar is logged and the "Gramplet Bar" placeholder tab is shown.
 

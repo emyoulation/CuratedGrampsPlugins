@@ -35,6 +35,7 @@ Change times are not used. Imports keep the change times of the source program (
 - Setting the Home Person cannot be undone with Edit > Undo, the same as the core Set Home Person command.
 - `person-delete` is not watched. If the Home Person is deleted later, no new Home Person is chosen (core clears the handle in `delete_person_from_database()`).
 - Only Gramps 5.2, 6.0 and 6.1 are registered.
+- The Home Person is set only when no change to the tree is open. Gramps sends the signals of a change before it marks the change as closed, and a signal handler that updates the status bar can run the queued call then. Setting the Home Person at that moment wrote it without a commit and left SQLite inside a transaction, so the next change failed with "cannot start a transaction within a transaction" (seen with the Batch import of Family Group Sheet). The addon now waits 0.1 second and tries again.
 
 ## Proposed core change
 In core, the fix belongs where Gramps already chooses the initial Active Person: `History.clear()`. The addon keeps established trees free of overhead by disconnecting; in core, the same result costs one cheap test per `person-add` signal.
@@ -93,7 +94,18 @@ def choose_initial_person(self):
 def cb_person_added(self, handle_list):
     """Fill an empty Person history when the first people are added."""
     if not self.history:
+        # person-add is sent from inside transaction_commit(). Choose
+        # after the change is closed, or the Home Person is written
+        # without a commit (see part 3).
+        GLib.idle_add(self._choose_when_closed)
+
+
+def _choose_when_closed(self):
+    if self.dbstate.is_open() and self.dbstate.db.transaction is not None:
+        return True  # still inside a change: try again on the next idle
+    if not self.history:
         self.choose_initial_person()
+    return False
 ```
 
 and in `__init__`, for the Person history only:
@@ -107,9 +119,24 @@ if nav_type == "Person":
 
 When a tree with people but no Home Person is opened, this sets the Home Person at load instead of at the first Person change of the session (as the addon does). That writes one metadata value when the tree opens.
 
-**3. Placement in the gen layer was considered and rejected.** Setting the Home Person inside `add_person()` or `transaction_commit()` would also cover the command line, but it would write metadata in the middle of a transaction and would run during batch imports. Choosing an Active Person is a GUI concept in any case, and `History` already owns that choice.
+**3. `gramps/plugins/db/dbapi/dbapi.py`, `transaction_commit()`.** Clear `self.transaction` before the signals are sent, not after:
 
-**4. Related work.** [Import with No Tree Loaded](https://github.com/emyoulation/CuratedGrampsPlugins/blob/main/gramps61/source/ImportWithoutTree/README.md), and its planned core version, sets the Home Person and Active Person itself after it creates a tree for an import. With the change above, that code could be dropped.
+```python
+        self.dbapi.commit()
+        self.transaction = None  # moved up: the change is closed now
+        if not transaction.batch:
+            # Now, emit signals:
+            ...
+        msg = transaction.get_description()
+        self.undodb.commit(transaction, msg)
+        self._after_commit(transaction)
+```
+
+Today `transaction_commit()` commits, sends the signals, and only then sets `self.transaction = None`. While the signals run, `_set_metadata()` (used by `set_default_person_handle()`, `set_mediapath()` and others) sees an open change, so it skips its own BEGIN and COMMIT. Python's sqlite3 then opens a transaction by itself for the write, and nobody commits it. The next `DbTxn` fails with "sqlite3.OperationalError: cannot start a transaction within a transaction". A signal handler can reach such a write directly, or through an idle call that runs when a handler updates the status bar (`push_message()` calls `process_pending_events()`). This was found with this addon and the Batch import of the Family Group Sheet addon: the first form added people to an empty tree, the Home Person was set during the `person-add` signals, and every later form failed. The SQLite data is already committed when the signals are sent, so the change is closed at that point; `undodb.commit()` and `_after_commit()` use the `transaction` argument, not `self.transaction`. With this change, part 2 would not need its guard, but the guard keeps part 2 safe on Gramps versions without it. The addon [Transaction Commit Fix](../TransactionCommitFix/README.md) makes this change to a running Gramps.
+
+**4. Placement in the gen layer was considered and rejected.** Setting the Home Person inside `add_person()` or `transaction_commit()` would also cover the command line, but it would write metadata in the middle of a transaction and would run during batch imports. Choosing an Active Person is a GUI concept in any case, and `History` already owns that choice.
+
+**5. Related work.** [Import with No Tree Loaded](https://github.com/emyoulation/CuratedGrampsPlugins/blob/main/gramps61/source/ImportWithoutTree/README.md), and its planned core version, sets the Home Person and Active Person itself after it creates a tree for an import. With the change above, that code could be dropped.
 
 ## Testing
 1. Create a new Family Tree and load it. Add one Person. That Person becomes both the Active Person and the Home Person.

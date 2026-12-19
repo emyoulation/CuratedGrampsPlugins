@@ -44,7 +44,7 @@ The File tab has up to seven sections, in this order:
 | **Exif** | Camera and capture tags, dates (images) |
 | **IPTC** | Captions, keywords, credits (images) |
 | **XMP** | Titles, descriptions, rights, creator tool; regions written by other programs (images) |
-| **PDF document** | Title, author, creation date, number of pages (PDF files) |
+| **PDF document** | Title, author, creation date, number of pages, and any other entry of the document information (PDF files). An entry that holds a JSON record, such as the hidden record of a form printed by the Family Group Sheet addon, is shown as a group with one row for each part of it. |
 | **Audio/Video tags** | Stream information and tags such as title, artist, album (audio and video files) |
 
 **Created** is the date the file was created. Python alone cannot read this on Linux, so Metadata Inspector asks the file system through GIO. If the file system does not record a creation time it says **Not available** rather than showing a wrong value.

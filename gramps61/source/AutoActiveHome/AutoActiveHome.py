@@ -144,6 +144,17 @@ class Watcher:
         db = self.db
         if db is None or not db.is_open():
             return False
+        if getattr(db, "transaction", None) is not None:
+            # Gramps sends the signals of a change before it marks the
+            # change as closed, and a signal handler can run this idle
+            # call then. Setting the Home Person now would write without
+            # a commit and leave the SQLite connection inside a
+            # transaction, so the next change fails with "cannot start a
+            # transaction within a transaction". Try again shortly.
+            self.rebuilt = self.rebuilt or rebuilt
+            self.pending = True
+            GLib.timeout_add(100, self._settle)
+            return False
         need_home = not _has_home(db)
         # An empty Person history returns "", not None. After a rebuild in
         # a tree without a Home Person, the Active Person is the arbitrary

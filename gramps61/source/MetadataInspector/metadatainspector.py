@@ -55,6 +55,7 @@ from __future__ import annotations
 import datetime
 import hashlib
 import importlib
+import json
 import logging
 import os
 import re
@@ -1158,8 +1159,52 @@ def _read_pdf(path: str) -> tuple[list[Row], str]:
             text = _format_pdf_date(text.replace("'", ""))
         if not text.strip():
             continue
-        rows.append(_row("pdf", "", name, text, str(key)))
+        # A value that holds JSON (as some programs store their own
+        # records) becomes a group with one row for each part of it.
+        parts = _json_rows("pdf", name, text, str(key))
+        if parts:
+            rows += parts
+        else:
+            rows.append(_row("pdf", "", name, text, str(key)))
     return rows, ""
+
+
+def _json_rows(section: str, group: str, text: str, tag: str) -> list[Row]:
+    """
+    Rows for a JSON object or array in *text*, one for each value, labeled
+    with the path to it (for example "objects / HUSB").  A list of plain
+    values is one row.  Return [] when *text* is not a JSON object or array.
+    """
+    text = text.strip()
+    if not text.startswith(("{", "[")):
+        return []
+    try:
+        data = json.loads(text)
+    except ValueError:
+        return []
+    rows: list[Row] = []
+
+    def plain(value: object) -> bool:
+        return not isinstance(value, (dict, list))
+
+    def walk(value: object, path: list[str]) -> None:
+        if isinstance(value, dict) and value:
+            for key, item in value.items():
+                walk(item, path + [str(key)])
+        elif isinstance(value, list) and value and not all(map(plain, value)):
+            for index, item in enumerate(value, 1):
+                walk(item, path + [str(index)])
+        else:
+            if isinstance(value, list):
+                shown = ", ".join("" if v is None else str(v) for v in value)
+            elif isinstance(value, dict):
+                shown = ""
+            else:
+                shown = "" if value is None else str(value)
+            rows.append(_row(section, group, " / ".join(path) or group, shown, tag))
+
+    walk(data, [])
+    return rows
 
 
 # -----------------------------------------------------------------------------

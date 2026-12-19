@@ -44,7 +44,7 @@ if (5, 2, 0) <= VERSION_TUPLE <= (6, 2, 0):
         gramplet_title=_("Metadata Inspector"),
         detached_width=600,
         detached_height=550,
-        version="0.0.1",
+        version="0.0.2",  # build 20261219.0141
         gramps_target_version=major_version,
         status=EXPERIMENTAL,
         include_in_listing=True,

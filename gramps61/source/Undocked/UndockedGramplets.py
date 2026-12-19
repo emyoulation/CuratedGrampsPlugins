@@ -532,6 +532,35 @@ def cb_window_key(window, event):
     return False
 
 
+# Set on a window while its Esc-to-dock waits for GTK to finish the key.
+DOCK_PENDING = "_undocked_gramplets_dock_pending"
+
+
+def cb_dialog_close(window):
+    """
+    Esc on a dialog emits "close", which by default sends a delete-event, the
+    same as the "x" of the title bar, so the patched close removed the
+    gramplet.  Make Esc dock it instead, as the Dock button does.  Keys the
+    gramplet uses itself (Esc ending one of its modes) never get here.
+    """
+    window.stop_emission_by_name("close")
+    # Dock only after GTK has finished with the Esc key press. Docking
+    # destroys this window, and doing that while GTK was still handling the
+    # key left GTK using a widget that was gone (a Gtk-CRITICAL, then a
+    # crash under G_DEBUG=fatal-criticals).
+    if not getattr(window, DOCK_PENDING, False):
+        setattr(window, DOCK_PENDING, True)
+        GLib.idle_add(idle_dock, window)
+    return True
+
+
+def idle_dock(window):
+    """Press the Dock button of a window that still exists and is shown."""
+    if window.get_visible():
+        window.response(Gtk.ResponseType.CLOSE)
+    return False
+
+
 def make_window_menu(window):
     """
     Minimize and Maximize/Restore where the system has no window menu of its
@@ -600,6 +629,7 @@ def add_window_menu(managed):
     button.show_all()
     window.connect("window-state-event", cb_window_state, button_box)
     window.connect("key-press-event", cb_window_key)
+    window.connect("close", cb_dialog_close)
 
 
 def keep_normal_size(window):
@@ -646,6 +676,15 @@ def patch_detached_close(window_class):
                     grampletbar.remove_page(page_num)
             except Exception:  # pylint: disable=broad-except
                 LOG.exception("Undocked Gramplets: could not remove the gramplet")
+        else:
+            # Docking adds the tab at the end without showing it, so another
+            # gramplet was on top. Show the one just docked.
+            try:
+                page_num = grampletbar.page_num(gramplet)
+                if page_num >= 0:
+                    grampletbar.set_current_page(page_num)
+            except Exception:  # pylint: disable=broad-except
+                LOG.exception("Undocked Gramplets: could not show the gramplet")
         return result
 
     setattr(close, MARKER, original_close)
