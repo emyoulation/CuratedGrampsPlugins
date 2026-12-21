@@ -1,0 +1,180 @@
+# German translation of the 0.0.1 Family Network gramplet addon for Gramps.
+# Copyright (C) 2026 Brian McCullough
+# This file is distributed under the same license as the Family Network package.
+# Claude AI (wish coding by Brian McCullough), 2026. Draft: to be checked by a native speaker.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Family Network 0.0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 02:08-0600\n"
+"PO-Revision-Date: 2026-12-21 15:36-0600\n"
+"Last-Translator: Claude AI (wish coding by Brian McCullough)\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: FamilyNetwork.gpr.py:33 FamilyNetwork.gpr.py:46
+msgid "Family Network"
+msgstr "Familiennetz"
+
+#: FamilyNetwork.gpr.py:35
+msgid "A node and edge graph of the families and people up to three steps from the Active Family. Click a family to make it the Active Family, or a person to make them the Active Person."
+msgstr "Ein Graph aus Knoten und Kanten mit den Familien und Personen bis zu drei Schritte von der aktiven Familie entfernt. Klicken Sie auf eine Familie, um sie zur aktiven Familie zu machen, oder auf eine Person, um sie zur aktiven Person zu machen."
+
+#: FamilyNetwork.py:145
+msgid "parents' families"
+msgstr "Familien der Eltern"
+
+#: FamilyNetwork.py:146
+msgid "children's families"
+msgstr "Familien der Kinder"
+
+#: FamilyNetwork.py:147
+msgid "other spouses' families"
+msgstr "Familien anderer Ehepartner"
+
+#: FamilyNetwork.py:212
+msgid "Steps:"
+msgstr "Schritte:"
+
+#: FamilyNetwork.py:216
+msgid "How many steps from the Active Family to show. A family is one step away when it shares a person: a partner, or a child who is a partner there."
+msgstr "Wie viele Schritte von der aktiven Familie angezeigt werden. Eine Familie ist einen Schritt entfernt, wenn sie eine Person teilt: einen Partner oder ein Kind, das dort Partner ist."
+
+#: FamilyNetwork.py:221
+msgid "Fit"
+msgstr "Einpassen"
+
+#: FamilyNetwork.py:222
+msgid "Show the whole graph"
+msgstr "Den ganzen Graphen zeigen"
+
+#: FamilyNetwork.py:256
+msgid "Active Family"
+msgstr "Aktive Familie"
+
+#: FamilyNetwork.py:256
+msgid "Active Person"
+msgstr "Aktive Person"
+
+#: FamilyNetwork.py:257
+msgid "Pointing at"
+msgstr "Unter dem Zeiger"
+
+#: FamilyNetwork.py:375
+msgid "No family tree is open."
+msgstr "Es ist kein Stammbaum geöffnet."
+
+#: FamilyNetwork.py:381
+msgid "No Active Family."
+msgstr "Keine aktive Familie."
+
+#: FamilyNetwork.py:396
+#, python-format
+msgid "%(people)d people, %(families)d families"
+msgstr "%(people)d Personen, %(families)d Familien"
+
+#: FamilyNetwork.py:399
+msgid "(stopped at the limit)"
+msgstr "(an der Grenze angehalten)"
+
+#: FamilyNetwork.py:447
+msgid "(no name)"
+msgstr "(kein Name)"
+
+#: FamilyNetwork.py:607
+msgid "Male"
+msgstr "Mann"
+
+#: FamilyNetwork.py:607
+msgid "Female"
+msgstr "Frau"
+
+#: FamilyNetwork.py:608
+msgid "Unknown or other sex"
+msgstr "Unbekanntes oder anderes Geschlecht"
+
+#: FamilyNetwork.py:608
+msgid "Families"
+msgstr "Familien"
+
+#: FamilyNetwork.py:646
+msgid "Double line"
+msgstr "Doppellinie"
+
+#: FamilyNetwork.py:647
+msgid "From the Active Family to a partner's parents' family; the partner sits halfway (father at 11 o'clock, mother at 1)"
+msgstr "Von der aktiven Familie zur Elternfamilie eines Partners; der Partner sitzt auf halbem Weg (Vater auf 11 Uhr, Mutter auf 1 Uhr)"
+
+#: FamilyNetwork.py:649
+msgid "Dashed line"
+msgstr "Gestrichelte Linie"
+
+#: FamilyNetwork.py:650
+msgid "From the Active Family to each child, eldest near 11 o'clock, counterclockwise"
+msgstr "Von der aktiven Familie zu jedem Kind, das älteste nahe 11 Uhr, gegen den Uhrzeigersinn"
+
+#: FamilyNetwork.py:652
+msgid "Dotted line"
+msgstr "Gepunktete Linie"
+
+#: FamilyNetwork.py:653
+msgid "From a partner to their family with another spouse"
+msgstr "Von einem Partner zu seiner Familie mit einem anderen Ehepartner"
+
+#: FamilyNetwork.py:654
+msgid "Bold line"
+msgstr "Fette Linie"
+
+#: FamilyNetwork.py:655
+msgid "To a child's spouse (an in-law), to a partner's other spouse, and up through the direct ancestors"
+msgstr "Zum Ehepartner eines Kindes (angeheiratet), zum anderen Ehepartner eines Partners und aufwärts über die direkten Vorfahren"
+
+#: FamilyNetwork.py:657
+msgid "Thin line"
+msgstr "Dünne Linie"
+
+#: FamilyNetwork.py:657
+msgid "Every other partner and child"
+msgstr "Alle anderen Partner und Kinder"
+
+#: FamilyNetwork.py:658
+msgid "Ring"
+msgstr "Ring"
+
+#: FamilyNetwork.py:659
+msgid "Highlights the Active Family, the Active Person and the node under the pointer"
+msgstr "Hebt die aktive Familie, die aktive Person und den Knoten unter dem Zeiger hervor"
+
+#: FamilyNetwork.py:1005
+msgid "Click to make this the Active Family"
+msgstr "Klicken, um dies zur aktiven Familie zu machen"
+
+#: FamilyNetwork.py:1009
+msgid "Click to make this the Active Person"
+msgstr "Klicken, um dies zur aktiven Person zu machen"
+
+#: FamilyNetwork.py:1029
+msgid "b."
+msgstr "geb."
+
+#: FamilyNetwork.py:1030
+msgid "d."
+msgstr "gest."
+
+#: FamilyNetwork.py:1046
+msgid "m."
+msgstr "verh."
+
+#: FamilyNetwork.py:1052
+#, python-format
+msgid "%d children"
+msgstr "%d Kinder"
+
+#: FamilyNetwork.py:1052
+msgid "1 child"
+msgstr "1 Kind"
