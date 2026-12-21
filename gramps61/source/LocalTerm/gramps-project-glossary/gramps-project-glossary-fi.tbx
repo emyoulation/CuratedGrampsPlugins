@@ -1,0 +1,810 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE martif PUBLIC "ISO 12200:1999A//DTD MARTIF core (DXFcdV04)//EN" "TBXcdv04.dtd">
+<martif type="TBX" xml:lang="en">
+    <martifHeader>
+        <fileDesc>
+            <sourceDesc>
+                <p>Translate Toolkit</p>
+            </sourceDesc>
+        </fileDesc>
+    </martifHeader>
+    <text>
+        <body>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>citation</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>lainaus</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Gramps</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Gramps</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>place</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>paikka</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>places</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>paikkaa</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Events</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Tapahtumat</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>bug</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>vika</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Gramplet</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Gramplet</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>debug</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>vianselvitys</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>bugs</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>viat</term></tig></langSet>
+            </termEntry>
+            <termEntry id="2">
+                <langSet xml:lang="en"><tig><term>places</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>paikat</term></tig></langSet>
+            </termEntry>
+            <termEntry id="1">
+                <langSet xml:lang="en"><tig><term>places</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>paikkaa</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Default</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Oletus</term></tig></langSet>
+            </termEntry>
+            <termEntry id="1">
+                <langSet xml:lang="en"><tig><term>Default</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Oletus</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>border</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>reunus</term></tig></langSet>
+                <descrip>line (or set of lines) that outline a visual item</descrip>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Try to find</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Yrittää löytää</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Passover</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Pääsiäinen</term></tig></langSet>
+                <descrip>Pascua (en hebreo פסח, 'salto') es una festividad judía que conmemora la liberación del pueblo hebreo de la esclavitud de Egipto, relatada en el Pentateuco</descrip>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Canada</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Kanada</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>France</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Ranska</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Germany</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Saksa</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Italy</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Italia</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Manage genealogical information, perform genealogical research and analysis</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Hallinnoi sukutietoja, tee sukututkimusta ja analysoi sukutietoja. Hallitse sukututkimusta, suorita sukututkimusta ja -analyysiä</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Catalonia</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Katalonia</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>China</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Kiina</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Croatia</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Kroatia</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Finland</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Suomi</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Japan</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Japani</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Turkey</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Turkki</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>United States of America</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Yhdysvallat</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Ukraine</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Ukraina</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>relation</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>suhde</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Gramps Web</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Gramps Web</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>REFN</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>REFN</term></tig></langSet>
+                <descrip>A GEDCOM tag used to store a user-defined identifier.</descrip>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>base relative media path</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>perussuhteellinen mediapolku</term></tig></langSet>
+            </termEntry>
+            <termEntry id="1">
+                <langSet xml:lang="en"><tig><term>bugs</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>viat</term></tig></langSet>
+            </termEntry>
+            <termEntry id="3">
+                <langSet xml:lang="en"><tig><term>places</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>paikat</term></tig></langSet>
+            </termEntry>
+            <termEntry id="1">
+                <langSet xml:lang="en"><tig><term>Canada</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Kanada</term></tig></langSet>
+            </termEntry>
+            <termEntry id="1">
+                <langSet xml:lang="en"><tig><term>bug</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>vika</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Chile</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Chile</term></tig></langSet>
+            </termEntry>
+            <termEntry id="1">
+                <langSet xml:lang="en"><tig><term>China</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Kiina</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Purim</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Purim</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Czech Republic</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Tšekin tasavalta</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>England</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Yhdistynyt kuningaskunta</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Jewish Holidays</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Juutalaiset juhlapyhät</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Russia</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Venäjä</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Shavuot</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Shavuot</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>New Zealand</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Uusi-Seelanti</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Sukot</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Sukkot</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Hanuka</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Hanukka</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Serbia</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Serbia</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Slovakia</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Slovakia</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Sweden</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Ruotsi</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Gramps is a genealogy program that is both intuitive for hobbyists and feature-complete for professional genealogists.</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Gramps on sukututkimusohjelma, joka on sekä intuitiivinen harrastajille että täydellinen ammattimaisille sukututkijoille.</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Delimiter</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Erotin</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>funeral</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>hautajaiset</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>burial</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>hautaus</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>addon</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>lisäosa</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>plugin</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>liitännäinen</term></tig></langSet>
+                <descrip>a software extension that adds features or functions to the core program</descrip>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>substring</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>alamerkkijono</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Nisan</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Nisan</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Tishri</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Tiszri</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Elul</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Elul</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Stamen</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Stamen</term></tig></langSet>
+                <note from="translator">Name eines Anbieters digitaler Karten</note>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Ancestry</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Esi-isät</term></tig></langSet>
+            </termEntry>
+            <termEntry id="A project object within Gramps">
+                <langSet xml:lang="en"><tig><term>project</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>projekti</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Repository</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Tietovarasto</term></tig></langSet>
+            </termEntry>
+            <termEntry id="A &quot;person&quot; record within Gramps">
+                <langSet xml:lang="en"><tig><term>Person</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>henkilö</term></tig></langSet>
+            </termEntry>
+            <termEntry id="sukulaisuusraportti">
+                <langSet xml:lang="en"><tig><term>Great grandparents</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>isoisovanhemmat</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>active person</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>aktiivihenkilö</term></tig></langSet>
+                <note from="translator">Valittu henkilö, johon toiminto kohdistetaan</note>
+                <descrip>Currently selected Person and the focus of the view.</descrip>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Keep</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Säilytä</term></tig></langSet>
+                <note from="translator">Tieto talletetaan muuttumattomana</note>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Place title</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>paikan nimike</term></tig></langSet>
+                <note from="translator">Kattaa nimen ja sen yläpuolella olevan hierarkian</note>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>search</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>etsi</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>include</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Näytä</term></tig></langSet>
+                <descrip>Esitetäänkö tieto vai ei</descrip>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>liste eclair</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>pikaluettelo</term></tig></langSet>
+                <note from="translator">ListeEclair addon</note>
+            </termEntry>
+            <termEntry id="D3Charts">
+                <langSet xml:lang="en"><tig><term>Collapsible Tree</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>tiivistettävä puu</term></tig></langSet>
+                <note from="translator">Graafinen sukupuu, jonka haaroja voi avata ja sulkea(?)</note>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>degrees of separation</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>sukupolviero</term></tig></langSet>
+                <note from="translator">Vertailu sukupolven numeron mukaan(?)</note>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>options</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>valinnat</term></tig></langSet>
+                <descrip>Käyttäjän valintavaihtoehdot</descrip>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Ancestor</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Esivanhempi</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>related to</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>sukulainen</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>central person</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>keskushenkilö</term></tig></langSet>
+                <descrip>Muu keskushenkilö kuin aktiivihenkilö</descrip>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Matches</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>osumaa</term></tig></langSet>
+                <note from="translator">Haun osumien määrä</note>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Date Estimate</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>päivämääräarvio</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Include</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Lisää</term></tig></langSet>
+                <note from="translator">Jotain otetaan mukaan</note>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>media</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>mediatiedot</term></tig></langSet>
+                <descrip>Mediaobjekti (kuvan metatiedot)</descrip>
+            </termEntry>
+            <termEntry id="place">
+                <langSet xml:lang="en"><tig><term>title</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>nimi</term></tig></langSet>
+                <note from="translator">Paikan nimi TAI sivun otsikko</note>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>font size</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>kirjainkoko</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Birth label</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Syntymätieto</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>exclude</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>ohita</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>death label</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>kuolintieto</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>md5 hash</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>md5-tiiviste</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>birth label</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>syntymätieto</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Home Person</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>kotihenkilö</term></tig></langSet>
+            </termEntry>
+            <termEntry id="1">
+                <langSet xml:lang="en"><tig><term>substring</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>osamerkkijono</term></tig></langSet>
+            </termEntry>
+            <termEntry id="1">
+                <langSet xml:lang="en"><tig><term>Include</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Sisällytä</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>configuration</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>asetukset</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>color scheme</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>värimaailma</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Association</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>liitos</term></tig></langSet>
+            </termEntry>
+            <termEntry id="2">
+                <langSet xml:lang="en"><tig><term>Include</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Näytä</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>attribute</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>ominaisuudet</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Associations</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Suhteet</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>association</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>liitos</term></tig></langSet>
+                <note from="translator">Onko oikein?</note>
+                <descrip>Onko oikein?</descrip>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>HTML-wrapper file</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>html-kuoritiedosto</term></tig></langSet>
+            </termEntry>
+            <termEntry id="Sukupuun rajaaminen katkaisemalla?">
+                <langSet xml:lang="en"><tig><term>pruning</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>rajaus</term></tig></langSet>
+                <note from="translator">Sukupuun katkaisu n polven kohdalta??</note>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>note</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>lisätieto</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>index</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>hakemisto</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Farm Schedule</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Maatilasuunnitelma</term></tig></langSet>
+                <note from="translator">Ehkä?</note>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>notes</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>lisätiedot</term></tig></langSet>
+            </termEntry>
+            <termEntry id="1">
+                <langSet xml:lang="en"><tig><term>Repository</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Arkisto</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Volume</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Vuosikerta</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>attributes</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>ominaisuudet</term></tig></langSet>
+            </termEntry>
+            <termEntry id="1">
+                <langSet xml:lang="en"><tig><term>attributes</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>ominaisuuksia</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>filter</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>suodin</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>DenominoViso</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term/></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Index of Dates</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Päiväyshakemisto</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>SpaceTree</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>tilaa säästävä sukupuu</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Deterministic ID</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Deterministinen ID</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>object</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>kohde</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Space Tree</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Avaruuspuu</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Matches </term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Vastaa</term></tig></langSet>
+            </termEntry>
+            <termEntry id="2">
+                <langSet xml:lang="en"><tig><term>Matches</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Löytää</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Enable</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Hyödynnä</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>link</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>yhteys</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>title</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>nimike</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>report</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>luettelo</term></tig></langSet>
+            </termEntry>
+            <termEntry id="1">
+                <langSet xml:lang="en"><tig><term>report</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>näytä</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>marriage act</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>avioliittotodistus</term></tig></langSet>
+                <note from="translator">On tämä aiankin saksaksi ja hollanniksi?</note>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>banns</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>kuulutukset</term></tig></langSet>
+                <note from="translator">(epävarma?)</note>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>county</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>maakunta</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>names</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>nimikkeitä</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Place titles</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>paikkojen nimikkeitä</term></tig></langSet>
+            </termEntry>
+            <termEntry id="henkilötiedot">
+                <langSet xml:lang="en"><tig><term>title</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>puhuttelusana</term></tig></langSet>
+            </termEntry>
+            <termEntry id="Kaavioesitys">
+                <langSet xml:lang="en"><tig><term>Compress</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Tiivistä</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>pedigree collapse</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>esivanhempien menetys</term></tig></langSet>
+                <note from="translator">Ehdotus? Yksilöiden sukutaulu "romahtaa" tai supistuu, koska monet niiden esivanhemmista ovat samat yksilöt. Suomeksi tätä ilmiötä voisi kuvata sukutaulun supistumisena tai esi-isien samoina esiintymisenä.</note>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>7. Sex: Male</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>7. Sukupuoli: Mies</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>8. Sex: Female</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>8. Sukupuoli: Nainen</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>MaritalStatus</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Siviilisääty</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>lists</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>näytä</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>CartoDB</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term/></tig></langSet>
+                <note from="translator">An ArcGIS Brand Name</note>
+            </termEntry>
+            <termEntry id="1">
+                <langSet xml:lang="en"><tig><term>Stamen</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term/></tig></langSet>
+                <note from="translator">Stamen Map Tiles are served by Stadia Maps</note>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>custom</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>toivottu</term></tig></langSet>
+                <note from="translator">Mahdollinen alkuarvoja asetettaessa</note>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>downloaded</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>tuotiin</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Downloading</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Tuodaan Grampsista</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Coloured Persons</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Rodullistettuja</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>ChatWithTree</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>PuhuPuulle</term></tig></langSet>
+                <note from="translator">Lisäosan nimi. Voidaanko suomentaa??</note>
+            </termEntry>
+            <termEntry id="Active Person">
+                <langSet xml:lang="en"><tig><term>Active Person</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Aktiivinen henkilö</term></tig></langSet>
+            </termEntry>
+            <termEntry id="Attribute">
+                <langSet xml:lang="en"><tig><term>Attribute</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term/></tig></langSet>
+            </termEntry>
+            <termEntry id="Category">
+                <langSet xml:lang="en"><tig><term>Category</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Category</term></tig></langSet>
+            </termEntry>
+            <termEntry id="Clipboard">
+                <langSet xml:lang="en"><tig><term>Clipboard</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Clipboard</term></tig></langSet>
+            </termEntry>
+            <termEntry id="Context Menu">
+                <langSet xml:lang="en"><tig><term>Context Menu</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Kontekstivalikko</term></tig></langSet>
+            </termEntry>
+            <termEntry id="Custom Types">
+                <langSet xml:lang="en"><tig><term>Custom Types</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Mukautetut tyypit</term></tig></langSet>
+            </termEntry>
+            <termEntry id="Dock">
+                <langSet xml:lang="en"><tig><term>Dock</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Dock</term></tig></langSet>
+                <descrip>insert a Gramplet widget into the Dashboard, Sidebar, or Bottombar</descrip>
+            </termEntry>
+            <termEntry id="Event">
+                <langSet xml:lang="en"><tig><term>Event</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Event</term></tig></langSet>
+                <descrip>the record of a defining moment in a the life of a Person or Family</descrip>
+            </termEntry>
+            <termEntry id="Event Role">
+                <langSet xml:lang="en"><tig><term>Event Role</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Event Role</term></tig></langSet>
+                <descrip>the part a person played in that moment in history</descrip>
+            </termEntry>
+            <termEntry id="Event Type">
+                <langSet xml:lang="en"><tig><term>Event Type</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Event Type</term></tig></langSet>
+                <descrip>label used to group similar happenings together</descrip>
+            </termEntry>
+            <termEntry id="Family">
+                <langSet xml:lang="en"><tig><term>Family</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Family</term></tig></langSet>
+            </termEntry>
+            <termEntry id="Filter">
+                <langSet xml:lang="en"><tig><term>Filter</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Filter</term></tig></langSet>
+                <descrip>user-created rule to select specific records that contain specific data</descrip>
+            </termEntry>
+            <termEntry id="Home Person">
+                <langSet xml:lang="en"><tig><term>Home Person</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Kotihenkilö</term></tig></langSet>
+                <descrip>Person selected to be the central target of the tree</descrip>
+            </termEntry>
+            <termEntry id="Keybinding">
+                <langSet xml:lang="en"><tig><term>Keybinding</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Keybinding</term></tig></langSet>
+                <descrip>Keyboard shortcuts (aka hotkeys) that may be used to navigate a GUI</descrip>
+            </termEntry>
+            <termEntry id="Merge">
+                <langSet xml:lang="en"><tig><term>Merge</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Merge</term></tig></langSet>
+                <descrip>combine records in in a category view into a single object</descrip>
+            </termEntry>
+            <termEntry id="Navigator">
+                <langSet xml:lang="en"><tig><term>Navigator</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Navigator</term></tig></langSet>
+                <descrip>left sidebar of icons. Allows movement between the different View categories</descrip>
+            </termEntry>
+            <termEntry id="Object Editor">
+                <langSet xml:lang="en"><tig><term>Object Editor</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Object Editor</term></tig></langSet>
+                <descrip>basic information dialog of a Primary Object for recording details</descrip>
+            </termEntry>
+            <termEntry id="Preferences">
+                <langSet xml:lang="en"><tig><term>Preferences</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Preferences</term></tig></langSet>
+                <descrip>GLOBAL customization of the appearance, defaults and behavior of Gramps</descrip>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Configure</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Näytön asetukset</term></tig></langSet>
+                <descrip>Customization of a VIEW's appearance, defaults and behavior</descrip>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Prerequisites</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term/></tig></langSet>
+                <descrip>Additional external software required for a feature to work</descrip>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Primary role</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Primary role</term></tig></langSet>
+                <descrip>focal participant of a Event</descrip>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Secondary object</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Secondary object</term></tig></langSet>
+                <descrip>a supporting record linked to primary object(s), adding extra details</descrip>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Primary object</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Primary object</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>View category</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>View category</term></tig></langSet>
+                <descrip>collection of display layouts related to one type of Primary object</descrip>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Verify the Data</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Tarkista tiedot</term></tig></langSet>
+            </termEntry>
+            <termEntry id="1">
+                <langSet xml:lang="en"><tig><term>association</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term/></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>View mode</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>View mode</term></tig></langSet>
+                <descrip>a distinct display layout in a Category</descrip>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>heatmap</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>lämpökartta</term></tig></langSet>
+                <descrip>overlay using color to indicate the count of events a places on a map</descrip>
+            </termEntry>
+            <termEntry id="suhdehaku">
+                <langSet xml:lang="en"><tig><term>relation path</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>suhdepolku</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Form definition file</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Lomakkeen määritystiedosto</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Gramps Assistant</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Gramps-avustaja</term></tig></langSet>
+            </termEntry>
+            <termEntry id="1">
+                <langSet xml:lang="en"><tig><term>Home Person</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>kotihenkilö</term></tig></langSet>
+                <note from="translator">Haun yms keskushenkilö</note>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>during upload</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>lähetyksen aikana</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>during download</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>tuonnin aikana</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>uploaded</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>lähetettiin</term></tig></langSet>
+            </termEntry>
+            <termEntry id="1">
+                <langSet xml:lang="en"><tig><term>Matches</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Poimii</term></tig></langSet>
+                <note from="translator">Haku</note>
+            </termEntry>
+            <termEntry id="synchronization">
+                <langSet xml:lang="en"><tig><term>background task queue</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>taustatyöjono</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Pre-Revolutionary Orthography</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>vallankumousta edeltänyt venäjän kielen kirjoitustapa</term></tig></langSet>
+                <note from="translator">Vanhojen tekstien kirjoitustapa Venäjällä</note>
+            </termEntry>
+            <termEntry id="näyttöväri">
+                <langSet xml:lang="en"><tig><term>Color (low)</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Väri (himmeä)</term></tig></langSet>
+            </termEntry>
+            <termEntry id="näyttöväri">
+                <langSet xml:lang="en"><tig><term>low</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>himmeä</term></tig></langSet>
+            </termEntry>
+            <termEntry id="näyttöväri">
+                <langSet xml:lang="en"><tig><term>Color (high)</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>Väri (voimakas)</term></tig></langSet>
+            </termEntry>
+            <termEntry id="näyttöväri">
+                <langSet xml:lang="en"><tig><term>color scheme</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term>värimaailma</term></tig></langSet>
+            </termEntry>
+            <termEntry weblate-flags="terminology">
+                <langSet xml:lang="en"><tig><term>cremation</term></tig></langSet>
+                <langSet xml:lang="fi"><tig><term></term></tig></langSet>
+            </termEntry>
+        </body>
+    </text>
+</martif>

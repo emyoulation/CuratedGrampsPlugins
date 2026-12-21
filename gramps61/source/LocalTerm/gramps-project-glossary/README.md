@@ -1,6 +1,8 @@
 # CSV download files for Weblate
 
-During the development phase of [LocalTerm](../README.md), a set of `language` context metadata must be manually added to each CSV to make recognizable by the LocalTerm gramplet.
+To add a language, download its Glossary CSV from Weblate (Files > Download translation as CSV) and drop it in this folder unchanged, keeping Weblate's file name (e.g., `gramps-project-glossary-fi.csv`). LocalTerm takes the language code from the file name and the language names from it ("fi - suomi (Finnish)").
+
+Optionally, a set of `language` context rows can be added to a CSV. They give the names LocalTerm shows and the links of the language; without them the names come from the language code.
 These rows tell the **LocalTerm** Dashboard gramplet how to manage, display and link that language translation file. The expectation is that these `language` context `source` terms will be added to the stings in the Weblate Glossary.
 
 # Sample `language` metadata for EnglishCSV

@@ -1,0 +1,193 @@
+location,source,target,id,fuzzy,context,translator_comments,developer_comments
+,EnglishExonym,Finnish,,no,language,Kielen nimi englanniksi,Gramps_Glossary/en
+,endonym,Suomi,,no,language,Kielen nimi omalla kielellä,Gramps_Glossary/fi
+,language code,fi,,no,language,Kielikoodi ISO 639 -standardin mukaan,https://hosted.weblate.org/projects/gramps-project/-/fi/
+,translators,Kääntäjät,,yes,language,Käyttöliittymän pääkääntäjä,Portal:Translators#fi
+,translations,Käännökset,,yes,language,Wikin käännöksen tila,User_manual_translations#fi
+,documentation,dokumentaatio,,yes,language,Käännettyjen wikisivujen hakemisto,Category:Fi:Documentation
+,Citation,lainaus,,no,,,Gramps_Glossary/en#citation
+,Gramps,Gramps,,no,,,Gramps_Glossary/en#gramps
+,Place,paikka,,no,,,Gramps_Glossary/en#place
+,places,paikkaa,,no,,,
+,Events,Tapahtumat,,no,,,
+,bug,vika,,no,,,
+,Gramplet,Gramplet,,no,,,Gramps_Glossary/en#gramplet
+,debug,vianselvitys,,no,,,
+,bugs,viat,,no,,,
+,places,paikat,,no,2,,
+,places,paikkaa,,no,1,,
+,Default,Oletus,,no,,,
+,Default,Oletus,,no,1,,
+,border,reunus,,no,,line (or set of lines) that outline a visual item,
+,Try to find,Yrittää löytää,,no,,,
+,Passover,Pääsiäinen,,no,,"Pascua (en hebreo פסח, 'salto') es una festividad judía que conmemora la liberación del pueblo hebreo de la esclavitud de Egipto, relatada en el Pentateuco",
+,Canada,Kanada,,no,,,
+,France,Ranska,,no,,,
+,Germany,Saksa,,no,,,
+,Italy,Italia,,no,,,
+,"Manage genealogical information, perform genealogical research and analysis","Hallinnoi sukutietoja, tee sukututkimusta ja analysoi sukutietoja. Hallitse sukututkimusta, suorita sukututkimusta ja -analyysiä",,no,,,
+,Catalonia,Katalonia,,no,,,
+,China,Kiina,,no,,,
+,Croatia,Kroatia,,no,,,
+,Finland,Suomi,,no,,,
+,Japan,Japani,,no,,,
+,Turkey,Turkki,,no,,,
+,United States of America,Yhdysvallat,,no,,,
+,Ukraine,Ukraina,,no,,,
+,relation,suhde,,no,,,
+,Gramps Web,Gramps Web,,no,,,Gramps_Glossary/en#grampsweb
+,REFN,REFN,,no,,A GEDCOM tag used to store a user-defined identifier.,
+,base relative media path,perussuhteellinen mediapolku,,no,,,
+,bugs,viat,,no,1,,
+,places,paikat,,no,3,,
+,Canada,Kanada,,no,1,,
+,bug,vika,,no,1,,
+,Chile,Chile,,no,,,
+,China,Kiina,,no,1,,
+,Purim,Purim,,no,,,
+,Czech Republic,Tšekin tasavalta,,no,,,
+,England,Yhdistynyt kuningaskunta,,no,,,
+,Jewish Holidays,Juutalaiset juhlapyhät,,no,,,
+,Russia,Venäjä,,no,,,
+,Shavuot,Shavuot,,no,,,
+,New Zealand,Uusi-Seelanti,,no,,,
+,Sukot,Sukkot,,no,,,
+,Hanuka,Hanukka,,no,,,
+,Serbia,Serbia,,no,,,
+,Slovakia,Slovakia,,no,,,
+,Sweden,Ruotsi,,no,,,
+,Gramps is a genealogy program that is both intuitive for hobbyists and feature-complete for professional genealogists.,"Gramps on sukututkimusohjelma, joka on sekä intuitiivinen harrastajille että täydellinen ammattimaisille sukututkijoille.",,no,,,
+,Delimiter,Erotin,,no,,,
+,funeral,hautajaiset,,no,,,
+,burial,hautaus,,no,,,
+,Addon,lisäosa,,no,,,Gramps_Glossary/en#addon
+,Plugin,liitännäinen,,no,,a software extension that adds features or functions to the core program,Gramps_Glossary/en#plugin
+,substring,alamerkkijono,,no,,,
+,Nisan,Nisan,,no,,,Hebrew_dates
+,Tishri,Tiszri,,no,,,Hebrew_dates
+,Elul,Elul,,no,,,Hebrew_dates
+,Stamen,Stamen,,no,,Name eines Anbieters digitaler Karten,
+,Ancestry,Esi-isät,,no,,,
+,Project,projekti,,no,A project object within Gramps,,
+,Repository,Tietovarasto,,no,,,Gramps_Glossary/en#repository
+,Person,henkilö,,no,"A ""person"" record within Gramps",,Gramps_Glossary/en#person
+,Great grandparents,isoisovanhemmat,,no,sukulaisuusraportti,,
+,Active Person,aktiivihenkilö,,no,,"Valittu henkilö, johon toiminto kohdistetaan",Gramps_Glossary/en#active_person
+,Keep,Säilytä,,no,,Tieto talletetaan muuttumattomana,
+,Place title,paikan nimike,,no,,Kattaa nimen ja sen yläpuolella olevan hierarkian,
+,search,etsi,,no,,,
+,include,Näytä,,no,,Esitetäänkö tieto vai ei,
+,liste eclair,pikaluettelo,,no,,ListeEclair addon,
+,Collapsible Tree,tiivistettävä puu,,no,D3Charts,"Graafinen sukupuu, jonka haaroja voi avata ja sulkea(?)",
+,degrees of separation,sukupolviero,,no,,Vertailu sukupolven numeron mukaan(?),
+,options,valinnat,,no,,Käyttäjän valintavaihtoehdot,
+,Ancestor,Esivanhempi,,no,,,
+,related to,sukulainen,,no,,,
+,central person,keskushenkilö,,no,,Muu keskushenkilö kuin aktiivihenkilö,
+,Matches,osumaa,,no,,Haun osumien määrä,
+,Date Estimate,päivämääräarvio,,no,,,
+,Include,Lisää,,no,,Jotain otetaan mukaan,
+,Media,mediatiedot,,no,,Mediaobjekti (kuvan metatiedot),Gramps_Glossary/en#media
+,title,nimi,,no,place,Paikan nimi TAI sivun otsikko,
+,font size,kirjainkoko,,no,,,
+,Birth label,Syntymätieto,,no,,,
+,exclude,ohita,,no,,,
+,death label,kuolintieto,,no,,,
+,md5 hash,md5-tiiviste,,no,,,
+,birth label,syntymätieto,,no,,,
+,Home Person,kotihenkilö,,no,,,Gramps_Glossary/en#home_person
+,substring,osamerkkijono,,no,1,,
+,Include,Sisällytä,,no,1,,
+,configuration,asetukset,,no,,,
+,color scheme,värimaailma,,no,,,
+,Association,liitos,,no,,,Gramps_Glossary/en#association
+,Include,Näytä,,no,2,,
+,Attribute,ominaisuudet,,no,,,Gramps_Glossary/en#attribute
+,Associations,Suhteet,,no,,,Gramps_Glossary/en#association
+,Association,liitos,,no,,Onko oikein?,Gramps_Glossary/en#association
+,HTML-wrapper file,html-kuoritiedosto,,no,,,
+,pruning,rajaus,,no,Sukupuun rajaaminen katkaisemalla?,Sukupuun katkaisu n polven kohdalta??,
+,Note,lisätieto,,no,,,Gramps_Glossary/en#note
+,index,hakemisto,,no,,,
+,Farm Schedule,Maatilasuunnitelma,,no,,Ehkä?,
+,notes,lisätiedot,,no,,,
+,Repository,Arkisto,,no,1,,Gramps_Glossary/en#repository
+,Volume,Vuosikerta,,no,,,
+,Attributes,ominaisuudet,,no,,,Gramps_Glossary/en#attribute
+,Attributes,ominaisuuksia,,no,1,,Gramps_Glossary/en#attribute
+,Filter,suodin,,no,,,Gramps_Glossary/en#filter
+,DenominoViso,,,no,,,
+,Index of Dates,Päiväyshakemisto,,no,,,
+,SpaceTree,tilaa säästävä sukupuu,,no,,,
+,Deterministic ID,Deterministinen ID,,no,,,
+,Object,kohde,,no,,,Gramps_Glossary/en#object
+,Space Tree,Avaruuspuu,,no,,,
+,Matches,Vastaa,,no,,,
+,Matches,Löytää,,no,2,,
+,Enable,Hyödynnä,,no,,,
+,link,yhteys,,no,,,
+,title,nimike,,no,,,
+,report,luettelo,,no,,,
+,report,näytä,,no,1,,
+,marriage act,avioliittotodistus,,no,,On tämä aiankin saksaksi ja hollanniksi?,
+,banns,kuulutukset,,no,,(epävarma?),
+,county,maakunta,,no,,,
+,names,nimikkeitä,,no,,,
+,Place titles,paikkojen nimikkeitä,,no,,,
+,title,puhuttelusana,,no,henkilötiedot,,
+,Compress,Tiivistä,,no,Kaavioesitys,,
+,pedigree collapse,esivanhempien menetys,,no,,"Ehdotus? Yksilöiden sukutaulu ""romahtaa"" tai supistuu, koska monet niiden esivanhemmista ovat samat yksilöt. Suomeksi tätä ilmiötä voisi kuvata sukutaulun supistumisena tai esi-isien samoina esiintymisenä.",
+,7. Sex: Male,7. Sukupuoli: Mies,,no,,,
+,8. Sex: Female,8. Sukupuoli: Nainen,,no,,,
+,MaritalStatus,Siviilisääty,,no,,,
+,lists,näytä,,no,,,
+,CartoDB,,,no,,An ArcGIS Brand Name,
+,Stamen,,,no,1,Stamen Map Tiles are served by Stadia Maps,
+,custom,toivottu,,no,,Mahdollinen alkuarvoja asetettaessa,
+,downloaded,tuotiin,,no,,,
+,Downloading,Tuodaan Grampsista,,no,,,
+,Coloured Persons,Rodullistettuja,,no,,,
+,ChatWithTree,PuhuPuulle,,no,,Lisäosan nimi. Voidaanko suomentaa??,
+,Active Person,Aktiivinen henkilö,,no,Active Person,,Gramps_Glossary/en#active_person
+,Attribute,,,no,Attribute,,Gramps_Glossary/en#attribute
+,Category,Category,,no,Category,,Gramps_Glossary/en#category
+,Clipboard,Clipboard,,no,Clipboard,,Gramps_Glossary/en#clipboard
+,Context menu,Kontekstivalikko,,no,Context Menu,,Gramps_Glossary/en#context_menu
+,custom Types,Mukautetut tyypit,,no,Custom Types,,Gramps_Glossary/en#custom
+,Dock,Dock,,no,Dock,"insert a Gramplet widget into the Dashboard, Sidebar, or Bottombar",Gramps_Glossary/en#dock
+,Event,Event,,no,Event,the record of a defining moment in a the life of a Person or Family,Gramps_Glossary/en#event
+,Event Role,Event Role,,no,Event Role,the part a person played in that moment in history,Gramps_Glossary/en#event_role
+,event type,Event Type,,no,Event Type,label used to group similar happenings together,Gramps_Glossary/en#event_type
+,Family,Family,,no,Family,,Gramps_Glossary/en#family
+,Filter,Filter,,no,Filter,user-created rule to select specific records that contain specific data,Gramps_Glossary/en#filter
+,Home Person,Kotihenkilö,,no,Home Person,Person selected to be the central target of the tree,Gramps_Glossary/en#home_person
+,keybinding,Keybinding,,no,Keybinding,Keyboard shortcuts (aka hotkeys) that may be used to navigate a GUI,Gramps_Glossary/en#keybinding
+,Merge,Merge,,no,Merge,combine records in in a category view into a single object,Gramps_Glossary/en#merge
+,Navigator,Navigator,,no,Navigator,left sidebar of icons. Allows movement between the different View categories,Gramps_Glossary/en#navigator
+,Object Editor,Object Editor,,no,Object Editor,basic information dialog of a Primary Object for recording details,Gramps_Glossary/en#object_editor
+,Preferences,Preferences,,no,Preferences,"GLOBAL customization of the appearance, defaults and behavior of Gramps",Gramps_Glossary/en#preferences
+,Configure,Näytön asetukset,,no,,"Customization of a VIEW's appearance, defaults and behavior",Gramps_Glossary/en#configure
+,Prerequisites,,,no,,Additional external software required for a feature to work,Gramps_Glossary/en#prerequisites
+,Primary role,Primary role,,no,,focal participant of a Event,Gramps_Glossary/en#primary
+,Secondary Object,Secondary object,,no,,"a supporting record linked to primary object(s), adding extra details",Gramps_Glossary/en#secondary_object
+,Primary Object,Primary object,,no,,,Gramps_Glossary/en#primary_object
+,View category,View category,,no,,collection of display layouts related to one type of Primary object,Gramps_Glossary/en#view_category
+,Verify the Data,Tarkista tiedot,,no,,,
+,Association,,,no,1,,Gramps_Glossary/en#association
+,View mode,View mode,,no,,a distinct display layout in a Category,Gramps_Glossary/en#viewmode
+,heatmap,lämpökartta,,no,,overlay using color to indicate the count of events a places on a map,
+,relation path,suhdepolku,,no,suhdehaku,,
+,Form definition file,Lomakkeen määritystiedosto,,no,,,
+,Gramps Assistant,Gramps-avustaja,,no,,,
+,Home Person,kotihenkilö,,no,1,Haun yms keskushenkilö,Gramps_Glossary/en#home_person
+,during upload,lähetyksen aikana,,no,,,
+,during download,tuonnin aikana,,no,,,
+,uploaded,lähetettiin,,no,,,
+,Matches,Poimii,,no,1,Haku,
+,background task queue,taustatyöjono,,no,synchronization,,
+,Pre-Revolutionary Orthography,vallankumousta edeltänyt venäjän kielen kirjoitustapa,,no,,Vanhojen tekstien kirjoitustapa Venäjällä,
+,Color (low),Väri (himmeä),,no,näyttöväri,,
+,low,himmeä,,no,näyttöväri,,
+,Color (high),Väri (voimakas),,no,näyttöväri,,
+,color scheme,värimaailma,,no,näyttöväri,,
+,cremation,,,no,,,

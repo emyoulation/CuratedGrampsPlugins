@@ -234,6 +234,18 @@
     "h": "https://github.com/emyoulation/CuratedGrampsPlugins/blob/main/gramps61/source/Fuzzy/README.md"
   },
   {
+    "n": "Gramps-sanaston lokalisoitu terminologia",
+    "i": "LocalTerm Gramplet",
+    "t": 10,
+    "d": "Lokalisoitu hakemisto Gramps-sanaston terminologiaan",
+    "v": "0.3.7",
+    "g": "5.2",
+    "s": 2,
+    "z": "LocalTerm.addon.tgz",
+    "h": "https://github.com/emyoulation/LocalTerm",
+    "a": 1
+  },
+  {
     "n": "Henkilön osoitteet",
     "i": "PersonAddresses",
     "t": 10,
@@ -309,18 +321,6 @@
     "s": 3,
     "z": "AddonPackShip.addon.tgz",
     "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/AddonPackShip",
-    "a": 1
-  },
-  {
-    "n": "Localized Gramps Glossary Terminology",
-    "i": "LocalTerm Gramplet",
-    "t": 10,
-    "d": "Localized index to Gramps Glossary terminology",
-    "v": "0.3.7",
-    "g": "5.2",
-    "s": 2,
-    "z": "LocalTerm.addon.tgz",
-    "h": "https://github.com/emyoulation/LocalTerm",
     "a": 1
   },
   {

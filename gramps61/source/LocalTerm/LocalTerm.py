@@ -6,6 +6,7 @@
 # Copyright (C) 2025 Kaj Mikkelsen <kmi@vgdata.dk>
 # Copyright (C) 2026 Codex / ChatGPT
 # Copyright (C) 2026 Gemini AI Addon Contributor
+# Copyright (C) 2026      Claude AI (wish coding by Brian McCullough)
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -34,6 +35,8 @@
 # 2026-05-30 v0.3.7 Hotfix Cleanup: Menu Pruning & Metadata Code Lookup Extraction
 # - Removed the unstable Configure Context menu option from the Language Metadata grid.
 # - Overhauled CSV metadata parsing loop to cleanly intercept un-prefixed/custom files without missing internal rows.
+# 2026-12-21 Plain Weblate downloads: a CSV without "language" rows is named from
+# - its file name's language code (ICU), so a download can be dropped in as it is.
 # - Standardized distinct main tree cell tooltips back to strict 2-line localized diagnostic values.
 # ----------------------------------------------------------------------
 
@@ -269,6 +272,16 @@ class LocalTerm(Gramplet):
 
         if not code:
             code = code_fn or "unknown"
+        # A plain Weblate download has no "language" rows: name the
+        # language from its code (ICU, which Gramps uses when installed)
+        if (not endonym or not exonym) and code != "unknown":
+            try:
+                import icu
+                loc = icu.Locale(code)
+                endonym = endonym or loc.getDisplayName(loc)
+                exonym = exonym or loc.getDisplayName(icu.Locale("en"))
+            except Exception:
+                pass
         if not endonym:
             endonym = code.upper()
         if not exonym:

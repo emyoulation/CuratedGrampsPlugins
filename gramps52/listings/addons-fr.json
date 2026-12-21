@@ -347,18 +347,6 @@
     "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/ImportWithoutTree/README.md"
   },
   {
-    "n": "Localized Gramps Glossary Terminology",
-    "i": "LocalTerm Gramplet",
-    "t": 10,
-    "d": "Localized index to Gramps Glossary terminology",
-    "v": "0.3.7",
-    "g": "5.2",
-    "s": 2,
-    "z": "LocalTerm.addon.tgz",
-    "h": "https://github.com/emyoulation/LocalTerm",
-    "a": 1
-  },
-  {
     "n": "Markdown Utils",
     "i": "MarkdownUtils",
     "t": 6,
@@ -548,6 +536,18 @@
     "s": 1,
     "z": "TagMenuColors.addon.tgz",
     "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/TagMenuColors"
+  },
+  {
+    "n": "Terminologie localisée du glossaire de Gramps",
+    "i": "LocalTerm Gramplet",
+    "t": 10,
+    "d": "Index localisé de la terminologie du glossaire de Gramps",
+    "v": "0.3.7",
+    "g": "5.2",
+    "s": 2,
+    "z": "LocalTerm.addon.tgz",
+    "h": "https://github.com/emyoulation/LocalTerm",
+    "a": 1
   },
   {
     "n": "Translation Updater",

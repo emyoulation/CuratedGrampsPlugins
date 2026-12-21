@@ -35,7 +35,7 @@ if (5, 2, 0) <= VERSION_TUPLE <= (6, 2, 0):
         id="LocalTerm Gramplet",
         name=_("Localized Gramps Glossary Terminology"),
         description=_("Localized index to Gramps Glossary terminology"),
-        version="0.3.7",  # build 20261028.1545
+        version="0.3.7",  # build 20261221.2234
         gramps_target_version=major_version,
         status=BETA,
         audience=EXPERT,

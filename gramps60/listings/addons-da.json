@@ -335,10 +335,10 @@
     "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/IndivComplete_sort"
   },
   {
-    "n": "Localized Gramps Glossary Terminology",
+    "n": "Lokaliseret terminologi fra Gramps-ordlisten",
     "i": "LocalTerm Gramplet",
     "t": 10,
-    "d": "Localized index to Gramps Glossary terminology",
+    "d": "Lokaliseret indeks til terminologien i Gramps-ordlisten",
     "v": "0.3.7",
     "g": "6.0",
     "s": 2,
