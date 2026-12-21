@@ -227,6 +227,17 @@
     "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/ImmediateFamilyRules"
   },
   {
+    "n": "Family Network",
+    "i": "FamilyNetwork",
+    "t": 10,
+    "d": "A node and edge graph of the families and people up to three steps from the Active Family. Click a family to make it the Active Family, or a person to make them the Active Person.",
+    "v": "0.0.1",
+    "g": "6.0",
+    "s": 1,
+    "z": "FamilyNetwork.addon.tgz",
+    "h": "https://gramps.discourse.group/t/10398/4"
+  },
+  {
     "n": "Family Role Reversal",
     "i": "RoleReversalFamily",
     "t": 13,
