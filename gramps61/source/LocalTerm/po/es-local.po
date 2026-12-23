@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Localized Gramps Glossary Terminology 0.3.7\n"
 "Report-Msgid-Bugs-To: emyoulation@yahoo.com\n"
-"POT-Creation-Date: 2026-10-28 10:46-0500\n"
-"PO-Revision-Date: 2026-12-21 16:20-0600\n"
+"POT-Creation-Date: 2026-12-21 16:35-0600\n"
+"PO-Revision-Date: 2026-12-23 00:28-0600\n"
 "Last-Translator: Claude AI (wish coding by Brian McCullough)\n"
 "Language-Team: Spanish\n"
 "Language: es\n"
@@ -29,95 +29,95 @@ msgstr "Índice localizado de la terminología del glosario de Gramps"
 msgid "Localized Glossary Index"
 msgstr "Índice localizado del glosario"
 
-#: LocalTerm.py:372
+#: LocalTerm.py:385
 msgid "URL base for glossary anchors"
 msgstr "Base de URL para los anclajes del glosario"
 
-#: LocalTerm.py:373
+#: LocalTerm.py:386
 msgid "Show anchor column"
 msgstr "Mostrar la columna de anclajes"
 
-#: LocalTerm.py:374
+#: LocalTerm.py:387
 msgid "Track Changes"
 msgstr "Control de cambios"
 
-#: LocalTerm.py:375
+#: LocalTerm.py:388
 msgid "Foreground color"
 msgstr "Color de primer plano"
 
-#: LocalTerm.py:376
+#: LocalTerm.py:389
 msgid "Background color"
 msgstr "Color de fondo"
 
-#: LocalTerm.py:386
+#: LocalTerm.py:399
 msgid "Language 1"
 msgstr "Idioma 1"
 
-#: LocalTerm.py:392 LocalTerm.py:510 LocalTerm.py:896
+#: LocalTerm.py:405 LocalTerm.py:523 LocalTerm.py:909
 msgid "Language 2"
 msgstr "Idioma 2"
 
-#: LocalTerm.py:509 LocalTerm.py:896
+#: LocalTerm.py:522 LocalTerm.py:909
 msgid "Target"
 msgstr "Idioma de destino"
 
-#: LocalTerm.py:589 LocalTerm.py:923
+#: LocalTerm.py:602 LocalTerm.py:936
 msgid "Review"
 msgstr "Revisión"
 
-#: LocalTerm.py:590 LocalTerm.py:924
+#: LocalTerm.py:603 LocalTerm.py:937
 msgid "Search"
 msgstr "Búsqueda"
 
-#: LocalTerm.py:591 LocalTerm.py:925
+#: LocalTerm.py:604 LocalTerm.py:938
 msgid "Filter"
 msgstr "Filtro"
 
-#: LocalTerm.py:592 LocalTerm.py:926
+#: LocalTerm.py:605 LocalTerm.py:939
 msgid "Translated search"
 msgstr "Búsqueda traducida"
 
-#: LocalTerm.py:710
+#: LocalTerm.py:723
 msgid "No description available."
 msgstr "No hay descripción disponible."
 
-#: LocalTerm.py:712
+#: LocalTerm.py:725
 #, python-brace-format
 msgid "double-click to browse to {}"
 msgstr "doble clic para ir a {}"
 
-#: LocalTerm.py:843
+#: LocalTerm.py:856
 msgid "Language Environment Metadata"
 msgstr "Metadatos del entorno de idioma"
 
-#: LocalTerm.py:869
+#: LocalTerm.py:882
 msgid "Create Note from row"
 msgstr "Crear una nota a partir de la fila"
 
-#: LocalTerm.py:873
+#: LocalTerm.py:886
 msgid "Copy row to OS Clipboard"
 msgstr "Copiar la fila al portapapeles del sistema"
 
-#: LocalTerm.py:877
+#: LocalTerm.py:890
 msgid "Edit source CSV file"
 msgstr "Editar el archivo CSV de origen"
 
-#: LocalTerm.py:887
+#: LocalTerm.py:900
 msgid "Help"
 msgstr "Ayuda"
 
-#: LocalTerm.py:896 LocalTerm.py:1008
+#: LocalTerm.py:909 LocalTerm.py:1021
 msgid "English Term"
 msgstr "Término en inglés"
 
-#: LocalTerm.py:896 LocalTerm.py:1028
+#: LocalTerm.py:909 LocalTerm.py:1041
 msgid "Anchor"
 msgstr "Anclaje"
 
-#: LocalTerm.py:1035
+#: LocalTerm.py:1048
 msgid "Glossary section"
 msgstr "Sección del glosario"
 
-#: LocalTerm.py:1043
+#: LocalTerm.py:1056
 msgid "MediaWiki seed"
 msgstr "Semilla de MediaWiki"

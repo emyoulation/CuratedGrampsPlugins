@@ -1,4 +1,5 @@
 # Family Network
+[README.md](README.md) ● [CHANGELOG.md](CHANGELOG.md)
 
 A gramplet that draws the families and people around the Active Family as a node and edge graph. It is made for the sidebar or bottombar of the Families view.
 

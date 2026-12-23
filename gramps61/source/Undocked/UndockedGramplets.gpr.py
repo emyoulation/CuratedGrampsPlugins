@@ -36,7 +36,7 @@ if VERSION_TUPLE[:2] >= (5, 2):
             "bar close button really close the gramplet, and uses the smart "
             "Help button of Markdown Utils when that addon is active."
         ),
-        version="0.1.4",  # build 20261216.0303
+        version="0.1.5",  # build 20261223.0738
         gramps_target_version=major_version,
         status=EXPERIMENTAL,
         fname="UndockedGramplets.py",

@@ -2,6 +2,9 @@
 <!-- undocked=false -->
 [README.md](README.md) ● [CHANGELOG.md](CHANGELOG.md)
 
+## 0.1.5
+- Fixed: a gramplet window docked while maximized or tiled saved the screen size, so the next undock opened maximized. Docking now saves the size the window last had while not maximized, tiled or in full screen.
+
 ## 0.1.3
 - Fixed: Esc in an undocked window removed the gramplet from its sidebar, bottombar or Dashboard, as the "x" of the title bar does, instead of docking it. Esc now docks the gramplet, as the Dock button does, once GTK has finished handling the key. Esc still leaves full screen first, and a gramplet that uses Esc itself still gets it first.
 - Fixed: after docking, a sidebar or bottombar gramplet went back to its old place among the tabs but another gramplet stayed on top. The docked gramplet is now the one shown.

@@ -47,6 +47,7 @@ from gi.repository import Gdk, GLib, Gtk, Pango
 
 from gramps.gen.config import config
 from gramps.gen.const import GRAMPS_LOCALE as glocale
+from gramps.gen.errors import HandleError
 from gramps.gen.display.name import displayer as name_displayer
 from gramps.gen.lib import Person
 from gramps.gen.plug import Gramplet
@@ -154,6 +155,18 @@ NAME_CHARS = 40  # longer names are cut, with an ellipsis
 AXIS = 4 * EDGE  # from the Active Family to a parents' family
 PARENT_HOURS = (11, 1)
 SPOUSE_TURN = 35  # degrees a partner's other family turns off the couple's line
+
+
+def find_object(getter, handle):
+    """getter(handle), or None when handle is empty or not in the tree.
+    Gramps 6 raises HandleError for both, as after loading another tree
+    the Active Person and Family can be handles of the tree before."""
+    if not handle:
+        return None
+    try:
+        return getter(handle)
+    except HandleError:
+        return None
 
 
 def clock_point(hour, distance):
@@ -335,7 +348,7 @@ class FamilyNetwork(Gramplet):
             return
         db = self.dbstate.db
         for handle in handles:
-            family = db.get_family_from_handle(handle)
+            family = find_object(db.get_family_from_handle, handle)  # deleted: None
             if family is None:
                 continue
             members = [family.get_father_handle(), family.get_mother_handle()]
@@ -359,9 +372,9 @@ class FamilyNetwork(Gramplet):
     def active_family(self):
         db = self.dbstate.db
         handle = self.get_active("Family")
-        if handle and db.get_family_from_handle(handle):
+        if find_object(db.get_family_from_handle, handle):
             return handle
-        person = db.get_person_from_handle(self.get_active("Person") or "")
+        person = find_object(db.get_person_from_handle, self.get_active("Person"))
         if person is None:
             return None
         families = person.get_family_handle_list() or person.get_parent_family_handle_list()
@@ -857,7 +870,7 @@ class FamilyNetwork(Gramplet):
         beyond the double lines: from each parents' family up to its
         partners, and from each of them to their own parents' family."""
         db = self.dbstate.db
-        family = db.get_family_from_handle(self.center or "")
+        family = find_object(db.get_family_from_handle, self.center)
         if family is None:
             return set()
         queue = []
@@ -992,19 +1005,19 @@ class FamilyNetwork(Gramplet):
         db = self.dbstate.db if self.dbstate.is_open() else None
         family = person = None
         if db is not None:
-            family = db.get_family_from_handle(self.center or "")
-            person = db.get_person_from_handle(self.get_active("Person") or "")
+            family = find_object(db.get_family_from_handle, self.center)
+            person = find_object(db.get_person_from_handle, self.get_active("Person"))
         self.details["family"].set_text(self.family_text(family) if family else "")
         self.details["person"].set_text(self.person_text(person) if person else "")
         node = self.hover
         text = ""
         if node is not None and db is not None:
             if node.kind == "Family":
-                obj = db.get_family_from_handle(node.handle)
+                obj = find_object(db.get_family_from_handle, node.handle)
                 text = self.family_text(obj) + "\n" + _(
                     "Click to make this the Active Family") if obj else ""
             else:
-                obj = db.get_person_from_handle(node.handle)
+                obj = find_object(db.get_person_from_handle, node.handle)
                 text = self.person_text(obj) + "\n" + _(
                     "Click to make this the Active Person") if obj else ""
         self.details["pointed"].set_text(text)

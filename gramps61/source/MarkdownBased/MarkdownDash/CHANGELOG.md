@@ -4,6 +4,15 @@
 
 All notable changes to the Markdown Dash gramplet. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.5.6]
+### Added
+- Find in the document: a small Find box in the bottom bar (left of Close in the reader window, at the right end of the footer in a Dashboard gramplet, shown only while in use). Typing in the text puts the letters in the box; Ctrl+F goes to it. Every match is highlighted; Enter or F3 goes to the next one, Shift+Enter or Shift+F3 to the previous one, and Esc or the clear icon in the box clears the search.
+- The gramplet's tooltip tells how to find words in the document, instead of the Gramps default about a Properties button that the gramplet does not show.
+
+### Fixed
+- Plain scrollbars instead of overlay ones: undocking a Markdown Dash gramplet could abort Gramps in GTK's overlay scrollbar fade (Gtk-CRITICAL in indicator_start_fade).
+- A Markdown Dash gramplet docked back from its own window is again as tall as its column allows when "Use maximum height available" is checked, instead of short.
+
 ## [1.5.5]
 ### Added
 - A translated document in a `locale/<code>/` folder can now be named with a hyphen, such as `locale/fr/README-fr.md`, as well as with an underscore, such as `locale/fr/README_fr.md`. Either one is shown instead of an unlabeled `locale/fr/README.md`. This needs Markdown Utils 0.2.5 or newer.

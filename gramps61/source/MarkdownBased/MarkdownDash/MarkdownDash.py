@@ -574,6 +574,12 @@ class _MarkdownReaderWindow(
         content = self.dialog.get_content_area()
         content.set_border_width(0)
         content.pack_start(self.viewer.widget, True, True, 0)
+        # Find, left of the Close button, so the text keeps its height
+        actions = self.dialog.get_action_area()
+        actions.pack_start(self.viewer._search_box, False, False, 0)  # pylint: disable=protected-access
+        actions.reorder_child(self.viewer._search_box, 0)  # pylint: disable=protected-access
+        if isinstance(actions, Gtk.ButtonBox):  # keep Close its own size
+            actions.set_child_non_homogeneous(self.viewer._search_box, True)  # pylint: disable=protected-access
 
         # Only after the real content is packed in -- called any earlier
         # (as an earlier revision did, right after setup_configs()),
@@ -854,6 +860,10 @@ class _MarkdownViewer:  # pylint: disable=too-few-public-methods,too-many-instan
         ]
         sw = Gtk.ScrolledWindow()
         sw.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
+        # Plain scrollbars, not overlay ones: an overlay scrollbar's fade
+        # handler can outlive its scrollbar (Gtk-CRITICAL in
+        # indicator_start_fade, an abort under G_DEBUG=fatal-criticals)
+        sw.set_overlay_scrolling(False)
         # Disabling kinetic scrolling is a targeted response to a report of
         # persistent "gtk_widget_size_allocate(): ... negative height"
         # warnings surviving even after the table-widget child-anchor (the
@@ -884,6 +894,9 @@ class _MarkdownViewer:  # pylint: disable=too-few-public-methods,too-many-instan
         footer = self._build_footer_box()  # pylint: disable=no-member
 
         vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
+        # The Find box: the reader window packs it left of its Close
+        # button (see _MarkdownReaderWindow), not above the text
+        self._build_search_bar()  # pylint: disable=no-member
         vbox.pack_start(sw, True, True, 0)
         vbox.pack_start(Gtk.Separator(), False, False, 0)
         vbox.pack_start(footer, False, False, 0)
@@ -1073,17 +1086,36 @@ class MarkdownDash(Gramplet):  # pylint: disable=too-many-instance-attributes
         # gramplet reuses rather than creating its own.
         if hasattr(gramps_sw, "set_kinetic_scrolling"):
             gramps_sw.set_kinetic_scrolling(False)
+        # Plain scrollbars: undocking the gramplet crashed in GTK's overlay
+        # scrollbar fade (indicator_start_fade on a scrollbar that no
+        # longer existed); a plain scrollbar has no fade
+        gramps_sw.set_overlay_scrolling(False)
         sw_parent = gramps_sw.get_parent()
 
         outer_vbox, self._footer_box = self._build_gui()
 
         if sw_parent is not None:
+            # outer_vbox takes the scrolled window's place with its packing
+            # (expand): a plain add() did not expand, so the gramplet only
+            # filled its column while the scrolled window's own vexpand
+            # said so, and docking it back (core sets that to False) left
+            # it short, ignoring "Use maximum height available"
+            packing = position = None
+            if isinstance(sw_parent, Gtk.Box):
+                packing = sw_parent.query_child_packing(gramps_sw)
+                position = sw_parent.child_get_property(gramps_sw, "position")
             sw_parent.remove(gramps_sw)
             gramps_sw.remove(self.gui.textview)
             gramps_sw.add(self.textview)
             outer_vbox.pack_start(gramps_sw, True, True, 0)
             outer_vbox.reorder_child(gramps_sw, 0)
-            sw_parent.add(outer_vbox)
+            if packing is not None:
+                expand, fill, padding, pack_type = packing
+                sw_parent.pack_start(outer_vbox, expand, fill, padding)
+                sw_parent.set_child_packing(outer_vbox, expand, fill, padding, pack_type)
+                sw_parent.reorder_child(outer_vbox, position)
+            else:
+                sw_parent.add(outer_vbox)
         else:
             gramps_sw.remove(self.gui.textview)
             fallback = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
@@ -1095,6 +1127,13 @@ class MarkdownDash(Gramplet):  # pylint: disable=too-many-instance-attributes
 
         self.gui.WIDGET = outer_vbox
         outer_vbox.show_all()
+        # Instead of the Gramps default tooltip ("Drag Properties Button to
+        # move and click it for setup"), which names a button this
+        # gramplet does not show
+        self.set_tooltip(
+            _("Type to find words in this document, or press Ctrl+F. "
+              "Esc ends the search.")
+        )
 
         # Priority 1: caller-supplied initial path (e.g. from a Help button)
         initial = getattr(self, "_initial_path", None)
@@ -1151,10 +1190,240 @@ class MarkdownDash(Gramplet):  # pylint: disable=too-many-instance-attributes
 
         outer_vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
         outer_vbox.set_border_width(0)
+        # Find, hidden until used: typing or Ctrl+F opens it, Esc closes
+        self._search_auto_hide = True
+        footer.pack_end(self._build_search_bar(), False, False, 4)
         outer_vbox.pack_end(footer, False, False, 0)
         outer_vbox.pack_end(Gtk.Separator(), False, False, 0)
 
         return outer_vbox, footer
+
+    # -- Find: type to search ---------------------------------------------
+    # A small Find box in the bottom bar (the reader window: left of Close;
+    # the Dashboard gramplet: right end of its footer), so the text keeps
+    # its full height. Typing a letter in the text puts it in the box (type
+    # to search); Ctrl+F goes to the box. Every match is highlighted and
+    # the current one scrolled into view. Enter or F3: next match;
+    # Shift+Enter or Shift+F3: previous; Esc: clear and back to the text.
+    # Shared with _MarkdownViewer through _SHARED_METHODS.
+    def _build_search_bar(self) -> Gtk.Box:
+        """Build the Find box; the caller packs it in a bottom bar."""
+        self._search_matches: list = []
+        self._search_index = -1
+        self._search_entry = Gtk.SearchEntry()
+        # Small minimum width, room to grow: a Dashboard's columns are all
+        # as wide as the widest gramplet's minimum, so a minimum that grows
+        # (or changes with each key) resizes every column
+        self._search_entry.set_width_chars(6)
+        self._search_entry.set_max_width_chars(16)
+        self._search_entry.set_placeholder_text(_("Find"))
+        self._search_entry.set_tooltip_text(
+            _("Find in this document: type in the text, or press Ctrl+F. "
+              "Enter or F3: next match; Shift+Enter or Shift+F3: previous "
+              "match; Esc: clear.")
+        )
+        self._search_count = Gtk.Label(xalign=1)
+        # Ellipsized: its minimum width stays the same whatever it says
+        # ("2 of 7", "No matches"), so typing does not resize the columns
+        self._search_count.set_ellipsize(Pango.EllipsizeMode.END)
+        prev_btn = Gtk.Button.new_from_icon_name("go-up-symbolic", Gtk.IconSize.BUTTON)
+        prev_btn.set_relief(Gtk.ReliefStyle.NONE)
+        prev_btn.set_tooltip_text(_("Previous match (Shift+Enter)"))
+        prev_btn.connect("clicked", lambda _b: self._search_step(-1))
+        next_btn = Gtk.Button.new_from_icon_name("go-down-symbolic", Gtk.IconSize.BUTTON)
+        next_btn.set_relief(Gtk.ReliefStyle.NONE)
+        next_btn.set_tooltip_text(_("Next match (Enter)"))
+        next_btn.connect("clicked", lambda _b: self._search_step(1))
+        box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=2)
+        box.pack_start(self._search_count, False, False, 4)
+        box.pack_start(self._search_entry, False, False, 0)
+        box.pack_start(prev_btn, False, False, 0)
+        box.pack_start(next_btn, False, False, 0)
+        self._search_box = box
+        box.show_all()
+        if getattr(self, "_search_auto_hide", False):
+            # Docked gramplets: no Find box until it is used, so several
+            # Markdown Dash gramplets on a Dashboard stay uncluttered
+            box.hide()
+            box.set_no_show_all(True)
+            self._search_entry.connect("focus-out-event", self._search_focus_out)
+        # Our own delay instead of "search-changed": 0.15 second after
+        # typing, 0.5 second after Backspace or Delete, so a search being
+        # shortened is not redone at every key
+        self._search_timer = 0
+        self._search_last_len = 0
+        self._search_entry.connect("changed", self._search_changed)
+        self._search_entry.connect("key-press-event", self._on_search_key)
+        # The clear icon does what Esc does
+        self._search_entry.connect(
+            "icon-release",
+            lambda _e, pos, _ev: pos == Gtk.EntryIconPosition.SECONDARY
+            and self._search_close(),
+        )
+        # A new document gets a new buffer: find the text again in it
+        self.textview.connect(
+            "notify::buffer", lambda *_a: GLib.idle_add(self._search_refresh)
+        )
+        return box
+
+    def _search_open(self, event=None) -> bool:
+        """Go to the Find box; with a key event of a printable character,
+        add that character to it (type to search). Returns True when the
+        event was used."""
+        entry = getattr(self, "_search_entry", None)
+        if entry is None:
+            return False
+        if event is not None:
+            char = chr(Gdk.keyval_to_unicode(event.keyval) or 0)
+            if not char.isprintable() or not char.strip():
+                return False  # arrows, space, Home ... stay with the text
+        if not self._search_box.get_visible():
+            self._search_box.set_no_show_all(False)
+            self._search_box.show_all()
+            self._search_box.set_no_show_all(True)
+        # Only a Find box on screen may take the focus: giving it to a
+        # hidden, unrealized one (the gramplet footer hidden by a
+        # directive) aborts GTK at the next key press
+        if not entry.get_mapped() or not entry.get_realized():
+            self._search_hide()
+            return False
+        if event is None:
+            entry.grab_focus()  # selects the text, to type over it
+            return True
+        entry.grab_focus_without_selecting()
+        entry.set_text(entry.get_text() + char)
+        entry.set_position(-1)
+        return True
+
+    def _on_search_key(self, _entry, event) -> bool:
+        state = event.state & Gtk.accelerator_get_default_mod_mask()
+        shift = bool(state & Gdk.ModifierType.SHIFT_MASK)
+        if event.keyval in (Gdk.KEY_Return, Gdk.KEY_KP_Enter, Gdk.KEY_F3):
+            if self._search_timer:  # Enter does not wait for the delay
+                GLib.source_remove(self._search_timer)
+                self._search_delayed()
+                return True
+            self._search_step(-1 if shift else 1)
+            return True
+        if event.keyval == Gdk.KEY_Escape:
+            self._search_close()
+            return True
+        return False
+
+    def _search_close(self, *_args) -> None:
+        """Esc, or the clear icon in the Find box: clear the search, go
+        back to the text, and close a docked gramplet's Find box."""
+        if self._search_timer:
+            GLib.source_remove(self._search_timer)
+            self._search_timer = 0
+        self._search_entry.set_text("")
+        self._search_clear()
+        self.textview.grab_focus()
+        self._search_hide()
+
+    def _search_changed(self, entry) -> None:
+        """Run the search after a short pause in typing."""
+        length = len(entry.get_text())
+        delay = 500 if length < self._search_last_len else 150
+        self._search_last_len = length
+        if self._search_timer:
+            GLib.source_remove(self._search_timer)
+        self._search_timer = GLib.timeout_add(delay, self._search_delayed)
+
+    def _search_delayed(self) -> bool:
+        self._search_timer = 0
+        self._search_update()
+        return False
+
+    def _search_hide(self) -> None:
+        """Hide the Find box of a docked gramplet (not the reader's)."""
+        if getattr(self, "_search_auto_hide", False) and \
+                not self._search_entry.has_focus():
+            self._search_box.hide()
+
+    def _search_focus_out(self, _entry, _event) -> bool:
+        """A docked gramplet's empty Find box closes when left."""
+        if not self._search_entry.get_text():
+            GLib.idle_add(lambda: self._search_hide() and False)
+        return False
+
+    def _search_tags(self, buf):
+        table = buf.get_tag_table()
+        match = table.lookup("md-search-match")
+        if match is None:
+            match = buf.create_tag("md-search-match", background="#fff176",
+                                   foreground="#000000")
+        current = table.lookup("md-search-current")
+        if current is None:
+            current = buf.create_tag("md-search-current", background="#ff9800",
+                                     foreground="#000000")
+        current.set_priority(table.get_size() - 1)
+        return match, current
+
+    def _search_clear(self) -> None:
+        buf = self.textview.get_buffer()
+        match, current = self._search_tags(buf)
+        start, end = buf.get_bounds()
+        buf.remove_tag(match, start, end)
+        buf.remove_tag(current, start, end)
+        for start_mark, end_mark in self._search_matches:
+            if start_mark.get_buffer() is buf:
+                buf.delete_mark(start_mark)
+                buf.delete_mark(end_mark)
+        self._search_matches = []
+        self._search_index = -1
+        self._search_count.set_text("")
+
+    def _search_refresh(self) -> bool:
+        if getattr(self, "_search_entry", None) is not None and \
+                self._search_entry.get_text():
+            self._search_update()
+        return False
+
+    def _search_update(self) -> None:
+        """Highlight every match of the Find text (any case) and go to the
+        first one."""
+        self._search_clear()
+        text = self._search_entry.get_text()
+        if not text:
+            return
+        buf = self.textview.get_buffer()
+        match, _current = self._search_tags(buf)
+        flags = (Gtk.TextSearchFlags.CASE_INSENSITIVE
+                 | Gtk.TextSearchFlags.TEXT_ONLY)
+        it = buf.get_start_iter()
+        found = it.forward_search(text, flags, None)
+        while found:
+            start, end = found
+            buf.apply_tag(match, start, end)
+            self._search_matches.append(
+                (buf.create_mark(None, start, True), buf.create_mark(None, end, False))
+            )
+            found = end.forward_search(text, flags, None)
+        if not self._search_matches:
+            self._search_count.set_text(_("No matches"))
+            return
+        self._search_index = -1
+        self._search_step(1)
+
+    def _search_step(self, step: int) -> None:
+        """Go to the next (step 1) or previous (-1) match, wrapping."""
+        if not self._search_matches:
+            if self._search_entry.get_text():
+                self._search_update()
+            return
+        buf = self.textview.get_buffer()
+        _match, current = self._search_tags(buf)
+        start, end = buf.get_bounds()
+        buf.remove_tag(current, start, end)
+        self._search_index = (self._search_index + step) % len(self._search_matches)
+        start_mark, end_mark = self._search_matches[self._search_index]
+        start = buf.get_iter_at_mark(start_mark)
+        end = buf.get_iter_at_mark(end_mark)
+        buf.apply_tag(current, start, end)
+        self.textview.scroll_to_mark(start_mark, 0.1, True, 0.0, 0.3)
+        self._search_count.set_text(_("%(number)d of %(total)d") % {
+            "number": self._search_index + 1, "total": len(self._search_matches)})
 
     def _build_footer_box(self) -> Gtk.Box:
         """
@@ -1882,6 +2151,16 @@ class MarkdownDash(Gramplet):  # pylint: disable=too-many-instance-attributes
         """
         state = event.state & Gtk.accelerator_get_default_mod_mask()
         kv = event.keyval
+        # Find: Ctrl+F opens the Find bar, F3 goes to the next match, and
+        # typing a letter opens it with that letter (type to search)
+        if getattr(self, "_search_entry", None) is not None:
+            if state == Gdk.ModifierType.CONTROL_MASK and kv in (Gdk.KEY_f, Gdk.KEY_F):
+                return self._search_open()
+            if kv == Gdk.KEY_F3:
+                self._search_step(-1 if state & Gdk.ModifierType.SHIFT_MASK else 1)
+                return True
+            if not state & ~Gdk.ModifierType.SHIFT_MASK and self._search_open(event):
+                return True
         if state == 0 and kv in (Gdk.KEY_Page_Down, Gdk.KEY_Page_Up):
             vadj = widget.get_vadjustment()
             if vadj is not None:
@@ -2609,6 +2888,20 @@ _SHARED_METHODS = (
     # standalone reader window gets the identical footer instead of the
     # bare status label it used to be limited to.
     "_build_footer_box",
+    # Find (type to search)
+    "_build_search_bar",
+    "_search_open",
+    "_on_search_key",
+    "_search_hide",
+    "_search_close",
+    "_search_changed",
+    "_search_delayed",
+    "_search_focus_out",
+    "_search_tags",
+    "_search_clear",
+    "_search_refresh",
+    "_search_update",
+    "_search_step",
     "_set_status",
     "_set_loaded",
     "_populate_folder_menu",

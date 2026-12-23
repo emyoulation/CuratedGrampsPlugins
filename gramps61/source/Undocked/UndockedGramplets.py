@@ -628,17 +628,39 @@ def add_window_menu(managed):
     make_square(button_box, button)
     button.show_all()
     window.connect("window-state-event", cb_window_state, button_box)
+    window.connect("configure-event", cb_remember_normal_size)
     window.connect("key-press-event", cb_window_key)
     window.connect("close", cb_dialog_close)
 
 
+NOT_NORMAL = (
+    Gdk.WindowState.MAXIMIZED
+    | Gdk.WindowState.FULLSCREEN
+    | Gdk.WindowState.TILED
+)
+
+
+def cb_remember_normal_size(window, _event):
+    """
+    Keep the last size the window had while neither maximized, tiled nor
+    in full screen (see keep_normal_size).
+    """
+    gdk_window = window.get_window()
+    if gdk_window is not None and not gdk_window.get_state() & NOT_NORMAL:
+        setattr(window, NORMAL_SIZE, tuple(window.get_size()))
+    return False
+
+
 def keep_normal_size(window):
     """
-    Docking saves the window size for the next undock.  In full screen that
-    is the screen size; report the size from before full screen instead.
+    Docking saves the window size for the next undock.  Maximized, tiled or
+    in full screen that is (about) the screen size, and the next undock then
+    opened maximized; report the size from before instead.
     """
     size = getattr(window, NORMAL_SIZE, None)
-    if is_fullscreen(window) and size:
+    gdk_window = window.get_window()
+    state = gdk_window.get_state() if gdk_window is not None else 0
+    if size and (state & NOT_NORMAL or is_fullscreen(window)):
         window.get_size = lambda: size
 
 

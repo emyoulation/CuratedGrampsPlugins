@@ -19,6 +19,7 @@ This where the **MarkdownDash** gramplet exists. It is flexible, local documenta
     **File Status Bar** — Context-aware path display indicating document status and localization origin relative to your base plugin tree.
     **📂 Browse Folders** — Native GTK file chooser tailored with smart file-filters (`*.md`, `*.markdown`) that defaults to sorting available entries descending by modification time.
     **▾ File Selector** — A dynamic companion menu showing a live list of sibling Markdown files in the active directory for seamless context switches.
+- **Find:** a small Find box in the bottom bar: in the reader window that Help buttons open, left of the Close button; in a Dashboard gramplet, at the right end of the footer, shown only while you use it, so several Markdown Dash gramplets stay uncluttered. It takes no room from the text. Click in the document and start typing: the letters go into the Find box, every match is highlighted (any case), and the first is scrolled into view. **Enter** or **F3** goes to the next match, **Shift+Enter** or **Shift+F3** to the previous one, and **Esc** clears the search and goes back to the text (in a gramplet, Esc also closes the box). The clear icon at the right end of the box does the same as Esc. Leaving the box empty also closes it in a gramplet. **Ctrl+F** goes to the Find box. Beside the box, the count shows which match you are on, such as "2 of 7".
 ![Markdown Dashboard Interface Preview](media/gui.png)
 
 ---

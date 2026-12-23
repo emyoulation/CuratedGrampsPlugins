@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Localized Gramps Glossary Terminology 0.3.7\n"
 "Report-Msgid-Bugs-To: emyoulation@yahoo.com\n"
-"POT-Creation-Date: 2026-10-28 10:46-0500\n"
-"PO-Revision-Date: 2026-12-21 16:20-0600\n"
+"POT-Creation-Date: 2026-12-21 16:35-0600\n"
+"PO-Revision-Date: 2026-12-23 00:28-0600\n"
 "Last-Translator: Claude AI (wish coding by Brian McCullough)\n"
 "Language-Team: Finnish\n"
 "Language: fi\n"
@@ -29,95 +29,95 @@ msgstr "Lokalisoitu hakemisto Gramps-sanaston terminologiaan"
 msgid "Localized Glossary Index"
 msgstr "Lokalisoitu sanastohakemisto"
 
-#: LocalTerm.py:372
+#: LocalTerm.py:385
 msgid "URL base for glossary anchors"
 msgstr "Sanaston ankkureiden URL-perusosoite"
 
-#: LocalTerm.py:373
+#: LocalTerm.py:386
 msgid "Show anchor column"
 msgstr "Näytä ankkurisarake"
 
-#: LocalTerm.py:374
+#: LocalTerm.py:387
 msgid "Track Changes"
 msgstr "Seuraa muutoksia"
 
-#: LocalTerm.py:375
+#: LocalTerm.py:388
 msgid "Foreground color"
 msgstr "Edustan väri"
 
-#: LocalTerm.py:376
+#: LocalTerm.py:389
 msgid "Background color"
 msgstr "Taustaväri"
 
-#: LocalTerm.py:386
+#: LocalTerm.py:399
 msgid "Language 1"
 msgstr "Kieli 1"
 
-#: LocalTerm.py:392 LocalTerm.py:510 LocalTerm.py:896
+#: LocalTerm.py:405 LocalTerm.py:523 LocalTerm.py:909
 msgid "Language 2"
 msgstr "Kieli 2"
 
-#: LocalTerm.py:509 LocalTerm.py:896
+#: LocalTerm.py:522 LocalTerm.py:909
 msgid "Target"
 msgstr "Kohdekieli"
 
-#: LocalTerm.py:589 LocalTerm.py:923
+#: LocalTerm.py:602 LocalTerm.py:936
 msgid "Review"
 msgstr "Tarkistus"
 
-#: LocalTerm.py:590 LocalTerm.py:924
+#: LocalTerm.py:603 LocalTerm.py:937
 msgid "Search"
 msgstr "Haku"
 
-#: LocalTerm.py:591 LocalTerm.py:925
+#: LocalTerm.py:604 LocalTerm.py:938
 msgid "Filter"
 msgstr "Suodin"
 
-#: LocalTerm.py:592 LocalTerm.py:926
+#: LocalTerm.py:605 LocalTerm.py:939
 msgid "Translated search"
 msgstr "Käännetty haku"
 
-#: LocalTerm.py:710
+#: LocalTerm.py:723
 msgid "No description available."
 msgstr "Kuvausta ei ole saatavilla."
 
-#: LocalTerm.py:712
+#: LocalTerm.py:725
 #, python-brace-format
 msgid "double-click to browse to {}"
 msgstr "kaksoisnapsauta avataksesi {}"
 
-#: LocalTerm.py:843
+#: LocalTerm.py:856
 msgid "Language Environment Metadata"
 msgstr "Kieliympäristön metatiedot"
 
-#: LocalTerm.py:869
+#: LocalTerm.py:882
 msgid "Create Note from row"
 msgstr "Luo muistiinpano rivistä"
 
-#: LocalTerm.py:873
+#: LocalTerm.py:886
 msgid "Copy row to OS Clipboard"
 msgstr "Kopioi rivi järjestelmän leikepöydälle"
 
-#: LocalTerm.py:877
+#: LocalTerm.py:890
 msgid "Edit source CSV file"
 msgstr "Muokkaa lähde-CSV-tiedostoa"
 
-#: LocalTerm.py:887
+#: LocalTerm.py:900
 msgid "Help"
 msgstr "Ohje"
 
-#: LocalTerm.py:896 LocalTerm.py:1008
+#: LocalTerm.py:909 LocalTerm.py:1021
 msgid "English Term"
 msgstr "Englanninkielinen termi"
 
-#: LocalTerm.py:896 LocalTerm.py:1028
+#: LocalTerm.py:909 LocalTerm.py:1041
 msgid "Anchor"
 msgstr "Ankkuri"
 
-#: LocalTerm.py:1035
+#: LocalTerm.py:1048
 msgid "Glossary section"
 msgstr "Sanaston osio"
 
-#: LocalTerm.py:1043
+#: LocalTerm.py:1056
 msgid "MediaWiki seed"
 msgstr "MediaWiki-pohja"
