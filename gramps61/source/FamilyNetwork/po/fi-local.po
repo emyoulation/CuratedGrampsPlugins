@@ -1,14 +1,14 @@
-# Finnish translation of the 0.0.3 Family Network gramplet addon for Gramps.
+# Finnish translation of the 0.0.4 Family Network gramplet addon for Gramps.
 # Copyright (C) 2026 Brian McCullough
 # This file is distributed under the same license as the Family Network package.
 # Claude AI (wish coding by Brian McCullough), 2026. Draft: to be checked by a native speaker.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Family Network 0.0.3\n"
+"Project-Id-Version: Family Network 0.0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 22:53-0600\n"
-"PO-Revision-Date: 2026-12-23 22:54-0600\n"
+"POT-Creation-Date: 2026-12-24 09:05-0600\n"
+"PO-Revision-Date: 2026-12-24 09:05-0600\n"
 "Last-Translator: Claude AI (wish coding by Brian McCullough)\n"
 "Language-Team: Finnish\n"
 "Language: fi\n"
@@ -62,8 +62,8 @@ msgid "Active Person"
 msgstr "Aktiivinen henkilö"
 
 #: FamilyNetwork.py:338
-msgid "Pointing at"
-msgstr "Osoittimen alla"
+msgid "Indicated"
+msgstr "Osoitettu"
 
 #: FamilyNetwork.py:364
 msgid "Click to make the family of the Active Person the Active Family"
@@ -179,7 +179,7 @@ msgid "Thin line"
 msgstr "Ohut viiva"
 
 #: FamilyNetwork.py:1147
-msgid "Active Family, Active Person, pointed at"
+msgid "Active Family, Active Person, indicated"
 msgstr "Aktiivinen perhe, aktiivinen henkilö, osoitettu"
 
 #: FamilyNetwork.py:1147
@@ -195,42 +195,46 @@ msgid "Put moved dots back"
 msgstr "Palauta siirretyt pisteet"
 
 #: FamilyNetwork.py:1628
+msgid "Edit..."
+msgstr "Muokkaa..."
+
+#: FamilyNetwork.py:1632
 msgid "Add a family with parents and siblings..."
 msgstr "Lisää perhe, jossa vanhemmat ja sisarukset..."
 
-#: FamilyNetwork.py:1629
+#: FamilyNetwork.py:1633
 msgid "Add a family with a spouse and children..."
 msgstr "Lisää perhe, jossa puoliso ja lapset..."
 
-#: FamilyNetwork.py:1701
+#: FamilyNetwork.py:1722
 msgid "none"
 msgstr "ei ole"
 
-#: FamilyNetwork.py:1717
+#: FamilyNetwork.py:1738
 msgid "Click to make this the Active Family"
 msgstr "Napsauta tehdäksesi tästä aktiivisen perheen"
 
-#: FamilyNetwork.py:1721
+#: FamilyNetwork.py:1742
 msgid "Click to make this the Active Person"
 msgstr "Napsauta tehdäksesi tästä aktiivisen henkilön"
 
-#: FamilyNetwork.py:1744
+#: FamilyNetwork.py:1765
 msgid "b."
 msgstr "s."
 
-#: FamilyNetwork.py:1745
+#: FamilyNetwork.py:1766
 msgid "d."
 msgstr "k."
 
-#: FamilyNetwork.py:1761
+#: FamilyNetwork.py:1782
 msgid "m."
 msgstr "v."
 
-#: FamilyNetwork.py:1767
+#: FamilyNetwork.py:1788
 #, python-format
 msgid "%d children"
 msgstr "%d lasta"
 
-#: FamilyNetwork.py:1767
+#: FamilyNetwork.py:1788
 msgid "1 child"
 msgstr "1 lapsi"

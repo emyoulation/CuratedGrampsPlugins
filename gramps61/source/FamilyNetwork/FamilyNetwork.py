@@ -335,7 +335,7 @@ class FamilyNetwork(Gramplet):
         self.details = {}
         for row, (key, title) in enumerate((
                 ("family", _("Active Family")), ("person", _("Active Person")),
-                ("pointed", _("Pointing at")))):
+                ("pointed", _("Indicated")))):
             # The heading at the right of its column, then the mark the
             # graph shows for it: the ringed square, the ringed dot, the
             # ring under the pointer
@@ -398,7 +398,7 @@ class FamilyNetwork(Gramplet):
                 grid.attach(value, 1, row, 1, 1)
                 self.details[key] = value
                 continue
-            heading_box.pack_start(mark, False, False, 0)  # Pointing at
+            heading_box.pack_start(mark, False, False, 0)  # Indicated
             value = Gtk.Label(xalign=0, yalign=0, wrap=True, selectable=True)
             value.set_hexpand(True)
             grid.attach(heading_box, 0, row, 1, 1)
@@ -1144,7 +1144,7 @@ class FamilyNetwork(Gramplet):
                 ("spouses", _("Dotted line"), _("Other spouses of the partners")),
                 ("bold", _("Bold line"), _("In-laws and direct ancestors")),
                 ("thin", _("Thin line"), _("Other partners and children")),
-                ("ring", _("Ring"), _("Active Family, Active Person, pointed at")))
+                ("ring", _("Ring"), _("Active Family, Active Person, indicated")))
 
     @staticmethod
     def cb_pad_page(widget, _old_parent):
@@ -1545,8 +1545,8 @@ class FamilyNetwork(Gramplet):
             node = self.node_at(event.x, event.y)
             if node is None:
                 self.space_menu(event)
-            elif node.kind == "Person":
-                self.person_menu(node, event)
+            else:
+                self.node_menu(node, event)
             return True
         if event.button == 1 and event.type == Gdk.EventType.BUTTON_PRESS:
             self.press = (event.x, event.y, self.tx, self.ty)
@@ -1615,8 +1615,9 @@ class FamilyNetwork(Gramplet):
         menu.show_all()
         menu.popup_at_pointer(event)
 
-    def person_menu(self, node, event):
-        """Add a family for the person under the pointer: their parents and
+    def node_menu(self, node, event):
+        """Right click on a dot: Edit... opens Edit Person or Edit Family
+        for it. For a person, also add a family: their parents and
         siblings, or a spouse and children. The family editor opens; once
         the family is saved it becomes the Active Family."""
         menu = Gtk.Menu()
@@ -1624,15 +1625,35 @@ class FamilyNetwork(Gramplet):
         title.set_sensitive(False)
         menu.append(title)
         menu.append(Gtk.SeparatorMenuItem())
-        for label, as_child in (
+        item = Gtk.MenuItem(label=_("Edit..."))
+        item.connect("activate", lambda _i: self.edit_node(node))
+        menu.append(item)
+        for label, as_child in (() if node.kind != "Person" else (
                 (_("Add a family with parents and siblings..."), True),
-                (_("Add a family with a spouse and children..."), False)):
+                (_("Add a family with a spouse and children..."), False))):
             item = Gtk.MenuItem(label=label)
             item.connect("activate", lambda _i, c=as_child: self.add_family(node.handle, c))
             menu.append(item)
         menu.connect("deactivate", lambda m: GLib.idle_add(m.destroy))
         menu.show_all()
         menu.popup_at_pointer(event)
+
+    def edit_node(self, node):
+        """Open Edit Person or Edit Family for the dot."""
+        from gramps.gen.errors import WindowActiveError
+        from gramps.gui.editors import EditFamily, EditPerson
+
+        db = self.dbstate.db
+        if node.kind == "Person":
+            obj, editor = find_object(db.get_person_from_handle, node.handle), EditPerson
+        else:
+            obj, editor = find_object(db.get_family_from_handle, node.handle), EditFamily
+        if obj is None:
+            return
+        try:
+            editor(self.dbstate, self.uistate, [], obj)
+        except WindowActiveError:
+            pass
 
     def add_family(self, person_handle, as_child):
         """Open the family editor on a new family with the person in it, as

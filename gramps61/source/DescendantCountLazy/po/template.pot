@@ -1,0 +1,84 @@
+# Translation template for the 0.0.1 Descendant Count (Lazy) gramplet addon for Gramps.
+# Copyright (C) 2026 Brian McCullough
+# This file is distributed under the same license as the Descendant Count (Lazy) package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Descendant Count (Lazy) 0.0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 13:25-0600\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: DescendantCountLazy.gpr.py:20 DescendantCountLazy.gpr.py:40
+msgid "Descendant Count (Lazy)"
+msgstr ""
+
+#: DescendantCountLazy.gpr.py:22
+msgid ""
+"A fork of the Descendant Count gramplet for large trees: it counts only the "
+"people on screen in the main view, the active person's family, the families "
+"of that family, or everyone, remembers the counts, and after an edit "
+"recounts only the ancestors it affects, when they are shown."
+msgstr ""
+
+#: DescendantCountLazy.py:59
+msgid "On screen"
+msgstr ""
+
+#: DescendantCountLazy.py:60
+msgid "Active family"
+msgstr ""
+
+#: DescendantCountLazy.py:61
+msgid "Families of active family"
+msgstr ""
+
+#: DescendantCountLazy.py:62
+msgid "Everyone"
+msgstr ""
+
+#: DescendantCountLazy.py:235
+msgid ""
+"Which people to count: the people on screen in the main view; the active "
+"person with parents, siblings, spouses and children; those people with their "
+"own parents, siblings, spouses and children; or everyone in the tree."
+msgstr ""
+
+#: DescendantCountLazy.py:251
+msgid ""
+"Click name to change active\n"
+"Double-click name to edit"
+msgstr ""
+
+#: DescendantCountLazy.py:256
+msgid "Person"
+msgstr ""
+
+#: DescendantCountLazy.py:263
+msgid "Descendants"
+msgstr ""
+
+#: DescendantCountLazy.py:269
+msgid "Birth"
+msgstr ""
+
+#: DescendantCountLazy.py:590
+msgid "No person list here: active family"
+msgstr ""
+
+#: DescendantCountLazy.py:673
+msgid "Listing people…"
+msgstr ""
+
+#: DescendantCountLazy.py:703
+#, python-format
+msgid "Counted %(done)d of %(total)d"
+msgstr ""

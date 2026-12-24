@@ -2,6 +2,11 @@
 <!-- undocked=false -->
 [README.md](README.md) ● [CHANGELOG.md](CHANGELOG.md)
 
+## 0.2.3
+### Changed
+- Building the groups is faster in large trees: every "Group As" setting is read from the database once, instead of once for each person. In a tree of 61,065 people this halved the group name step, and a whole build took about 3.5 seconds.
+- With the Navigator Tweaks addon installed, a build that is still running stops when you click another category in the Navigator, so Gramps shows that view sooner. The view builds in full the next time it is shown. This is not counted as Cancel: subsorting stays on.
+
 ## 0.2.2
 ### Fixed
 - The Help icon on the toolbar now shows the word "Help" when the Toolbar Style in Preferences (General tab) shows text, like the Configure button beside it.

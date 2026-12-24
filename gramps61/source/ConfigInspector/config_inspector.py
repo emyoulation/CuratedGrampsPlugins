@@ -1,6 +1,7 @@
 # Gramps - a GTK+/GNOME based genealogy program
 #
 # Copyright (C) 2026       Claude Sonnet 5
+# Copyright (C) 2026       Claude AI (wish coding by Brian McCullough)
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -44,10 +45,14 @@ nothing about :class:`ConfigInspector` itself, or about
 # ------------------------
 # Python modules
 # ------------------------
+import ast
 import configparser
 import glob
+import hashlib
 import logging
 import os
+import re
+import time
 
 # ------------------------
 # Gtk modules
@@ -60,6 +65,7 @@ from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk, Pango
 from gramps.gen.const import GRAMPS_LOCALE as glocale
 from gramps.gen.const import VERSION_DIR
 from gramps.gen.plug import PluginRegister
+from gramps.version import VERSION
 from gramps.gui.dialog import OkDialog, QuestionDialog
 from gramps.gui.managedwindow import ManagedWindow
 from gramps.gui.plug import tool
@@ -157,6 +163,107 @@ def _find_gpr_file_for_plugin(pdata):
     return None
 
 
+# ------------------------------------------------------------
+# Named Dashboards (PR2215_NamedDashboards addon, Gramps PR 2215)
+# ------------------------------------------------------------
+# What this tab reads from Named Dashboards files. If Named Dashboards
+# changes any of it, update this block (its source carries a matching
+# reminder):
+#   <VERSION_DIR>/dashboards.ini, [General] dashboards = "A, B, C"
+#       (comma separated) and active = "A"
+#   <VERSION_DIR>/Gramplets_dashboardview_<sha256(name)[:16]>_gramplets.ini
+#   a ";; [meta]" block of ";; key='value'" comment lines at the top of
+#       each layout file, with dashboard='name' and schema_version='1'
+#   Gramplets_dashboardview_gramplets.ini: the original single Dashboard
+#: Highest Named Dashboards layout schema_version this tab understands.
+_NAMED_DASHBOARDS_SCHEMA = 1
+_NAMED_LAYOUT_RE = re.compile(r"^Gramplets_dashboardview_([0-9a-f]{16})_gramplets\.ini$")
+_ORIGINAL_DASHBOARD_FILE = "Gramplets_dashboardview_gramplets.ini"
+
+
+def _read_meta_block(path):
+    """
+    The ";; [meta]" comment block at the top of a Named Dashboards
+    layout file, as a dict ({} when there is none).
+    """
+    meta, inside = {}, False
+    try:
+        with open(path, encoding="utf-8") as handle:
+            for line in handle:
+                line = line.rstrip("\n")
+                if line == ";; [meta]":
+                    inside = True
+                    continue
+                if not (inside and line.startswith(";; ") and "=" in line):
+                    if inside:
+                        break
+                    continue
+                key, value = line[3:].split("=", 1)
+                try:
+                    value = ast.literal_eval(value.strip())
+                except (ValueError, SyntaxError):
+                    value = value.strip()
+                meta[key.strip()] = value
+    except OSError:
+        return {}
+    return meta
+
+
+def _named_dashboards():
+    """
+    The dashboards listed in dashboards.ini.
+
+    :returns: (names, active name, {sha256 prefix: name}); empty when
+        Named Dashboards has never run in this profile.
+    """
+    parser = configparser.ConfigParser()
+    try:
+        parser.read(os.path.join(VERSION_DIR, "dashboards.ini"), encoding="utf-8")
+    except (OSError, UnicodeDecodeError, configparser.Error):
+        return [], None, {}
+    raw = parser.get("General", "dashboards", fallback="")
+    names = [name.strip() for name in raw.split(",") if name.strip()]
+    active = parser.get("General", "active", fallback=None)
+    digests = {
+        hashlib.sha256(name.encode("utf-8")).hexdigest()[:16]: name for name in names
+    }
+    return names, active, digests
+
+
+def _dashboard_label(path, dashboards):
+    """
+    Which dashboard a layout file belongs to, for the listing.
+
+    :param path: A layout .ini file.
+    :param dashboards: The result of :func:`_named_dashboards`.
+    :returns: For example 'Tree Overview (active)', or "" when the file
+        is not a Dashboard layout.
+    """
+    names, active, digests = dashboards
+    base = os.path.basename(path)
+    if base == _ORIGINAL_DASHBOARD_FILE:
+        return _("original single Dashboard")
+    match = _NAMED_LAYOUT_RE.match(base)
+    if match is None:
+        return ""
+    meta = _read_meta_block(path)
+    name = meta.get("dashboard") or digests.get(match.group(1)) or "?"
+    notes = []
+    if name == active:
+        notes.append(_("active"))
+    if names and name not in names:
+        notes.append(_("not listed in dashboards.ini"))
+    try:
+        schema = int(meta.get("schema_version", 0))
+    except (TypeError, ValueError):
+        schema = 0
+    if schema > _NAMED_DASHBOARDS_SCHEMA:
+        notes.append(
+            _("newer layout format %d: Config Inspector may need updating") % schema
+        )
+    return "%s (%s)" % (name, ", ".join(notes)) if notes else name
+
+
 def _rewrite_help_url_line(path, section, new_value):
     """
     Replace only the ``help_url=`` line within ``[section]`` of
@@ -236,6 +343,11 @@ class _InspectorTab(Gtk.Box):
         self._parent_window = parent_window
 
         self.view = self.build_view()
+        selection = self.view.get_selection()
+        selection.set_mode(Gtk.SelectionMode.MULTIPLE)
+        selection.connect("changed", self._cb_selection_changed)
+        self.view.connect("button-press-event", self._cb_button_press)
+        self.view.connect("key-press-event", self._cb_key_press)
 
         scrolled = Gtk.ScrolledWindow()
         scrolled.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
@@ -243,7 +355,22 @@ class _InspectorTab(Gtk.Box):
         self.pack_start(scrolled, True, True, 0)
 
         button_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
-        button_box.set_halign(Gtk.Align.END)
+        self._copy_note = Gtk.Label(xalign=0.0)
+        button_box.pack_start(self._copy_note, True, True, 0)
+        report_button = Gtk.Button(label=_("Copy Report"))
+        report_button.set_tooltip_text(
+            _("Copy every row as tab-separated text, ready to paste into a spreadsheet or a message.")
+        )
+        report_button.connect("clicked", lambda _button: self.copy_rows(False))
+        button_box.pack_start(report_button, False, False, 0)
+        self._copy_selected_button = Gtk.Button(label=_("Copy Selected Rows"))
+        self._copy_selected_button.set_tooltip_text(
+            _("Copy only the selected rows (Ctrl+C). Shift-click or Ctrl-click to select several.")
+        )
+        self._copy_selected_button.connect(
+            "clicked", lambda _button: self.copy_rows(True)
+        )
+        button_box.pack_start(self._copy_selected_button, False, False, 0)
         flush_button = Gtk.Button(label=self.flush_button_label)
         flush_button.connect("clicked", lambda _button: self.flush_all())
         button_box.pack_start(flush_button, False, False, 0)
@@ -251,6 +378,82 @@ class _InspectorTab(Gtk.Box):
 
         self.refresh()
         self.show_all()
+        self._cb_selection_changed(selection)
+
+    # ---- copying -------------------------------------------------------
+    def rows_to_text(self, rows, selected_only):
+        """
+        Turn rows into a plain text report. Subclasses must implement.
+
+        :param rows: A list of row value lists, in view order.
+        :param selected_only: True when only selected rows are copied.
+        :returns: The text to put on the clipboard.
+        """
+        raise NotImplementedError
+
+    def copy_rows(self, selected_only):
+        """
+        Put a plain text report of every row, or of the selected rows,
+        on the clipboard, and say how many rows were copied.
+
+        :param selected_only: Copy only the selected rows.
+        """
+        model = self.view.get_model()
+        if selected_only:
+            _model, paths = self.view.get_selection().get_selected_rows()
+        else:
+            paths = [row.path for row in model]
+        rows = [list(model[path]) for path in paths]
+        if not rows:
+            self._copy_note.set_text(_("Nothing selected to copy."))
+            return
+        text = self.rows_to_text(rows, selected_only)
+        clipboard = Gtk.Clipboard.get_for_display(
+            self.get_display(), Gdk.SELECTION_CLIPBOARD
+        )
+        clipboard.set_text(text, -1)
+        clipboard.store()
+        self._copy_note.set_text(
+            _("Copied %d rows to the clipboard.") % len(rows)
+            if len(rows) != 1
+            else _("Copied 1 row to the clipboard.")
+        )
+
+    def _cb_selection_changed(self, selection):
+        self._copy_selected_button.set_sensitive(
+            selection.count_selected_rows() > 0
+        )
+
+    def _cb_key_press(self, _view, event):
+        if (
+            event.state & Gdk.ModifierType.CONTROL_MASK
+            and Gdk.keyval_to_lower(event.keyval) == Gdk.KEY_c
+        ):
+            self.copy_rows(True)
+            return True
+        return False
+
+    def _cb_button_press(self, view, event):
+        """Right-click: a menu with both copy actions."""
+        if event.type != Gdk.EventType.BUTTON_PRESS or not event.triggers_context_menu():
+            return False
+        hit = view.get_path_at_pos(int(event.x), int(event.y))
+        selection = view.get_selection()
+        if hit is not None and not selection.path_is_selected(hit[0]):
+            selection.unselect_all()
+            selection.select_path(hit[0])
+        menu = Gtk.Menu()
+        menu.attach_to_widget(view, None)
+        item = Gtk.MenuItem.new_with_label(_("Copy Selected Rows"))
+        item.set_sensitive(selection.count_selected_rows() > 0)
+        item.connect("activate", lambda _item: self.copy_rows(True))
+        menu.append(item)
+        item = Gtk.MenuItem.new_with_label(_("Copy Report"))
+        item.connect("activate", lambda _item: self.copy_rows(False))
+        menu.append(item)
+        menu.show_all()
+        menu.popup_at_pointer(event)
+        return True
 
     def build_view(self):
         """
@@ -335,12 +538,20 @@ class GrampletContainersTab(_InspectorTab):
     _COL_ICON = 5  # hidden: refresh-icon Pixbuf, or None
     _COL_PATH = 6  # hidden: full path to the .ini file
     _COL_SECTION = 7  # hidden: section name within that .ini file
+    _COL_PLACE = 8  # hidden: "tab<TAB>column<TAB>row" (1-based), for reports
+    _COL_ORDER = 9  # hidden: int, order within its container
+    _COL_STATE = 10  # hidden: maximized / minimized / closed / ...
+    _COL_SHOWING = 11  # hidden: bool, this is the tab showing in its bar
+    _COL_DASHBOARD = 12  # hidden: dashboard name and notes, "" for bars
 
     #: Pixel size for the "Stale" column's refresh icon.
     _STALE_ICON_SIZE = 16
 
     def build_view(self):
-        store = Gtk.ListStore(str, str, str, str, bool, GdkPixbuf.Pixbuf, str, str)
+        store = Gtk.ListStore(
+            str, str, str, str, bool, GdkPixbuf.Pixbuf, str, str, str, int, str, bool,
+            str,
+        )
         self._store = store
         self._stale_icon = self._load_stale_icon()
 
@@ -511,7 +722,20 @@ class GrampletContainersTab(_InspectorTab):
         candidates = self._find_candidate_files()
         self._paths = [path for path, _parser, _sections in candidates]
 
+        dashboards = _named_dashboards()
         for path, parser, sections in candidates:
+            dashboard = _dashboard_label(path, dashboards)
+            container = os.path.basename(path)
+            if dashboard:
+                container = _("Dashboard: %(name)s  -  %(file)s") % {
+                    "name": dashboard,
+                    "file": container,
+                }
+            showing_page = (
+                parser.get("Bar Options", "page", fallback="").strip()
+                if parser.has_section("Bar Options")
+                else ""
+            )
             for section in sections:
                 gramplet_id = parser.get(section, "name").strip()
                 cached_help_url = (
@@ -522,9 +746,11 @@ class GrampletContainersTab(_InspectorTab):
                 pdata = registry.get_plugin(gramplet_id)
                 live_help_url = getattr(pdata, "help_url", "") or ""
                 is_stale = bool(live_help_url) and cached_help_url != live_help_url
+                place, order = self._place_of(parser, section)
+                page = parser.get(section, "page", fallback="").strip()
                 self._store.append(
                     [
-                        os.path.basename(path),
+                        container,
                         gramplet_id,
                         cached_help_url,
                         live_help_url,
@@ -532,13 +758,98 @@ class GrampletContainersTab(_InspectorTab):
                         self._stale_icon if is_stale else None,
                         path,
                         section,
+                        place,
+                        order,
+                        parser.get(section, "state", fallback="").strip(),
+                        bool(showing_page) and page == showing_page,
+                        dashboard,
                     ]
                 )
 
         if not candidates:
             self._store.append(
-                [_("(no cached gramplet layouts found)"), "", "", "", False, None, "", ""]
+                [
+                    _("(no cached gramplet layouts found)"),
+                    "", "", "", False, None, "", "", "", 0, "", False, "",
+                ]
             )
+
+    @staticmethod
+    def _place_of(parser, section):
+        """
+        Where a gramplet sits in its container, for reports.
+
+        :returns: ("tab<TAB>column<TAB>row", sort order), counted from 1:
+            the tab for a sidebar or bottombar, column and row for the
+            Dashboard (whose gramplets also carry page=, so column and
+            row are checked first).
+        """
+        column = parser.get(section, "column", fallback="").strip()
+        row = parser.get(section, "row", fallback="").strip()
+        if column.isdigit() and row.isdigit():
+            return (
+                "\t%d\t%d" % (int(column) + 1, int(row) + 1),
+                int(column) * 1000 + int(row),
+            )
+        page = parser.get(section, "page", fallback="").strip()
+        if page.isdigit():
+            return "%d\t\t" % (int(page) + 1), int(page)
+        return "\t\t", 0
+
+    def rows_to_text(self, rows, selected_only):
+        """
+        A tab-separated report, one line per gramplet, that pastes into
+        a spreadsheet as columns. Lines starting with # describe the
+        report. The home folder is shown as ~.
+        """
+        home = os.path.expanduser("~")
+        profile = VERSION_DIR.replace(home, "~", 1)
+        lines = [
+            "# " + _("Gramps %s gramplet containers (Config Inspector)") % VERSION,
+            "# " + _("Profile folder: %s") % profile,
+            "# " + time.strftime("%Y-%m-%d %H:%M"),
+        ]
+        if selected_only:
+            lines.append("# " + _("Selected rows only: %d") % len(rows))
+        lines.append(
+            "\t".join(
+                [
+                    _("File"),
+                    _("Dashboard"),
+                    _("Tab"),
+                    _("Column"),
+                    _("Row"),
+                    _("Gramplet"),
+                    _("State"),
+                    _("Showing"),
+                    _("Stale"),
+                    _("Cached help_url"),
+                    _("Registered help_url"),
+                ]
+            )
+        )
+        # Keep the order of the rows on screen, including any column sort.
+        real_rows = [row for row in rows if row[self._COL_PATH]]
+        for row in real_rows:
+            stale = row[self._COL_STALE]
+            lines.append(
+                "\t".join(
+                    [
+                        os.path.basename(row[self._COL_PATH]),
+                        row[self._COL_DASHBOARD],
+                        row[self._COL_PLACE],
+                        row[self._COL_GRAMPLET],
+                        row[self._COL_STATE],
+                        _("yes") if row[self._COL_SHOWING] else "",
+                        _("yes") if stale else "",
+                        row[self._COL_CACHED_URL] if stale else "",
+                        row[self._COL_LIVE_URL] if stale else "",
+                    ]
+                )
+            )
+        if not real_rows:
+            lines.append("# " + _("(no cached gramplet layouts found)"))
+        return "\n".join(lines) + "\n"
 
     def flush_all(self):
         """

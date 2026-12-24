@@ -83,6 +83,12 @@ from gi.repository import Gdk, Gio, GLib, Gtk, Pango
 from gramps.gen.config import config as global_config
 from gramps.gen.const import GRAMPS_LOCALE as glocale
 from gramps.gen.display.name import displayer as name_displayer
+from gramps.gen.display.name import (  # core helpers of name_grouping_data
+    _ORIGINMATRO,
+    _ORIGINPATRO,
+    _raw_patro_surname_only,
+    _raw_primary_surname_only,
+)
 from gramps.gen.errors import WindowActiveError
 from gramps.gen.lib import Name, NameOriginType, Person, Surname
 from gramps.gen.plug import PluginRegister
@@ -899,7 +905,11 @@ class FuzzyGroupingTreeModel(PersonTreeModel):
         self._members: dict[str, Counter] = {}  # group key -> Counter of names
         # person handle -> (group key, group name)
         self._handle_member: dict[PersonHandle, tuple[str, str]] = {}
+        # surname -> Group As name, read in one go for a build (None: ask
+        # the database per person, as core does)
+        self._group_map: dict[str, str] | None = None
         self._progress: ProgressMeter | None = None  # only once a build is slow
+        self._interrupt_check: Any = None  # set by _progress_begin()
         self._progress_pct = 0
         self._build_count = 0
         self._build_total = 1
@@ -947,6 +957,7 @@ class FuzzyGroupingTreeModel(PersonTreeModel):
         save_config()
         self._progress_begin()
         self._timing_active = timing
+        self._group_map = self._read_group_map()
         try:
             PersonTreeModel.rebuild_data(self, *args, **kwargs)
             if self.group_sort == GROUP_BY_SURNAME:
@@ -957,6 +968,7 @@ class FuzzyGroupingTreeModel(PersonTreeModel):
             self._break_ties()
             t_ties = perf_counter() - t_ties
         finally:
+            self._group_map = None
             self._timing_active = False
             self._progress_end()
             CONFIG.set("state.building", False)
@@ -1335,6 +1347,10 @@ class FuzzyGroupingTreeModel(PersonTreeModel):
         self._build_count = 0
         self._build_start = perf_counter()
         self._cancelled = False
+        # Navigator Tweaks addon, when installed: stops this build (raises)
+        # once a newer Navigator click waits for another view.
+        viewmanager = getattr(self.uistate, "viewmanager", None) if self.uistate else None
+        self._interrupt_check = getattr(viewmanager, "view_load_interrupt_check", None)
         self._phase_header = _("Grouping people")
         self._check_every = PROGRESS_CHECK_EVERY
         try:
@@ -1371,6 +1387,8 @@ class FuzzyGroupingTreeModel(PersonTreeModel):
         :returns: ``True`` once the user cancelled.
         """
         self._build_count += 1
+        if self._interrupt_check is not None:
+            self._interrupt_check()
         if self._progress is None:
             if self._build_count % self._check_every:
                 return False
@@ -1394,6 +1412,8 @@ class FuzzyGroupingTreeModel(PersonTreeModel):
             # a slow phase: keep the Cancel button responsive
             while Gtk.events_pending():
                 Gtk.main_iteration()
+                if self._interrupt_check is not None:
+                    self._interrupt_check()  # raises for a newer Navigator click
             self._last_events = perf_counter()
             if self._progress.get_cancelled():
                 self._cancelled = True
@@ -1474,7 +1494,10 @@ class FuzzyGroupingTreeModel(PersonTreeModel):
             t_1 = perf_counter()
             stat["progress"] += t_1 - t_0
         name_data = _primary_name(data)
-        group_name = name_displayer.name_grouping_data(self.db, name_data)
+        if self._group_map is not None:
+            group_name = self._group_name(name_data)
+        else:
+            group_name = name_displayer.name_grouping_data(self.db, name_data)
         if timing:
             t_2 = perf_counter()
             stat["group_name"] += t_2 - t_1
@@ -1508,6 +1531,48 @@ class FuzzyGroupingTreeModel(PersonTreeModel):
             t_5 = perf_counter()
             stat["add_node"] += t_5 - t_4
             stat["add_row"] += t_5 - t_0
+
+    def _read_group_map(self) -> dict[str, str] | None:
+        """
+        Read every Group As setting for surnames in one go, so a build does
+        not query the database once per person for it.
+
+        :returns: surname -> group name, or ``None`` if it cannot be read
+            (then each person is looked up as in core).
+        """
+        try:
+            return {
+                name: self.db.get_name_group_mapping(name)
+                for name in self.db.get_name_group_keys()
+            }
+        except Exception:  # pylint: disable=broad-except
+            LOG.debug("Group As table not readable, using per-person lookups")
+            return None
+
+    def _group_name(self, name_data: Any) -> str:
+        """
+        The core name_grouping_data(), but with the Group As table from
+        _read_group_map() instead of one database query per person.
+
+        :param name_data: The raw primary name data.
+        :returns: The group name.
+        """
+        if name_data["group_as"]:
+            return name_data["group_as"]
+        group_map = self._group_map or {}
+        surnames = name_data["surname_list"]
+        patro = [
+            surname
+            for surname in surnames
+            if surname["origintype"]["value"] in (_ORIGINPATRO, _ORIGINMATRO)
+        ][-1:]
+        name1 = _raw_patro_surname_only(patro)
+        if name1 and len(surnames) == 1:
+            name = group_map.get(name1, name1)
+            if name:
+                return name
+        surname = _raw_primary_surname_only(surnames)
+        return group_map.get(surname, surname)
 
     def _resort_groups(self) -> None:
         """

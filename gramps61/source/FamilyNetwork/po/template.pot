@@ -1,4 +1,4 @@
-# Translation template for the 0.0.3 Family Network gramplet addon for Gramps.
+# Translation template for the 0.0.4 Family Network gramplet addon for Gramps.
 # Copyright (C) 2026 Brian McCullough
 # This file is distributed under the same license as the Family Network package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Family Network 0.0.3\n"
+"Project-Id-Version: Family Network 0.0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 22:53-0600\n"
+"POT-Creation-Date: 2026-12-24 09:05-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -67,7 +67,7 @@ msgid "Active Person"
 msgstr ""
 
 #: FamilyNetwork.py:338
-msgid "Pointing at"
+msgid "Indicated"
 msgstr ""
 
 #: FamilyNetwork.py:364
@@ -190,7 +190,7 @@ msgid "Ring"
 msgstr ""
 
 #: FamilyNetwork.py:1147
-msgid "Active Family, Active Person, pointed at"
+msgid "Active Family, Active Person, indicated"
 msgstr ""
 
 #: FamilyNetwork.py:1426
@@ -207,42 +207,46 @@ msgid "Put moved dots back"
 msgstr ""
 
 #: FamilyNetwork.py:1628
+msgid "Edit..."
+msgstr ""
+
+#: FamilyNetwork.py:1632
 msgid "Add a family with parents and siblings..."
 msgstr ""
 
-#: FamilyNetwork.py:1629
+#: FamilyNetwork.py:1633
 msgid "Add a family with a spouse and children..."
 msgstr ""
 
-#: FamilyNetwork.py:1701
+#: FamilyNetwork.py:1722
 msgid "none"
 msgstr ""
 
-#: FamilyNetwork.py:1717
+#: FamilyNetwork.py:1738
 msgid "Click to make this the Active Family"
 msgstr ""
 
-#: FamilyNetwork.py:1721
+#: FamilyNetwork.py:1742
 msgid "Click to make this the Active Person"
 msgstr ""
 
-#: FamilyNetwork.py:1744
+#: FamilyNetwork.py:1765
 msgid "b."
 msgstr ""
 
-#: FamilyNetwork.py:1745
+#: FamilyNetwork.py:1766
 msgid "d."
 msgstr ""
 
-#: FamilyNetwork.py:1761
+#: FamilyNetwork.py:1782
 msgid "m."
 msgstr ""
 
-#: FamilyNetwork.py:1767
+#: FamilyNetwork.py:1788
 #, python-format
 msgid "%d children"
 msgstr ""
 
-#: FamilyNetwork.py:1767
+#: FamilyNetwork.py:1788
 msgid "1 child"
 msgstr ""

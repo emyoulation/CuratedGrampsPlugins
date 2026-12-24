@@ -1,4 +1,4 @@
-# Translation template for the 0.2.2 Fuzzy Grouping view addon for Gramps.
+# Translation template for the 0.2.3 Fuzzy Grouping view addon for Gramps.
 # Copyright (C) 2026 Brian McCullough
 # This file is distributed under the same license as the Fuzzy Grouping package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Fuzzy Grouping 0.2.2\n"
+"Project-Id-Version: Fuzzy Grouping 0.2.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 18:38-0600\n"
+"POT-Creation-Date: 2026-12-24 12:38-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,8 +17,8 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: FuzzyGrouping.gpr.py:41 fuzzygroupingview.py:1380 fuzzygroupingview.py:1770
-#: fuzzygroupingview.py:1963
+#: FuzzyGrouping.gpr.py:41 fuzzygroupingview.py:1398 fuzzygroupingview.py:1835
+#: fuzzygroupingview.py:2028
 msgid "Fuzzy Grouping"
 msgstr ""
 
@@ -32,145 +32,145 @@ msgstr ""
 msgid "People"
 msgstr ""
 
-#: fuzzygroupingview.py:226
+#: fuzzygroupingview.py:232
 msgid ""
 "Fuzzy Grouping: the last index build did not finish, so subsorting is off. "
 "To turn it on again, use Configure, Subsorting tab."
 msgstr ""
 
-#: fuzzygroupingview.py:272
+#: fuzzygroupingview.py:278
 msgid "None"
 msgstr ""
 
-#: fuzzygroupingview.py:273
+#: fuzzygroupingview.py:279
 msgid "Soundex"
 msgstr ""
 
-#: fuzzygroupingview.py:303
+#: fuzzygroupingview.py:309
 msgid ","
 msgstr ""
 
-#: fuzzygroupingview.py:568
+#: fuzzygroupingview.py:574
 msgid "No documentation available"
 msgstr ""
 
-#: fuzzygroupingview.py:569
+#: fuzzygroupingview.py:575
 msgid "This plugin has neither a README.md nor a registered help_url."
 msgstr ""
 
-#: fuzzygroupingview.py:619
+#: fuzzygroupingview.py:625
 #, python-format
 msgid "View the ReadMe markdown docs for the %(addon)s view mode"
 msgstr ""
 
-#: fuzzygroupingview.py:620
+#: fuzzygroupingview.py:626
 #, python-format
 msgid "Browse to the Help URL for the %(addon)s view mode"
 msgstr ""
 
-#: fuzzygroupingview.py:966
+#: fuzzygroupingview.py:978
 msgid ""
 "Fuzzy Grouping: the index build was cancelled, so subsorting is off. To turn "
 "it on again, use Configure, Subsorting tab."
 msgstr ""
 
-#: fuzzygroupingview.py:1057
+#: fuzzygroupingview.py:1069
 msgid "Subsorting people with equal sort values"
 msgstr ""
 
-#: fuzzygroupingview.py:1235 fuzzygroupingview.py:2297
-#: fuzzygroupingview.py:2400
+#: fuzzygroupingview.py:1247 fuzzygroupingview.py:2362
+#: fuzzygroupingview.py:2465
 msgid "Name format"
 msgstr ""
 
-#: fuzzygroupingview.py:1338
+#: fuzzygroupingview.py:1354
 msgid "Grouping people"
 msgstr ""
 
-#: fuzzygroupingview.py:1615
+#: fuzzygroupingview.py:1680
 msgid "Display Name Editor"
 msgstr ""
 
-#: fuzzygroupingview.py:1724
+#: fuzzygroupingview.py:1789
 msgid "Grouping"
 msgstr ""
 
-#: fuzzygroupingview.py:1948
+#: fuzzygroupingview.py:2013
 msgid "Updating display..."
 msgstr ""
 
-#: fuzzygroupingview.py:1967
+#: fuzzygroupingview.py:2032
 msgid "Opening the groups"
 msgstr ""
 
-#: fuzzygroupingview.py:2177
+#: fuzzygroupingview.py:2242
 msgid "Subsorting"
 msgstr ""
 
-#: fuzzygroupingview.py:2190
+#: fuzzygroupingview.py:2255
 msgid "Grouping:"
 msgstr ""
 
-#: fuzzygroupingview.py:2191
+#: fuzzygroupingview.py:2256
 msgid "Sample Surname"
 msgstr ""
 
-#: fuzzygroupingview.py:2193
+#: fuzzygroupingview.py:2258
 msgid "Fuzzy grouping ID"
 msgstr ""
 
-#: fuzzygroupingview.py:2205
+#: fuzzygroupingview.py:2270
 msgid "Fuzzy (Phonetic encoding) system:"
 msgstr ""
 
-#: fuzzygroupingview.py:2209
+#: fuzzygroupingview.py:2274
 msgid "The phonetic system used to group people; None groups on exact surnames"
 msgstr ""
 
-#: fuzzygroupingview.py:2224
+#: fuzzygroupingview.py:2289
 #, python-format
 msgid "Tree View: first column \"%s\" cannot be changed"
 msgstr ""
 
-#: fuzzygroupingview.py:2297
+#: fuzzygroupingview.py:2362
 #, python-format
 msgid "%s: "
 msgstr ""
 
-#: fuzzygroupingview.py:2306
+#: fuzzygroupingview.py:2371
 msgid "Drag and drop, or edit the numbers, to change the subsort order"
 msgstr ""
 
-#: fuzzygroupingview.py:2327
+#: fuzzygroupingview.py:2392
 msgid "Use the whole list (when off, only number 1 is used)"
 msgstr ""
 
-#: fuzzygroupingview.py:2332
+#: fuzzygroupingview.py:2397
 msgid ""
 "Turned off by itself when a build is cancelled or does not finish. Number 1 "
 "alone is the fastest."
 msgstr ""
 
-#: fuzzygroupingview.py:2365
+#: fuzzygroupingview.py:2430
 msgid "Order"
 msgstr ""
 
-#: fuzzygroupingview.py:2368
+#: fuzzygroupingview.py:2433
 msgid "Column Name"
 msgstr ""
 
-#: fuzzygroupingview.py:2510
+#: fuzzygroupingview.py:2575
 msgid "_Help"
 msgstr ""
 
-#: fuzzygroupingview.py:2589
+#: fuzzygroupingview.py:2654
 msgid "Expand all Nodes"
 msgstr ""
 
-#: fuzzygroupingview.py:2593
+#: fuzzygroupingview.py:2658
 msgid "Collapse all Nodes"
 msgstr ""
 
-#: fuzzygroupingview.py:2596
+#: fuzzygroupingview.py:2661
 msgid "Grouping (Phonetic encoding)"
 msgstr ""

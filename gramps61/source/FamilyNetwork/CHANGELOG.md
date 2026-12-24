@@ -1,6 +1,11 @@
 # Family Network Changelog
 [README.md](README.md) ● [CHANGELOG.md](CHANGELOG.md)
 
+## 0.0.4
+- Right-click a person or a family square: **Edit...** opens Edit Person or Edit Family. Before, a family square had no right-click menu.
+- The Details heading **Pointing at** is now **Indicated**, and the Legend's Ring row reads "Active Family, Active Person, indicated".
+- Translations of the new text in French, German, Spanish, Finnish and Danish.
+
 ## 0.0.3
 - A tree with a broken link (a person, family or event that refers to one not in the tree, as left by a crash while a family was being saved) no longer stops the gramplet with an error. It draws nothing, says "The family tree needs repair.", and names Tools > Family Tree Repair > Check and Repair Database.
 - Locked mode: click the Active Family heading in Details to keep the graph on that family (heading **Locked Family**, with a padlock, which also takes the place of the family's square in the graph). The Active Family can still be changed by clicking a family square, and is ringed in the graph. Click the heading again to follow the Active Family again; if the Active Person is not in the locked family, their family becomes the Active Family. The lock is not kept when Gramps restarts or another tree is loaded.

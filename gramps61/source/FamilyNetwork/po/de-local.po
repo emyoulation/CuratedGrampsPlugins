@@ -1,14 +1,14 @@
-# German translation of the 0.0.3 Family Network gramplet addon for Gramps.
+# German translation of the 0.0.4 Family Network gramplet addon for Gramps.
 # Copyright (C) 2026 Brian McCullough
 # This file is distributed under the same license as the Family Network package.
 # Claude AI (wish coding by Brian McCullough), 2026. Draft: to be checked by a native speaker.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Family Network 0.0.3\n"
+"Project-Id-Version: Family Network 0.0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 22:53-0600\n"
-"PO-Revision-Date: 2026-12-23 22:54-0600\n"
+"POT-Creation-Date: 2026-12-24 09:05-0600\n"
+"PO-Revision-Date: 2026-12-24 09:05-0600\n"
 "Last-Translator: Claude AI (wish coding by Brian McCullough)\n"
 "Language-Team: German\n"
 "Language: de\n"
@@ -62,8 +62,8 @@ msgid "Active Person"
 msgstr "Aktive Person"
 
 #: FamilyNetwork.py:338
-msgid "Pointing at"
-msgstr "Unter dem Zeiger"
+msgid "Indicated"
+msgstr "Angezeigt"
 
 #: FamilyNetwork.py:364
 msgid "Click to make the family of the Active Person the Active Family"
@@ -179,8 +179,8 @@ msgid "Thin line"
 msgstr "Dünne Linie"
 
 #: FamilyNetwork.py:1147
-msgid "Active Family, Active Person, pointed at"
-msgstr "Aktive Familie, aktive Person, unter dem Zeiger"
+msgid "Active Family, Active Person, indicated"
+msgstr "Aktive Familie, aktive Person, angezeigt"
 
 #: FamilyNetwork.py:1147
 msgid "Ring"
@@ -195,42 +195,46 @@ msgid "Put moved dots back"
 msgstr "Verschobene Punkte zurücksetzen"
 
 #: FamilyNetwork.py:1628
+msgid "Edit..."
+msgstr "Bearbeiten..."
+
+#: FamilyNetwork.py:1632
 msgid "Add a family with parents and siblings..."
 msgstr "Eine Familie mit Eltern und Geschwistern hinzufügen..."
 
-#: FamilyNetwork.py:1629
+#: FamilyNetwork.py:1633
 msgid "Add a family with a spouse and children..."
 msgstr "Eine Familie mit Ehepartner und Kindern hinzufügen..."
 
-#: FamilyNetwork.py:1701
+#: FamilyNetwork.py:1722
 msgid "none"
 msgstr "keine"
 
-#: FamilyNetwork.py:1717
+#: FamilyNetwork.py:1738
 msgid "Click to make this the Active Family"
 msgstr "Klicken, um dies zur aktiven Familie zu machen"
 
-#: FamilyNetwork.py:1721
+#: FamilyNetwork.py:1742
 msgid "Click to make this the Active Person"
 msgstr "Klicken, um dies zur aktiven Person zu machen"
 
-#: FamilyNetwork.py:1744
+#: FamilyNetwork.py:1765
 msgid "b."
 msgstr "geb."
 
-#: FamilyNetwork.py:1745
+#: FamilyNetwork.py:1766
 msgid "d."
 msgstr "gest."
 
-#: FamilyNetwork.py:1761
+#: FamilyNetwork.py:1782
 msgid "m."
 msgstr "verh."
 
-#: FamilyNetwork.py:1767
+#: FamilyNetwork.py:1788
 #, python-format
 msgid "%d children"
 msgstr "%d Kinder"
 
-#: FamilyNetwork.py:1767
+#: FamilyNetwork.py:1788
 msgid "1 child"
 msgstr "1 Kind"
