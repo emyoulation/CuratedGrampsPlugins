@@ -1,0 +1,38 @@
+# Translation template for the 0.1.0 PR Navigator Tweaks general addon for Gramps.
+# Copyright (C) 2026 Brian McCullough
+# This file is distributed under the same license as the PR Navigator Tweaks package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PR Navigator Tweaks 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 13:50-0600\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ⁨PR NavigatorTweaks.gpr.py⁩:18
+msgid "PR Navigator Tweaks"
+msgstr ""
+
+#: ⁨PR NavigatorTweaks.gpr.py⁩:20
+msgid ""
+"A monkey patch for the Navigator sidebar: the sidebar type selector no "
+"longer widens the Navigator: it becomes a right-click menu, which also "
+"offers Hide Navigator. Dragging across the category buttons only changes the "
+"category after a short pause over a button. Navigator buttons that show a "
+"text label drop the tooltip that only repeats it. The chosen sidebar type is "
+"remembered between sessions. With the Navigator hidden, the View menu lists "
+"all categories and views. A view switch made while a view is still loading "
+"is no longer dropped."
+msgstr ""
+
+#: ⁨PR NavigatorTweaks.py⁩:178
+msgid "Hide Navigator"
+msgstr ""

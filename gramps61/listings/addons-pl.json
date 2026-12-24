@@ -484,6 +484,17 @@
     "h": "https://github.com/emyoulation/CuratedGrampsPlugins/blob/main/gramps61/source/AddonLocaleFix/README.md"
   },
   {
+    "n": "PR Navigator Tweaks",
+    "i": "PR NavigatorTweaks",
+    "t": 6,
+    "d": "A monkey patch for the Navigator sidebar: the sidebar type selector no longer widens the Navigator: it becomes a right-click menu, which also offers Hide Navigator. Dragging across the category buttons only changes the category after a short pause over a button. Navigator buttons that show a text label drop the tooltip that only repeats it. The chosen sidebar type is remembered between sessions. With the Navigator hidden, the View menu lists all categories and views. A view switch made while a view is still loading is no longer dropped.",
+    "v": "0.1.0",
+    "g": "6.1",
+    "s": 1,
+    "z": "PR NavigatorTweaks.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/NavigatorTweaks"
+  },
+  {
     "n": "PR1297 First Tree",
     "i": "PR1297_FirstTree",
     "t": 6,
