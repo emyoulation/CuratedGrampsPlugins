@@ -26,7 +26,7 @@ if (5, 2, 0) <= VERSION_TUPLE < (6, 3, 0):
             "an edit recounts only the ancestors it affects, when they are "
             "shown."
         ),
-        version="0.0.1",  # build 20261224.1915
+        version="0.0.2",  # build 20261224.1915
         gramps_target_version=major_version,
         status=EXPERIMENTAL,
         fname="DescendantCountLazy.py",

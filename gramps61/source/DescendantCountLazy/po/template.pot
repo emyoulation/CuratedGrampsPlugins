@@ -1,4 +1,4 @@
-# Translation template for the 0.0.1 Descendant Count (Lazy) gramplet addon for Gramps.
+# Translation template for the 0.0.2 Descendant Count (Lazy) gramplet addon for Gramps.
 # Copyright (C) 2026 Brian McCullough
 # This file is distributed under the same license as the Descendant Count (Lazy) package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Descendant Count (Lazy) 0.0.1\n"
+"Project-Id-Version: Descendant Count (Lazy) 0.0.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 13:25-0600\n"
+"POT-Creation-Date: 2026-12-24 14:56-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -45,40 +45,40 @@ msgstr ""
 msgid "Everyone"
 msgstr ""
 
-#: DescendantCountLazy.py:235
+#: DescendantCountLazy.py:256
 msgid ""
 "Which people to count: the people on screen in the main view; the active "
 "person with parents, siblings, spouses and children; those people with their "
 "own parents, siblings, spouses and children; or everyone in the tree."
 msgstr ""
 
-#: DescendantCountLazy.py:251
+#: DescendantCountLazy.py:272
 msgid ""
 "Click name to change active\n"
 "Double-click name to edit"
 msgstr ""
 
-#: DescendantCountLazy.py:256
+#: DescendantCountLazy.py:277
 msgid "Person"
 msgstr ""
 
-#: DescendantCountLazy.py:263
+#: DescendantCountLazy.py:284
 msgid "Descendants"
 msgstr ""
 
-#: DescendantCountLazy.py:269
+#: DescendantCountLazy.py:290
 msgid "Birth"
 msgstr ""
 
-#: DescendantCountLazy.py:590
+#: DescendantCountLazy.py:612
 msgid "No person list here: active family"
 msgstr ""
 
-#: DescendantCountLazy.py:673
+#: DescendantCountLazy.py:695
 msgid "Listing people…"
 msgstr ""
 
-#: DescendantCountLazy.py:703
+#: DescendantCountLazy.py:725
 #, python-format
 msgid "Counted %(done)d of %(total)d"
 msgstr ""

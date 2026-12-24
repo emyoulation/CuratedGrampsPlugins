@@ -36,7 +36,7 @@ from gi.repository import Gdk, GLib, Gtk, Pango
 
 from gramps.gen.config import config as gramps_config
 from gramps.gen.const import GRAMPS_LOCALE as glocale
-from gramps.gen.errors import WindowActiveError
+from gramps.gen.errors import HandleError, WindowActiveError
 from gramps.gen.lib import EventType
 from gramps.gen.plug import Gramplet
 from gramps.gen.simple import SimpleAccess
@@ -70,6 +70,27 @@ PENDING = -1  # count column value while a count is not known yet
 SLICE_SECONDS = 0.03  # work per idle call before giving GTK a turn
 SCROLL_DELAY_MS = 400  # wait after scrolling the main view
 BUSY_RECHECK_MS = 300  # look again this often while a view is loading
+
+def get_person(db, handle):
+    """The person, or None for an empty or missing handle (Gramps 6.0
+    raises HandleError for both)."""
+    if not handle:
+        return None
+    try:
+        return db.get_person_from_handle(handle)
+    except HandleError:
+        return None
+
+
+def get_family(db, handle):
+    """The family, or None for an empty or missing handle."""
+    if not handle:
+        return None
+    try:
+        return db.get_family_from_handle(handle)
+    except HandleError:
+        return None
+
 
 CONFIG = gramps_config.register_manager(
     "DescendantCountLazy", __file__, use_plugins_path=False
@@ -115,10 +136,10 @@ class DescendantCache:
         kids = self.children.get(handle)
         if kids is None:
             kids = []
-            person = self.db.get_person_from_handle(handle)
+            person = get_person(self.db, handle)
             if person is not None:
                 for fam_handle in person.get_family_handle_list():
-                    family = self.db.get_family_from_handle(fam_handle)
+                    family = get_family(self.db, fam_handle)
                     if family is not None:
                         kids.extend(ref.ref for ref in family.get_child_ref_list())
             self.children[handle] = kids
@@ -160,11 +181,11 @@ class DescendantCache:
                 continue
             done.add(handle)
             self.counts.pop(handle, None)
-            person = self.db.get_person_from_handle(handle)
+            person = get_person(self.db, handle)
             if person is None:
                 continue
             for fam_handle in person.get_parent_family_handle_list():
-                family = self.db.get_family_from_handle(fam_handle)
+                family = get_family(self.db, fam_handle)
                 if family is not None:
                     stack.append(family.get_father_handle())
                     stack.append(family.get_mother_handle())
@@ -173,7 +194,7 @@ class DescendantCache:
     def family_changed(self, fam_handles):
         parents = []
         for fam_handle in fam_handles:
-            family = self.db.get_family_from_handle(fam_handle)
+            family = get_family(self.db, fam_handle)
             if family is None:
                 self.clear()  # cannot tell who it belonged to
                 return
@@ -308,8 +329,9 @@ class DescendantCountLazyGramplet(Gramplet):
         self._cancel_click()
         if event.type == Gdk.EventType._2BUTTON_PRESS:
             try:
-                person = self.dbstate.db.get_person_from_handle(handle)
-                EditPerson(self.dbstate, self.uistate, [], person)
+                person = get_person(self.dbstate.db, handle)
+                if person is not None:
+                    EditPerson(self.dbstate, self.uistate, [], person)
             except WindowActiveError:
                 pass
             return True
@@ -465,7 +487,7 @@ class DescendantCountLazyGramplet(Gramplet):
 
     def family_members(self, family_handle):
         """The father, mother and children of a family."""
-        family = self.dbstate.db.get_family_from_handle(family_handle)
+        family = get_family(self.dbstate.db, family_handle)
         if family is None:
             return []
         handles = [family.get_father_handle(), family.get_mother_handle()]
@@ -485,18 +507,18 @@ class DescendantCountLazyGramplet(Gramplet):
     def immediate_family(self, handle):
         """A person, with parents, siblings, spouses and children."""
         db = self.dbstate.db
-        person = db.get_person_from_handle(handle)
+        person = get_person(db, handle)
         if person is None:
             return []
         handles = [person.handle]
         for fam_handle in person.get_parent_family_handle_list():
-            family = db.get_family_from_handle(fam_handle)
+            family = get_family(db, fam_handle)
             if family is None:
                 continue
             handles += [family.get_father_handle(), family.get_mother_handle()]
             handles += [ref.ref for ref in family.get_child_ref_list()]
         for fam_handle in person.get_family_handle_list():
-            family = db.get_family_from_handle(fam_handle)
+            family = get_family(db, fam_handle)
             if family is None:
                 continue
             handles += [family.get_father_handle(), family.get_mother_handle()]
@@ -640,7 +662,7 @@ class DescendantCountLazyGramplet(Gramplet):
         )
         self.model.clear()
         for handle in handles:
-            person = db.get_person_from_handle(handle)
+            person = get_person(db, handle)
             if person is None:
                 continue
             self.model.append(self._row(simple, person))

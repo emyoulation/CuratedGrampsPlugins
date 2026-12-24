@@ -117,7 +117,7 @@
     "i": "DescendantCountLazy",
     "t": 10,
     "d": "A fork of the Descendant Count gramplet for large trees: it counts only the people on screen in the main view, the active person's family, the families of that family, or everyone, remembers the counts, and after an edit recounts only the ancestors it affects, when they are shown.",
-    "v": "0.0.1",
+    "v": "0.0.2",
     "g": "5.2",
     "s": 1,
     "z": "DescendantCountLazy.addon.tgz",
