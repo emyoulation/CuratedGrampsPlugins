@@ -497,7 +497,7 @@
     "i": "FamilyNetwork",
     "t": 10,
     "d": "Un grafo de nodos y aristas de las familias y personas a hasta tres pasos de la familia activa. Pulse en una familia para convertirla en la familia activa, o en una persona para convertirla en la persona activa.",
-    "v": "0.0.2",
+    "v": "0.0.3",
     "g": "5.2",
     "s": 1,
     "z": "FamilyNetwork.addon.tgz",

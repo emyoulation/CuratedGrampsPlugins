@@ -1,14 +1,14 @@
-# Finnish translation of the 0.0.1 Family Network gramplet addon for Gramps.
+# Finnish translation of the 0.0.3 Family Network gramplet addon for Gramps.
 # Copyright (C) 2026 Brian McCullough
 # This file is distributed under the same license as the Family Network package.
 # Claude AI (wish coding by Brian McCullough), 2026. Draft: to be checked by a native speaker.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Family Network 0.0.1\n"
+"Project-Id-Version: Family Network 0.0.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 02:08-0600\n"
-"PO-Revision-Date: 2026-12-23 00:28-0600\n"
+"POT-Creation-Date: 2026-12-23 22:53-0600\n"
+"PO-Revision-Date: 2026-12-23 22:54-0600\n"
 "Last-Translator: Claude AI (wish coding by Brian McCullough)\n"
 "Language-Team: Finnish\n"
 "Language: fi\n"
@@ -25,156 +25,212 @@ msgstr "Sukuverkko"
 msgid "A node and edge graph of the families and people up to three steps from the Active Family. Click a family to make it the Active Family, or a person to make them the Active Person."
 msgstr "Solmu- ja särmäkaavio perheistä ja henkilöistä enintään kolmen askeleen päässä aktiivisesta perheestä. Napsauta perhettä tehdäksesi siitä aktiivisen perheen tai henkilöä tehdäksesi hänestä aktiivisen henkilön."
 
-#: FamilyNetwork.py:145
+#: FamilyNetwork.py:150
 msgid "parents' families"
 msgstr "vanhempien perheet"
 
-#: FamilyNetwork.py:146
+#: FamilyNetwork.py:151
 msgid "children's families"
 msgstr "lasten perheet"
 
-#: FamilyNetwork.py:147
+#: FamilyNetwork.py:152
 msgid "other spouses' families"
 msgstr "muiden puolisoiden perheet"
 
-#: FamilyNetwork.py:212
+#: FamilyNetwork.py:284
 msgid "Steps:"
 msgstr "Askeleet:"
 
-#: FamilyNetwork.py:216
+#: FamilyNetwork.py:288
 msgid "How many steps from the Active Family to show. A family is one step away when it shares a person: a partner, or a child who is a partner there."
 msgstr "Kuinka monta askelta aktiivisesta perheestä näytetään. Perhe on yhden askeleen päässä, kun sillä on yhteinen henkilö: puoliso tai lapsi, joka on siinä puolisona."
 
-#: FamilyNetwork.py:221
+#: FamilyNetwork.py:293
 msgid "Fit"
 msgstr "Sovita"
 
-#: FamilyNetwork.py:222
+#: FamilyNetwork.py:294
 msgid "Show the whole graph"
 msgstr "Näytä koko kaavio"
 
-#: FamilyNetwork.py:256
+#: FamilyNetwork.py:337 FamilyNetwork.py:639
 msgid "Active Family"
 msgstr "Aktiivinen perhe"
 
-#: FamilyNetwork.py:256
+#: FamilyNetwork.py:337
 msgid "Active Person"
 msgstr "Aktiivinen henkilö"
 
-#: FamilyNetwork.py:257
+#: FamilyNetwork.py:338
 msgid "Pointing at"
 msgstr "Osoittimen alla"
 
-#: FamilyNetwork.py:375
+#: FamilyNetwork.py:364
+msgid "Click to make the family of the Active Person the Active Family"
+msgstr "Napsauta tehdäksesi aktiivisen henkilön perheestä aktiivisen perheen"
+
+#: FamilyNetwork.py:415
+msgid "Details"
+msgstr "Tiedot"
+
+#: FamilyNetwork.py:416
+msgid "Legend"
+msgstr "Selite"
+
+#: FamilyNetwork.py:639
+msgid "Locked Family"
+msgstr "Lukittu perhe"
+
+#: FamilyNetwork.py:641
+msgid "Click to follow the Active Family again"
+msgstr "Napsauta seurataksesi taas aktiivista perhettä"
+
+#: FamilyNetwork.py:642
+msgid "Click to lock the graph on this family. Clicking a family still makes it the Active Family."
+msgstr "Napsauta lukitaksesi kaavion tähän perheeseen. Perheen napsauttaminen tekee siitä silti aktiivisen perheen."
+
+#: FamilyNetwork.py:681
+msgid "The family tree needs repair."
+msgstr "Sukupuu tarvitsee korjausta."
+
+#: FamilyNetwork.py:690
 msgid "No family tree is open."
 msgstr "Sukupuuta ei ole avattu."
 
-#: FamilyNetwork.py:381
+#: FamilyNetwork.py:710
+msgid "The Active Person has no family."
+msgstr "Aktiivisella henkilöllä ei ole perhettä."
+
+#: FamilyNetwork.py:712
 msgid "No Active Family."
 msgstr "Ei aktiivista perhettä."
 
-#: FamilyNetwork.py:396
+#: FamilyNetwork.py:730
 #, python-format
 msgid "%(people)d people, %(families)d families"
 msgstr "%(people)d henkilöä, %(families)d perhettä"
 
-#: FamilyNetwork.py:399
+#: FamilyNetwork.py:733
 msgid "(stopped at the limit)"
 msgstr "(pysähtyi rajaan)"
 
-#: FamilyNetwork.py:447
+#: FamilyNetwork.py:781
 msgid "(no name)"
 msgstr "(ei nimeä)"
 
-#: FamilyNetwork.py:607
-msgid "Male"
-msgstr "Mies"
-
-#: FamilyNetwork.py:607
+#: FamilyNetwork.py:1051
 msgid "Female"
 msgstr "Nainen"
 
-#: FamilyNetwork.py:608
-msgid "Unknown or other sex"
-msgstr "Tuntematon tai muu sukupuoli"
+#: FamilyNetwork.py:1051
+msgid "Male"
+msgstr "Mies"
 
-#: FamilyNetwork.py:608
+#: FamilyNetwork.py:1052
+msgid "Other"
+msgstr "Muu"
+
+#: FamilyNetwork.py:1052
+msgid "Unknown"
+msgstr "Tuntematon"
+
+#: FamilyNetwork.py:1053 FamilyNetwork.py:1122
 msgid "Families"
 msgstr "Perheet"
 
-#: FamilyNetwork.py:646
+#: FamilyNetwork.py:1142
 msgid "Double line"
 msgstr "Kaksoisviiva"
 
-#: FamilyNetwork.py:647
-msgid "From the Active Family to a partner's parents' family; the partner sits halfway (father at 11 o'clock, mother at 1)"
-msgstr "Aktiivisesta perheestä puolison vanhempien perheeseen; puoliso on puolivälissä (isä kello 11:ssä, äiti kello 1:ssä)"
+#: FamilyNetwork.py:1142
+msgid "Parents of the Active Family"
+msgstr "Aktiivisen perheen vanhemmat"
 
-#: FamilyNetwork.py:649
+#: FamilyNetwork.py:1143
+msgid "Children of the Active Family"
+msgstr "Aktiivisen perheen lapset"
+
+#: FamilyNetwork.py:1143
 msgid "Dashed line"
 msgstr "Katkoviiva"
 
-#: FamilyNetwork.py:650
-msgid "From the Active Family to each child, eldest near 11 o'clock, counterclockwise"
-msgstr "Aktiivisesta perheestä jokaiseen lapseen, vanhin lähellä kello 11:tä, vastapäivään"
-
-#: FamilyNetwork.py:652
+#: FamilyNetwork.py:1144
 msgid "Dotted line"
 msgstr "Pisteviiva"
 
-#: FamilyNetwork.py:653
-msgid "From a partner to their family with another spouse"
-msgstr "Puolisosta hänen perheeseensä toisen puolison kanssa"
+#: FamilyNetwork.py:1144
+msgid "Other spouses of the partners"
+msgstr "Puolisoiden muut puolisot"
 
-#: FamilyNetwork.py:654
+#: FamilyNetwork.py:1145
 msgid "Bold line"
 msgstr "Paksu viiva"
 
-#: FamilyNetwork.py:655
-msgid "To a child's spouse (an in-law), to a partner's other spouse, and up through the direct ancestors"
-msgstr "Lapsen puolisoon (appisukulainen), puolison toiseen puolisoon ja ylöspäin suoria esivanhempia pitkin"
+#: FamilyNetwork.py:1145
+msgid "In-laws and direct ancestors"
+msgstr "Appivanhemmat ja suorat esivanhemmat"
 
-#: FamilyNetwork.py:657
+#: FamilyNetwork.py:1146
+msgid "Other partners and children"
+msgstr "Muut puolisot ja lapset"
+
+#: FamilyNetwork.py:1146
 msgid "Thin line"
 msgstr "Ohut viiva"
 
-#: FamilyNetwork.py:657
-msgid "Every other partner and child"
-msgstr "Kaikki muut puolisot ja lapset"
+#: FamilyNetwork.py:1147
+msgid "Active Family, Active Person, pointed at"
+msgstr "Aktiivinen perhe, aktiivinen henkilö, osoitettu"
 
-#: FamilyNetwork.py:658
+#: FamilyNetwork.py:1147
 msgid "Ring"
 msgstr "Rengas"
 
-#: FamilyNetwork.py:659
-msgid "Highlights the Active Family, the Active Person and the node under the pointer"
-msgstr "Korostaa aktiivisen perheen, aktiivisen henkilön ja osoittimen alla olevan solmun"
+#: FamilyNetwork.py:1426
+msgid "This family tree has a broken link: something refers to a person, family or event that is not in the tree. The graph is not drawn until the tree is repaired.\n\nUse Tools > Family Tree Repair > Check and Repair Database."
+msgstr "Tässä sukupuussa on rikkinäinen linkki: jokin viittaa henkilöön, perheeseen tai tapahtumaan, jota ei ole sukupuussa. Kaaviota ei piirretä ennen kuin sukupuu on korjattu.\n\nKäytä Työkalut > Sukupuun korjaus > Tarkista ja korjaa tietokanta."
 
-#: FamilyNetwork.py:1005
+#: FamilyNetwork.py:1610
+msgid "Put moved dots back"
+msgstr "Palauta siirretyt pisteet"
+
+#: FamilyNetwork.py:1628
+msgid "Add a family with parents and siblings..."
+msgstr "Lisää perhe, jossa vanhemmat ja sisarukset..."
+
+#: FamilyNetwork.py:1629
+msgid "Add a family with a spouse and children..."
+msgstr "Lisää perhe, jossa puoliso ja lapset..."
+
+#: FamilyNetwork.py:1701
+msgid "none"
+msgstr "ei ole"
+
+#: FamilyNetwork.py:1717
 msgid "Click to make this the Active Family"
 msgstr "Napsauta tehdäksesi tästä aktiivisen perheen"
 
-#: FamilyNetwork.py:1009
+#: FamilyNetwork.py:1721
 msgid "Click to make this the Active Person"
 msgstr "Napsauta tehdäksesi tästä aktiivisen henkilön"
 
-#: FamilyNetwork.py:1029
+#: FamilyNetwork.py:1744
 msgid "b."
 msgstr "s."
 
-#: FamilyNetwork.py:1030
+#: FamilyNetwork.py:1745
 msgid "d."
 msgstr "k."
 
-#: FamilyNetwork.py:1046
+#: FamilyNetwork.py:1761
 msgid "m."
 msgstr "v."
 
-#: FamilyNetwork.py:1052
+#: FamilyNetwork.py:1767
 #, python-format
 msgid "%d children"
 msgstr "%d lasta"
 
-#: FamilyNetwork.py:1052
+#: FamilyNetwork.py:1767
 msgid "1 child"
 msgstr "1 lapsi"

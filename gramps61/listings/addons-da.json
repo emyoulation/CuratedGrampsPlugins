@@ -174,7 +174,7 @@
     "i": "FamilyNetwork",
     "t": 10,
     "d": "En graf med knuder og kanter over familierne og personerne op til tre trin fra den aktive familie. Klik på en familie for at gøre den til den aktive familie, eller på en person for at gøre vedkommende til den aktive person.",
-    "v": "0.0.2",
+    "v": "0.0.3",
     "g": "6.1",
     "s": 1,
     "z": "FamilyNetwork.addon.tgz",

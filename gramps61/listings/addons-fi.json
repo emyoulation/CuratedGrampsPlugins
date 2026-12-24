@@ -498,7 +498,7 @@
     "i": "FamilyNetwork",
     "t": 10,
     "d": "Solmu- ja särmäkaavio perheistä ja henkilöistä enintään kolmen askeleen päässä aktiivisesta perheestä. Napsauta perhettä tehdäksesi siitä aktiivisen perheen tai henkilöä tehdäksesi hänestä aktiivisen henkilön.",
-    "v": "0.0.2",
+    "v": "0.0.3",
     "g": "6.1",
     "s": 1,
     "z": "FamilyNetwork.addon.tgz",

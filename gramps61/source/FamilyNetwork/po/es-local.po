@@ -1,14 +1,14 @@
-# Spanish translation of the 0.0.1 Family Network gramplet addon for Gramps.
+# Spanish translation of the 0.0.3 Family Network gramplet addon for Gramps.
 # Copyright (C) 2026 Brian McCullough
 # This file is distributed under the same license as the Family Network package.
 # Claude AI (wish coding by Brian McCullough), 2026. Draft: to be checked by a native speaker.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Family Network 0.0.1\n"
+"Project-Id-Version: Family Network 0.0.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 02:08-0600\n"
-"PO-Revision-Date: 2026-12-23 00:28-0600\n"
+"POT-Creation-Date: 2026-12-23 22:53-0600\n"
+"PO-Revision-Date: 2026-12-23 22:54-0600\n"
 "Last-Translator: Claude AI (wish coding by Brian McCullough)\n"
 "Language-Team: Spanish\n"
 "Language: es\n"
@@ -25,156 +25,212 @@ msgstr "Red familiar"
 msgid "A node and edge graph of the families and people up to three steps from the Active Family. Click a family to make it the Active Family, or a person to make them the Active Person."
 msgstr "Un grafo de nodos y aristas de las familias y personas a hasta tres pasos de la familia activa. Pulse en una familia para convertirla en la familia activa, o en una persona para convertirla en la persona activa."
 
-#: FamilyNetwork.py:145
+#: FamilyNetwork.py:150
 msgid "parents' families"
 msgstr "familias de los padres"
 
-#: FamilyNetwork.py:146
+#: FamilyNetwork.py:151
 msgid "children's families"
 msgstr "familias de los hijos"
 
-#: FamilyNetwork.py:147
+#: FamilyNetwork.py:152
 msgid "other spouses' families"
 msgstr "familias de otros cónyuges"
 
-#: FamilyNetwork.py:212
+#: FamilyNetwork.py:284
 msgid "Steps:"
 msgstr "Pasos:"
 
-#: FamilyNetwork.py:216
+#: FamilyNetwork.py:288
 msgid "How many steps from the Active Family to show. A family is one step away when it shares a person: a partner, or a child who is a partner there."
 msgstr "Cuántos pasos desde la familia activa mostrar. Una familia está a un paso cuando comparte una persona: un miembro de la pareja, o un hijo que es pareja allí."
 
-#: FamilyNetwork.py:221
+#: FamilyNetwork.py:293
 msgid "Fit"
 msgstr "Ajustar"
 
-#: FamilyNetwork.py:222
+#: FamilyNetwork.py:294
 msgid "Show the whole graph"
 msgstr "Mostrar todo el grafo"
 
-#: FamilyNetwork.py:256
+#: FamilyNetwork.py:337 FamilyNetwork.py:639
 msgid "Active Family"
 msgstr "Familia activa"
 
-#: FamilyNetwork.py:256
+#: FamilyNetwork.py:337
 msgid "Active Person"
 msgstr "Persona activa"
 
-#: FamilyNetwork.py:257
+#: FamilyNetwork.py:338
 msgid "Pointing at"
 msgstr "Bajo el puntero"
 
-#: FamilyNetwork.py:375
+#: FamilyNetwork.py:364
+msgid "Click to make the family of the Active Person the Active Family"
+msgstr "Pulse para convertir la familia de la persona activa en la familia activa"
+
+#: FamilyNetwork.py:415
+msgid "Details"
+msgstr "Detalles"
+
+#: FamilyNetwork.py:416
+msgid "Legend"
+msgstr "Leyenda"
+
+#: FamilyNetwork.py:639
+msgid "Locked Family"
+msgstr "Familia bloqueada"
+
+#: FamilyNetwork.py:641
+msgid "Click to follow the Active Family again"
+msgstr "Clic para volver a seguir la familia activa"
+
+#: FamilyNetwork.py:642
+msgid "Click to lock the graph on this family. Clicking a family still makes it the Active Family."
+msgstr "Clic para bloquear el gráfico en esta familia. Un clic en una familia la sigue haciendo la familia activa."
+
+#: FamilyNetwork.py:681
+msgid "The family tree needs repair."
+msgstr "El árbol familiar necesita reparación."
+
+#: FamilyNetwork.py:690
 msgid "No family tree is open."
 msgstr "No hay ningún árbol genealógico abierto."
 
-#: FamilyNetwork.py:381
+#: FamilyNetwork.py:710
+msgid "The Active Person has no family."
+msgstr "La persona activa no tiene familia."
+
+#: FamilyNetwork.py:712
 msgid "No Active Family."
 msgstr "Ninguna familia activa."
 
-#: FamilyNetwork.py:396
+#: FamilyNetwork.py:730
 #, python-format
 msgid "%(people)d people, %(families)d families"
 msgstr "%(people)d personas, %(families)d familias"
 
-#: FamilyNetwork.py:399
+#: FamilyNetwork.py:733
 msgid "(stopped at the limit)"
 msgstr "(detenido en el límite)"
 
-#: FamilyNetwork.py:447
+#: FamilyNetwork.py:781
 msgid "(no name)"
 msgstr "(sin nombre)"
 
-#: FamilyNetwork.py:607
-msgid "Male"
-msgstr "Hombre"
-
-#: FamilyNetwork.py:607
+#: FamilyNetwork.py:1051
 msgid "Female"
 msgstr "Mujer"
 
-#: FamilyNetwork.py:608
-msgid "Unknown or other sex"
-msgstr "Sexo desconocido u otro"
+#: FamilyNetwork.py:1051
+msgid "Male"
+msgstr "Hombre"
 
-#: FamilyNetwork.py:608
+#: FamilyNetwork.py:1052
+msgid "Other"
+msgstr "Otro"
+
+#: FamilyNetwork.py:1052
+msgid "Unknown"
+msgstr "Desconocido"
+
+#: FamilyNetwork.py:1053 FamilyNetwork.py:1122
 msgid "Families"
 msgstr "Familias"
 
-#: FamilyNetwork.py:646
+#: FamilyNetwork.py:1142
 msgid "Double line"
 msgstr "Línea doble"
 
-#: FamilyNetwork.py:647
-msgid "From the Active Family to a partner's parents' family; the partner sits halfway (father at 11 o'clock, mother at 1)"
-msgstr "De la familia activa a la familia de los padres de un miembro de la pareja; este queda a mitad de camino (el padre a las 11, la madre a la 1)"
+#: FamilyNetwork.py:1142
+msgid "Parents of the Active Family"
+msgstr "Padres de la familia activa"
 
-#: FamilyNetwork.py:649
+#: FamilyNetwork.py:1143
+msgid "Children of the Active Family"
+msgstr "Hijos de la familia activa"
+
+#: FamilyNetwork.py:1143
 msgid "Dashed line"
 msgstr "Línea discontinua"
 
-#: FamilyNetwork.py:650
-msgid "From the Active Family to each child, eldest near 11 o'clock, counterclockwise"
-msgstr "De la familia activa a cada hijo, el mayor cerca de las 11, en sentido antihorario"
-
-#: FamilyNetwork.py:652
+#: FamilyNetwork.py:1144
 msgid "Dotted line"
 msgstr "Línea de puntos"
 
-#: FamilyNetwork.py:653
-msgid "From a partner to their family with another spouse"
-msgstr "De un miembro de la pareja a su familia con otro cónyuge"
+#: FamilyNetwork.py:1144
+msgid "Other spouses of the partners"
+msgstr "Otros cónyuges de los miembros de la pareja"
 
-#: FamilyNetwork.py:654
+#: FamilyNetwork.py:1145
 msgid "Bold line"
 msgstr "Línea gruesa"
 
-#: FamilyNetwork.py:655
-msgid "To a child's spouse (an in-law), to a partner's other spouse, and up through the direct ancestors"
-msgstr "Al cónyuge de un hijo (un pariente político), al otro cónyuge de un miembro de la pareja, y hacia arriba por los antepasados directos"
+#: FamilyNetwork.py:1145
+msgid "In-laws and direct ancestors"
+msgstr "Familia política y antepasados directos"
 
-#: FamilyNetwork.py:657
+#: FamilyNetwork.py:1146
+msgid "Other partners and children"
+msgstr "Otras parejas e hijos"
+
+#: FamilyNetwork.py:1146
 msgid "Thin line"
 msgstr "Línea fina"
 
-#: FamilyNetwork.py:657
-msgid "Every other partner and child"
-msgstr "Todos los demás miembros de pareja e hijos"
+#: FamilyNetwork.py:1147
+msgid "Active Family, Active Person, pointed at"
+msgstr "Familia activa, persona activa, señalado"
 
-#: FamilyNetwork.py:658
+#: FamilyNetwork.py:1147
 msgid "Ring"
 msgstr "Anillo"
 
-#: FamilyNetwork.py:659
-msgid "Highlights the Active Family, the Active Person and the node under the pointer"
-msgstr "Resalta la familia activa, la persona activa y el nodo bajo el puntero"
+#: FamilyNetwork.py:1426
+msgid "This family tree has a broken link: something refers to a person, family or event that is not in the tree. The graph is not drawn until the tree is repaired.\n\nUse Tools > Family Tree Repair > Check and Repair Database."
+msgstr "Este árbol familiar tiene un vínculo roto: algo remite a una persona, familia o evento que no está en el árbol. El gráfico no se dibuja hasta que se repare el árbol.\n\nUse Herramientas > Reparación de árboles genealógicos > Comprobar y reparar la base de datos."
 
-#: FamilyNetwork.py:1005
+#: FamilyNetwork.py:1610
+msgid "Put moved dots back"
+msgstr "Devolver los puntos movidos"
+
+#: FamilyNetwork.py:1628
+msgid "Add a family with parents and siblings..."
+msgstr "Añadir una familia con padres y hermanos..."
+
+#: FamilyNetwork.py:1629
+msgid "Add a family with a spouse and children..."
+msgstr "Añadir una familia con cónyuge e hijos..."
+
+#: FamilyNetwork.py:1701
+msgid "none"
+msgstr "ninguno"
+
+#: FamilyNetwork.py:1717
 msgid "Click to make this the Active Family"
 msgstr "Pulse para hacer de esta la familia activa"
 
-#: FamilyNetwork.py:1009
+#: FamilyNetwork.py:1721
 msgid "Click to make this the Active Person"
 msgstr "Pulse para hacer de esta la persona activa"
 
-#: FamilyNetwork.py:1029
+#: FamilyNetwork.py:1744
 msgid "b."
 msgstr "n."
 
-#: FamilyNetwork.py:1030
+#: FamilyNetwork.py:1745
 msgid "d."
 msgstr "f."
 
-#: FamilyNetwork.py:1046
+#: FamilyNetwork.py:1761
 msgid "m."
 msgstr "m."
 
-#: FamilyNetwork.py:1052
+#: FamilyNetwork.py:1767
 #, python-format
 msgid "%d children"
 msgstr "%d hijos"
 
-#: FamilyNetwork.py:1052
+#: FamilyNetwork.py:1767
 msgid "1 child"
 msgstr "1 hijo"

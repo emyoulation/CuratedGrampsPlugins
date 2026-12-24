@@ -36,7 +36,7 @@ if (5, 2) <= VERSION_TUPLE < (6, 2):
             "steps from the Active Family. Click a family to make it the "
             "Active Family, or a person to make them the Active Person."
         ),
-        version="0.0.2",  # build 20261223.0738
+        version="0.0.3",  # build 20261224.0453
         gramps_target_version=major_version,
         status=EXPERIMENTAL,
         fname="FamilyNetwork.py",

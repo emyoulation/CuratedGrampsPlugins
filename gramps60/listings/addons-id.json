@@ -209,7 +209,7 @@
     "i": "FamilyNetwork",
     "t": 10,
     "d": "A node and edge graph of the families and people up to three steps from the Active Family. Click a family to make it the Active Family, or a person to make them the Active Person.",
-    "v": "0.0.2",
+    "v": "0.0.3",
     "g": "6.0",
     "s": 1,
     "z": "FamilyNetwork.addon.tgz",

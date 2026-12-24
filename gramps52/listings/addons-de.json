@@ -186,7 +186,7 @@
     "i": "FamilyNetwork",
     "t": 10,
     "d": "Ein Graph aus Knoten und Kanten mit den Familien und Personen bis zu drei Schritte von der aktiven Familie entfernt. Klicken Sie auf eine Familie, um sie zur aktiven Familie zu machen, oder auf eine Person, um sie zur aktiven Person zu machen.",
-    "v": "0.0.2",
+    "v": "0.0.3",
     "g": "5.2",
     "s": 1,
     "z": "FamilyNetwork.addon.tgz",

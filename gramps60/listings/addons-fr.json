@@ -520,7 +520,7 @@
     "i": "FamilyNetwork",
     "t": 10,
     "d": "Un graphe de nœuds et d'arêtes des familles et des personnes jusqu'à trois pas de la famille active. Cliquez sur une famille pour en faire la famille active, ou sur une personne pour en faire la personne active.",
-    "v": "0.0.2",
+    "v": "0.0.3",
     "g": "6.0",
     "s": 1,
     "z": "FamilyNetwork.addon.tgz",
