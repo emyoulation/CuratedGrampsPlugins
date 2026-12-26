@@ -1,0 +1,36 @@
+{
+ "addons": {},
+ "branch": "gramps60",
+ "bundle": {
+  "path": "pack.zip",
+  "sha256": "04900cf9329f47b94e83437a39b729e18af10a66e7f6aa9da615fb6352ccbfb4",
+  "size": 9633
+ },
+ "core": {
+  "path": "core/gramps.mo",
+  "sha256": "cc6a4458644b96fab6ec98f97dd7d088009f3cca6a10a4f8624737fd71d98762",
+  "size": 25720,
+  "translated": 122
+ },
+ "format": 1,
+ "generated": "2026-12-26T13:02:46+00:00",
+ "lang": "fa",
+ "sources": {
+  "addons": {
+   "commit": "de30f133fd1e285ae23a0d494093773ba0951c06",
+   "date": "2026-12-21T09:38:01-08:00"
+  },
+  "donor_addons": {
+   "commit": "9dccddf5748a18a59e5746a62a52290e06d6990e",
+   "date": "2026-12-21T09:39:18-08:00"
+  },
+  "donor_gramps": {
+   "commit": "831a8e28fed212929a9cf20e864a452099d65fba",
+   "date": "2026-12-24T21:31:33Z"
+  },
+  "gramps": {
+   "commit": "88e02c4b15e2003a533e2b4194993818cf1ed515",
+   "date": "2026-12-23T00:50:44Z"
+  }
+ }
+}

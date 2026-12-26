@@ -1,0 +1,145 @@
+{
+ "addons": {
+  "AllNamesQuickview": {
+   "path": "addons/AllNamesQuickview.mo",
+   "sha256": "8269f765ac9c75c748072ac4144a4e5fc05625fa5565fc65e69dacaec4d2ba7c",
+   "size": 868,
+   "translated": 4
+  },
+  "AncestorFill": {
+   "path": "addons/AncestorFill.mo",
+   "sha256": "a7939f5e1bd5a5020221b3248f461914f46972b8b5ea831cd1c5884b99bcd587",
+   "size": 1038,
+   "translated": 6
+  },
+  "AttachSourceTool": {
+   "path": "addons/AttachSourceTool.mo",
+   "sha256": "88ca9ebf0f8a88bf941f9bfde716a96d157102e92e4065026e9b820b78b34037",
+   "size": 770,
+   "translated": 2
+  },
+  "AvatarGenerator": {
+   "path": "addons/AvatarGenerator.mo",
+   "sha256": "4f27683d57ccc2593caeb6189adb7a27573317898f30c1e99c8e840fcfe0fac8",
+   "size": 728,
+   "translated": 1
+  },
+  "CalculateEstimatedDates": {
+   "path": "addons/CalculateEstimatedDates.mo",
+   "sha256": "5e28dde35df0685563082a30ad9db5fde67ee64fb6ec496746f56a9b1f559506",
+   "size": 4603,
+   "translated": 53
+  },
+  "CheckPlaceTitles": {
+   "path": "addons/CheckPlaceTitles.mo",
+   "sha256": "c78f33bbe6f48100123868ced02e69e673cf6bda30cfc6f55e8dad2e200379d5",
+   "size": 759,
+   "translated": 2
+  },
+  "EventDescriptionEditor": {
+   "path": "addons/EventDescriptionEditor.mo",
+   "sha256": "810e4b1c8d3c264c600007d094b6fcf6329f512379e981950dd55614c59e7f1d",
+   "size": 673,
+   "translated": 1
+  },
+  "ExtractCity": {
+   "path": "addons/ExtractCity.mo",
+   "sha256": "c78f33bbe6f48100123868ced02e69e673cf6bda30cfc6f55e8dad2e200379d5",
+   "size": 759,
+   "translated": 2
+  },
+  "GraphView": {
+   "path": "addons/GraphView.mo",
+   "sha256": "94409436d06e43f77535862466f24e7d27e3cf04c1f792e3401d9697249af55c",
+   "size": 747,
+   "translated": 2
+  },
+  "MediaBrowser": {
+   "path": "addons/MediaBrowser.mo",
+   "sha256": "abd58318a9bf0d652fa6ab50a2f61743539e307ade6b3aef23cd408b7550dc9b",
+   "size": 725,
+   "translated": 2
+  },
+  "MediaMerge": {
+   "path": "addons/MediaMerge.mo",
+   "sha256": "b83796bd0ce1e98f1f25b2eba0626620f2167c2b928ae292f7a2519ae7f170d3",
+   "size": 1094,
+   "translated": 5
+  },
+  "NameSuite": {
+   "path": "addons/NameSuite.mo",
+   "sha256": "fc8e65df317d3708eb044dd142ca0db26b190f0e7307263c07853d2a36f3286f",
+   "size": 679,
+   "translated": 1
+  },
+  "Overview": {
+   "path": "addons/Overview.mo",
+   "sha256": "2761519a66dc9b97746d39fbd139f5e635d390568a36bda76b78ac70116f5780",
+   "size": 677,
+   "translated": 1
+  },
+  "PlaceCleanup": {
+   "path": "addons/PlaceCleanup.mo",
+   "sha256": "970071a46f76d8d2db017a731f6f8d501cfa031bf2951835cefd3c7a697298a6",
+   "size": 2179,
+   "translated": 16
+  },
+  "RelID": {
+   "path": "addons/RelID.mo",
+   "sha256": "4f27683d57ccc2593caeb6189adb7a27573317898f30c1e99c8e840fcfe0fac8",
+   "size": 728,
+   "translated": 1
+  },
+  "SetAttributeTool": {
+   "path": "addons/SetAttributeTool.mo",
+   "sha256": "88ca9ebf0f8a88bf941f9bfde716a96d157102e92e4065026e9b820b78b34037",
+   "size": 770,
+   "translated": 2
+  },
+  "SetPrivacyTool": {
+   "path": "addons/SetPrivacyTool.mo",
+   "sha256": "4f27683d57ccc2593caeb6189adb7a27573317898f30c1e99c8e840fcfe0fac8",
+   "size": 728,
+   "translated": 1
+  },
+  "lxml": {
+   "path": "addons/lxml.mo",
+   "sha256": "f2a87a0c6a47019441e5f589c47431ae2a26b6b3428d4979ee1759ef6060c1f0",
+   "size": 1804,
+   "translated": 21
+  }
+ },
+ "branch": "gramps60",
+ "bundle": {
+  "path": "pack.zip",
+  "sha256": "2278dfe4b26dd28c1038c2876da70f57f4e7f4c4b18eafa944c50476ed226030",
+  "size": 250460
+ },
+ "core": {
+  "path": "core/gramps.mo",
+  "sha256": "8d3ec610c795229a371fcf387f9fb6801f4aed458e3c7b86ab3ed0f4a7721931",
+  "size": 693697,
+  "translated": 7138
+ },
+ "format": 1,
+ "generated": "2026-12-26T13:02:46+00:00",
+ "lang": "zh_CN",
+ "sources": {
+  "addons": {
+   "commit": "de30f133fd1e285ae23a0d494093773ba0951c06",
+   "date": "2026-12-21T09:38:01-08:00"
+  },
+  "donor_addons": {
+   "commit": "9dccddf5748a18a59e5746a62a52290e06d6990e",
+   "date": "2026-12-21T09:39:18-08:00"
+  },
+  "donor_gramps": {
+   "commit": "831a8e28fed212929a9cf20e864a452099d65fba",
+   "date": "2026-12-24T21:31:33Z"
+  },
+  "gramps": {
+   "commit": "88e02c4b15e2003a533e2b4194993818cf1ed515",
+   "date": "2026-12-23T00:50:44Z"
+  }
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "addons": {
+  "AllNamesQuickview": {
+   "path": "addons/AllNamesQuickview.mo",
+   "sha256": "9f77fae9eaa1cbf2dc9afbc7d1d48f8bed8a117a5106e863e242303a9b4d331d",
+   "size": 826,
+   "translated": 4
+  },
+  "AncestorFill": {
+   "path": "addons/AncestorFill.mo",
+   "sha256": "c9d81f40a956c1ade636415af19d4c10db7f1b6d240f9b999f47fdbcf214e54f",
+   "size": 2454,
+   "translated": 19
+  },
+  "AncestryTableReport": {
+   "path": "addons/AncestryTableReport.mo",
+   "sha256": "5cb57cad7d2aafbdf44674b7b3a17551f1d52d5a26a1f3fca71d918d2e4586d5",
+   "size": 1541,
+   "translated": 11
+  },
+  "DescendantBooks": {
+   "path": "addons/DescendantBooks.mo",
+   "sha256": "b7c54cc3e1cb8ee1ba9104cec98843e0629f4c7c66535198673174293b5b07a5",
+   "size": 686,
+   "translated": 1
+  },
+  "DetDescendantReport-images": {
+   "path": "addons/DetDescendantReport-images.mo",
+   "sha256": "b7c54cc3e1cb8ee1ba9104cec98843e0629f4c7c66535198673174293b5b07a5",
+   "size": 686,
+   "translated": 1
+  },
+  "LastChange": {
+   "path": "addons/LastChange.mo",
+   "sha256": "b7c54cc3e1cb8ee1ba9104cec98843e0629f4c7c66535198673174293b5b07a5",
+   "size": 686,
+   "translated": 1
+  },
+  "LinesOfDescendency": {
+   "path": "addons/LinesOfDescendency.mo",
+   "sha256": "b7c54cc3e1cb8ee1ba9104cec98843e0629f4c7c66535198673174293b5b07a5",
+   "size": 686,
+   "translated": 1
+  },
+  "NumberOfAncestorsQuickview": {
+   "path": "addons/NumberOfAncestorsQuickview.mo",
+   "sha256": "0077fe2974ad684f3691682237ac884a8a9c2d26db0c070fd2812a12f851ec2e",
+   "size": 623,
+   "translated": 1
+  },
+  "NumberOfDescendantsQuickview": {
+   "path": "addons/NumberOfDescendantsQuickview.mo",
+   "sha256": "0077fe2974ad684f3691682237ac884a8a9c2d26db0c070fd2812a12f851ec2e",
+   "size": 623,
+   "translated": 1
+  },
+  "PersonEverything": {
+   "path": "addons/PersonEverything.mo",
+   "sha256": "b7c54cc3e1cb8ee1ba9104cec98843e0629f4c7c66535198673174293b5b07a5",
+   "size": 686,
+   "translated": 1
+  },
+  "ToDoReport": {
+   "path": "addons/ToDoReport.mo",
+   "sha256": "b7c54cc3e1cb8ee1ba9104cec98843e0629f4c7c66535198673174293b5b07a5",
+   "size": 686,
+   "translated": 1
+  }
+ },
+ "branch": "gramps61",
+ "bundle": {
+  "path": "pack.zip",
+  "sha256": "3763c03de836a9c57fb51c09b11e3526bcd8e58507cf7d2092423d29b3db12a7",
+  "size": 9240
+ },
+ "core": {
+  "path": "core/gramps.mo",
+  "sha256": "876db7fb74bda35881f02e6c9398652930d215f7474ba866e21453dbb9767179",
+  "size": 2508,
+  "translated": 40
+ },
+ "format": 1,
+ "generated": "2026-12-26T12:59:23+00:00",
+ "lang": "lv",
+ "sources": {
+  "addons": {
+   "commit": "9dccddf5748a18a59e5746a62a52290e06d6990e",
+   "date": "2026-12-21T09:39:18-08:00"
+  },
+  "gramps": {
+   "commit": "831a8e28fed212929a9cf20e864a452099d65fba",
+   "date": "2026-12-24T21:31:33Z"
+  }
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "addons": {
+  "CheckPlaceTitles": {
+   "path": "addons/CheckPlaceTitles.mo",
+   "sha256": "4fce3f8884520df435e0d48589236d9277376a76fc52adabc57fe2f5567b83da",
+   "size": 595,
+   "translated": 2
+  },
+  "DynamicWeb": {
+   "path": "addons/DynamicWeb.mo",
+   "sha256": "093776c050fc682841bfb6db0fb86a7e788e71b199f9656253509e33ad95ae0b",
+   "size": 497,
+   "translated": 1
+  },
+  "EditExifMetadata": {
+   "path": "addons/EditExifMetadata.mo",
+   "sha256": "505448e2d7119d03e43ae248a324fd26c92a577a271567a029f8a61c8b0e0e51",
+   "size": 7564,
+   "translated": 54
+  },
+  "ExtractCity": {
+   "path": "addons/ExtractCity.mo",
+   "sha256": "4fce3f8884520df435e0d48589236d9277376a76fc52adabc57fe2f5567b83da",
+   "size": 595,
+   "translated": 2
+  },
+  "Themes": {
+   "path": "addons/Themes.mo",
+   "sha256": "67423691411a9d7bd793b0807a982dd5a92d402845f774fb209e9f5cca2cc3f9",
+   "size": 1042,
+   "translated": 7
+  }
+ },
+ "branch": "gramps61",
+ "bundle": {
+  "path": "pack.zip",
+  "sha256": "ac8fc3dd77d0730982beea7b51fcdc1c8c9d988be928c107565b7e68beb4e7aa",
+  "size": 195229
+ },
+ "core": {
+  "path": "core/gramps.mo",
+  "sha256": "e4373eeab29ecd6c1268e15f6388e67e2e80f712dd67c591b68be2cc967fb6db",
+  "size": 605642,
+  "translated": 6247
+ },
+ "format": 1,
+ "generated": "2026-12-26T12:59:23+00:00",
+ "lang": "nn",
+ "sources": {
+  "addons": {
+   "commit": "9dccddf5748a18a59e5746a62a52290e06d6990e",
+   "date": "2026-12-21T09:39:18-08:00"
+  },
+  "gramps": {
+   "commit": "831a8e28fed212929a9cf20e864a452099d65fba",
+   "date": "2026-12-24T21:31:33Z"
+  }
+ }
+}

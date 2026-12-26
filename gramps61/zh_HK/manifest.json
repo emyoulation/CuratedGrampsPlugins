@@ -1,0 +1,41 @@
+{
+ "addons": {
+  "CheckPlaceTitles": {
+   "path": "addons/CheckPlaceTitles.mo",
+   "sha256": "4e05555db83ab53354a6c1f9abfbc30d89bb7dfc222ab901e776b24e8d253773",
+   "size": 600,
+   "translated": 2
+  },
+  "ExtractCity": {
+   "path": "addons/ExtractCity.mo",
+   "sha256": "4e05555db83ab53354a6c1f9abfbc30d89bb7dfc222ab901e776b24e8d253773",
+   "size": 600,
+   "translated": 2
+  }
+ },
+ "branch": "gramps61",
+ "bundle": {
+  "path": "pack.zip",
+  "sha256": "59682603ba5e841b64bc6e7bc31b4d6b1375c699d0a4854a532457211c65af98",
+  "size": 136407
+ },
+ "core": {
+  "path": "core/gramps.mo",
+  "sha256": "38d668876ab963d159ac537707c06523a3e863d5c8bad3b54c588e9f024f35d6",
+  "size": 413078,
+  "translated": 4644
+ },
+ "format": 1,
+ "generated": "2026-12-26T12:59:23+00:00",
+ "lang": "zh_HK",
+ "sources": {
+  "addons": {
+   "commit": "9dccddf5748a18a59e5746a62a52290e06d6990e",
+   "date": "2026-12-21T09:39:18-08:00"
+  },
+  "gramps": {
+   "commit": "831a8e28fed212929a9cf20e864a452099d65fba",
+   "date": "2026-12-24T21:31:33Z"
+  }
+ }
+}

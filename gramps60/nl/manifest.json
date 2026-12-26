@@ -1,0 +1,955 @@
+{
+ "addons": {
+  "AllNamesQuickview": {
+   "path": "addons/AllNamesQuickview.mo",
+   "sha256": "b6692d97c13724eb3aae061ca7dd7715ff860f57daaf9e714792369bc758763a",
+   "size": 815,
+   "translated": 5
+  },
+  "AncestorFill": {
+   "path": "addons/AncestorFill.mo",
+   "sha256": "48ac8dbfc82f5c7e3a928f9366c9a13f5dc30be0abf8eb991d5fcab16a36d175",
+   "size": 2496,
+   "translated": 19
+  },
+  "AncestryTableReport": {
+   "path": "addons/AncestryTableReport.mo",
+   "sha256": "0ce70820e615738aced1e12db01e2f019a6d270dfb54af97487c82fb577ec343",
+   "size": 3266,
+   "translated": 22
+  },
+  "AnniversariesGramplet": {
+   "path": "addons/AnniversariesGramplet.mo",
+   "sha256": "273374fc2d47f265c426df39028cb203e7710c8336756341eec999111c8a4445",
+   "size": 828,
+   "translated": 4
+  },
+  "ArchiveAssist": {
+   "path": "addons/ArchiveAssist.mo",
+   "sha256": "323837ca64c3864795c4ce6a4983c56c2729a1c4c5730b7e168273e6579a7da7",
+   "size": 744,
+   "translated": 2
+  },
+  "AssociationsTool": {
+   "path": "addons/AssociationsTool.mo",
+   "sha256": "79edf37e5080c9a2882daa596a890d8c935ca12d53da7ff62fcd37bf48853ede",
+   "size": 1958,
+   "translated": 20
+  },
+  "AttachSourceTool": {
+   "path": "addons/AttachSourceTool.mo",
+   "sha256": "47a2e0a747be5c9b6e4ce7b980d3de4e0113c2d10cc81f5a89705279e94a0d72",
+   "size": 1508,
+   "translated": 15
+  },
+  "AvatarGenerator": {
+   "path": "addons/AvatarGenerator.mo",
+   "sha256": "0dc431e5d405280a79e32205f443723b25b2d1a412df01088ea9b042ffd3bcef",
+   "size": 2213,
+   "translated": 20
+  },
+  "Betawhatsnext": {
+   "path": "addons/Betawhatsnext.mo",
+   "sha256": "ed7557a8403744a5caf19149154f87e5499f6f4ebc179ba806d182869b4b8d86",
+   "size": 5600,
+   "translated": 36
+  },
+  "BiographyQuickview": {
+   "path": "addons/BiographyQuickview.mo",
+   "sha256": "ce726c7d82fb2a1fa64bfbb5aef881625cedb94f87d9ac8c1f6406d6781e2564",
+   "size": 665,
+   "translated": 3
+  },
+  "BirthOrder": {
+   "path": "addons/BirthOrder.mo",
+   "sha256": "572462222e231880653f33a1d2d6574f5aec243520e929fa92299938c9dd846c",
+   "size": 3189,
+   "translated": 18
+  },
+  "BirthdaysGramplet": {
+   "path": "addons/BirthdaysGramplet.mo",
+   "sha256": "03982b5c77f93f8409c7035dd401eb3fada9c8a3d8fd807349f9ef140bf78d42",
+   "size": 1052,
+   "translated": 7
+  },
+  "CalculateEstimatedDates": {
+   "path": "addons/CalculateEstimatedDates.mo",
+   "sha256": "28fb19ad5a9bd6186eb6bb60eb5fc81f46a715cd64a5506087040d7b9dd1555f",
+   "size": 7167,
+   "translated": 58
+  },
+  "ChangeGivenNames": {
+   "path": "addons/ChangeGivenNames.mo",
+   "sha256": "5082677e376ca50de618da128ad758226e0341864c95db8efc771bb1479b57f1",
+   "size": 1477,
+   "translated": 8
+  },
+  "ChatWithTree": {
+   "path": "addons/ChatWithTree.mo",
+   "sha256": "a5da0f85c79cd80228a6315bce829be134cea979914a8d54d0746f4b3641aafe",
+   "size": 1647,
+   "translated": 10
+  },
+  "CheckPlaceTitles": {
+   "path": "addons/CheckPlaceTitles.mo",
+   "sha256": "f3dfeb31f2903fc9658cda14f0207992a86bf0e3f94f8d7620b39cb63fe2b429",
+   "size": 1588,
+   "translated": 15
+  },
+  "CiteEnhanced": {
+   "path": "addons/CiteEnhanced.mo",
+   "sha256": "ab769ede1a5f22660123381173b3972f70528d6704cabf47f6129dd4599bbb0d",
+   "size": 773,
+   "translated": 2
+  },
+  "CliMerge": {
+   "path": "addons/CliMerge.mo",
+   "sha256": "ef7893414ba6faeb02a936e4656bf3bf97f232696429f65dd32a299a210f6910",
+   "size": 680,
+   "translated": 2
+  },
+  "ClipboardGramplet": {
+   "path": "addons/ClipboardGramplet.mo",
+   "sha256": "bc3d8fa1965b2407ef53c2e83f213e66f5889f7efdbd6a0930b4f03e6864e05f",
+   "size": 743,
+   "translated": 2
+  },
+  "ClockGramplet": {
+   "path": "addons/ClockGramplet.mo",
+   "sha256": "c563d4ed13809135b5b468a8078858b362c45e269af81cbd634fa1cc6d3d2adc",
+   "size": 643,
+   "translated": 2
+  },
+  "CombinedView": {
+   "path": "addons/CombinedView.mo",
+   "sha256": "2b9567383b670a4ad0d0158fa002946a4c8f1f06bc610a008d6116754c52ad8c",
+   "size": 1997,
+   "translated": 16
+  },
+  "ContextView": {
+   "path": "addons/ContextView.mo",
+   "sha256": "9693dfcca9b3c314f2716124fb5e75b36b85e2a8b0a5cb8e34581cdf27ecb5ce",
+   "size": 2192,
+   "translated": 15
+  },
+  "D3Charts": {
+   "path": "addons/D3Charts.mo",
+   "sha256": "2b1852b7476d16bdcd58294df6c005891d4d47b782cd799edd37591cfd2d7964",
+   "size": 9624,
+   "translated": 91
+  },
+  "DEWebConnectPack": {
+   "path": "addons/DEWebConnectPack.mo",
+   "sha256": "698b05bbbaf53aadf4896a40f802052a45cf892cb0c52173b0c775d793b26afa",
+   "size": 1162,
+   "translated": 10
+  },
+  "DNA": {
+   "path": "addons/DNA.mo",
+   "sha256": "635ffcde117d786e120ebcdc59db7cf6aacf45341cccd7e426fe8dbe418fe310",
+   "size": 1463,
+   "translated": 16
+  },
+  "DNAMatches": {
+   "path": "addons/DNAMatches.mo",
+   "sha256": "8c36c2cd415902102d28dc1d8a94e63490223d724f6ba3507eeaf7f3542baa04",
+   "size": 1513,
+   "translated": 18
+  },
+  "DataEntryGramplet": {
+   "path": "addons/DataEntryGramplet.mo",
+   "sha256": "b8b3da59ac9cdd6a746ae2995d844e0849400b47a8ed213a6cc7dffadd71491f",
+   "size": 3681,
+   "translated": 42
+  },
+  "DateCalculator": {
+   "path": "addons/DateCalculator.mo",
+   "sha256": "3092cfb2f7119f616fc4fa4c6331e8df9a725ca675e61d5dfdcc3b59f0df8674",
+   "size": 1794,
+   "translated": 13
+  },
+  "DeepConnectionsGramplet": {
+   "path": "addons/DeepConnectionsGramplet.mo",
+   "sha256": "fdff580135edea9d5ea6f773df73f1341ad8087335f7cff1806d0fccfe61135a",
+   "size": 3348,
+   "translated": 36
+  },
+  "DenominoViso": {
+   "path": "addons/DenominoViso.mo",
+   "sha256": "f4d9e5c0cc7827ecbe040be481f9dfcc464f9b5f5286953c76783ff8a0fb02f1",
+   "size": 11612,
+   "translated": 121
+  },
+  "DescendantBooks": {
+   "path": "addons/DescendantBooks.mo",
+   "sha256": "46a3fe4c65477b800aeb70015bff9eb0b4461e51683eeb57ef63759641e6da94",
+   "size": 7863,
+   "translated": 67
+  },
+  "DescendantCount": {
+   "path": "addons/DescendantCount.mo",
+   "sha256": "8027b3b8fc3bfb894b28e0d6ec3d47c2d2502d1d1325b81ac41ca0544dd1b7fd",
+   "size": 691,
+   "translated": 2
+  },
+  "DescendantSpaceTree": {
+   "path": "addons/DescendantSpaceTree.mo",
+   "sha256": "a62874e1bb47c2500d2c8c39f0ba9ebeaa91754240b503f970316922b4f75196",
+   "size": 7122,
+   "translated": 42
+  },
+  "DescendantsLines": {
+   "path": "addons/DescendantsLines.mo",
+   "sha256": "a1f3850959eb58490efb9a8a97e828bb1d4947b9446d1f984f37ae9433ffa1df",
+   "size": 11729,
+   "translated": 93
+  },
+  "DetDescendantReport-images": {
+   "path": "addons/DetDescendantReport-images.mo",
+   "sha256": "fe46a660c03b933a16bebe2575f538249f37cdb85e44e33844e34f10cf10c795",
+   "size": 2411,
+   "translated": 19
+  },
+  "DetId": {
+   "path": "addons/DetId.mo",
+   "sha256": "5edbed23de5a1499821a651c0692a803a535663f43cb1649a19872ce511bc2ab",
+   "size": 927,
+   "translated": 4
+  },
+  "Differences": {
+   "path": "addons/Differences.mo",
+   "sha256": "b25c9861a93fc4da96ac68f1e7dfee6b01d7c931df5f33c41ca93242d7ae671e",
+   "size": 2087,
+   "translated": 18
+  },
+  "DoubleCousins": {
+   "path": "addons/DoubleCousins.mo",
+   "sha256": "d9d95e5c4c778535148ec40008d491a8b2edb4d1e94127d98b7c95b167374d6b",
+   "size": 1769,
+   "translated": 6
+  },
+  "DownloadMedia": {
+   "path": "addons/DownloadMedia.mo",
+   "sha256": "b4c20ec91bcea1a1bff0ece2d6cf03b9d9d4cce5f68f1fee1e6c81fa98aaf200",
+   "size": 1293,
+   "translated": 9
+  },
+  "DynamicWeb": {
+   "path": "addons/DynamicWeb.mo",
+   "sha256": "df110cc88fc01906c105583d5a62f342d026deeb77cdc9020154c5689c619c75",
+   "size": 21328,
+   "translated": 209
+  },
+  "EditExifMetadata": {
+   "path": "addons/EditExifMetadata.mo",
+   "sha256": "7324f6e376fec9d46fcac4eef25277fa18cf7a8ded7c3857e963b662e73f8096",
+   "size": 9934,
+   "translated": 67
+  },
+  "EventDescriptionEditor": {
+   "path": "addons/EventDescriptionEditor.mo",
+   "sha256": "38dfc2939cbef697adbefe0bb29113e25ca868ea67c676b7275d1a7195802158",
+   "size": 1568,
+   "translated": 11
+  },
+  "ExcludeSubtreeFilter": {
+   "path": "addons/ExcludeSubtreeFilter.mo",
+   "sha256": "7aba55907db016727f17dd2c43cecee6eecbe0b9e561f181670c78b07198c023",
+   "size": 1085,
+   "translated": 3
+  },
+  "ExpandedAncestorTree": {
+   "path": "addons/ExpandedAncestorTree.mo",
+   "sha256": "ce9da76c47520f9bf97b542552a44afb36b4f1d067d38dd5193965469a3055a6",
+   "size": 2853,
+   "translated": 17
+  },
+  "ExportPersonGexf": {
+   "path": "addons/ExportPersonGexf.mo",
+   "sha256": "ddc0972f7fe37d8cf18059fdd00b467b08df469fab75e67ccbedf924f895406b",
+   "size": 783,
+   "translated": 4
+  },
+  "ExportProlog": {
+   "path": "addons/ExportProlog.mo",
+   "sha256": "c1e37c2d73206e2e263b75eec0b022ec5e75200a825370b174bb2a047fc6c8d0",
+   "size": 720,
+   "translated": 2
+  },
+  "ExportRaw": {
+   "path": "addons/ExportRaw.mo",
+   "sha256": "ab493f55b324147064f03e6f984680b63db421b61a7e7a6c74cc58a518367eda",
+   "size": 682,
+   "translated": 3
+  },
+  "ExtendedAttributes": {
+   "path": "addons/ExtendedAttributes.mo",
+   "sha256": "9618cb4defdf5a2e55f12d29b2c06afebd61c7ecca7baa04748c2861b26cda65",
+   "size": 889,
+   "translated": 4
+  },
+  "ExtractCity": {
+   "path": "addons/ExtractCity.mo",
+   "sha256": "49867deb46907263893138feaf17190063a914965aa778da9caa4c5cd2d51546",
+   "size": 1988,
+   "translated": 10
+  },
+  "FRWebConnectPack": {
+   "path": "addons/FRWebConnectPack.mo",
+   "sha256": "fb71278c85e413d0778b6befd307c44b3280489d55035f1c9e5ed0926c131e92",
+   "size": 1225,
+   "translated": 10
+  },
+  "FaceDetection": {
+   "path": "addons/FaceDetection.mo",
+   "sha256": "36020061fa51e723fe76e535d96157ca659410ab047fec3293d1b28c0fc6e20d",
+   "size": 873,
+   "translated": 5
+  },
+  "FamilioPrepTool": {
+   "path": "addons/FamilioPrepTool.mo",
+   "sha256": "a678882df4ef579c801e113f6662b5a1b87cc0fdbb1f79c64ae1d465dd680049",
+   "size": 3680,
+   "translated": 27
+  },
+  "FamilyRelationshipTool": {
+   "path": "addons/FamilyRelationshipTool.mo",
+   "sha256": "dbdae224f83b6d28af06b12c626b27fb96d4bf6962004d83f0a37fb99e2ca26d",
+   "size": 1268,
+   "translated": 7
+  },
+  "FamilySheet": {
+   "path": "addons/FamilySheet.mo",
+   "sha256": "edd7ea24352ab48092ac82472de365369116c71493927c699128381e009438f5",
+   "size": 3186,
+   "translated": 31
+  },
+  "FamilyTree": {
+   "path": "addons/FamilyTree.mo",
+   "sha256": "cdf70c69f7cfe1524228349279b11c537fe706daecf8cae6fa0ce2db3829b27f",
+   "size": 4678,
+   "translated": 54
+  },
+  "FamilyTreeDNA": {
+   "path": "addons/FamilyTreeDNA.mo",
+   "sha256": "060130363ff0a03a1ae809e2fcdc67141a9238856138108cae45a1cf96edadda",
+   "size": 2707,
+   "translated": 24
+  },
+  "FilterRules": {
+   "path": "addons/FilterRules.mo",
+   "sha256": "5c5b3d6dd9161e137647cc6a8e8a4b2f2d9086e6e6aa57ed135c4d53574cb730",
+   "size": 5862,
+   "translated": 51
+  },
+  "FilterRules2": {
+   "path": "addons/FilterRules2.mo",
+   "sha256": "04fd25d173c1040d8b75f5ab336bd0c92b14c6f487fb2ae7c220f938e7c5d11a",
+   "size": 3070,
+   "translated": 17
+  },
+  "FixCoords": {
+   "path": "addons/FixCoords.mo",
+   "sha256": "990862c9e2e11c8d0b2181872f7f973128635e20d59057ad4631339c1c044153",
+   "size": 988,
+   "translated": 5
+  },
+  "Form": {
+   "path": "addons/Form.mo",
+   "sha256": "362ad6eda5de853cd7ec007818bd2e83d1dd45ffd4f8c2ac84803d8d2b3fc57c",
+   "size": 149437,
+   "translated": 2079
+  },
+  "GOQLFilter": {
+   "path": "addons/GOQLFilter.mo",
+   "sha256": "e1028786ad81099279f3c51c29e4d4a25d6c4bcac48f85f3638dc1ed637d175c",
+   "size": 7469,
+   "translated": 54
+  },
+  "GedcomExtensions": {
+   "path": "addons/GedcomExtensions.mo",
+   "sha256": "fedea873def404a3c8a4583816735b158e9b4f25175741fc6492573d52a5b867",
+   "size": 1310,
+   "translated": 12
+  },
+  "GenealogyTree": {
+   "path": "addons/GenealogyTree.mo",
+   "sha256": "14f8af57382cc8db02cbca66a737a15530609ec29b8ab27a29c86b63d7a651e8",
+   "size": 2888,
+   "translated": 22
+  },
+  "GeoAncestor": {
+   "path": "addons/GeoAncestor.mo",
+   "sha256": "e76bbf1e1d90a1cf5b0c21972ef646933e2031e621f3d859ad063bf1c53b4d80",
+   "size": 967,
+   "translated": 7
+  },
+  "GeoTimeLines": {
+   "path": "addons/GeoTimeLines.mo",
+   "sha256": "1e05cb0d9a45c9e3e4c86106e2a134aba365d93ae441a8f402e81256ac06dc0a",
+   "size": 2980,
+   "translated": 22
+  },
+  "GetGOV": {
+   "path": "addons/GetGOV.mo",
+   "sha256": "a2e823a86492c6f58f4af662a5f454799b7af943408f347251bf3bf9dafbe403",
+   "size": 1154,
+   "translated": 10
+  },
+  "GoogleEarthWriteKML": {
+   "path": "addons/GoogleEarthWriteKML.mo",
+   "sha256": "353782fd6f19168fa36430b8989a9039e494c8cb3c4eccb08c60b1eccff59f18",
+   "size": 1316,
+   "translated": 9
+  },
+  "GrampsChat": {
+   "path": "addons/GrampsChat.mo",
+   "sha256": "7bc2d7c3af01d74da35ed67edbb795e7cc131cf761e8075a9e4427c0fdfb62d9",
+   "size": 688,
+   "translated": 2
+  },
+  "GrampsWebApiDb": {
+   "path": "addons/GrampsWebApiDb.mo",
+   "sha256": "269ae7f257102612200dfd1a8b169d8f962250b75fe4ea7fcfd040b1f7e61f02",
+   "size": 7050,
+   "translated": 33
+  },
+  "GrampsWebSync": {
+   "path": "addons/GrampsWebSync.mo",
+   "sha256": "3e0e539dd56de3e72d1e75d7a18be9e222e0ea474157a82b58fd42392f6a5d14",
+   "size": 13368,
+   "translated": 90
+  },
+  "GrampyScript": {
+   "path": "addons/GrampyScript.mo",
+   "sha256": "d6cb6cb973ed56c240d960784defc8713d1c164e4eddad4c3c03bbe6c2268142",
+   "size": 1479,
+   "translated": 16
+  },
+  "GraphView": {
+   "path": "addons/GraphView.mo",
+   "sha256": "ba21a7fd6972102289c362d63efa32289482849f19e1d998aa678047094b4844",
+   "size": 8997,
+   "translated": 110
+  },
+  "HasTagSubstr": {
+   "path": "addons/HasTagSubstr.mo",
+   "sha256": "274f103ab3c51c7d0942862c1014850826236e4ddcd959c24840f9f6bb3e0491",
+   "size": 3028,
+   "translated": 18
+  },
+  "HeadlineNewsGramplet": {
+   "path": "addons/HeadlineNewsGramplet.mo",
+   "sha256": "63d3fa840641d7ba4d0f678564bbe9499c489e5f611efeebba285d0494d93ee0",
+   "size": 726,
+   "translated": 3
+  },
+  "Heatmap": {
+   "path": "addons/Heatmap.mo",
+   "sha256": "d58e952f61ef27a07395865d51a1efede16b2133d67e9dc87ef1aab2f8c38ce1",
+   "size": 2753,
+   "translated": 23
+  },
+  "HistContext": {
+   "path": "addons/HistContext.mo",
+   "sha256": "01bcd9eb6cd0452c7c0d7d235b2756c90fb7b25d8a5bf2eebf2da0b0d4858dc4",
+   "size": 2125,
+   "translated": 19
+  },
+  "HouseTimelineGramplet": {
+   "path": "addons/HouseTimelineGramplet.mo",
+   "sha256": "09e12f23397ef1e69ced6b93817babc28121c01a154e444c51a80ab31834d805",
+   "size": 1160,
+   "translated": 9
+  },
+  "HtmlView": {
+   "path": "addons/HtmlView.mo",
+   "sha256": "3837ae9252260ac9e4fb1c5b1189fb458c7e387b335d671a6d5f5dc0fdce1c05",
+   "size": 1412,
+   "translated": 10
+  },
+  "HtreePedigreeView": {
+   "path": "addons/HtreePedigreeView.mo",
+   "sha256": "457720bc94a85200adcbf6bc2eb5753370dc81c4210ed63b27d7e2fcf0ee1b99",
+   "size": 1150,
+   "translated": 10
+  },
+  "ImportGramplet": {
+   "path": "addons/ImportGramplet.mo",
+   "sha256": "d2871166e8b9775cc3aaedd9e4911f44ead5a5cfda5e5a8d9c0639de81eebf61",
+   "size": 1519,
+   "translated": 8
+  },
+  "ImportMerge": {
+   "path": "addons/ImportMerge.mo",
+   "sha256": "ba043a92d13ecdfc182e59dcfdac14505414ee78a8217a7c3f22a600bda92daf",
+   "size": 6587,
+   "translated": 51
+  },
+  "JSON": {
+   "path": "addons/JSON.mo",
+   "sha256": "7ed551bb3eb207a61ab193d2f45a5a05aaa971bd62c170f0507548fbd0f19e24",
+   "size": 815,
+   "translated": 6
+  },
+  "LastChange": {
+   "path": "addons/LastChange.mo",
+   "sha256": "6af656044d8bf2768e945157dab1e6d45aa2f1f9db2be573e23f24ded1941dec",
+   "size": 1913,
+   "translated": 20
+  },
+  "LifeLineChartView": {
+   "path": "addons/LifeLineChartView.mo",
+   "sha256": "dd1cad69ff90446f0ae4699f68d75acf8297861c3aa7d236e74337e330b13c14",
+   "size": 12574,
+   "translated": 117
+  },
+  "LinesOfDescendency": {
+   "path": "addons/LinesOfDescendency.mo",
+   "sha256": "062c7daaab3117422347d0c01b3ff40f1329f40df281a46dc77b9ec02d68cf0f",
+   "size": 1518,
+   "translated": 10
+  },
+  "ListeEclair": {
+   "path": "addons/ListeEclair.mo",
+   "sha256": "98029d166b0c6abfb4c7e84f9b8c6431d52e0c53c7d45dbab107f167ff80da80",
+   "size": 1076,
+   "translated": 9
+  },
+  "MediaBrowser": {
+   "path": "addons/MediaBrowser.mo",
+   "sha256": "325457f276368446fc3a0b91f32c43d9d40086481b2109ebb79c240a086942dc",
+   "size": 583,
+   "translated": 2
+  },
+  "MediaMerge": {
+   "path": "addons/MediaMerge.mo",
+   "sha256": "f84e03702ce5475f8031854dee95e8962daa762943482f33664af36054436fbf",
+   "size": 1005,
+   "translated": 5
+  },
+  "MediaReport": {
+   "path": "addons/MediaReport.mo",
+   "sha256": "120da3fbed5e32c9eafea1cc0be230c179cb6930f6af689a9774cbf924965a39",
+   "size": 2511,
+   "translated": 22
+  },
+  "MediaVerify": {
+   "path": "addons/MediaVerify.mo",
+   "sha256": "f672b9cc58190e4d688b7ae04d4020ed15afbb43901628dd59a9ad1a7aae4cb0",
+   "size": 2700,
+   "translated": 29
+  },
+  "MongoDB": {
+   "path": "addons/MongoDB.mo",
+   "sha256": "3b36dcea6fc9de9e4194a7186314dd1ccf28ecda44d40b3095c8682d3f7d75a0",
+   "size": 642,
+   "translated": 3
+  },
+  "NLWebConnectPack": {
+   "path": "addons/NLWebConnectPack.mo",
+   "sha256": "9adc2fd1abc76879fdabf59e89b3d5da9740a9b6cc5b0d70f979f16aa38e13ea",
+   "size": 888,
+   "translated": 5
+  },
+  "NameSuite": {
+   "path": "addons/NameSuite.mo",
+   "sha256": "9d4eb1a0b0fddabe9da0e31e6576ca4946a2f598dcaae50fcf5ddc0ef0820504",
+   "size": 4231,
+   "translated": 50
+  },
+  "NetworkChart": {
+   "path": "addons/NetworkChart.mo",
+   "sha256": "717fea41e349e0bbf5db45846e9fcb49aabb35749d504ca9b99719637407e2e7",
+   "size": 12348,
+   "translated": 110
+  },
+  "NoteCleanup": {
+   "path": "addons/NoteCleanup.mo",
+   "sha256": "0fee3f08ca514e561360d2d604b945482b6588766e80df80aed105343bd52ad9",
+   "size": 3538,
+   "translated": 26
+  },
+  "NoteGramplet": {
+   "path": "addons/NoteGramplet.mo",
+   "sha256": "4f7504d796b1c9880b2b6c8b171ee70fbc215a679a959443d81e1b450eae3a74",
+   "size": 851,
+   "translated": 6
+  },
+  "NumberOfAncestorsQuickview": {
+   "path": "addons/NumberOfAncestorsQuickview.mo",
+   "sha256": "86faab88695a06903deeeb262d09c232cf15e21c10ee34641d2d11001133bd3a",
+   "size": 1219,
+   "translated": 8
+  },
+  "NumberOfDescendantsQuickview": {
+   "path": "addons/NumberOfDescendantsQuickview.mo",
+   "sha256": "ec6adc5e8107453aef82c3cea438e326484b8830e9b277a2884d0939ea2cf41d",
+   "size": 1244,
+   "translated": 9
+  },
+  "Overview": {
+   "path": "addons/Overview.mo",
+   "sha256": "cbd65fb52b952960dafa093766c8902883a72ec4e47ebef772f59d5f05a7f45c",
+   "size": 1000,
+   "translated": 7
+  },
+  "Participants": {
+   "path": "addons/Participants.mo",
+   "sha256": "b3636f4837d150ec98f72b787d6ed9edd6eba5ee2c25dd7e0f06fd49671697b0",
+   "size": 759,
+   "translated": 2
+  },
+  "PedigreeChart": {
+   "path": "addons/PedigreeChart.mo",
+   "sha256": "cb1ade30224e098092f3e6df5b7b7d753209ae660a10bf120511ea78dad54f30",
+   "size": 1634,
+   "translated": 11
+  },
+  "PersonEverything": {
+   "path": "addons/PersonEverything.mo",
+   "sha256": "1bb01d33b0a900eb1b7f061e161466699d00faaf27c11246c4b40e909366b3cd",
+   "size": 3194,
+   "translated": 35
+  },
+  "PersonRelationshipFilter": {
+   "path": "addons/PersonRelationshipFilter.mo",
+   "sha256": "9fe85a605cd9a57df3ef7d25cf6ad9ba8f8c843087d4f3f6fd673faeb1e2661c",
+   "size": 1258,
+   "translated": 11
+  },
+  "PhotoTaggingGramplet": {
+   "path": "addons/PhotoTaggingGramplet.mo",
+   "sha256": "c48546e7a0f1fd01b6b7f4e09936aa7095b2807a727877a1b02c22626e2215e2",
+   "size": 2722,
+   "translated": 28
+  },
+  "PhpGedView": {
+   "path": "addons/PhpGedView.mo",
+   "sha256": "91ea582be4c97c02e20eccf06b243f75eca3ba8c220cc7ede9d8e4b91708bb13",
+   "size": 1574,
+   "translated": 19
+  },
+  "PlaceCleanup": {
+   "path": "addons/PlaceCleanup.mo",
+   "sha256": "26dc0c8a162c64fbcda0c43e82f97925b8929c2a8f0d59f313dbb8e15f7fe06a",
+   "size": 10766,
+   "translated": 72
+  },
+  "PlaceCompletion": {
+   "path": "addons/PlaceCompletion.mo",
+   "sha256": "0b148e5111d22a15b5128e5297fb4305c65f8356d647703cf6b66ab03392ad68",
+   "size": 7073,
+   "translated": 69
+  },
+  "PlaceCoordinateGramplet": {
+   "path": "addons/PlaceCoordinateGramplet.mo",
+   "sha256": "0499041b1dbbbee73ff195fb365a2a2a20bddcf5097d2bf5376ac45d75ea7562",
+   "size": 2774,
+   "translated": 28
+  },
+  "PlaceUpdate": {
+   "path": "addons/PlaceUpdate.mo",
+   "sha256": "fbbbf391f96647ef03d23c8064f49180b757910a8aa4f7291282c6e86958f4cf",
+   "size": 1964,
+   "translated": 20
+  },
+  "PluginManager": {
+   "path": "addons/PluginManager.mo",
+   "sha256": "dabec1b2d9ddffae53985bbf87a20d9a998519dd617a90d1e033fb5ea6614948",
+   "size": 2455,
+   "translated": 20
+  },
+  "PostgreSQL": {
+   "path": "addons/PostgreSQL.mo",
+   "sha256": "fe06b535826874fdc1e26e178490f72aeeee281c02e1a0bf1b1ba699a33c8863",
+   "size": 660,
+   "translated": 3
+  },
+  "PostgreSQLEnhanced": {
+   "path": "addons/PostgreSQLEnhanced.mo",
+   "sha256": "0dc2e663292ee5acc2070ad0266acdbd56d6c5d86abe3616153d296f2b9cba4e",
+   "size": 3360,
+   "translated": 26
+  },
+  "PrerequisitesCheckerGramplet": {
+   "path": "addons/PrerequisitesCheckerGramplet.mo",
+   "sha256": "fb05bc17b65fa41e6371fca65473459c67aa5d7f1a2ffb399b96d4356e5ada32",
+   "size": 11736,
+   "translated": 80
+  },
+  "PythonGramplet": {
+   "path": "addons/PythonGramplet.mo",
+   "sha256": "7c8ffe05978d2b4753056cc25b0aad2379ee5423705439534e60f1b1dd291f47",
+   "size": 696,
+   "translated": 3
+  },
+  "Query": {
+   "path": "addons/Query.mo",
+   "sha256": "efdc28911ce0b45b756e1089a139f72487b9e6cc87048f7bcabc8382610cec78",
+   "size": 1174,
+   "translated": 9
+  },
+  "QuiltView": {
+   "path": "addons/QuiltView.mo",
+   "sha256": "ba1189e0f079ce61091fe0ac1a76ec4918ee111263e6bdddaa3747e5c398113e",
+   "size": 2368,
+   "translated": 21
+  },
+  "RUWebConnectPack": {
+   "path": "addons/RUWebConnectPack.mo",
+   "sha256": "40a42b83272c74185d39041f6b4ebb46ec3714625b1e80b7848da5b8a6b50220",
+   "size": 1175,
+   "translated": 12
+  },
+  "RelID": {
+   "path": "addons/RelID.mo",
+   "sha256": "53098c35f58fe9b0f8b0a830962bf8a7b17da7d206d210a9e960ad6fae16069d",
+   "size": 3264,
+   "translated": 41
+  },
+  "RelatedRelativesGramplet": {
+   "path": "addons/RelatedRelativesGramplet.mo",
+   "sha256": "8d79b508b7b230a9d9a072a40d06a94b5ac2ba5e2a5daff8ad23accbbe1e6357",
+   "size": 1026,
+   "translated": 7
+  },
+  "RemoveTagTool": {
+   "path": "addons/RemoveTagTool.mo",
+   "sha256": "bc82a63b5fa91cde7424440b92df6046511a655c3ad3125882a0516bb4692716",
+   "size": 2147,
+   "translated": 23
+  },
+  "RepositoriesReport": {
+   "path": "addons/RepositoriesReport.mo",
+   "sha256": "f6ad8e0a005ba6e2eb6237ec780df85562a10a2ff60f05e1574d28bee037c286",
+   "size": 3470,
+   "translated": 33
+  },
+  "RestoreHist": {
+   "path": "addons/RestoreHist.mo",
+   "sha256": "25053a620de8a78d9605b49b3c58a801797c1c0c89af4fdea3fa44ebfe335174",
+   "size": 1086,
+   "translated": 2
+  },
+  "S3MediaUploader": {
+   "path": "addons/S3MediaUploader.mo",
+   "sha256": "6e597426b569a36f5b120ae92e1c6d10a520b0240c1776dd0fe9a81db65e5610",
+   "size": 753,
+   "translated": 2
+  },
+  "SVWebconnectPack": {
+   "path": "addons/SVWebconnectPack.mo",
+   "sha256": "99e47a8399f0fa69f7ced7af36b6cbf808831657b104aa06bc6155e166467fde",
+   "size": 1771,
+   "translated": 15
+  },
+  "SearchGramplet": {
+   "path": "addons/SearchGramplet.mo",
+   "sha256": "da7da23496a693e27ee34b68083e9164f7e89c306e423e67c1f4a99754e1930e",
+   "size": 1898,
+   "translated": 20
+  },
+  "SetAttributeTool": {
+   "path": "addons/SetAttributeTool.mo",
+   "sha256": "76d57a8f677701ec2bb20e66dc7ffecd1a1a440d6f26eb48b5aabcb37cef2f4d",
+   "size": 1624,
+   "translated": 14
+  },
+  "SetPrivacyTool": {
+   "path": "addons/SetPrivacyTool.mo",
+   "sha256": "85239da71957438729b2664f0a0b3ab3e616bb88f00d985b635d4613b77bba8a",
+   "size": 2213,
+   "translated": 18
+  },
+  "SharedPostgreSQL": {
+   "path": "addons/SharedPostgreSQL.mo",
+   "sha256": "bc42578b577e75e22fa51e6a24e02a36feb785cf875926772d3b31320e9f7caa",
+   "size": 703,
+   "translated": 3
+  },
+  "SourceIndex": {
+   "path": "addons/SourceIndex.mo",
+   "sha256": "307c9099b22d8bb36e93606a20266c22f3aa62edb7165c7b6259b526640022d5",
+   "size": 8128,
+   "translated": 116
+  },
+  "SourceReferences": {
+   "path": "addons/SourceReferences.mo",
+   "sha256": "7f6edb9d9a1d836fecbb985e4a8a40dfb059c317b870f26832b1548a09287455",
+   "size": 611,
+   "translated": 1
+  },
+  "SourcesCitationsReport": {
+   "path": "addons/SourcesCitationsReport.mo",
+   "sha256": "76715db940f09be867102f4f7120860cbcde5b2d3a21c02ce1203483d467fedf",
+   "size": 3016,
+   "translated": 34
+  },
+  "Sqlite": {
+   "path": "addons/Sqlite.mo",
+   "sha256": "dc813a864892a8926c79312282e2de60c0b9e683a1ea9a18fad4daf3de8c03cb",
+   "size": 979,
+   "translated": 5
+  },
+  "StoryExport": {
+   "path": "addons/StoryExport.mo",
+   "sha256": "9c69a2b57fe97e15f86f88f11af47ce05e0e9c1f5693db31426bbc8e5599fcdf",
+   "size": 7547,
+   "translated": 71
+  },
+  "SurnameMappingGramplet": {
+   "path": "addons/SurnameMappingGramplet.mo",
+   "sha256": "e521d628c3e66cf6b3527f95917bf6f22a35a632d3fad0c642b62d7cea159b93",
+   "size": 980,
+   "translated": 8
+  },
+  "SyncAssociations": {
+   "path": "addons/SyncAssociations.mo",
+   "sha256": "240d2bd968fea2a6cc71c61e67cab0c03670af16c4f2fa2232e6a4c75cb5d653",
+   "size": 1271,
+   "translated": 6
+  },
+  "TMGimporter": {
+   "path": "addons/TMGimporter.mo",
+   "sha256": "50a370c83b271501bb89f88c09667d0fa1e9a908db6abe1207c380520c4015d0",
+   "size": 5379,
+   "translated": 18
+  },
+  "Themes": {
+   "path": "addons/Themes.mo",
+   "sha256": "27329a8c18a2b2292a3aba2aa20e52cbc3f4b7f96e4280bc8adc9418a9ba8a1a",
+   "size": 1110,
+   "translated": 7
+  },
+  "ThisDayInFamilyHistory": {
+   "path": "addons/ThisDayInFamilyHistory.mo",
+   "sha256": "701bc92d5f7b1f5f10ba24fecfeeb5661cf40f0012dd4bbe45b52ab1eb8ba350",
+   "size": 12796,
+   "translated": 103
+  },
+  "ThumbnailGenerator": {
+   "path": "addons/ThumbnailGenerator.mo",
+   "sha256": "f2bfa4040e50c5f242c68f97e98f23a13ed2a6d4256f06d307126f02c7c1456d",
+   "size": 1294,
+   "translated": 8
+  },
+  "TimePedigreeHTML": {
+   "path": "addons/TimePedigreeHTML.mo",
+   "sha256": "6a8e4522e9ff7436153668ae0a2c3e7956991d737abdc174bf8132450936f995",
+   "size": 3806,
+   "translated": 32
+  },
+  "TimelinePedigreeView": {
+   "path": "addons/TimelinePedigreeView.mo",
+   "sha256": "06e25eca7b94cffb6f6485a5281b09e6efebed7bec464473f0a916a5e1fe722b",
+   "size": 1575,
+   "translated": 16
+  },
+  "TimelineQuickview": {
+   "path": "addons/TimelineQuickview.mo",
+   "sha256": "0992e78ad75455f0f2bb895c9bfd54aa4355b2e87f0c272ea312d685d991eee8",
+   "size": 1295,
+   "translated": 14
+  },
+  "ToDoReport": {
+   "path": "addons/ToDoReport.mo",
+   "sha256": "a7448a7b28b4fe80cf778c993eb69ddbe917f0c6744ac702cb715015d13977f2",
+   "size": 2158,
+   "translated": 21
+  },
+  "Topola": {
+   "path": "addons/Topola.mo",
+   "sha256": "d182e59d69cdd6e4c18685a9b7ecc260b1cbe2b14e5af14c1d983e0e625ac35f",
+   "size": 669,
+   "translated": 2
+  },
+  "TypeCleanup": {
+   "path": "addons/TypeCleanup.mo",
+   "sha256": "ec582aaec12f3604f13e13b03c526574d955091be4c00c0e4ccd61319b25bc13",
+   "size": 2811,
+   "translated": 23
+  },
+  "UAWebConnectPack": {
+   "path": "addons/UAWebConnectPack.mo",
+   "sha256": "66a94e10f218de44637e64ef077aee8c1220e0a8040dddc291b83ca011a89b59",
+   "size": 1480,
+   "translated": 13
+  },
+  "UKWebConnectPack": {
+   "path": "addons/UKWebConnectPack.mo",
+   "sha256": "6c8d5bbb041a956114eb6691eee5f1e1b69090e2ad32d0907a7b2c9a6267ba63",
+   "size": 1047,
+   "translated": 8
+  },
+  "USWebConnectPack": {
+   "path": "addons/USWebConnectPack.mo",
+   "sha256": "04d94ddb8270771f8caa38ca5d458c34f37bafd3fc7298c287405fe154d81522",
+   "size": 967,
+   "translated": 7
+  },
+  "WebSearch": {
+   "path": "addons/WebSearch.mo",
+   "sha256": "d60fb4395ea84b6a2cb76a5ddc915858f9433aa620a5eaf0f6195beeb521323c",
+   "size": 14256,
+   "translated": 148
+  },
+  "WordleGramplet": {
+   "path": "addons/WordleGramplet.mo",
+   "sha256": "e6e334c6fff888f61ad40bb887088ba58451dea4a5514fbc6809b095c4255651",
+   "size": 874,
+   "translated": 5
+  },
+  "libaccess": {
+   "path": "addons/libaccess.mo",
+   "sha256": "3c1c72cd26fdc7306d2c61fdf7e08c38991ecfc1a13b3ffe55ab81ed60f1bebe",
+   "size": 786,
+   "translated": 3
+  },
+  "libwebconnect": {
+   "path": "addons/libwebconnect.mo",
+   "sha256": "18297bc0d1d1adb4d06e487394bfdf2b8b93b99fd2b90b69c90702e56d89ad9d",
+   "size": 595,
+   "translated": 1
+  },
+  "lxml": {
+   "path": "addons/lxml.mo",
+   "sha256": "264031cc6b72d4dab9f2a0e6d617fdbffd2409964ec5325f1dcd84d236f6be64",
+   "size": 6894,
+   "translated": 78
+  }
+ },
+ "branch": "gramps60",
+ "bundle": {
+  "path": "pack.zip",
+  "sha256": "41589a871f9b298a2405091299b5accd68adc86f0014a56ed0b4bc3882f937f1",
+  "size": 521895
+ },
+ "core": {
+  "path": "core/gramps.mo",
+  "sha256": "8ceccd371506c073f7f47aabf3eef9c0f87d44b21cc8d66aa847fae451cce945",
+  "size": 759791,
+  "translated": 7218
+ },
+ "format": 1,
+ "generated": "2026-12-26T13:02:46+00:00",
+ "lang": "nl",
+ "sources": {
+  "addons": {
+   "commit": "de30f133fd1e285ae23a0d494093773ba0951c06",
+   "date": "2026-12-21T09:38:01-08:00"
+  },
+  "donor_addons": {
+   "commit": "9dccddf5748a18a59e5746a62a52290e06d6990e",
+   "date": "2026-12-21T09:39:18-08:00"
+  },
+  "donor_gramps": {
+   "commit": "831a8e28fed212929a9cf20e864a452099d65fba",
+   "date": "2026-12-24T21:31:33Z"
+  },
+  "gramps": {
+   "commit": "88e02c4b15e2003a533e2b4194993818cf1ed515",
+   "date": "2026-12-23T00:50:44Z"
+  }
+ }
+}
