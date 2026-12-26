@@ -1,0 +1,275 @@
+# Translation template for the 0.0.1 Reorganize Tags tool addon for Gramps.
+# Copyright (C) 2026 Brian McCullough
+# This file is distributed under the same license as the Reorganize Tags package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Reorganize Tags 0.0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 20:02-0600\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ReorganizeTags.gpr.py:37 ReorganizeTags.py:375 ReorganizeTags.py:1269
+msgid "Reorganize Tags"
+msgstr ""
+
+#: ReorganizeTags.gpr.py:39
+msgid ""
+"Organize Tags with cleanup: add, rename, color and order tags, merge tags "
+"that mean the same, remove unused tags, and add or remove a tag on the "
+"objects a filter finds."
+msgstr ""
+
+#: ReorganizeTags.gpr.py:67
+msgid "Reorganize Tags: replace Organize Tags"
+msgstr ""
+
+#: ReorganizeTags.gpr.py:69
+msgid ""
+"Edit > Tag > Organize Tags opens Reorganize Tags in place of the built-in "
+"dialog, and new tags get a color instead of black."
+msgstr ""
+
+#: ReorganizeTags.py:119
+msgid "Help"
+msgstr ""
+
+#: ReorganizeTags.py:139
+msgid "People"
+msgstr ""
+
+#: ReorganizeTags.py:140
+msgid "Families"
+msgstr ""
+
+#: ReorganizeTags.py:141
+msgid "Events"
+msgstr ""
+
+#: ReorganizeTags.py:142
+msgid "Places"
+msgstr ""
+
+#: ReorganizeTags.py:143
+msgid "Sources"
+msgstr ""
+
+#: ReorganizeTags.py:144
+msgid "Citations"
+msgstr ""
+
+#: ReorganizeTags.py:145
+msgid "Repositories"
+msgstr ""
+
+#: ReorganizeTags.py:146
+msgid "Media"
+msgstr ""
+
+#: ReorganizeTags.py:147
+msgid "Notes"
+msgstr ""
+
+#: ReorganizeTags.py:404
+msgid "Close"
+msgstr ""
+
+#: ReorganizeTags.py:439
+msgid "Color"
+msgstr ""
+
+#: ReorganizeTags.py:451
+msgid "Tag"
+msgstr ""
+
+#: ReorganizeTags.py:490
+msgid "Add a new tag and type its name"
+msgstr ""
+
+#: ReorganizeTags.py:493
+msgid "Move the selected tag up: a higher priority"
+msgstr ""
+
+#: ReorganizeTags.py:496
+msgid "Move the selected tag down: a lower priority"
+msgstr ""
+
+#: ReorganizeTags.py:512
+msgid ""
+"Click to pick a color, then drag it from this button onto a tag. Drop it on "
+"a selected tag to color all the selected tags."
+msgstr ""
+
+#: ReorganizeTags.py:525
+msgid "Drag a color onto a tag:"
+msgstr ""
+
+#: ReorganizeTags.py:551
+msgid "Type"
+msgstr ""
+
+#: ReorganizeTags.py:551
+msgid "Name"
+msgstr ""
+
+#: ReorganizeTags.py:571 ReorganizeTags.py:925 ReorganizeTags.py:1148
+msgid "Merge"
+msgstr ""
+
+#: ReorganizeTags.py:574
+msgid ""
+"Replace the selected tags by the tag to keep on every object, then remove "
+"them."
+msgstr ""
+
+#: ReorganizeTags.py:580
+msgid "into:"
+msgstr ""
+
+#: ReorganizeTags.py:591
+msgid "The tag to keep. Its name, color and priority stay as they are."
+msgstr ""
+
+#: ReorganizeTags.py:596
+msgid "Select unused"
+msgstr ""
+
+#: ReorganizeTags.py:597
+msgid "Select the tags no object carries."
+msgstr ""
+
+#: ReorganizeTags.py:601 ReorganizeTags.py:1190
+msgid "Remove"
+msgstr ""
+
+#: ReorganizeTags.py:603
+msgid "Remove the selected tags from every object and delete them."
+msgstr ""
+
+#: ReorganizeTags.py:618
+msgid "Add the selected tag to"
+msgstr ""
+
+#: ReorganizeTags.py:619
+msgid "Remove the selected tag from"
+msgstr ""
+
+#: ReorganizeTags.py:628
+msgid "found by"
+msgstr ""
+
+#: ReorganizeTags.py:631
+msgid "Apply"
+msgstr ""
+
+#: ReorganizeTags.py:703
+msgid "no family tree open"
+msgstr ""
+
+#: ReorganizeTags.py:922
+#, python-format
+msgid "Merge into '%s'?"
+msgstr ""
+
+#: ReorganizeTags.py:923
+#, python-format
+msgid "A tag named '%(name)s' exists already. Merge '%(old)s' into it?"
+msgstr ""
+
+#: ReorganizeTags.py:926 ReorganizeTags.py:1149 ReorganizeTags.py:1191
+msgid "Cancel"
+msgstr ""
+
+#: ReorganizeTags.py:1032
+#, python-format
+msgid "Color of tag '%s'"
+msgstr ""
+
+#: ReorganizeTags.py:1043
+msgid "Color to drag onto tags"
+msgstr ""
+
+#: ReorganizeTags.py:1120
+#, python-format
+msgid "Tag color %s"
+msgstr ""
+
+#: ReorganizeTags.py:1142
+#, python-format
+msgid "Merge tags into '%s'?"
+msgstr ""
+
+#: ReorganizeTags.py:1144
+#, python-format
+msgid ""
+"These tags will be replaced by '%(keep)s' on every object that carries them, "
+"then removed:\n"
+"\n"
+"%(names)s"
+msgstr ""
+
+#: ReorganizeTags.py:1168
+msgid "Merging tags"
+msgstr ""
+
+#: ReorganizeTags.py:1170
+#, python-format
+msgid "Merge tags into %s"
+msgstr ""
+
+#: ReorganizeTags.py:1187
+msgid "Remove tags?"
+msgstr ""
+
+#: ReorganizeTags.py:1188
+#, python-format
+msgid ""
+"These tags will be removed from every object and deleted:\n"
+"\n"
+"%s"
+msgstr ""
+
+#: ReorganizeTags.py:1201
+msgid "Removing tags"
+msgstr ""
+
+#: ReorganizeTags.py:1203
+msgid "Remove tags"
+msgstr ""
+
+#: ReorganizeTags.py:1215
+#, python-format
+msgid "All %s"
+msgstr ""
+
+#: ReorganizeTags.py:1245
+msgid "Processing tags"
+msgstr ""
+
+#: ReorganizeTags.py:1247
+#, python-format
+msgid "Remove tag %s"
+msgstr ""
+
+#: ReorganizeTags.py:1247
+#, python-format
+msgid "Add tag %s"
+msgstr ""
+
+#: ReorganizeTags.py:1264
+#, python-format
+msgid "Tag '%(tag)s' was removed from %(count)d %(kind)s."
+msgstr ""
+
+#: ReorganizeTags.py:1266
+#, python-format
+msgid "Tag '%(tag)s' was added to %(count)d %(kind)s."
+msgstr ""

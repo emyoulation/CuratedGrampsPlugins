@@ -369,6 +369,17 @@
     "a": 0
   },
   {
+    "n": "Package Import Options",
+    "i": "PackageImportOptions",
+    "t": 6,
+    "d": "Adds media choices when importing a Gramps XML Package (.gpkg): Tree Data only, media as packed, or media with tidied folders.",
+    "v": "0.1.0",
+    "g": "5.2",
+    "s": 1,
+    "z": "PackageImportOptions.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/PackageImportOptions"
+  },
+  {
     "n": "PDF Field Mapper",
     "i": "PDFFieldMapper",
     "t": 10,
@@ -427,6 +438,26 @@
     "h": "https://gramps.discourse.group/t/9951/49"
   },
   {
+    "n": "PR Format Editor Choice",
+    "i": "PR FormatEditorChoice",
+    "t": 6,
+    "d": "A monkey patch for the Name format and Place format editors in Preferences: each editor opens with the format chosen in Preferences selected, and when it closes, Preferences chooses the format that was selected last in the editor (instead of going back to the first format).",
+    "v": "0.1.0",
+    "g": "5.2",
+    "s": 1,
+    "z": "PR FormatEditorChoice.addon.tgz"
+  },
+  {
+    "n": "PR Home Place Format",
+    "i": "PR HomePlaceFormat",
+    "t": 6,
+    "d": "A monkey patch that adds 'Relative to home place' place formats. Each such format has its own home place, chosen in the place format editor, and stops each place name at the first place it shares with that home place: with Hickory township in the home place, 'Laurel School District, Hickory township, Lawrence county, Pennsylvania, USA' shows as 'Laurel School District, Hickory township'. Optionally the shared places show as ⌂, with a tooltip saying what ⌂ stands for. The formats, their home places and the chosen place format are kept with the family tree.",
+    "v": "0.1.0",
+    "g": "5.2",
+    "s": 1,
+    "z": "PR HomePlaceFormat.addon.tgz"
+  },
+  {
     "n": "PR Navigator Tweaks",
     "i": "PR NavigatorTweaks",
     "t": 6,
@@ -480,6 +511,28 @@
     "s": 1,
     "z": "PR2485.addon.tgz",
     "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/PR2485/CHANGELOG.md"
+  },
+  {
+    "n": "Reorganize Tags",
+    "i": "ReorganizeTags",
+    "t": 2,
+    "d": "Organize Tags with cleanup: add, rename, color and order tags, merge tags that mean the same, remove unused tags, and add or remove a tag on the objects a filter finds.",
+    "v": "0.0.1",
+    "g": "5.2",
+    "s": 1,
+    "z": "ReorganizeTags.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/ReorganizeTags"
+  },
+  {
+    "n": "Reorganize Tags: replace Organize Tags",
+    "i": "ReorganizeTagsPatch",
+    "t": 6,
+    "d": "Edit > Tag > Organize Tags opens Reorganize Tags in place of the built-in dialog, and new tags get a color instead of black.",
+    "v": "0.0.1",
+    "g": "5.2",
+    "s": 1,
+    "z": "ReorganizeTags.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/ReorganizeTags"
   },
   {
     "n": "Soundex match of People with the <names>",

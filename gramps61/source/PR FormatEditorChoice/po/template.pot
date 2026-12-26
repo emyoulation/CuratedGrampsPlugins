@@ -1,0 +1,30 @@
+# Translation template for the 0.1.0 PR Format Editor Choice general addon for Gramps.
+# Copyright (C) 2026 Brian McCullough
+# This file is distributed under the same license as the PR Format Editor Choice package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PR Format Editor Choice 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 19:12-0600\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ⁨PR FormatEditorChoice.gpr.py⁩:18
+msgid "PR Format Editor Choice"
+msgstr ""
+
+#: ⁨PR FormatEditorChoice.gpr.py⁩:20
+msgid ""
+"A monkey patch for the Name format and Place format editors in Preferences: "
+"each editor opens with the format chosen in Preferences selected, and when "
+"it closes, Preferences chooses the format that was selected last in the "
+"editor (instead of going back to the first format)."
+msgstr ""

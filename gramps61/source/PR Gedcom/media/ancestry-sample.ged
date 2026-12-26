@@ -1,0 +1,23 @@
+0 HEAD
+1 SOUR Ancestry.com Family Trees
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR UTF-8
+0 @I1@ INDI
+1 NAME Mary /Jones/
+1 _FSFTID KWCB-QZ5
+1 SOUR @S1@
+2 PAGE Roll 12
+2 _APID 1,7602::12345
+0 @S1@ SOUR
+1 TITL 1900 Census
+1 REPO @R1@
+2 CALN T623
+1 _MEDI Film
+0 @S2@ SOUR
+1 TITL Family Bible
+1 _MEDI Book
+0 @R1@ REPO
+1 NAME Ancestry.com
+0 TRLR

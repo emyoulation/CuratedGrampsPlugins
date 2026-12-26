@@ -1,0 +1,65 @@
+# Translation template for the 0.1.0 PR Home Place Format general addon for Gramps.
+# Copyright (C) 2026 Brian McCullough
+# This file is distributed under the same license as the PR Home Place Format package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PR Home Place Format 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 09:57-0600\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ⁨PR HomePlaceFormat.gpr.py⁩:18
+msgid "PR Home Place Format"
+msgstr ""
+
+#: ⁨PR HomePlaceFormat.gpr.py⁩:20
+msgid ""
+"A monkey patch that adds 'Relative to home place' place formats. Each such "
+"format has its own home place, chosen in the place format editor, and stops "
+"each place name at the first place it shares with that home place: with "
+"Hickory township in the home place, 'Laurel School District, Hickory "
+"township, Lawrence county, Pennsylvania, USA' shows as 'Laurel School "
+"District, Hickory township'. Optionally the shared places show as ⌂, with a "
+"tooltip saying what ⌂ stands for. The formats, their home places and the "
+"chosen place format are kept with the family tree."
+msgstr ""
+
+#: ⁨PR HomePlaceFormat.py⁩:584
+msgid ""
+"Leave out what the home place already says: each place name stops at the "
+"first place it shares with the home place. Each format has its own home "
+"place, kept with the family tree."
+msgstr ""
+
+#: ⁨PR HomePlaceFormat.py⁩:593
+#, python-format
+msgid ""
+"Replace the places shared with the home place by %(symbol)s. Point at a "
+"place name that shows %(symbol)s to see the places it stands for."
+msgstr ""
+
+#: ⁨PR HomePlaceFormat.py⁩:659
+msgid "Relative to home place"
+msgstr ""
+
+#: ⁨PR HomePlaceFormat.py⁩:667
+msgid "Home place:"
+msgstr ""
+
+#: ⁨PR HomePlaceFormat.py⁩:685
+#, python-format
+msgid "Show %s for the shared places"
+msgstr ""
+
+#: ⁨PR HomePlaceFormat.py⁩:751
+msgid "Select Home Place"
+msgstr ""

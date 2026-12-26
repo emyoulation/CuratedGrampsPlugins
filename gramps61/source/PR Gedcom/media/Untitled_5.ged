@@ -1,0 +1,54 @@
+﻿0 HEAD
+1 GEDC
+2 VERS 7.0
+1 SOUR Gramps
+2 NAME Gramps with the PR Gedcom addon
+2 VERS 6.0.8
+1 DATE 25 DEC 2026
+2 TIME 21:31:49Z
+0 @I1@ INDI
+1 NAME John /Smith/
+2 GIVN John
+2 SURN Smith
+1 FAMS @F0000@
+1 OBJE @O1@
+1 CHAN
+2 DATE 25 DEC 2026
+3 TIME 21:30:35Z
+0 @F0000@ FAM
+1 HUSB @I1@
+1 CHAN
+2 DATE 25 DEC 2026
+3 TIME 21:30:35Z
+0 @S0000@ SOUR
+1 AUTH Gramps addon PR Gedcom
+1 TITL PR Gedcom importer
+1 PUBL GEDCOM 5.5.1 and 7 importer
+1 CHAN
+2 DATE 25 DEC 2026
+3 TIME 21:29:45Z
+0 @O1@ OBJE
+1 FILE a.jpg
+2 FORM image/jpeg
+1 CHAN
+2 DATE 25 DEC 2026
+3 TIME 21:29:45Z
+0 @O2@ OBJE
+1 FILE sub/b.jpg
+2 FORM image/jpeg
+1 CHAN
+2 DATE 25 DEC 2026
+3 TIME 21:29:45Z
+0 @O3@ OBJE
+1 FILE https://example.org/c.jpg
+2 FORM image/jpeg
+0 @N0000@ SNOTE Import of /home/districtsupport/.local/share/gramps/gramps60/plugins/PR Gedcom/media/test.gdz
+1 CONT Imported on 2026-12-25 15:29 by PR Gedcom, as GEDCOM 7 (GEDZIP).
+1 CONT New objects: People: 1, Media: 3
+1 CONT
+1 CONT No problems were reported.
+1 CONT
+1 CHAN
+2 DATE 25 DEC 2026
+3 TIME 21:29:45Z
+0 TRLR
