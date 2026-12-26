@@ -7,6 +7,7 @@ Addon Marketplace is a friendlier way to find, install and update Gramps addons.
 - a list that starts with the addons that are **new or have an update**, and a count of how many addons are shown,
 - clear **Update** and **Downgrade** buttons that tell you whether the version offered is newer or older than the one you have,
 - a **warning bar** that names any addon project that could not be loaded, and says why,
+- a clear message when there is **no internet connection**,
 - messages that **tell you what to do** when the list is empty, with a button that clears all the filters,
 - a **list of known addon collections** that you can add to your projects with a few clicks,
 - a **project dialog** that tests an addon project address before you save it, fixes common address mistakes for you, and can read a project in another language.
@@ -87,8 +88,28 @@ If an enabled project gave no addons, a yellow warning bar appears above the lis
 
 When no addons show in the list, a message tells you why and what to do:
 - **No projects are turned on**: turn on a project on the Projects tab.
-- **No addon catalogs could be loaded**: check the project addresses, then click Refresh.
+- **No internet connection**: the catalogs of the selected projects are read from the internet. Connect the computer to the internet, then click **Refresh**. If you have a project in a Local/Network Folder, you can turn it on instead.
+- **Cannot connect to the addon projects**: the computer has a network, but no web project could be reached. Check the internet connection first, then click **Refresh**. A firewall, proxy or VPN can also block the connection. If the connection works, check the project addresses on the Projects tab.
+- **No addon catalogs could be loaded**: the projects gave no addons, for example because an address is wrong. Check the project addresses, then click Refresh.
+- **The enabled projects list no addons**: the catalogs were read, but they are empty. Turn on or add another project on the Projects tab.
 - **None of the addons listed match the filters**: click **Clear all filters**. This sets every filter to "All" and empties the search box, so every addon shows. (The broom button instead goes back to the default filters, which can still hide everything, for example when a project offers only Experimental addons.)
+
+### Without an internet connection
+Most projects are on the web, so the Addon Marketplace needs an internet connection to read their catalogs. Without one, the Addons tab says so. Connect the computer to the internet, then click **Refresh**:
+
+![The Addons tab without an internet connection](media/NoConnection-addons.png)
+
+On the Settings and Projects tabs, the message shows above the buttons at the bottom of the window. The time in it changes with each click on **Refresh**, so you can see that the connection was checked again. **Check for updated addons now** on the Settings tab gives the message too:
+
+![The Settings tab without an internet connection](media/NoConnection-settings.png)
+
+On the Projects tab, a red name marks every Web URL project, whether it is turned on or off. A project in a folder on your computer works without a connection, so it is marked only when its folder has a problem:
+
+![The Projects tab without an internet connection](media/NoConnection-projects.png)
+
+The **Test Location** button of the [project dialog](#the-project-dialog) reports a network error and lists the possible causes. You can still save the project with **OK** and test it later:
+
+![The Edit Project dialog after a location test without an internet connection](media/NoConnection-testlocation.png)
 
 ## The Settings tab
 The Settings tab is the same as in the Addon Manager, and changes here also apply to the Addon Manager:
@@ -107,10 +128,11 @@ The list of new and updated addons has a **Requires** column. When an addon need
 When Gramps starts, the check skips installed addons that are not active, and addons that you already installed from the list but that Gramps still sees as older. These offers come back when the project publishes a new version. **Check for updated addons now** always shows the installed addons that are not active.
 
 ## The Projects tab
-The Projects tab lists the addon projects (the places addons come from). Each project shows a check box, a folder icon and the project name:
+The Projects tab lists the addon projects (the places addons come from). Each project shows a check box, an icon and the project name. The icon shows where the project is: a manila folder with a download arrow for a Web URL, a green folder on a network cable for a folder on another computer, or a plain folder for a folder on this computer.
 - The **check box** turns the project on or off. The Addons tab shows the change a moment later. A project that was already loaded shows again at once, without a new download.
-- **Double-click the folder icon** to open the home of the project: the GitHub repository for a project on GitHub, or else the folder one level above the project folder, in your web browser or file manager. The tooltip of the icon shows where it goes.
+- **Double-click the icon** to open the home of the project: the GitHub repository for a project on GitHub, or else the folder one level above the project folder, in your web browser or file manager. The tooltip of the icon shows where it goes.
 - **Double-click the name**, or the empty part of the row, to edit the project.
+- A **red name** marks a project that could not be read. The tooltip says why. See [Without an internet connection](#without-an-internet-connection) for an example. The name of the selected project is white instead of red. **Refresh** checks the folder of every local or network project too, whether the project is on or off.
 
 The buttons below the list are, from the left:
 - **Add projects from the list** (the index card icon): opens the list of known addon collections, described below.
@@ -126,7 +148,7 @@ The index card button opens the **Add projects** dialog. It lists the known cura
 
 ![The Add projects dialog](media/AddProject.png)
 
-Check the projects you want, then click **Add**. The projects you add are turned on. Each project has a folder icon too: double-click it to look at the project on GitHub before you add it. The list comes from the `addons-projects.ini` file in the `media` folder of the Addon Marketplace. To use another list, put a `gramps.ini` file in that folder, for example your own `gramps.ini` from your Gramps user folder, or one that another user shares with you. No editing is needed: when a `gramps.ini` file is there, the Addon Marketplace uses it instead, and an update of the addon does not replace it. The file is read again each time you open the Projects tab and each time you click the button, so a changed list shows at once. When every project in the list is already in your project list, the button is dimmed.
+Check the projects you want, then click **Add**. The projects you add are turned on. Each project has the same icon too: double-click it to look at the project on GitHub before you add it. The list comes from the `addons-projects.ini` file in the `media` folder of the Addon Marketplace. To use another list, put a `gramps.ini` file in that folder, for example your own `gramps.ini` from your Gramps user folder, or one that another user shares with you. No editing is needed: when a `gramps.ini` file is there, the Addon Marketplace uses it instead, and an update of the addon does not replace it. The file is read again each time you open the Projects tab and each time you click the button, so a changed list shows at once. When every project in the list is already in your project list, the button is dimmed.
 
 ### The project dialog
 Double-click a project, or click the **+** button, to open the project dialog:
@@ -134,11 +156,13 @@ Double-click a project, or click the **+** button, to open the project dialog:
 ![The Edit Project dialog](media/EditProject.png)
 
 - **Project name**: any name you like. It is shown on the Project lozenge of each addon.
-- **Location Type**: **Web URL** for an address on the internet, or **Local/Network Folder** for a folder on your computer or network. For a folder, the **Browse** button next to the address box lets you pick it.
+- **Location Type**: **Web URL** for an address on the internet, or **Local/Network Folder** for a folder on your computer or network. For a folder, the **Browse** button next to the address box lets you pick it. Connect (mount) a network folder on your computer first, then use its path there, for example `file:///mnt/nas/gramps-addons/gramps60`. On Linux and macOS, an address with a server name, such as `file://nas/gramps-addons/gramps60`, cannot be read.
 - **URL/Path**: the address of the project. It is the folder that holds the `listings` folder, not the `listings` folder or a catalog file itself.
 - **Language code**: the language of the catalog to use for this project, such as `fi` or `zh_CN`. Leave it empty to use the language of Gramps. If the project has no catalog in that language, the English catalog is used.
 
-Click **Test Location** to check the address. The Validation Status box shows what was found, such as how many addons the catalog lists, and the address that will be saved. The blue addresses, folders and file names in that box are links: click one to open it in your web browser or file manager. Testing is optional: **OK** saves the project even without a test, so you can add a project while you are offline.
+Click **Test Location** to check the address. The Validation Status box shows what was found, such as how many addons the catalog lists, and the address that will be saved. The blue addresses, folders and file names in that box are links: click one to open it in your web browser or file manager. Testing is optional: **OK** saves the project even without a test, so you can add a project [without an internet connection](#without-an-internet-connection).
+
+If the test of the saved address fails, for example with "No listings found", the project gets a red name on the Projects tab, even when you close the dialog with **Cancel**. The tooltip gives the reason. For a Web URL project that is turned off, a "No listings found" mark stays until a new test passes or you turn the project on and it can be read.
 
 If the security certificate of the address cannot be checked, the test shows a warning with advice about fixing it, but you can still save the project.
 
@@ -175,16 +199,17 @@ To switch the addon off without removing it, open the Plugin Manager, hide "Addo
 ## Credits
 - The Addon Marketplace is built on the Addon Manager of Gramps, by the Gramps developers.
 - Addon by Brian McCullough.
+- The icon `media/folder-download.svg` is changed from the one in the GNOME [Adwaita icon theme](https://gitlab.gnome.org/GNOME/adwaita-icon-theme) (LGPL 3 or CC BY-SA 3.0), and `media/network.png` is changed from the one in the GNOME icon theme (LGPL 3 or later).
 
 ## AI disclosure
 This addon was substantially written with an AI tool, as the Gramps [AI generated code policy](https://www.gramps-project.org/wiki/index.php/Howto:_Contribute_to_Gramps#AI_generated_code) asks contributors to disclose.
 ```
-Generated-by: Claude Sonnet 4.6 (claude-sonnet-4-6), Claude Sonnet 5 (claude-sonnet-5) and Claude Opus 5.5 (claude-opus-5-5), Anthropic, via the claude.ai chat interface, 2026
+Generated-by: Claude Sonnet 4.6 (claude-sonnet-4-6), Claude Sonnet 5 (claude-sonnet-5) and Claude Opus 5.5 (claude-opus-5-5), Anthropic, via the claude.ai chat interface, and Claude Opus 5.6 (claude-opus-5-6), Anthropic, via Claude Code, 2026
 Prompted by: Brian McCullough
 ```
-- **Prompts (summary):** first an enhanced project dialog and Update/Downgrade handling inside a changed copy of the Addon Manager file of Gramps 6.0, and in a later copy the Validation Status links, the language code, Include English, the certificate handling, the addon count and the New or Updated filter; then the first copy turned into a monkey-patch addon named Addon Marketplace for Gramps 5.2 to 6.1, with its own lozenge style sheet; then a Help button that opens this README, messages that tell the user what to do when the Addons tab is empty, a warning bar for projects that could not be loaded, conversion of GitHub web page addresses, the list of known addon collections, the folder icons of the projects, the features of the later copy, one window at a time, and catalogs that are kept instead of downloaded again after each change; then, from field feedback, a color Help icon for themes without one, a stop to update offers that came back at every start, and a Requires column with warning and installed icons in the list of new and updated addons.
+- **Prompts (summary):** first an enhanced project dialog and Update/Downgrade handling inside a changed copy of the Addon Manager file of Gramps 6.0, and in a later copy the Validation Status links, the language code, Include English, the certificate handling, the addon count and the New or Updated filter; then the first copy turned into a monkey-patch addon named Addon Marketplace for Gramps 5.2 to 6.1, with its own lozenge style sheet; then a Help button that opens this README, messages that tell the user what to do when the Addons tab is empty, a warning bar for projects that could not be loaded, conversion of GitHub web page addresses, the list of known addon collections, the folder icons of the projects, the features of the later copy, one window at a time, and catalogs that are kept instead of downloaded again after each change; then, from field feedback, a color Help icon for themes without one, a stop to update offers that came back at every start, and a Requires column with warning and installed icons in the list of new and updated addons; then clear messages, red marks and location icons for when there is no internet connection.
 - **Guidelines:** written in "draft mode", so the Gramps [AGENTS.md](https://github.com/gramps-project/gramps/blob/master/AGENTS.md) style rules (type hints, Black, pylint and others) were not fully applied.
-- **Testing:** the AI checked the addon with the source code of Gramps 5.2 and 6.1 in a simulated display, with live addon projects on GitHub. Brian McCullough tested the user interface on Gramps 6.0.
+- **Testing:** the AI checked the addon with the source code of Gramps 5.2 and 6.1 in a simulated display, with live addon projects on GitHub. The messages for a missing connection were checked with simulated project lists, without a display. Brian McCullough tested the user interface on Gramps 6.0.
 
 ## Assumptions I made (draft review)
 This section is for review while the addon is in draft. Remove it before release.

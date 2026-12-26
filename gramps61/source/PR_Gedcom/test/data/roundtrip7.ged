@@ -1,0 +1,43 @@
+0 HEAD
+1 GEDC
+2 VERS 7.0
+0 @I1@ INDI
+1 NAME Ann /Doe/
+1 SEX F
+1 BIRT
+2 DATE 1 JAN 1900
+2 PLAC Austin, Travis, Texas, USA
+3 FORM City, County, State, Country
+2 _AGNC County clerk
+3 _NOTE first line
+4 CONT second line
+1 FAMC @F1@
+2 STAT DISPROVEN
+3 PHRASE DNA test
+1 EXID ABCD-123
+2 TYPE https://gedcom.io/exid-type/FamilySearch-PersonId
+1 SOUR @S1@
+2 PAGE p. 4
+1 CHAN
+2 DATE 3 MAR 2015
+3 TIME 10:20:30
+0 @I2@ INDI
+1 NAME Bob /Doe/
+1 DEAT
+2 DATE 2 FEB 1950
+2 PLAC Round Rock, Williamson, Texas, USA
+3 FORM City, County, State, Country
+0 @F1@ FAM
+1 HUSB @I2@
+1 CHIL @I1@
+0 @O1@ OBJE
+1 FILE images/p1.jpg
+2 FORM image/jpeg
+1 FILE images/p2.jpg
+2 FORM image/jpeg
+0 @S1@ SOUR
+1 TITL Parish register
+1 DATA
+2 AGNC Example parish
+1 _WEIRD value
+0 TRLR

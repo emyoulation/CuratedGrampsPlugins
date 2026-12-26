@@ -1,0 +1,27 @@
+# MANIFEST.beta for AddonPackShip
+# β Beta/development build — lists additional files beyond auto-includes.
+# Auto-included in β Beta: *.py, *.gpr.py, *.glade, *.xml, locale/*.mo,
+#   *.md, po/*.po, po/template.pot, MANIFEST, MANIFEST.beta,
+#   and all subdirectory contents.
+# Use this file to OVERRIDE that behavior with explicit patterns,
+# or leave it absent to use all auto-includes.
+#
+# Examples:
+#   AddonPackShip/data/*
+#   AddonPackShip/layouts/*.csv
+#   AddonPackShip/README.md
+
+# --- Add your entries below this line ---
+
+AddonPackShip/locale/*/LC_MESSAGES/addon.mo
+AddonPackShip/po/*-local.po
+AddonPackShip/po/template.pot
+AddonPackShip/*.md
+AddonPackShip/media/*
+AddonPackShip/media/icons/*
+AddonPackShip/MANIFEST
+AddonPackShip/MANIFEST.beta
+
+# Full directory listing of AddonPackShip/  —  2026-03-08
+# [auto]  = already included automatically in this build mode
+# [add?]  = NOT yet included — uncomment/copy to entries section above to add

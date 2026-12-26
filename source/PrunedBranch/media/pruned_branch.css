@@ -1,0 +1,226 @@
+/* pruned-branch-css-version: 1 */
+/* Pruned Branch - session colors (a dusty rose tint instead of grey).
+ *
+ * This stylesheet is only loaded while a session is active, and it is
+ * removed when the session ends. Most rules are also scoped to
+ * .pruned-branch (the main window) or .pruned-branch-alert (the status
+ * bar button). Pop-up menus are the exception: GTK draws each menu in its
+ * own pop-up window, outside the main window, so the menu rules at the
+ * end cannot be scoped. They inherit the text color of the menu bar
+ * unless they set their own, which is why they set every color.
+ *
+ * The aim is a light tint over the normal window, so the session is
+ * obvious but text stays easy to read. Icons are never recolored.
+ *
+ * To customize: use "Customize colors" in the Pruned Branch tool. Its
+ * swatches and your own edits go in pruned_branch_user.css in this
+ * folder, which is loaded after this file and never replaced by addon
+ * updates. Edit this file only to change the defaults; updating the
+ * addon replaces it.
+ *
+ * The version line at the top is reserved for later: once user copies
+ * are supported again, it will tell Pruned Branch which default a copy
+ * was made from.
+ *
+ * Loaded at GTK priority APPLICATION + 10: above gramps.css and Themes2
+ * CSS themes and patches, below Themes2 gramps_user.css (USER priority).
+ *
+ * Colors: change the five colors under "Change these" below. Every
+ * other color is mixed from them, so a new color set needs only those
+ * five lines. mix(A, B, 0.3) means 30% of the way from A to B.
+ */
+
+/* --- Change these ----------------------------------------------------- */
+@define-color pruned_surface  #ecdede; /* window background               */
+@define-color pruned_border   #c99a9a; /* borders and pane separators     */
+@define-color pruned_text     #4a1414; /* text                            */
+@define-color pruned_selected #3f2a8f; /* selected row, hovered menu item */
+@define-color pruned_alert    #d32f2f; /* status bar button               */
+
+/* --- Mixed from the colors above ------------------------------------ */
+/* lists, text entries, text on selected rows */
+@define-color pruned_light       mix(@pruned_surface, white, 0.3);
+/* gramplet text, pop-up menus, button tint */
+@define-color pruned_lightest    mix(@pruned_surface, white, 0.5);
+/* menu bar, toolbar, title bars, scroll bars */
+@define-color pruned_bar         mix(@pruned_surface, @pruned_border, 0.2);
+/* column headers, checked tab, menu separators */
+@define-color pruned_header      mix(@pruned_surface, @pruned_border, 0.35);
+/* button borders, menu bar hover */
+@define-color pruned_soft_border mix(@pruned_surface, @pruned_border, 0.65);
+/* notebook tab strips */
+@define-color pruned_tabs        mix(@pruned_surface, @pruned_border, 0.85);
+@define-color pruned_slider      mix(@pruned_border, @pruned_text, 0.1);
+@define-color pruned_disabled    mix(@pruned_surface, @pruned_text, 0.4);
+/* checked tab underline, status bar button border */
+@define-color pruned_accent      mix(@pruned_alert, @pruned_text, 0.5);
+@define-color pruned_alert_hover mix(@pruned_alert, white, 0.1);
+
+/* --- window and chrome --------------------------------------------- */
+.pruned-branch,
+.pruned-branch scrolledwindow,
+.pruned-branch viewport {
+    background-color: @pruned_surface;
+    color: @pruned_text;
+}
+.pruned-branch menubar,
+.pruned-branch toolbar,
+.pruned-branch .toolbar {
+    background-color: @pruned_bar;
+    color: @pruned_text;
+}
+.pruned-branch menubar > menuitem,
+.pruned-branch menubar > menuitem label,
+.pruned-branch toolbar button label { color: @pruned_text; }
+.pruned-branch menubar > menuitem:hover {
+    background-color: @pruned_soft_border;
+}
+
+/* --- lists ----------------------------------------------------------- */
+.pruned-branch treeview.view {
+    background-color: @pruned_light;
+    color: @pruned_text;
+}
+.pruned-branch treeview.view:selected,
+.pruned-branch treeview.view:selected:focus {
+    background-color: @pruned_selected;
+    color: @pruned_light;
+}
+.pruned-branch treeview.view header button {
+    background-color: @pruned_header;
+    color: @pruned_text;
+    border-color: @pruned_border;
+}
+
+/* --- notebooks (sidebar/bottombar tabs) ------------------------------ */
+.pruned-branch notebook header {
+    background-color: @pruned_tabs;
+    border-color: @pruned_border;
+}
+.pruned-branch notebook tab label { color: @pruned_text; }
+.pruned-branch notebook tab:checked {
+    background-color: @pruned_header;
+    box-shadow: inset 0 -3px @pruned_accent;
+}
+.pruned-branch notebook > stack {
+    background-color: @pruned_surface;
+}
+
+/* --- inputs ------------------------------------------------------------ */
+.pruned-branch entry {
+    background-color: @pruned_light;
+    color: @pruned_text;
+    border-color: @pruned_border;
+}
+/* Buttons, combo boxes, title bars and the status bar button keep the
+ * theme's own gradients. Stock GTK 3 themes (Adwaita included) paint
+ * them with a gradient, which GTK draws as a background image on top of
+ * the background color, so a plain background color would be hidden.
+ * Instead, "background-blend-mode: multiply" multiplies the gradient by
+ * the background color: a near-white tint colors the theme's shading,
+ * hover and pressed looks without replacing them. With a theme that
+ * draws these widgets in a flat color, the tint itself is the fill.
+ *
+ * Flat buttons (sidebar categories, toolbar buttons, tab close buttons)
+ * keep their borderless look; the theme only paints them on hover or
+ * when checked, and then they get the same tint.
+ *
+ * The toolbar selectors repeat the :not() parts so they outrank the
+ * button rule (CSS counts each :not(.class) as a class). */
+.pruned-branch button:not(.flat):not(.pruned-branch-alert),
+.pruned-branch combobox button,
+.pruned-branch button.flat:hover,
+.pruned-branch button.flat:checked {
+    background-color: @pruned_lightest;
+    background-blend-mode: multiply;
+    border-color: @pruned_soft_border;
+}
+.pruned-branch toolbar button,
+.pruned-branch toolbar button:not(.flat):not(.pruned-branch-alert) {
+    background-color: transparent;
+    border-color: transparent;
+}
+.pruned-branch toolbar button:hover,
+.pruned-branch toolbar button:not(.flat):not(.pruned-branch-alert):hover {
+    background-color: @pruned_light;
+    border-color: @pruned_soft_border;
+}
+
+/* --- gramplets and title bars --------------------------------------- */
+/* Gramplet contents are text views; detached gramplets get the
+ * .pruned-branch class on their own window during a session. */
+.pruned-branch textview,
+.pruned-branch textview text {
+    background-color: @pruned_lightest;
+    color: @pruned_text;
+}
+.pruned-branch .titlebar,
+.pruned-branch headerbar,
+.pruned-branch .titlebar:backdrop,
+.pruned-branch headerbar:backdrop {
+    background-color: @pruned_lightest;
+    background-blend-mode: multiply;
+    color: @pruned_text;
+}
+
+/* --- separators, scrollbars, status bar --------------------------- */
+.pruned-branch paned > separator,
+.pruned-branch separator {
+    background-color: @pruned_border;
+}
+.pruned-branch scrollbar { background-color: @pruned_bar; }
+.pruned-branch scrollbar slider { background-color: @pruned_slider; }
+.pruned-branch statusbar {
+    background-color: transparent;
+    color: @pruned_text;
+}
+
+/* --- the status bar button --------------------------------------- */
+.pruned-branch-alert {
+    background-color: @pruned_alert;
+    background-blend-mode: multiply;
+    color: white;
+    font-weight: bold;
+    font-size: larger;
+    border-color: @pruned_accent;
+    padding: 2px 14px;
+}
+.pruned-branch-alert:hover { background-color: @pruned_alert_hover; }
+.pruned-branch-alert label { color: white; }
+
+/* --- pop-up menus (cannot be scoped; see the note at the top) -------- */
+/* Colors are set on the menu and its menu items, never on their labels:
+ * labels inherit them. The child combinator (>) matters. GTK treats a
+ * submenu as part of the item that opened it, so "menu menuitem:hover"
+ * also matched every item of an open submenu and highlighted them all. */
+menu,
+.menu,
+.context-menu {
+    background-color: @pruned_lightest;
+    color: @pruned_text;
+    border: 1px solid @pruned_border;
+}
+menu > menuitem {
+    color: @pruned_text;
+}
+menu > menuitem:hover {
+    background-color: @pruned_selected;
+    color: @pruned_light;
+}
+/* Something in the theme gives labels their own color, so they do not
+ * inherit the hover color. Set it on the hovered item's own label,
+ * shortcut and arrow only: every step uses ">", so the labels of an open
+ * submenu (which GTK treats as part of the item) are not matched. The box
+ * form covers menu items that hold an icon and a label. */
+menu > menuitem:hover > label,
+menu > menuitem:hover > box > label,
+menu > menuitem:hover > label > accelerator,
+menu > menuitem:hover > box > label > accelerator,
+menu > menuitem:hover > accelerator,
+menu > menuitem:hover > arrow {
+    color: @pruned_light;
+}
+menu > menuitem:disabled {
+    color: @pruned_disabled;
+}
+menu > separator { background-color: @pruned_header; }

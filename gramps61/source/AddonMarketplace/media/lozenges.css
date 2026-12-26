@@ -42,3 +42,11 @@ windows and addons that use .lozenge keep their own look.
   border-radius: 10px;
   margin: 1px;
 }
+
+.addon-marketplace .project-error { /* project that could not be read */
+  color: @error_color;
+}
+
+.addon-marketplace row:selected .project-error { /* readable on the selection */
+  color: @theme_selected_fg_color;
+}

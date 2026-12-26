@@ -1,0 +1,26 @@
+0 HEAD
+1 SOUR TestProg
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR UTF-8
+0 @I1@ INDI
+1 NAME John /Smith/
+2 _AKA Johnny
+1 BIRT
+2 DATE 1 JAN 1900
+2 _AGNC County clerk
+3 _NOTE first line
+4 CONT second line
+2 SOUR @S1@
+3 PAGE p. 4
+3 _APID 1,7602::12345
+1 _FSFTID ABCD-123
+0 @S1@ SOUR
+1 TITL Census
+1 _MEDI Film
+2 _XYZ deep
+0 @R1@ REPO
+1 NAME Library
+1 _WEIRD value
+0 TRLR

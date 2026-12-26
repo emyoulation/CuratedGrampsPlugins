@@ -1,0 +1,171 @@
+# Translation template for the 1.4.3 Virtual Keyboard gramplet addon for Gramps.
+# Copyright (C) 2026 B, r, i, a, n,  , M, c, C, u, l, l, o, u, g, h
+# This file is distributed under the same license as the Virtual Keyboard package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Virtual Keyboard 1.4.3\n"
+"Report-Msgid-Bugs-To: E\n"
+"POT-Creation-Date: 2026-12-19 01:27-0600\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: virtualkeyboard.gpr.py:40 virtualkeyboard.gpr.py:55 virtualkeyboard.py:979
+msgid "Virtual Keyboard"
+msgstr ""
+
+#: virtualkeyboard.gpr.py:42
+msgid ""
+"Touch-friendly on-screen keyboard for clipboarding characters, or typing "
+"them directly into another Gramps field"
+msgstr ""
+
+#: virtualkeyboard.py:176
+msgid "⚠  Layout Set Invalid"
+msgstr ""
+
+#: virtualkeyboard.py:177
+msgid "The selected keyboard layout set could not be loaded"
+msgstr ""
+
+#: virtualkeyboard.py:198
+msgid "QWERTY"
+msgstr ""
+
+#: virtualkeyboard.py:199
+msgid "Most common English-language keyboard layout"
+msgstr ""
+
+#: virtualkeyboard.py:204
+msgid "Shift QWERTY"
+msgstr ""
+
+#: virtualkeyboard.py:205
+msgid "Uppercase letters and shifted symbols"
+msgstr ""
+
+#: virtualkeyboard.py:210 virtualkeyboard.py:299
+msgid "Composed / Dead Keys"
+msgstr ""
+
+#: virtualkeyboard.py:211 virtualkeyboard.py:300
+msgid "Mashup of diacritics, extended, and composed characters"
+msgstr ""
+
+#: virtualkeyboard.py:216 virtualkeyboard.py:243 virtualkeyboard.py:293
+msgid "Special"
+msgstr ""
+
+#: virtualkeyboard.py:217 virtualkeyboard.py:294
+msgid "Mashup of special characters"
+msgstr ""
+
+#: virtualkeyboard.py:219
+msgid "Math"
+msgstr ""
+
+#: virtualkeyboard.py:219
+msgid "Mashup of mathematical operators"
+msgstr ""
+
+#: virtualkeyboard.py:236
+msgid "azerty"
+msgstr ""
+
+#: virtualkeyboard.py:236
+msgid "Disposition française standard"
+msgstr ""
+
+#: virtualkeyboard.py:240
+msgid "AZERTY"
+msgstr ""
+
+#: virtualkeyboard.py:241
+msgid "Majuscules et chiffres"
+msgstr ""
+
+#: virtualkeyboard.py:243
+msgid "Caractères spéciaux"
+msgstr ""
+
+#: virtualkeyboard.py:247
+msgid "Compose"
+msgstr ""
+
+#: virtualkeyboard.py:248
+msgid "Caractères composés et diacritiques"
+msgstr ""
+
+#: virtualkeyboard.py:269
+msgid "qwertz"
+msgstr ""
+
+#: virtualkeyboard.py:270
+msgid "Standard German keyboard layout"
+msgstr ""
+
+#: virtualkeyboard.py:275
+msgid "Shift QWERTZ"
+msgstr ""
+
+#: virtualkeyboard.py:276
+msgid "German uppercase letters and shifted symbols"
+msgstr ""
+
+#: virtualkeyboard.py:281
+msgid "AltGr"
+msgstr ""
+
+#: virtualkeyboard.py:282
+msgid "Alternate characters, symbols, and currency"
+msgstr ""
+
+#: virtualkeyboard.py:287
+msgid "Shift AltGr"
+msgstr ""
+
+#: virtualkeyboard.py:288
+msgid "Shifted alternate characters, symbols, and currency"
+msgstr ""
+
+#: virtualkeyboard.py:587
+#, python-format
+msgid "Virtual Keyboard: %s failed to load -- see the log for details."
+msgstr ""
+
+#: virtualkeyboard.py:768 virtualkeyboard.py:1155
+msgid "␣ Space"
+msgstr ""
+
+#: virtualkeyboard.py:769 virtualkeyboard.py:1156
+msgid "⇥ Tab"
+msgstr ""
+
+#: virtualkeyboard.py:982
+msgid "_Close"
+msgstr ""
+
+#: virtualkeyboard.py:1058
+msgid "Virtual Keyboard: core patch not installed"
+msgstr ""
+
+#: virtualkeyboard.py:1060
+msgid ""
+"This feature needs gramps.gui.widgets.textinsertion, part of the unmerged "
+"core patch described in Hacking.md. It isn't installed on this system yet."
+msgstr ""
+
+#: virtualkeyboard.py:1154
+msgid "⌧ Clear"
+msgstr ""
+
+#: virtualkeyboard.py:1158
+msgid "📋 Copy"
+msgstr ""

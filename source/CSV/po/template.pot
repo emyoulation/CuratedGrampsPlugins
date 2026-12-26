@@ -1,0 +1,707 @@
+# Translation template for the 1.1.0 Comma Separated Values Spreadsheet (CSV) — Enhanced importer addon for Gramps.
+# Copyright (C) 2026 THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the Comma Separated Values Spreadsheet (CSV) — Enhanced package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Comma Separated Values Spreadsheet (CSV) — Enhanced 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-13 12:15-0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: csvInOut.gpr.py:41 csvInOut.gpr.py:59
+msgid "Comma Separated Values Spreadsheet (CSV) — Enhanced"
+msgstr ""
+
+#: csvInOut.gpr.py:42
+msgid "Import data from CSV files (enhanced: events, citations, media)"
+msgstr ""
+
+#: csvInOut.gpr.py:60
+msgid "Comma _Separated Values Spreadsheet (CSV) — Enhanced"
+msgstr ""
+
+#: csvInOut.gpr.py:62
+msgid ""
+"CSV is a common spreadsheet format.\n"
+"This enhanced exporter includes events, citations, and media.\n"
+"You can change this behavior in the 'Configure active view' of any list-"
+"based view"
+msgstr ""
+
+#: csvInOut.gpr.py:74
+msgid "CSV spreadsheet options"
+msgstr ""
+
+#: exportcsv.py:150
+msgid "Include people"
+msgstr ""
+
+#: exportcsv.py:151
+msgid "Include marriages"
+msgstr ""
+
+#: exportcsv.py:152
+msgid "Include children"
+msgstr ""
+
+#: exportcsv.py:153
+msgid "Include places"
+msgstr ""
+
+#: exportcsv.py:154
+msgid "Include events"
+msgstr ""
+
+#: exportcsv.py:155
+msgid "Include citations"
+msgstr ""
+
+#: exportcsv.py:156
+msgid "Translate headers"
+msgstr ""
+
+#: exportcsv.py:291 importcsv.py:477
+msgid "Custom"
+msgstr ""
+
+#: exportcsv.py:296 exportcsv.py:300
+#, python-format
+msgid "Could not create %s"
+msgstr ""
+
+#: exportcsv.py:326 exportcsv.py:604 exportcsv.py:698 exportcsv.py:796
+#: importcsv.py:402
+msgid "Place"
+msgstr ""
+
+#: exportcsv.py:327
+msgid "Title"
+msgstr ""
+
+#: exportcsv.py:328 importcsv.py:404
+msgid "Name"
+msgstr ""
+
+#: exportcsv.py:329 importcsv.py:405
+msgid "Type"
+msgstr ""
+
+#: exportcsv.py:330
+msgid "Latitude"
+msgstr ""
+
+#: exportcsv.py:331
+msgid "Longitude"
+msgstr ""
+
+#: exportcsv.py:332 importcsv.py:408
+msgid "Code"
+msgstr ""
+
+#: exportcsv.py:333
+msgid "Enclosed_by"
+msgstr ""
+
+#: exportcsv.py:334 exportcsv.py:603 exportcsv.py:697 exportcsv.py:788
+#: importcsv.py:401
+msgid "Date"
+msgstr ""
+
+#: exportcsv.py:412
+#, python-brace-format
+msgid "CSV export doesn't support non-primary surnames, {count} dropped"
+msgstr ""
+
+#: exportcsv.py:438 exportcsv.py:704 exportcsv.py:793 importcsv.py:323
+msgid "Person"
+msgstr ""
+
+#: exportcsv.py:439 importcsv.py:215
+msgid "Surname"
+msgstr ""
+
+#: exportcsv.py:440 importcsv.py:224
+msgid "Given"
+msgstr ""
+
+#: exportcsv.py:441 importcsv.py:233
+msgid "Call"
+msgstr ""
+
+#: exportcsv.py:442 importcsv.py:240
+msgid "Nickname"
+msgstr ""
+
+#: exportcsv.py:443 importcsv.py:251
+msgid "Suffix"
+msgstr ""
+
+#: exportcsv.py:444 importcsv.py:250
+msgid "Prefix"
+msgstr ""
+
+#: exportcsv.py:445
+msgctxt "Person"
+msgid "Title"
+msgstr ""
+
+#: exportcsv.py:446 importcsv.py:252
+msgid "Gender"
+msgstr ""
+
+#: exportcsv.py:447
+msgid "Birth date"
+msgstr ""
+
+#: exportcsv.py:448 importcsv.py:260
+msgid "Birth place"
+msgstr ""
+
+#: exportcsv.py:449
+msgid "Birth source"
+msgstr ""
+
+#: exportcsv.py:450
+msgid "Baptism date"
+msgstr ""
+
+#: exportcsv.py:451
+msgid "Baptism place"
+msgstr ""
+
+#: exportcsv.py:452
+msgid "Baptism source"
+msgstr ""
+
+#: exportcsv.py:453
+msgid "Death date"
+msgstr ""
+
+#: exportcsv.py:454
+msgid "Death place"
+msgstr ""
+
+#: exportcsv.py:455
+msgid "Death source"
+msgstr ""
+
+#: exportcsv.py:456
+msgid "Burial date"
+msgstr ""
+
+#: exportcsv.py:457
+msgid "Burial place"
+msgstr ""
+
+#: exportcsv.py:458
+msgid "Burial source"
+msgstr ""
+
+#: exportcsv.py:459 exportcsv.py:606 exportcsv.py:701 exportcsv.py:790
+#: importcsv.py:254
+msgid "Note"
+msgstr ""
+
+#: exportcsv.py:600 importcsv.py:400
+msgid "Marriage"
+msgstr ""
+
+#: exportcsv.py:601 importcsv.py:396
+msgid "Husband"
+msgstr ""
+
+#: exportcsv.py:602 importcsv.py:386
+msgid "Wife"
+msgstr ""
+
+#: exportcsv.py:605 exportcsv.py:700 exportcsv.py:786 importcsv.py:253
+msgid "Source"
+msgstr ""
+
+#: exportcsv.py:649 exportcsv.py:705 exportcsv.py:794 importcsv.py:378
+msgid "Family"
+msgstr ""
+
+#: exportcsv.py:649 importcsv.py:377
+msgid "Child"
+msgstr ""
+
+#: exportcsv.py:695 exportcsv.py:795
+msgid "Event"
+msgstr ""
+
+#: exportcsv.py:696 importcsv.py:420
+msgid "Event type"
+msgstr ""
+
+#: exportcsv.py:699 importcsv.py:426
+msgid "Description"
+msgstr ""
+
+#: exportcsv.py:702 exportcsv.py:791 importcsv.py:436
+msgid "Note type"
+msgstr ""
+
+#: exportcsv.py:703 exportcsv.py:792 importcsv.py:248
+msgid "Tag"
+msgstr ""
+
+#: exportcsv.py:706 importcsv.py:428
+msgid "Role"
+msgstr ""
+
+#: exportcsv.py:785 importcsv.py:429
+msgid "Citation"
+msgstr ""
+
+#: exportcsv.py:787 importcsv.py:430
+msgid "Page"
+msgstr ""
+
+#: exportcsv.py:789 importcsv.py:431
+msgid "Confidence"
+msgstr ""
+
+#: importcsv.py:160
+msgid "Bad references"
+msgstr ""
+
+#: importcsv.py:162
+#, python-format
+msgid "%s could not be opened\n"
+msgstr ""
+
+#: importcsv.py:164
+msgid "Results"
+msgstr ""
+
+#: importcsv.py:164
+msgid "done"
+msgstr ""
+
+#: importcsv.py:215
+msgid "surname"
+msgstr ""
+
+#: importcsv.py:222
+msgid "given name"
+msgstr ""
+
+#: importcsv.py:223
+msgid "given"
+msgstr ""
+
+#: importcsv.py:225
+msgid "Given name"
+msgstr ""
+
+#: importcsv.py:229
+msgid "Call name"
+msgstr ""
+
+#: importcsv.py:234
+msgid "call"
+msgstr ""
+
+#: importcsv.py:238
+msgid "nickname"
+msgstr ""
+
+#: importcsv.py:242
+msgid "nick"
+msgstr ""
+
+#: importcsv.py:244
+msgid "Nick"
+msgstr ""
+
+#: importcsv.py:246
+msgid "nick_name"
+msgstr ""
+
+#: importcsv.py:248
+msgid "tag"
+msgstr ""
+
+#: importcsv.py:249
+msgid "title"
+msgstr ""
+
+#: importcsv.py:249
+msgctxt "Person or Place"
+msgid "title"
+msgstr ""
+
+#: importcsv.py:250
+msgid "prefix"
+msgstr ""
+
+#: importcsv.py:251
+msgid "suffix"
+msgstr ""
+
+#: importcsv.py:252
+msgid "gender"
+msgstr ""
+
+#: importcsv.py:253
+msgid "source"
+msgstr ""
+
+#: importcsv.py:254
+msgid "note"
+msgstr ""
+
+#: importcsv.py:259
+msgid "birth place"
+msgstr ""
+
+#: importcsv.py:266
+msgid "birth place id"
+msgstr ""
+
+#: importcsv.py:269
+msgid "birth date"
+msgstr ""
+
+#: importcsv.py:274
+msgid "birth source"
+msgstr ""
+
+#: importcsv.py:276
+msgid "baptism place"
+msgstr ""
+
+#: importcsv.py:280
+msgid "baptism place id"
+msgstr ""
+
+#: importcsv.py:284
+msgid "baptism date"
+msgstr ""
+
+#: importcsv.py:285
+msgid "baptism source"
+msgstr ""
+
+#: importcsv.py:286
+msgid "burial place"
+msgstr ""
+
+#: importcsv.py:290
+msgid "burial place id"
+msgstr ""
+
+#: importcsv.py:294
+msgid "burial date"
+msgstr ""
+
+#: importcsv.py:295
+msgid "burial source"
+msgstr ""
+
+#: importcsv.py:300
+msgid "death place"
+msgstr ""
+
+#: importcsv.py:305
+msgid "death place id"
+msgstr ""
+
+#: importcsv.py:309
+msgid "death date"
+msgstr ""
+
+#: importcsv.py:314
+msgid "death source"
+msgstr ""
+
+#: importcsv.py:320
+msgid "death cause"
+msgstr ""
+
+#: importcsv.py:322
+msgid "Gramps ID"
+msgstr ""
+
+#: importcsv.py:323
+msgid "person"
+msgstr ""
+
+#: importcsv.py:326
+msgid "occupationdescr"
+msgstr ""
+
+#: importcsv.py:327
+msgid "Occupation description"
+msgstr ""
+
+#: importcsv.py:331
+msgid "occupationdate"
+msgstr ""
+
+#: importcsv.py:332
+msgid "Occupation date"
+msgstr ""
+
+#: importcsv.py:336
+msgid "occupationplace"
+msgstr ""
+
+#: importcsv.py:337
+msgid "Occupation place"
+msgstr ""
+
+#: importcsv.py:341
+msgid "occupationplace_id"
+msgstr ""
+
+#: importcsv.py:342
+msgid "Occupation place id"
+msgstr ""
+
+#: importcsv.py:346
+msgid "occupationsource"
+msgstr ""
+
+#: importcsv.py:347
+msgid "Occupation source"
+msgstr ""
+
+#: importcsv.py:349
+msgid "residencedate"
+msgstr ""
+
+#: importcsv.py:349
+msgid "residence date"
+msgstr ""
+
+#: importcsv.py:352
+msgid "residenceplace"
+msgstr ""
+
+#: importcsv.py:353
+msgid "residence place"
+msgstr ""
+
+#: importcsv.py:357
+msgid "residenceplace_id"
+msgstr ""
+
+#: importcsv.py:358
+msgid "residence place id"
+msgstr ""
+
+#: importcsv.py:362
+msgid "residencesource"
+msgstr ""
+
+#: importcsv.py:363
+msgid "residence source"
+msgstr ""
+
+#: importcsv.py:365
+msgid "attributetype"
+msgstr ""
+
+#: importcsv.py:365
+msgid "attribute type"
+msgstr ""
+
+#: importcsv.py:368
+msgid "attributevalue"
+msgstr ""
+
+#: importcsv.py:369
+msgid "attribute value"
+msgstr ""
+
+#: importcsv.py:373
+msgid "attributesource"
+msgstr ""
+
+#: importcsv.py:374
+msgid "attribute source"
+msgstr ""
+
+#: importcsv.py:377
+msgid "child"
+msgstr ""
+
+#: importcsv.py:378
+msgid "family"
+msgstr ""
+
+#: importcsv.py:382
+msgid "mother"
+msgstr ""
+
+#: importcsv.py:383
+msgid "Mother"
+msgstr ""
+
+#: importcsv.py:385
+msgid "wife"
+msgstr ""
+
+#: importcsv.py:388
+msgid "parent2"
+msgstr ""
+
+#: importcsv.py:392
+msgid "father"
+msgstr ""
+
+#: importcsv.py:393
+msgid "Father"
+msgstr ""
+
+#: importcsv.py:395
+msgid "husband"
+msgstr ""
+
+#: importcsv.py:398
+msgid "parent1"
+msgstr ""
+
+#: importcsv.py:400
+msgid "marriage"
+msgstr ""
+
+#: importcsv.py:401
+msgid "date"
+msgstr ""
+
+#: importcsv.py:402
+msgid "place"
+msgstr ""
+
+#: importcsv.py:403
+msgid "place id"
+msgstr ""
+
+#: importcsv.py:404
+msgid "name"
+msgstr ""
+
+#: importcsv.py:405
+msgid "type"
+msgstr ""
+
+#: importcsv.py:406
+msgid "latitude"
+msgstr ""
+
+#: importcsv.py:407
+msgid "longitude"
+msgstr ""
+
+#: importcsv.py:408
+msgid "code"
+msgstr ""
+
+#: importcsv.py:411
+msgid "enclosed by"
+msgstr ""
+
+#: importcsv.py:413
+msgid "enclosed_by"
+msgstr ""
+
+#: importcsv.py:419
+msgid "event type"
+msgstr ""
+
+#: importcsv.py:425
+msgid "description"
+msgstr ""
+
+#: importcsv.py:428
+msgid "role"
+msgstr ""
+
+#: importcsv.py:429
+msgid "citation"
+msgstr ""
+
+#: importcsv.py:430
+msgid "page"
+msgstr ""
+
+#: importcsv.py:431
+msgid "confidence"
+msgstr ""
+
+#: importcsv.py:435
+msgid "note type"
+msgstr ""
+
+#: importcsv.py:438
+msgid "media"
+msgstr ""
+
+#: importcsv.py:438
+msgid "Media"
+msgstr ""
+
+#: importcsv.py:442
+msgid "media description"
+msgstr ""
+
+#: importcsv.py:443
+msgid "Media description"
+msgstr ""
+
+#: importcsv.py:448
+msgid "media date"
+msgstr ""
+
+#: importcsv.py:449
+msgid "Media date"
+msgstr ""
+
+#: importcsv.py:489
+#, python-format
+msgid "format error: line %(line)d: %(zero)s"
+msgstr ""
+
+#: importcsv.py:605
+msgid "CSV Import"
+msgstr ""
+
+#: importcsv.py:606
+msgid "Reading data..."
+msgstr ""
+
+#: importcsv.py:610
+msgid "Importing data..."
+msgstr ""
+
+#: importcsv.py:614
+msgid "CSV import"
+msgstr ""
+
+#: importcsv.py:624
+#, python-brace-format
+msgid "Import Complete: {number_of} second"
+msgid_plural "Import Complete: {number_of} seconds"
+msgstr[0] ""
+msgstr[1] ""
+
+#: importcsv.py:642 importcsv.py:1193
+msgid "Unknown"
+msgstr ""
+
+#: importcsv.py:648
+msgid "The following IDs were referenced but not found:\n"
+msgstr ""

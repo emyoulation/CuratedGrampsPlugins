@@ -1,0 +1,656 @@
+{
+  "schema": 2,
+  "generated": "2026-10-27T19:41:53",
+  "gramps_version": "6.0.8",
+  "source": "IMAGE_DIR/hicolor + gui|plugins icon-name usage scan",
+  "icons": [
+    {
+      "name": "add-parent-existing-family",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/add-parent-existing-family.svg",
+      "bundled": true
+    },
+    {
+      "name": "dialog-information",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "dialog-password",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "dialog-question",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "dialog-warning",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "document-new",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "document-open",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "document-print",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "document-properties",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "document-revert",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "document-save",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "edit-clear",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "edit-copy",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "edit-find-symbolic",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "edit-redo",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "edit-undo",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "format-text-bold",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "format-text-italic",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "format-text-strikethrough",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "format-text-subscript",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "format-text-subscript-symbolic",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/format-text-subscript-symbolic.svg",
+      "bundled": true
+    },
+    {
+      "name": "format-text-superscript",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "format-text-superscript-symbolic",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/format-text-superscript-symbolic.svg",
+      "bundled": true
+    },
+    {
+      "name": "format-text-underline",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "geo-fixed-zoom",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/geo-fixed-zoom.svg",
+      "bundled": true
+    },
+    {
+      "name": "geo-free-zoom",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/geo-free-zoom.svg",
+      "bundled": true
+    },
+    {
+      "name": "geo-place-add",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/geo-place-add.svg",
+      "bundled": true
+    },
+    {
+      "name": "geo-place-link",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/geo-place-link.svg",
+      "bundled": true
+    },
+    {
+      "name": "geo-show-event",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/geo-show-event.svg",
+      "bundled": true
+    },
+    {
+      "name": "geo-show-family",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/geo-show-family.svg",
+      "bundled": true
+    },
+    {
+      "name": "geo-show-family-down",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/geo-show-family-down.svg",
+      "bundled": true
+    },
+    {
+      "name": "geo-show-family-up",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/geo-show-family-up.svg",
+      "bundled": true
+    },
+    {
+      "name": "geo-show-person",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/geo-show-person.svg",
+      "bundled": true
+    },
+    {
+      "name": "geo-show-place",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/geo-show-place.svg",
+      "bundled": true
+    },
+    {
+      "name": "go-down",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "go-home",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "go-jump",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "go-next",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "go-previous",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "go-up",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "gramps",
+      "context": "Apps",
+      "path": "gramps.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-addon",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-addon.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-address",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-address.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-attribute",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-attribute.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-bookmark",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-bookmark.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-bookmark-delete",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-bookmark-delete.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-bookmark-edit",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-bookmark-edit.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-bookmark-new",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-bookmark-new.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-citation",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-citation.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-config",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-config.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-date",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-date.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-date-edit",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-date-edit.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-event",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-event.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-family",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-family.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-fanchart",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-fanchart.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-fanchart2way",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-fanchart2way.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-fanchartdesc",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-fanchartdesc.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-font",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-font.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-font-bgcolor",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-font-bgcolor.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-font-color",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-font-color.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-geo",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-geo.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-geo-altmap",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-geo-altmap.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-geo-birth",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-geo-birth.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-geo-death",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-geo-death.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-geo-mainmap",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-geo-mainmap.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-geo-marriage",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-geo-marriage.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-gramplet",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-gramplet.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-lock",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-lock.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-media",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-media.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-merge",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-merge.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-notes",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-notes.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-parents",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-parents.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-parents-add",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-parents-add.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-parents-open",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-parents-open.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-pedigree",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-pedigree.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-person",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-person.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-place",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-place.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-preferences",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-preferences.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-relation",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-relation.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-reports",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-reports.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-repository",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-repository.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-source",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-source.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-spouse",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-spouse.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-tag",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-tag.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-tag-new",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-tag-new.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-tools",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-tools.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-tree-group",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-tree-group.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-tree-list",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-tree-list.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-tree-select",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-tree-select.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-unlock",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-unlock.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-view",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-view.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-viewmedia",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-viewmedia.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-zoom-best-fit",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-zoom-best-fit.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-zoom-fit-width",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-zoom-fit-width.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-zoom-in",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-zoom-in.svg",
+      "bundled": true
+    },
+    {
+      "name": "gramps-zoom-out",
+      "context": "Actions",
+      "path": "hicolor/scalable/actions/gramps-zoom-out.svg",
+      "bundled": true
+    },
+    {
+      "name": "gtk-edit",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "gtk-index",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "image-missing",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "list-add",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "list-remove",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "pan-down-symbolic",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "pan-end-symbolic",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "preferences-desktop",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "system-run",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "text-x-generic",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "view-sort-ascending",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    },
+    {
+      "name": "window-close",
+      "context": "System",
+      "path": null,
+      "bundled": false
+    }
+  ]
+}

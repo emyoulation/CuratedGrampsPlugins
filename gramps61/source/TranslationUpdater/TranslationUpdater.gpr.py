@@ -32,7 +32,7 @@ if (5, 2) <= VERSION_TUPLE[:2] < (7, 0):
         description=_(
             "Applies translation packs downloaded by the Translation Updater tool."
         ),
-        version="0.1.1",  # build 20261121.0603
+        version="0.1.2",  # build 20261226.2229
         gramps_target_version=major_version,
         status=BETA,
         fname="TranslationUpdaterLib.py",
@@ -54,7 +54,7 @@ if (5, 2) <= VERSION_TUPLE[:2] < (7, 0):
             "Downloads newer Gramps and addon translations for chosen languages, "
             "without changing addon versions."
         ),
-        version="0.1.1",  # build 20261121.0603
+        version="0.1.2",  # build 20261226.2229
         gramps_target_version=major_version,
         status=BETA,
         fname="TranslationUpdater.py",

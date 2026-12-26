@@ -1,0 +1,13 @@
+# MANIFEST.beta for Themes2
+*.py
+*.gpr.py
+*.md
+css/*
+locale/*
+media/*
+sampleCSS/*
+test/*
+po/*
+MANIFEST
+MANIFEST.beta
+

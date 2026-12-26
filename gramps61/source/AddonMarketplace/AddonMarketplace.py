@@ -164,8 +164,95 @@ CURATED_COLLECTIONS_URL = (
 )
 
 
+# AddonMarketplace.ini starts with a commented meta block:
+#   ;; [meta]
+#   ;; plugin_id='AddonMarketplace'
+#   ;; schema_version='1'
+# Up to version 0.1.6 the same values were in a real [meta] section. Both
+# forms are read; the commented one is written. A file with neither, or with
+# another plugin or schema version, is not loaded: the defaults are used, the
+# old file is kept as AddonMarketplace.ini.bak, and a fresh file is written at
+# the next save.
 _SETTINGS = None
+#: Raise when a settings change makes older files unreadable
 _SETTINGS_SCHEMA = "1"
+
+
+def _read_settings_meta(path):
+    """
+    Read the meta values of a settings file, from its commented block or,
+    when it has none, from its [meta] section.
+
+    :returns: ({key: value}, whether they come from the commented block)
+    """
+    found = {True: {}, False: {}}  # commented block, real section
+    with open(path, encoding="utf-8") as handle:
+        lines = handle.read().splitlines()
+    inside = None
+    for line in lines:
+        line = line.strip()
+        commented = line.startswith(";;")
+        text = line.lstrip("; ")
+        if text.startswith("["):
+            inside = commented if text.lower() == "[meta]" else None
+        elif inside is None or (inside and not commented):
+            inside = None  # the commented block ends at the first other line
+        elif commented == inside and "=" in text:
+            key, value = text.split("=", 1)
+            found[inside][key.strip()] = value.strip().strip("'\"")
+    if found[True]:
+        return found[True], True
+    return found[False], False
+
+
+def _load_settings(manager):
+    """
+    Load the settings file into *manager*, unless it is incompatible.
+    """
+    path = manager.filename
+    if not os.path.exists(path):
+        return
+    try:
+        meta, commented = _read_settings_meta(path)
+    except (OSError, ValueError):
+        meta, commented = {}, False
+    if (
+        meta.get("plugin_id") == PLUGIN_ID
+        and meta.get("schema_version") == _SETTINGS_SCHEMA
+    ):
+        manager.load()
+        if not commented:
+            # the form of 0.1.6 and older: write it again in the new form
+            manager.data.pop("meta", None)
+            _save_settings(manager)
+        return
+    backup = path + ".bak"
+    try:
+        shutil.copyfile(path, backup)
+    except OSError:
+        backup = "(no copy could be made)"
+    LOG.warning(
+        "Addon Marketplace: %s is not a settings file of %s, schema %s (meta "
+        "block: %s). Using the default settings; the old file is kept as %s",
+        path,
+        PLUGIN_ID,
+        _SETTINGS_SCHEMA,
+        meta or "none",
+        backup,
+    )
+
+
+def _save_settings(manager):
+    """
+    Save the settings, with the commented meta block at the top.
+    """
+    manager.save(
+        comments=[
+            "[meta]",
+            "plugin_id='%s'" % PLUGIN_ID,
+            "schema_version='%s'" % _SETTINGS_SCHEMA,
+        ]
+    )
 
 
 def _settings():
@@ -178,25 +265,13 @@ def _settings():
     global _SETTINGS  # pylint: disable=global-statement
     if _SETTINGS is not None:
         return _SETTINGS
-    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), PLUGIN_ID)
-    manager = config.register_manager(path)
-    # defaults that can never match a saved value, so they are always written
-    manager.register("meta.plugin_id", "")
-    manager.register("meta.schema_version", "")
+    manager = config.register_manager(PLUGIN_ID, __file__, use_plugins_path=False)
     manager.register("projects.languages", {})
     manager.register("projects.include-english", False)
     # {addon id: catalog version} of offers already installed, so an
     # offer that installing did not satisfy is not repeated each start
     manager.register("updates.installed-offers", {})
-    manager.load()
-    if (
-        manager.get("meta.plugin_id") != PLUGIN_ID
-        or manager.get("meta.schema_version") != _SETTINGS_SCHEMA
-    ):
-        manager.reset()
-        manager.set("meta.plugin_id", PLUGIN_ID)
-        manager.set("meta.schema_version", _SETTINGS_SCHEMA)
-        manager.save()
+    _load_settings(manager)
     _SETTINGS = manager
     return manager
 
@@ -221,7 +296,7 @@ def _save_project_languages(projects):
     manager = _settings()
     if manager.get("projects.languages") != languages:
         manager.set("projects.languages", languages)
-        manager.save()
+        _save_settings(manager)
 
 
 def _read_ini_projects(path):
@@ -297,9 +372,86 @@ def _cb_folder_button_press(eventbox, event):
     return True
 
 
+# File systems of network folders, as named in the Linux mount table
+_NETWORK_FS = {
+    "nfs", "nfs4", "cifs", "smb3", "smbfs", "afs", "ceph", "9p", "davfs",
+    "fuse.sshfs", "fuse.davfs2", "fuse.rclone", "fuse.gvfsd-fuse",
+}  # fmt: skip
+
+
+def _is_network_path(path):
+    """
+    Whether a folder *path* is on another computer. Only reads the mount
+    table, never the folder: a server that is gone could block Gramps.
+    """
+    if path.startswith(("//", "\\\\")):
+        return True  # \\server\share
+    if sys.platform == "win32":
+        import ctypes  # pylint: disable=import-outside-toplevel
+
+        drive = os.path.splitdrive(path)[0]
+        # 4 is DRIVE_REMOTE
+        return bool(drive) and ctypes.windll.kernel32.GetDriveTypeW(drive + "\\") == 4
+    best, network = "", False
+    try:
+        with open("/proc/self/mounts", encoding="utf-8") as mounts:
+            for line in mounts:
+                fields = line.split()
+                # the table writes a space as \040
+                mount = fields[1].replace("\\040", " ")
+                if len(mount) >= len(best) and (path + "/").startswith(
+                    mount.rstrip("/") + "/"
+                ):
+                    best, network = mount, fields[2] in _NETWORK_FS
+    except (OSError, IndexError):
+        return False  # no mount table (macOS): shown as a local folder
+    return network
+
+
+def _project_icon_file(url):
+    """
+    The media file with the icon for the location of a project: a web
+    address or a network folder; None for a local folder.
+    """
+    if _is_web(url):
+        return os.path.join(MEDIA_DIR, "folder-download.svg")
+    parsed = urlparse(url)
+    if parsed.scheme == "file" and (
+        parsed.netloc not in ("", "localhost")
+        # file:////server/share; url2pathname() refuses it
+        or parsed.path.startswith("//")
+        or _is_network_path(url2pathname(parsed.path))
+    ):
+        return os.path.join(MEDIA_DIR, "network.png")
+    return None
+
+
+def _set_project_icon(image, url):
+    """
+    Show the icon for the location of a project (see _project_icon_file)
+    in *image*, at the size of the folder icon of the theme.
+    """
+    path = _project_icon_file(url)
+    if path:
+        _ok, width, height = Gtk.IconSize.lookup(Gtk.IconSize.BUTTON)
+        scale = image.get_scale_factor()
+        try:
+            pixbuf = GdkPixbuf.Pixbuf.new_from_file_at_size(
+                path, width * scale, height * scale
+            )
+            image.set_from_surface(
+                Gdk.cairo_surface_create_from_pixbuf(pixbuf, scale, None)
+            )
+            return
+        except GLib.Error as err:
+            LOG.warning("Addon Marketplace: cannot load %s: %s", path, err)
+    image.set_from_icon_name("folder", Gtk.IconSize.BUTTON)
+
+
 def _project_folder_icon():
     """
-    A folder icon that opens the home of a project on a double-click.
+    An icon for the location of a project, which opens the home of the
+    project on a double-click.
     """
     eventbox = Gtk.EventBox()
     eventbox.set_visible_window(False)
@@ -314,6 +466,7 @@ def _set_project_location(icon, url):
     Point a project folder icon at the home of the project (see
     _project_home_url). Without an address the icon is dimmed.
     """
+    _set_project_icon(icon.get_child(), url)
     if url.strip():
         icon.project_home = _project_home_url(url)
         icon.get_child().set_sensitive(True)
@@ -901,6 +1054,8 @@ class EnhancedProjectDialog:
             An empty string means "use Gramps locale".
         """
         self.parent = parent
+        self.tested = {}  # {_url_key(address): reason or ""}, see _test_url
+        self._web_error = ""
         self.result = None
         self._project_lang = project_lang  # current language override
 
@@ -1207,6 +1362,9 @@ class EnhancedProjectDialog:
         :returns: A ``(success, segments)`` tuple.
         """
         if folder_path.startswith("file://"):
+            reason = _server_address_reason(folder_path)
+            if reason:
+                return False, [("❌ %s." % (reason[:1].upper() + reason[1:]), False)]
             # Use urlparse + url2pathname so both POSIX
             # (file:///home/name/x) and Windows (file:///C:/Users/x) URIs
             # convert to a correct OS path. A manual string slice loses
@@ -1583,6 +1741,7 @@ class EnhancedProjectDialog:
         segs.append((_("\n\nChecking fallback: "), False))
         segs.append(("addons-en.json", True, fallback_url))
         fallback_data, fallback_err, fallback_ssl = self._fetch_json(fallback_url)
+        self._web_error = fallback_err
 
         if fallback_data is not None:
             segs.append((_("\n✅ Found: addons-en.json (fallback)"), False))
@@ -1863,6 +2022,22 @@ class EnhancedProjectDialog:
                 segments = prefix_seg + segments
 
         self._set_status_segments(segments)
+        self.tested[_url_key(url_text)] = self.__failure_reason(url_text, _success)
+
+    def __failure_reason(self, url, success):
+        """
+        One line that says why the location test of *url* failed, for the
+        tooltip of the project, or "" when it passed.
+        """
+        if not _is_web(url):
+            return _check_folder(url)
+        if success:
+            return ""
+        if "404" in self._web_error:
+            return _NO_LISTINGS % (url.rstrip("/") + "/listings")
+        # its first line, without the leading symbol
+        lines = self._web_error.strip().splitlines() or [_("the location test failed")]
+        return re.sub(r"^\W+", "", lines[0])
 
     def run(self):
         """
@@ -1942,7 +2117,7 @@ class GetAddons(threading.Thread):
         self.include_english = include_english
         self.cache = dict(cache or {})  # a snapshot; the window owns the cache
         self.addon_list = []
-        self.problems = []  # [(project name, url, reason, is_ssl), ...]
+        self.problems = []  # [(project name, url, reason, kind), ...]
         self.enabled = 0
         self.fetched = {}
 
@@ -1963,7 +2138,7 @@ class GetAddons(threading.Thread):
             LOG.warning("Addon Marketplace: loading the catalogs failed", exc_info=True)
             self.enabled = sum(1 for project in self.projects if project[2])
             self.problems = [
-                (project[0], project[1], _("the catalog could not be loaded"), False)
+                (project[0], project[1], _("the catalog could not be loaded"), NO_KIND)
                 for project in self.projects
                 if project[2]
             ]
@@ -2154,6 +2329,77 @@ def _catalog_label(table, value):
     return _("Unknown (%s)") % value
 
 
+# What kind of problem kept a project from giving addons; any other
+# problem is NO_KIND.
+NO_KIND, SSL_PROBLEM, NETWORK_PROBLEM = "", "ssl", "network"
+EMPTY_CATALOG = "empty"  # the catalog was read, but has no entries
+
+
+def _is_web(url):
+    """
+    Whether *url* needs the network (not a file:// location).
+    """
+    return url.startswith(("http://", "https://"))
+
+
+def _network_trouble(projects, problems):
+    """
+    Whether the network, not a project, is the likely reason of *problems*.
+
+    A project address is only worth checking when some web project answered
+    (even with an error such as 404): that proves that the network works.
+
+    :returns: "offline" when this computer has no network connection,
+        "unreachable" when no web project could be reached, else "".
+    """
+    unreachable = [prob for prob in problems if prob[3] == NETWORK_PROBLEM]
+    if not unreachable:
+        return ""
+    if not Gio.NetworkMonitor.get_default().get_network_available():
+        return "offline"
+    web = [project for project in projects if project[2] and _is_web(project[1])]
+    return "unreachable" if len(unreachable) >= len(web) else ""
+
+
+def _network_message(trouble, projects, retry):
+    """
+    What to tell the user about *trouble* (see _network_trouble).
+
+    :param retry: the sentence that says how to try again.
+    :returns: (title, explanation)
+    """
+    enabled = [project for project in projects if project[2]]
+    if all(_is_web(project[1]) for project in enabled):
+        intro = _(
+            "The addon catalogs of the selected projects are read from the internet."
+        )
+        other = _(
+            "Or turn on a project in a Local/Network Folder on the Projects "
+            "tab, if you have one."
+        )
+    else:  # a folder project is on already
+        intro = _(
+            "The addon catalogs of the selected Web URL projects are read "
+            "from the internet."
+        )
+        other = ""
+    if trouble == "offline":
+        title = _("No internet connection")
+        action = _("Connect this computer to the internet.")
+    else:
+        title = _("Cannot connect to the addon projects")
+        action = _(
+            "Check your internet connection first. A firewall, proxy or VPN "
+            "can also block the connection."
+        )
+    detail = "%s\n%s %s" % (intro, action, retry)
+    return title, "%s\n%s" % (detail, other) if other else detail
+
+
+# Reason of a failed location test that only a new test can clear
+_NO_LISTINGS = _("no listings found (404): %s")
+
+
 class _Unreachable(Exception):
     """
     The catalog host cannot be reached at all (no network, name lookup
@@ -2291,7 +2537,7 @@ def _fetch_catalog(name, url, lang):
     Download one catalog. *lang* is a language code, "" for the Gramps
     languages, or "+en" for the extra English catalog.
 
-    :returns: (addons, problem); *problem* is None or (reason, is_ssl).
+    :returns: (addons, problem); *problem* is None or (reason, kind).
     """
     if lang == "+en":
         try:
@@ -2313,7 +2559,9 @@ def _fetch_catalog(name, url, lang):
             addons = _get_addons_in(name, url, glocale.get_language_list())
     except _Unreachable as err:
         # no _probe_listing(): it would only wait for the same host again
-        return [], (_("cannot connect: %s") % err.reason, False)
+        # logged for the light bulb: the window may not show the reason
+        LOG.warning("Addon Marketplace: cannot reach %s: %s", url, err.reason)
+        return [], (_("cannot connect: %s") % err.reason, NETWORK_PROBLEM)
     except Exception:  # e.g. a listing that is not valid JSON
         LOG.warning("Addon Marketplace: the %s catalog failed to load", name)
         addons = []
@@ -2334,7 +2582,7 @@ def _load_projects(projects, include_english=False, cache=None):
     :param cache: {catalog key: (addons, problem)} of catalogs already
         downloaded; only the others are downloaded.
     :returns: (addon_list, problems, enabled count, fetched); *problems*
-        has a (name, url, reason, is_ssl) entry for each enabled project
+        has a (name, url, reason, kind) entry for each enabled project
         that gave no addons, *fetched* the newly downloaded catalogs.
     """
     cache = cache or {}
@@ -2367,13 +2615,14 @@ def _available_updates_for(projects):
     Like gramps.gen.plug.utils.available_updates(), but reading the
     catalogs with the language codes of *projects*.
 
-    :returns: [(label, download url, addon dict), ...]
+    :returns: ([(label, download url, addon dict), ...], problems); see
+        _load_projects() for *problems*.
     """
     whattypes = config.get("behavior.check-for-addon-update-types")
     skip_seen = config.get("behavior.do-not-show-previously-seen-addon-updates")
     seen = config.get("behavior.previously-seen-addon-updates")
     updates = []
-    addon_list, _problems, _enabled, _fetched = _load_projects(projects)
+    addon_list, problems, _enabled, _fetched = _load_projects(projects)
     for plugin_dict in addon_list:
         if skip_seen and plugin_dict["i"] in seen:
             continue
@@ -2385,11 +2634,114 @@ def _available_updates_for(projects):
                 updates.append((_("Updated"), url, plugin_dict))
         elif "new" in whattypes:
             updates.append((_("New", "updates"), url, plugin_dict))
-    config.set(
-        "behavior.last-check-for-addon-updates",
-        datetime.date.today().strftime("%Y/%m/%d"),
+    if not _network_trouble(projects, problems):
+        # without a connection nothing was checked, so the check that
+        # Gramps does at startup stays due
+        config.set(
+            "behavior.last-check-for-addon-updates",
+            datetime.date.today().strftime("%Y/%m/%d"),
+        )
+    return updates, problems
+
+
+def _server_address_reason(url):
+    """
+    Why a file:// address with a server name (file://server/share) cannot
+    be used, or "". Python only opens such an address on Windows.
+    """
+    parsed = urlparse(url)
+    if sys.platform == "win32" or parsed.scheme != "file":
+        return ""
+    if parsed.netloc in ("", "localhost") and not parsed.path.startswith("//"):
+        return ""
+    return _(
+        "a server address cannot be read directly. Connect (mount) the shared "
+        "folder on this computer, then use the path of the connected folder"
     )
-    return updates
+
+
+def _check_folder(url):
+    """
+    Check the folder of a project that is not on the web. Can block for a
+    long time when a network folder does not answer: see FolderCheck.
+
+    :returns: the reason why it holds no catalog, or "".
+    """
+    if not url.startswith("file://"):
+        return _("not a web (https://) or folder (file://) location")
+    reason = _server_address_reason(url)
+    if reason:
+        return reason
+    parsed = urlparse(url)
+    try:
+        if sys.platform == "win32" and parsed.netloc not in ("", "localhost"):
+            path = "\\\\%s%s" % (parsed.netloc, url2pathname(parsed.path))
+        else:
+            path = url2pathname(parsed.path)
+        try:
+            os.stat(path)
+        except (FileNotFoundError, NotADirectoryError):
+            return (
+                _(
+                    "folder not found: %s. If it is on a network or removable "
+                    "drive, check that the drive is connected"
+                )
+                % path
+            )
+        if not os.path.isdir(path):
+            return _("a file, not a folder: %s") % path
+        listings = os.path.join(path, "listings")
+        try:
+            names = os.listdir(listings)
+        except (FileNotFoundError, NotADirectoryError):
+            return _('no "listings" folder in %s') % path
+    except PermissionError as err:
+        return _("no permission to read %s") % (err.filename or url)
+    except (OSError, ValueError) as err:  # e.g. the server is gone
+        return _("cannot read the folder: %s") % (getattr(err, "strerror", "") or err)
+    if not any(re.fullmatch(r"addons-.+\.json", name) for name in names):
+        return _("no catalog file (such as addons-en.json) in %s") % listings
+    return ""
+
+
+class FolderCheck(threading.Thread):
+    """
+    Check the project folders in *urls* in the background, all at once,
+    waiting at most SECONDS: a network folder that is gone can block.
+
+    Calls *callback* in the GTK thread with {url: reason or ""}.
+    """
+
+    SECONDS = 10
+
+    def __init__(self, callback, urls):
+        threading.Thread.__init__(self, daemon=True)
+        self.callback = callback
+        self.urls = list(dict.fromkeys(urls))
+
+    def run(self):
+        results = {}
+
+        def check(url):
+            try:
+                results[url] = _check_folder(url)
+            except Exception as err:  # pylint: disable=broad-except
+                LOG.warning("Addon Marketplace: cannot check %s", url, exc_info=True)
+                results[url] = str(err)
+
+        threads = [
+            threading.Thread(target=check, args=(url,), daemon=True)
+            for url in self.urls
+        ]
+        for thread in threads:
+            thread.start()
+        deadline = time.monotonic() + self.SECONDS
+        for thread in threads:
+            thread.join(max(0, deadline - time.monotonic()))
+        answer = {
+            url: results.get(url, _("the folder does not answer")) for url in self.urls
+        }
+        GLib.idle_add(self.callback, answer)
 
 
 def _probe_listing(url):
@@ -2397,16 +2749,21 @@ def _probe_listing(url):
     Explain why a project gave no addons. Gramps' get_addons() only logs
     its errors, so open the English listing once more to find the reason.
 
-    :returns: (reason, is_ssl); *is_ssl* flags a certificate problem.
+    :returns: (reason, kind); *kind* is SSL_PROBLEM, NETWORK_PROBLEM,
+        EMPTY_CATALOG or NO_KIND.
     """
     if not url.startswith(("http://", "https://", "file://")):
-        return _("not a web (https://) or folder (file://) location"), False
+        return _("not a web (https://) or folder (file://) location"), NO_KIND
     raw_url = _github_raw_url(url)
     if raw_url != url:
         return (
             _("a GitHub page, not a catalog; use this address instead: %s") % raw_url,
-            False,
+            NO_KIND,
         )
+    if not _is_web(url):
+        reason = _check_folder(url)
+        if reason:
+            return reason, NO_KIND
     listing = url.rstrip("/") + "/listings/addons-en.json"
     try:
         if listing.startswith(("http://", "https://")):
@@ -2414,31 +2771,35 @@ def _probe_listing(url):
         with urlopen_maybe_no_check_cert(listing) as fptr:
             raw = fptr.read()
         if raw.lstrip()[:1] == b"<":
-            return _("the address returns a web page, not a catalog"), False
+            return _("the address returns a web page, not a catalog"), NO_KIND
         data = json.loads(raw.decode("utf-8"))
     except HTTPError as err:
         if err.code == 404:
-            return _("catalog not found (404)"), False
-        return _("web server error %d") % err.code, False
+            return _("catalog not found (404)"), NO_KIND
+        return _("web server error %d") % err.code, NO_KIND
     except URLError as err:
         if isinstance(err.reason, FileNotFoundError):
-            return _("catalog file not found"), False
+            return _("catalog file not found"), NO_KIND
         reason = str(err.reason)
+        if not _is_web(url):  # a folder, so not the internet connection
+            return _("cannot read the catalog: %s") % reason, NO_KIND
         if (
             isinstance(err.reason, ssl.SSLError)
             or "CERTIFICATE_VERIFY_FAILED" in reason
         ):
-            return _("the security certificate could not be verified"), True
-        return _("cannot connect: %s") % reason, False
+            return _("the security certificate could not be verified"), SSL_PROBLEM
+        return _("cannot connect: %s") % reason, NETWORK_PROBLEM
     except _Unreachable as err:
-        return _("cannot connect: %s") % err.reason, False
+        return _("cannot connect: %s") % err.reason, NETWORK_PROBLEM
+    except (TimeoutError, ConnectionError) as err:
+        return _("cannot connect: %s") % err, NETWORK_PROBLEM
     except ValueError:
-        return _("catalog is not valid JSON"), False
+        return _("catalog is not valid JSON"), NO_KIND
     except OSError as err:
-        return _("cannot read the catalog: %s") % err, False
+        return _("cannot read the catalog: %s") % err, NO_KIND
     if not data:
-        return _("catalog lists no addons"), False
-    return _("catalog could not be read in this language"), False
+        return _("catalog lists no addons"), EMPTY_CATALOG
+    return _("catalog could not be read in this language"), NO_KIND
 
 
 # -------------------------------------------------------------------------
@@ -2580,6 +2941,19 @@ class ProjectRow(Gtk.ListBoxRow):
         config.set("behavior.addons-projects", projects)
         self.manager.update_project_list()
         self.manager.schedule_refresh()
+
+    def set_error(self, reason):
+        """
+        Mark the project as not readable (a red name, like an invalid date
+        in Gramps), with *reason* as the tooltip, or remove the mark when
+        *reason* is empty.
+        """
+        context = self.name.get_style_context()
+        if reason:
+            context.add_class("project-error")
+        else:
+            context.remove_class("project-error")
+        self.name.set_tooltip_text(reason or None)
 
     def update(self):
         """
@@ -3170,6 +3544,9 @@ class AddonMarketplace(ManagedWindow):
         self.req = Requirements()
         self._catalogs = {}  # downloaded catalogs, see refresh()
         self._load_generation = 0
+        self._folder_errors = {}  # {address: reason}, see __check_folders
+        self._test_errors = {}  # {_url_key(address): reason}, Test Location
+        self._marks = ((), "")  # last arguments of __show_project_errors
         self._refresh_source = 0
         # projects-file projects: read when the Projects tab is shown and
         # again when the gtk-index button is clicked (see __reread_ini)
@@ -3278,7 +3655,9 @@ class AddonMarketplace(ManagedWindow):
             _("Certificate help"), Gtk.ResponseType.HELP
         )
         self.ssl_button.set_tooltip_text(_ssl_remediation_text())
-        self.problem_bar.add_button(_("Open Projects tab"), Gtk.ResponseType.APPLY)
+        self.projects_button = self.problem_bar.add_button(
+            _("Open Projects tab"), Gtk.ResponseType.APPLY
+        )
         self.problem_bar.connect("response", self.__on_problem_bar_response)
         self.problem_bar.set_no_show_all(True)
         vbox.pack_start(self.problem_bar, False, False, 0)
@@ -3304,6 +3683,20 @@ class AddonMarketplace(ManagedWindow):
         self.update_project_list()
 
         self.window.get_content_area().pack_start(book, True, True, 0)
+
+        # The answer to the Refresh button on the Settings and Projects tabs
+        # when there is no connection; the Addons tab has its own message
+        self._network_text = ""
+        self.network_bar = Gtk.InfoBar()
+        self.network_bar.set_message_type(Gtk.MessageType.WARNING)
+        self.network_label = Gtk.Label()
+        self.network_label.set_line_wrap(True)
+        self.network_label.set_xalign(0)
+        self.network_bar.get_content_area().pack_start(
+            self.network_label, True, True, 0
+        )
+        self.network_bar.set_no_show_all(True)
+        self.window.get_content_area().pack_start(self.network_bar, False, False, 0)
 
         self.lb.set_sort_func(self.__sort_func)
         self.lb.set_filter_func(self.__filter_func)
@@ -3389,7 +3782,7 @@ class AddonMarketplace(ManagedWindow):
         manager = _settings()
         if manager.get("projects.include-english") != check.get_active():
             manager.set("projects.include-english", check.get_active())
-            manager.save()
+            _save_settings(manager)
         if hasattr(self, "lb"):
             self.__rebuild_project_combo()
             self.schedule_refresh()
@@ -3401,6 +3794,65 @@ class AddonMarketplace(ManagedWindow):
         """
         if page_num == 2:
             self.__reread_ini()
+        self.__update_network_bar(page_num)
+
+    def __update_network_bar(self, page_num):
+        """
+        Show the network message below the Settings and Projects tabs.
+        """
+        if not self._network_text or page_num == 0:
+            self.network_bar.hide()
+            return
+        self.network_label.set_markup(self._network_text)
+        self.network_bar.set_no_show_all(False)
+        self.network_bar.show_all()
+        self.network_bar.set_no_show_all(True)
+
+    def __show_project_errors(self, problems, trouble):
+        """
+        Mark the projects on the Projects tab that could not be read. With
+        no connection at all, that is every Web URL project, on or off.
+        """
+        reasons = {
+            (prob[0], prob[1]): prob[2] for prob in problems if prob[3] != EMPTY_CATALOG
+        }
+        self._marks = (problems, trouble)
+        for row in self.project_list:
+            name, url = row.project[0], row.project[1]
+            if trouble == "offline" and _is_web(url):
+                row.set_error(_("No internet connection"))
+            else:
+                reason = (
+                    self._folder_errors.get(url)
+                    or reasons.get((name, url))
+                    or self._test_errors.get(_url_key(url), "")
+                )
+                row.set_error(reason[:1].upper() + reason[1:])
+
+    def __check_folders(self, generation):
+        """
+        Check the folder of every project that is not on the web, on or
+        off, and mark those without a catalog.
+        """
+        urls = [
+            project[1]
+            for project in self.projects
+            if project[1].strip() and not _is_web(project[1])
+        ]
+
+        def done(errors):
+            if generation == self._load_generation and self.__is_open():
+                self._folder_errors = errors
+                for row in self.project_list:
+                    # a drive may have been connected or disconnected
+                    _set_project_location(row.folder, row.project[1])
+                self.__show_project_errors(*self._marks)
+            return False
+
+        if urls:
+            FolderCheck(done, urls).start()
+        else:
+            self._folder_errors = {}
 
     def __reread_ini(self):
         """
@@ -3497,9 +3949,18 @@ class AddonMarketplace(ManagedWindow):
             self._refresh_source = 0
         if reload:
             self._catalogs.clear()
+            # Projects that are off are not read again, so their "no listings
+            # found" stays; other failures may have been temporary
+            prefix = _NO_LISTINGS.split("%s", maxsplit=1)[0]
+            self._test_errors = {
+                key: reason
+                for key, reason in self._test_errors.items()
+                if reason.startswith(prefix)
+            }
         # A newer refresh makes the results of older threads stale
         self._load_generation += 1
         generation = self._load_generation
+        self.__check_folders(generation)
         include_english = self.include_english_check.get_active()
         keys = _project_keys(self.projects, include_english)
         if all(key in self._catalogs for key in keys):
@@ -3512,7 +3973,8 @@ class AddonMarketplace(ManagedWindow):
             self.lb.remove(child)
         self.__placeholder(_("Loading..."))
         self.problem_bar.hide()
-        self.__update_count_label()
+        self.network_bar.hide()
+        self._count_label.set_text(_("Loading..."))
         thread = GetAddons(
             lambda addons, problems, enabled, fetched: self.load_addons(
                 addons, problems, enabled, generation, fetched
@@ -3787,6 +4249,9 @@ class AddonMarketplace(ManagedWindow):
         """
         if fetched:
             self._catalogs.update(fetched)  # keep them, even from an old load
+            for key, (_addons, problem) in fetched.items():
+                if not problem and key[2] != "+en":
+                    self._test_errors.pop(key[1], None)  # it can be read now
         if generation is not None and generation != self._load_generation:
             return  # a newer refresh is on its way
         if not self.__is_open():
@@ -3803,28 +4268,49 @@ class AddonMarketplace(ManagedWindow):
             if selected_key == (addon["i"], addon["_p"]):
                 self.lb.select_row(row)  # keep the selected addon selected
 
-        if problems:
-            lines = [
-                _("%(bad)d of %(all)d enabled projects gave no addons:")
-                % {"bad": len(problems), "all": enabled}
-            ]
-            for project, url, reason, _is_ssl in problems:
-                lines.append("\u2022 %s: %s\n   %s" % (project, reason, url))
-            self.problem_label.set_text("\n".join(lines))
-            any_ssl = any(problem[3] for problem in problems)
-            # show_all() skips widgets marked no_show_all, so lift it briefly
-            self.problem_bar.set_no_show_all(False)
-            self.problem_bar.show_all()
-            self.problem_bar.set_no_show_all(True)
-            # the certificate guide only helps with certificate problems
-            self.ssl_button.set_visible(any_ssl)
-        else:
-            self.problem_bar.hide()
+        trouble = _network_trouble(self.projects, problems)
+        net_title = net_detail = self._network_text = ""
+        if trouble:
+            net_title, net_detail = _network_message(
+                trouble, self.projects, _("Then click Refresh.")
+            )
+            # the time shows that a click on Refresh did check again
+            self._network_text = "<b>%s</b> (%s)\n%s" % (
+                escape(net_title),
+                time.strftime("%X"),
+                escape(net_detail),
+            )
+        self.__update_network_bar(self.book.get_current_page())
+        self.__show_project_errors(problems, trouble)
+        self.__show_problems(
+            problems,
+            enabled,
+            trouble,
+            # the empty list shows this message itself, in the middle
+            "%s\n%s" % (net_title, net_detail) if trouble and addon_list else "",
+        )
 
         if enabled == 0:
             self.__placeholder(
                 _("No projects are turned on."),
                 _("Turn on at least one project on the Projects tab."),
+                _("Open Projects tab"),
+                self.__show_projects_tab,
+            )
+        elif trouble and not addon_list:
+            self.__placeholder(
+                net_title,
+                net_detail,
+                _("Refresh"),
+                lambda _button: self.refresh(reload=True),
+            )
+        elif not addon_list and all(prob[3] == EMPTY_CATALOG for prob in problems):
+            self.__placeholder(
+                _("The enabled projects list no addons."),
+                _(
+                    "Their catalogs were read, but they are empty. "
+                    "Turn on or add another project on the Projects tab."
+                ),
                 _("Open Projects tab"),
                 self.__show_projects_tab,
             )
@@ -3854,6 +4340,39 @@ class AddonMarketplace(ManagedWindow):
         self.__update_count_label()
         GLib.idle_add(self.__recenter_selection)
 
+    def __show_problems(self, problems, enabled, trouble, network_text):
+        """
+        Fill the warning bar above the list, or hide it.
+
+        :param trouble: the result of _network_trouble().
+        :param network_text: what to do about the network, or "" when the
+            empty list says it.
+        """
+        if trouble == "offline":
+            # certain: every "cannot connect" has the same cause, so only
+            # other problems are worth listing
+            problems = [prob for prob in problems if prob[3] != NETWORK_PROBLEM]
+        lines = [network_text] if network_text else []
+        if problems:
+            lines.append(
+                _("%(bad)d of %(all)d enabled projects gave no addons:")
+                % {"bad": len(problems), "all": enabled}
+            )
+        for project, url, reason, _kind in problems:
+            lines.append("\u2022 %s: %s\n   %s" % (project, reason, url))
+        if not lines:
+            self.problem_bar.hide()
+            return
+        self.problem_label.set_text("\n".join(lines))
+        # show_all() skips widgets marked no_show_all, so lift it briefly
+        self.problem_bar.set_no_show_all(False)
+        self.problem_bar.show_all()
+        self.problem_bar.set_no_show_all(True)
+        # the certificate guide only helps with certificate problems
+        self.ssl_button.set_visible(any(prob[3] == SSL_PROBLEM for prob in problems))
+        # nothing to fix on the Projects tab when only the network is down
+        self.projects_button.set_visible(bool(problems))
+
     def __on_problem_bar_response(self, _bar, response_id):
         """
         Buttons of the warning bar: certificate help or the Projects tab.
@@ -3872,8 +4391,10 @@ class AddonMarketplace(ManagedWindow):
         # button opens it from a button-press handler (WarnButton.on_clicked),
         # not the "clicked" signal, so clicked() on the button does nothing.
         rhandler = getattr(self.uistate, "rhandler", None)
-        if rhandler is not None and hasattr(rhandler, "display"):
-            rhandler.display(None)
+        status_button = getattr(rhandler, "button", None)
+        if status_button is not None and hasattr(rhandler, "display"):
+            # display() hides the button it is given, so it needs the real one
+            rhandler.display(status_button)
             return
         warn_button = _find_warn_button(self.uistate.window)
         handler = getattr(warn_button, "func", None)
@@ -4334,7 +4855,36 @@ class AddonMarketplace(ManagedWindow):
                 row.project.append(result["lang"])
             row.update()
             self.update_project_list()
+        retry = self.__apply_test_result(row, dialog.tested)
+        if result or retry:
             self.refresh()
+
+    def __apply_test_result(self, row, tested):
+        """
+        Mark or unmark the project of *row* after Test Location, also when
+        the dialog was cancelled. Only a test of its saved address counts.
+
+        :param tested: {_url_key(address): reason or ""}
+        :returns: whether a catalog that failed before should be read again
+        """
+        url = row.project[1]
+        key = _url_key(url)
+        if key not in tested:
+            return False
+        reason = tested[key]
+        if not _is_web(url):
+            self._folder_errors[url] = reason
+        elif reason:
+            self._test_errors[key] = reason
+        else:
+            self._test_errors.pop(key, None)
+        failed = []
+        if not reason:  # it works now: forget the failure that was kept
+            failed = [k for k, val in self._catalogs.items() if k[1] == key and val[1]]
+            for cached in failed:
+                del self._catalogs[cached]
+        self.__show_project_errors(*self._marks)
+        return bool(failed)
 
     def __add_project(self, button):
         """
@@ -4423,9 +4973,8 @@ class AddonMarketplace(ManagedWindow):
 
     def check_for_updates(self, button):
         try:
-            addon_update_list = _filter_update_offers(
-                _available_updates_for(self.projects), show_inactive=True
-            )
+            updates, problems = _available_updates_for(self.projects)
+            addon_update_list = _filter_update_offers(updates, show_inactive=True)
         except:
             OkDialog(
                 _("Checking Addons Failed"),
@@ -4436,6 +4985,15 @@ class AddonMarketplace(ManagedWindow):
                 parent=self.window,
             )
             return
+
+        trouble = _network_trouble(self.projects, problems)
+        if trouble:
+            title, detail = _network_message(
+                trouble, self.projects, _("Then check again.")
+            )
+            OkDialog(title, detail, parent=self.window)
+            if not addon_update_list:
+                return
 
         if len(addon_update_list) > 0:
             # the window registers what it installs itself (see
@@ -4504,7 +5062,7 @@ def _remember_installed_offers(offers):
     saved = dict(settings.get("updates.installed-offers"))
     saved.update(offers)
     settings.set("updates.installed-offers", saved)
-    settings.save()
+    _save_settings(settings)
 
 
 def _filter_update_offers(addon_update_list, show_inactive=False):
@@ -4585,7 +5143,7 @@ def _filter_update_offers(addon_update_list, show_inactive=False):
         )
     if changed:
         _settings().set("updates.installed-offers", installed)
-        _settings().save()
+        _save_settings(_settings())
     return kept
 
 

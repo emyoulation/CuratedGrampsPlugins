@@ -1,0 +1,119 @@
+# Translation template for the 0.1.0 Immediate Families gramplet addon for Gramps.
+# Copyright (C) 2026 Brian McCullough
+# This file is distributed under the same license as the Immediate Families package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Immediate Families 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 18:48-0600\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ImmediateFamilies.gpr.py:21 ImmediateFamilies.gpr.py:30
+#: ImmediateFamilies.gpr.py:54
+msgid "Immediate Families"
+msgstr ""
+
+#: ImmediateFamilies.gpr.py:23
+msgid "A sortable list of the families within 3 degrees of the active person"
+msgstr ""
+
+#: ImmediateFamilies.gpr.py:44
+msgid "Immediate Families (family)"
+msgstr ""
+
+#: ImmediateFamilies.gpr.py:46
+msgid ""
+"A sortable list of the families within 3 degrees of the active family, and "
+"of the families of the active person"
+msgstr ""
+
+#: ImmediateFamilies.py:56
+msgid "As child"
+msgstr ""
+
+#: ImmediateFamilies.py:57
+msgid "As parent"
+msgstr ""
+
+#: ImmediateFamilies.py:58
+msgid "Parents"
+msgstr ""
+
+#: ImmediateFamilies.py:59
+msgid "Siblings"
+msgstr ""
+
+#: ImmediateFamilies.py:60
+msgid "Spouses"
+msgstr ""
+
+#: ImmediateFamilies.py:61
+msgid "Parents-in-law"
+msgstr ""
+
+#: ImmediateFamilies.py:62 ImmediateFamilies.py:295
+msgid "Children"
+msgstr ""
+
+#: ImmediateFamilies.py:63
+msgid "Siblings-in-law"
+msgstr ""
+
+#: ImmediateFamilies.py:64
+msgid "Children-in-law"
+msgstr ""
+
+#: ImmediateFamilies.py:288
+msgid "Degree"
+msgstr ""
+
+#: ImmediateFamilies.py:289
+msgid "Connection"
+msgstr ""
+
+#: ImmediateFamilies.py:290
+msgid "ID"
+msgstr ""
+
+#: ImmediateFamilies.py:291 ImmediateFamilies.py:500
+msgid "Father"
+msgstr ""
+
+#: ImmediateFamilies.py:292 ImmediateFamilies.py:501
+msgid "Mother"
+msgstr ""
+
+#: ImmediateFamilies.py:293
+msgid "Relationship"
+msgstr ""
+
+#: ImmediateFamilies.py:294
+msgid "Marriage"
+msgstr ""
+
+#: ImmediateFamilies.py:442
+msgid "No active person"
+msgstr ""
+
+#: ImmediateFamilies.py:446
+#, python-format
+msgid "Families of %(name)s [%(id)s]"
+msgstr ""
+
+#: ImmediateFamilies.py:496
+msgid "No active family"
+msgstr ""
+
+#: ImmediateFamilies.py:517
+#, python-format
+msgid "Immediate families of %(names)s [%(id)s]"
+msgstr ""

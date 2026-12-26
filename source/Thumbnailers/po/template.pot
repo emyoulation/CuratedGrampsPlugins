@@ -1,0 +1,26 @@
+# Translation template for the 0.1.6 WebP Thumbnailer thumbnailer addon for Gramps.
+# Copyright (C) 2026 Brian McCullough
+# This file is distributed under the same license as the WebP Thumbnailer package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: WebP Thumbnailer 0.1.6\n"
+"Report-Msgid-Bugs-To: emyoulation@yahoo.com\n"
+"POT-Creation-Date: 2026-11-28 12:49-0600\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: webp_thumb.gpr.py:51
+msgid "WebP Thumbnailer"
+msgstr ""
+
+#: webp_thumb.gpr.py:52
+msgid "Dedicated thumbnailer for WEBP format images"
+msgstr ""

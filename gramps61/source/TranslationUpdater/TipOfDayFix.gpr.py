@@ -31,7 +31,7 @@ if (5, 2) <= VERSION_TUPLE[:2] < (7, 0):
             "tips correctly when they are written in an unexpected form, and "
             "stops the GTK markup warnings this causes."
         ),
-        version="0.1.0",  # build 20261121.0556
+        version="0.1.1",  # build 20261226.2229
         gramps_target_version=major_version,
         status=EXPERIMENTAL,
         fname="TipOfDayFix.py",
@@ -41,6 +41,6 @@ if (5, 2) <= VERSION_TUPLE[:2] < (7, 0):
         load_on_reg=True,
         help_url=(
             "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/"
-            "gramps61/source/TipOfDayFix"
+            "gramps61/source/TranslationUpdater"
         ),
     )

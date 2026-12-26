@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE database PUBLIC "-//Gramps//DTD Gramps XML 1.7.1//EN"
+"http://gramps-project.org/xml/1.7.1/grampsxml.dtd">
+<database xmlns="http://gramps-project.org/xml/1.7.1/">
+  <header>
+    <created date="2021-09-06" version="5.1.3"/>
+    <researcher>
+    </researcher>
+  </header>
+  <events>
+    <event handle="_ed548c041fa32c988d5d657b24b" change="1630921138" id="E00000">
+      <type>Birth</type>
+      <place hlink="_ed548be51c757169db87d47eb17"/>
+      <description>My birth date</description>
+    </event>
+    <event handle="_ed548d06d5015bf1a3f45d8156f" change="1630921244" id="E00002">
+      <type>Birth</type>
+      <place hlink="_ed548be51c757169db87d47eb17"/>
+    </event>
+    <event handle="_ed548d262ac57c779d40741f72b" change="1630921257" id="E00003">
+      <type>Death</type>
+      <place hlink="_ed548be51c757169db87d47eb17"/>
+    </event>
+    <event handle="_ed548dd823a29ee79af6c958406" change="1630921329" id="E00004">
+      <type>Birth</type>
+      <place hlink="_ed548dce1b23bc140e754d077a8"/>
+    </event>
+    <event handle="_ed548e0361f1ae2cbc05454d012" change="1630921347" id="E00005">
+      <type>Death</type>
+      <place hlink="_ed548be51c757169db87d47eb17"/>
+    </event>
+    <event handle="_ed548e400156e491fe92ae01bed" change="1630921372" id="E00006">
+      <type>Marriage</type>
+      <place hlink="_ed548be51c757169db87d47eb17"/>
+    </event>
+  </events>
+  <people home="_ed548ab269d640ea256206b4610">
+    <person handle="_ed548ab269d640ea256206b4610" change="1630921381" id="I00000">
+      <gender>M</gender>
+      <name type="Birth Name">
+        <first>Me</first>
+        <surname>Surname</surname>
+      </name>
+      <eventref hlink="_ed548c041fa32c988d5d657b24b" role="Primary"/>
+      <childof hlink="_ed548cb8f4cc81352fdb41f3c1"/>
+      <parentin hlink="_ed6298947b8626d450000470e81"/>
+    </person>
+    <person handle="_ed548cbf0d6f280dc7e4ac78f" change="1630921381" id="I00001">
+      <gender>M</gender>
+      <name type="Birth Name">
+        <first>Father/partner1</first>
+        <surname>Surname</surname>
+      </name>
+      <eventref hlink="_ed548d06d5015bf1a3f45d8156f" role="Primary"/>
+      <eventref hlink="_ed548d262ac57c779d40741f72b" role="Primary"/>
+      <parentin hlink="_ed548cb8f4cc81352fdb41f3c1"/>
+    </person>
+    <person handle="_ed548d3e42d4102be30eb9ed5f8" change="1630921381" id="I00002">
+      <gender>F</gender>
+      <name type="Birth Name">
+        <first>Mother/partner2</first>
+        <surname>Mother/partner2 Surname</surname>
+      </name>
+      <eventref hlink="_ed548dd823a29ee79af6c958406" role="Primary"/>
+      <eventref hlink="_ed548e0361f1ae2cbc05454d012" role="Primary"/>
+      <parentin hlink="_ed548cb8f4cc81352fdb41f3c1"/>
+    </person>
+    <person handle="_ed62975ecee19fddb286c8e9992" change="1631298158" id="I00003">
+      <gender>M</gender>
+      <name type="Birth Name">
+        <first>Brother</first>
+        <surname>Surname</surname>
+      </name>
+      <childof hlink="_ed548cb8f4cc81352fdb41f3c1"/>
+    </person>
+    <person handle="_ed62989f9c834fa58b835dd7016" change="1631298372" id="I00004">
+      <gender>F</gender>
+      <name type="Birth Name">
+        <first>Wife</first>
+        <surname>Wife Surname</surname>
+      </name>
+      <parentin hlink="_ed6298947b8626d450000470e81"/>
+    </person>
+    <person handle="_ed62990eb586b17023026d1b58c" change="1631298372" id="I00005">
+      <gender>M</gender>
+      <name type="Birth Name">
+        <first>Child</first>
+        <surname>Surname</surname>
+      </name>
+      <childof hlink="_ed6298947b8626d450000470e81"/>
+    </person>
+  </people>
+  <families>
+    <family handle="_ed548cb8f4cc81352fdb41f3c1" change="1630921381" id="F00000">
+      <rel type="Civil Union"/>
+      <father hlink="_ed548cbf0d6f280dc7e4ac78f"/>
+      <mother hlink="_ed548d3e42d4102be30eb9ed5f8"/>
+      <eventref hlink="_ed548e400156e491fe92ae01bed" role="Family"/>
+      <childref hlink="_ed548ab269d640ea256206b4610"/>
+      <childref hlink="_ed62975ecee19fddb286c8e9992"/>
+    </family>
+    <family handle="_ed6298947b8626d450000470e81" change="1631298372" id="F00001">
+      <rel type="Married"/>
+      <father hlink="_ed548ab269d640ea256206b4610"/>
+      <mother hlink="_ed62989f9c834fa58b835dd7016"/>
+      <childref hlink="_ed62990eb586b17023026d1b58c"/>
+    </family>
+  </families>
+  <places>
+    <placeobj handle="_ed548bd0f7877dce591a7d7b5a" change="1630921117" id="P00000" type="Country">
+      <pname value="Country"/>
+    </placeobj>
+    <placeobj handle="_ed548bd3b4335a76ccf085b246a" change="1630921320" id="P00001" type="County">
+      <pname value="County"/>
+      <placeref hlink="_ed548bd0f7877dce591a7d7b5a"/>
+    </placeobj>
+    <placeobj handle="_ed548be51c757169db87d47eb17" change="1630921125" id="P00002" type="Village">
+      <pname value="Place"/>
+      <placeref hlink="_ed548bd3b4335a76ccf085b246a"/>
+    </placeobj>
+    <placeobj handle="_ed548dce1b23bc140e754d077a8" change="1630921325" id="P00003" type="Town">
+      <pname value="Second place"/>
+      <placeref hlink="_ed548bd3b4335a76ccf085b246a"/>
+    </placeobj>
+  </places>
+</database>

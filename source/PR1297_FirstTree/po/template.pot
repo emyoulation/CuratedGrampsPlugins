@@ -1,0 +1,103 @@
+# Translation template for the 0.1.0 PR1297 First Tree general addon for Gramps.
+# Copyright (C) 2026 Brian McCullough
+# This file is distributed under the same license as the PR1297 First Tree package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PR1297 First Tree 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 16:24-0600\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: PR1297_FirstTree.gpr.py:33
+msgid "PR1297 First Tree"
+msgstr ""
+
+#: PR1297_FirstTree.gpr.py:35
+msgid ""
+"Adds a First Time button to the Family Trees manager. It starts a first "
+"Family Tree from a GEDCOM or Gramps file, or from a small example family "
+"around you, so the chart views have a person to start from. Field-test port "
+"of Gramps PR 1297."
+msgstr ""
+
+#: PR1297_FirstTree.py:212 PR1297_FirstTree.py:322 PR1297_FirstTree.py:334
+#: PR1297_FirstTree.py:348
+msgid "Novice Selection"
+msgstr ""
+
+#: PR1297_FirstTree.py:235
+msgid "Your databases will be stored in the following databases directory:"
+msgstr ""
+
+#: PR1297_FirstTree.py:237
+msgid "Family Tree Database path"
+msgstr ""
+
+#: PR1297_FirstTree.py:240
+msgid ""
+"You can change the database directory above using:\n"
+"Edit -> Preferences -> Family Tree\n"
+"with the 'Database path' field."
+msgstr ""
+
+#: PR1297_FirstTree.py:248
+msgid "The name of your database"
+msgstr ""
+
+#: PR1297_FirstTree.py:250
+msgid "You can't change the database name here."
+msgstr ""
+
+#: PR1297_FirstTree.py:254
+msgid "Your database name. You can change it:"
+msgstr ""
+
+#: PR1297_FirstTree.py:255
+msgid "My database"
+msgstr ""
+
+#: PR1297_FirstTree.py:259
+msgid "Load a gedcom/gramps file?"
+msgstr ""
+
+#: PR1297_FirstTree.py:260
+msgid "Click here if you want to load a gedcom/gramps file."
+msgstr ""
+
+#: PR1297_FirstTree.py:267
+msgid "If you want to load a gedcom/gramps file, select it here."
+msgstr ""
+
+#: PR1297_FirstTree.py:271
+msgid "Leave the file empty to start with a small example family around you."
+msgstr ""
+
+#: PR1297_FirstTree.py:281
+msgid "Select your database gedcom/gramps file"
+msgstr ""
+
+#: PR1297_FirstTree.py:286
+msgid "_Load"
+msgstr ""
+
+#: PR1297_FirstTree.py:335
+#, python-format
+msgid "The file does not exist: %s"
+msgstr ""
+
+#: PR1297_FirstTree.py:411
+msgid "_First Time"
+msgstr ""
+
+#: PR1297_FirstTree.py:413
+msgid "Start a first Family Tree, from a file or from a small example family"
+msgstr ""

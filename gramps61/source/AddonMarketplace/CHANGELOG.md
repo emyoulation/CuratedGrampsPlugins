@@ -4,6 +4,26 @@
 
 All notable changes to the Addon Marketplace addon are listed here, newest first. Changes are compared with the Addon Manager of Gramps.
 
+## 0.1.7 - 2026-12-26
+Says clearly when the problem is the internet connection, instead of sending you to the project addresses.
+
+### Fixed
+- **Without an internet connection, the window now says so.** When no project on the web can be reached, the Addons tab shows "No internet connection" (or "Cannot connect to the addon projects" when the computer has a network) with what to do and a **Refresh** button. Before, it said "No addon catalogs could be loaded" and advised checking the project addresses. That advice now shows only when at least one project on the web answers, which proves that the connection works.
+- **The light bulb of the warning bar opens the Gramps Warnings dialog again.** Before, a click on it gave an error ("'NoneType' object has no attribute 'hide'").
+- **Check for updated addons now** says when there is no connection. Before, it said "There are no available addons of this type", although nothing was checked. A check without a connection also no longer counts as done, so the scheduled check at startup is not put off.
+
+### Added
+- On the **Projects tab**, a red name marks each project that could not be read, and the tooltip gives the reason. Without an internet connection, every Web URL project is marked.
+- **Refresh** also checks the folder of every local or network project, whether the project is on or off, and marks it the same way. The tooltip says what is wrong: the folder is not found, does not answer, may not be read, or has no `listings` folder or catalog file, or the address names a server (`file://server/...`) instead of a connected folder. The check runs in the background, so a network folder that is gone does not stop the window.
+- A failed **Test Location** in the project dialog, such as "No listings found", marks the project with a red name too. When a new test passes, the mark goes away and a project that is turned on is read again.
+- The icon of each project shows where it is: a manila folder with a download arrow for a Web URL, a green folder on a network cable for a folder on another computer, or the plain folder for a folder on this computer. The "Add projects" dialog has the same icons.
+- **Refresh** answers on the Settings and Projects tabs too. The addon count shows "Loading..." during the download, and without a connection a warning bar above the bottom buttons gives the message, with the time of the check.
+- When the catalogs of all enabled projects were read but are empty, the message is "The enabled projects list no addons."
+
+### Changed
+- `AddonMarketplace.ini` now starts with its plugin ID and settings version as comment lines, instead of a `[meta]` section. A file in the older form is still read, keeps its settings, and is rewritten in the new form at the first start. A file that is not compatible is copied to `AddonMarketplace.ini.bak` before the default settings are used; before, it was overwritten.
+- The README shows the window and the project dialog without an internet connection.
+
 ## 0.1.6 - 2026-12-10
 ### Fixed
 - **No more "Not responding" during a slow Install or Update.** The addon is downloaded and unpacked in the background, and while its code loads (some addons install Python modules with pip at that moment, which can take a minute), the window keeps answering. When a step takes more than a moment, a busy bar at the bottom of the window, in place of the addon count, names the step: "Downloading …" or "Loading …". The window is disabled, and cannot be closed, until the install ends. On Windows, the loading step still runs as before.
