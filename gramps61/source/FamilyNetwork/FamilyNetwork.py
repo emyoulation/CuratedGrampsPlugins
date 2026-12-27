@@ -159,6 +159,7 @@ NAME_CHARS = 40  # longer names are cut, with an ellipsis
 AXIS = 4 * EDGE  # from the Active Family to a parents' family
 PARENT_HOURS = (11, 1)
 CHILD_SPOUSE_ARC = 1  # hours from a child to their spouse (11:30 to 12:30)
+PERSON_GAP = 10  # least degrees between the lines from a family to its people
 SPOUSE_TURN = 35  # degrees a partner's other family turns off the couple's line
 
 
@@ -254,6 +255,7 @@ class FamilyNetwork(Gramplet):
     def init(self):
         self.nodes = {}  # handle -> Node
         self.edges = []  # (person handle, family handle)
+        self.person_node = None  # the Active Person, for the mark in Details
         self.center = None  # the family the graph is built around
         self.cut_short = False
         self.scale = 1.0
@@ -264,6 +266,11 @@ class FamilyNetwork(Gramplet):
         self.ancestry = set()  # bold lines of the direct ancestors
         self.axis_edges = set()  # lines under the double lines to the parents' families
         self.need_fit = False  # fit once the area has its size
+        # What a new size of the graph's space does: "fit" the graph,
+        # "center" it at the same zoom (after undocking or docking), or None,
+        # nothing (after the user zoomed or dragged)
+        self.on_resize = "fit"
+        self.drawn_in = None  # the window the graph was last drawn in
         # Dots moved by hand: [(handle, dx, dy)], each moving the dot and
         # what lies beyond it (its descendants and spouses). Kept while the
         # Steps change; cleared when the Active Family changes.
@@ -309,8 +316,7 @@ class FamilyNetwork(Gramplet):
         self.area.connect("button-release-event", self.cb_release)
         self.area.connect("motion-notify-event", self.cb_motion)
         self.area.connect("scroll-event", self.cb_scroll)
-        # Undocked or docked again: fit the graph to its new window
-        self.refit_until = 0.0
+        # Undocked or docked again: center the graph in its new window
         self.area.connect("hierarchy-changed", self.cb_new_window)
         self.area.connect("size-allocate", self.cb_area_size)
         self.area.set_size_request(-1, 150)
@@ -351,6 +357,8 @@ class FamilyNetwork(Gramplet):
             mark.connect("draw", self.cb_draw_sample, "mark-" + key)
             if key == "pointed":
                 self.pointed_mark = mark  # redrawn as the pointer moves
+            elif key == "person":
+                self.person_mark = mark  # redrawn in the color of their sex
             heading_box.pack_start(heading, False, False, 0)
             if key == "person":
                 # Click: the Active Person's family becomes the Active Family
@@ -840,6 +848,7 @@ class FamilyNetwork(Gramplet):
             points = spring_numpy(numpy, points, pairs, fixed)
         else:
             points = spring_python(points, pairs, fixed)
+        points = spread_people(points, pairs, start, fixed)
         cx, cy = points[start]
         for node, (x, y) in zip(nodes, points):
             node.x, node.y = x - cx, y - cy
@@ -1191,7 +1200,8 @@ class FamilyNetwork(Gramplet):
 
     def draw_mark(self, cr, kind, fg, x, y):
         """A square or dot as the graph draws it: mark-family, the ringed
-        Active Family square; mark-person, the ringed Active Person dot;
+        Active Family square; mark-person, the ringed Active Person dot
+        in the color of their sex;
         mark-pointed, a dot ringed under the pointer; color-<key>, a plain
         dot or square in the color for key."""
         if kind == "mark-locked":
@@ -1239,6 +1249,8 @@ class FamilyNetwork(Gramplet):
             if not kind.startswith("color-") or not color.parse(
                     self.shown_color(kind[len("color-"):])):
                 color = fg
+            if kind == "mark-person" and self.person_node is not None:
+                color = self.color(self.person_node) or fg
             cr.set_source_rgba(color.red, color.green, color.blue, 1)
             cr.arc(x, y, size, 0, 2 * math.pi)
             cr.fill()
@@ -1307,6 +1319,7 @@ class FamilyNetwork(Gramplet):
             return False
         if self.need_fit:
             self.fit()
+        self.drawn_in = area.get_toplevel()
         active_person = self.get_active("Person")
         # Lines, thin and light, drawn in screen space so they stay thin.
         # Then the styled lines (see line_styles), in their own colors and
@@ -1497,22 +1510,39 @@ class FamilyNetwork(Gramplet):
 
     def cb_new_window(self, area, _old_toplevel):
         """The gramplet moved to another window (undocked, or docked
-        again). Fit the graph to each size that window takes in the next
-        second, as it settles (Gramps, and Undocked, may resize it)."""
-        if area.get_toplevel().is_toplevel():
-            self.refit_until = time.monotonic() + 1.0
-            self.need_fit = True
-            area.queue_draw()
+        again): center the graph there, at the same zoom. A graph not drawn
+        yet, as while Gramps starts, is still fitted."""
+        window = area.get_toplevel()
+        if not window.is_toplevel() or self.drawn_in in (None, window):
+            return
+        self.on_resize = "center"
+        self.center_graph()
 
     def cb_area_size(self, _area, _allocation):
-        if time.monotonic() < self.refit_until:
+        """The space for the graph changed. A window takes several sizes
+        before the last one, so the graph is placed again at each."""
+        if self.on_resize == "fit":
             self.fit()
+        elif self.on_resize == "center":
+            self.center_graph()
+
+    def center_graph(self):
+        """Put the middle of the graph in the middle of its space, at the
+        same zoom."""
+        if self.nodes:
+            alloc = self.area.get_allocation()
+            xs = [n.x for n in self.nodes.values()]
+            ys = [n.y for n in self.nodes.values()]
+            self.tx = alloc.width / 2 - (max(xs) + min(xs)) / 2 * self.scale
+            self.ty = alloc.height / 2 - (max(ys) + min(ys)) / 2 * self.scale
+        self.area.queue_draw()
 
     def fit(self):
         """Show the whole graph, no more than twice full size."""
         if not self.nodes:
             self.area.queue_draw()
             return
+        self.on_resize = "fit"
         alloc = self.area.get_allocation()
         self.need_fit = alloc.width < 50 or alloc.height < 50
         if self.need_fit:
@@ -1522,9 +1552,7 @@ class FamilyNetwork(Gramplet):
         margin = 20
         self.scale = min((alloc.width - 2 * margin) / max(1, max(xs) - min(xs)),
                          (alloc.height - 2 * margin) / max(1, max(ys) - min(ys)), 2.0)
-        self.tx = alloc.width / 2 - (max(xs) + min(xs)) / 2 * self.scale
-        self.ty = alloc.height / 2 - (max(ys) + min(ys)) / 2 * self.scale
-        self.area.queue_draw()
+        self.center_graph()
 
     # -- the pointer -----------------------------------------------------
     def node_at(self, x, y):
@@ -1572,6 +1600,7 @@ class FamilyNetwork(Gramplet):
         if abs(event.x - x) + abs(event.y - y) > 4:
             self.dragged = True
         if self.dragged:
+            self.on_resize = None
             if self.grabbed is not None:
                 dx, dy = (event.x - x) / self.scale, (event.y - y) / self.scale
                 for node, nx, ny, share in self.grabbed[1]:
@@ -1703,6 +1732,7 @@ class FamilyNetwork(Gramplet):
         self.tx = event.x - (event.x - self.tx) * factor
         self.ty = event.y - (event.y - self.ty) * factor
         self.scale = scale
+        self.on_resize = None
         self.area.queue_draw()
         return True
 
@@ -1729,6 +1759,12 @@ class FamilyNetwork(Gramplet):
             person = find_object(db.get_person_from_handle, self.get_active("Person"))
         self.set_detail("family", self.family_text(family) if family else "")
         self.set_detail("person", self.person_text(person) if person else "")
+        # The Active Person may be outside the graph, so a node of their own
+        self.person_node = None
+        if person is not None:
+            self.person_node = Node("Person", person.get_handle())
+            self.person_node.sex = person.get_gender()
+        self.person_mark.queue_draw()
         node = self.hover
         text = ""
         if node is not None and db is not None:
@@ -1787,6 +1823,122 @@ class FamilyNetwork(Gramplet):
         if children:
             lines.append(_("%d children") % children if children > 1 else _("1 child"))
         return "\n".join(lines)
+
+
+def spread_angles(angles, held, gap):
+    """The angles (degrees) moved as little as possible so that all are at
+    least gap apart around the circle. held: the numbers of those that must
+    stay. Returns None when the others do not fit between them."""
+    held = sorted(held, key=lambda i: angles[i] % 360)
+    arcs = []  # [where it starts, its width, room for, [(angle in it, number)]]
+    for k, i in enumerate(held):
+        begin = angles[i] % 360
+        width = (angles[held[(k + 1) % len(held)]] - begin) % 360 or 360.0
+        if len(held) > 1 and width < gap - 1e-6:
+            return None
+        if len(held) > 1 and width > 360 - 1e-6:
+            return None  # two held at the same angle
+        arcs.append([begin, width, int(width / gap + 1e-6) - 1, []])
+    for i, angle in enumerate(angles):
+        if i in held:
+            continue
+        arc = min(arcs, key=lambda a: (angle - a[0]) % 360)
+        arc[3].append(((angle - arc[0]) % 360, i))
+    if sum(max(0, arc[2]) for arc in arcs) < len(angles) - len(held):
+        return None
+    # Too many between two held ones: the one nearest an arc with room goes
+    for arc in arcs:
+        while len(arc[3]) > max(0, arc[2]):
+            best = None
+            for item in arc[3]:
+                angle = arc[0] + item[0]
+                for other in arcs:
+                    if other is arc or len(other[3]) >= other[2]:
+                        continue
+                    after = (other[0] - angle) % 360  # to its near edge
+                    before = (angle - other[0] - other[1]) % 360
+                    way = min((after, 0.0), (before, other[1]))
+                    if best is None or way[0] < best[0]:
+                        best = (way[0], item, other, way[1])
+            _way, item, other, place = best
+            arc[3].remove(item)
+            other[3].append((place, item[1]))
+    result = list(angles)
+    for begin, width, _room, members in arcs:
+        members.sort()
+        # Least squares with a least distance: neighbors that are too close
+        # form a block, placed around the mean of where they were
+        blocks = []  # [sum, count]
+        for k, (angle, _i) in enumerate(members):
+            blocks.append([angle - k * gap, 1])
+            while len(blocks) > 1 and (blocks[-2][0] / blocks[-2][1]
+                                       > blocks[-1][0] / blocks[-1][1]):
+                total, count = blocks.pop()
+                blocks[-1][0] += total
+                blocks[-1][1] += count
+        bases = [total / count for total, count in blocks for _n in range(count)]
+        last = width - len(members) * gap
+        for k, (base, (_angle, i)) in enumerate(zip(bases, members)):
+            result[i] = begin + max(gap, min(last, base)) + k * gap
+    return result
+
+
+def spread_people(points, pairs, start, fixed, passes=60):
+    """Turn people around their families until no two lines from a family to
+    its people are within PERSON_GAP degrees (evenly around, for a family of
+    more than 36). A person turns with everything beyond them, so the shape
+    of the rest is kept. The families go from the middle outward; where
+    relatives married, families share people by more than one way, and it
+    takes more than one pass."""
+    points = list(points)
+    people, links = {}, {}
+    for person, family in dict.fromkeys(pairs):
+        people.setdefault(family, []).append(person)
+        links.setdefault(person, []).append(family)
+        links.setdefault(family, []).append(person)
+    # Each dot hangs from the one it was first reached from
+    source, order = {start: None}, [start]
+    hanging = {}
+    for here in order:
+        for other in links.get(here, []):
+            if other not in source:
+                source[other] = here
+                hanging.setdefault(here, []).append(other)
+                order.append(other)
+    for _pass in range(passes):
+        moved = False
+        for family in order:
+            members = people.get(family, [])
+            if len(members) < 2:
+                continue
+            fx, fy = points[family]
+            angles = [math.degrees(math.atan2(points[p][1] - fy, points[p][0] - fx))
+                      for p in members]
+            gap = min(PERSON_GAP + 0.01, 360 / len(members))
+            around = sorted(a % 360 for a in angles)
+            if all((b - a) >= gap - 0.005 for a, b in
+                   zip(around, around[1:] + [around[0] + 360])):
+                continue
+            # Held: the person toward the middle, and those with a place on
+            # the clock, unless the others do not fit then
+            first = [k for k, p in enumerate(members) if p == source[family]] or [0]
+            held = sorted(set(first) | {k for k, p in enumerate(members) if p in fixed})
+            turned = spread_angles(angles, held, gap) or spread_angles(angles, first, gap)
+            for person, old, new in zip(members, angles, turned):
+                if abs(new - old) % 360 < 1e-9:
+                    continue
+                moved = True
+                turn = math.radians(new - old)
+                cos, sin = math.cos(turn), math.sin(turn)
+                queue = [person]
+                for here in queue:
+                    x, y = points[here][0] - fx, points[here][1] - fy
+                    points[here] = (fx + x * cos - y * sin, fy + x * sin + y * cos)
+                    queue.extend(h for h in hanging.get(here, []) if h != family)
+        if not moved:
+            break
+    return points
+
 
 def spring_numpy(numpy, points, pairs, fixed=None, rounds=300):
     """The force directed layout, all pairs at once with numpy. fixed:

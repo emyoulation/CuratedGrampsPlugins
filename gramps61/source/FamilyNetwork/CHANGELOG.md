@@ -1,6 +1,12 @@
 # Family Network Changelog
 [README.md](README.md) ● [CHANGELOG.md](CHANGELOG.md)
 
+## 0.0.5
+- In Details, the Active Person's dot is in the color of their sex, as in the graph. Before, it was always in the text color.
+- The graph starts fitted to the gramplet's space, whatever size Gramps settles on while it starts. Until you zoom or drag, it is fitted again when that space changes.
+- Undocking the gramplet, or docking it again, now centers the graph in its new window at the same zoom. Before, it was fitted to the window.
+- The lines from a family to its people are at least 10 degrees apart, so none lie on top of one another. In a family of more than 36 people, they are evenly spaced.
+
 ## 0.0.4
 - Right-click a person or a family square: **Edit...** opens Edit Person or Edit Family. Before, a family square had no right-click menu.
 - The Details heading **Pointing at** is now **Indicated**, and the Legend's Ring row reads "Active Family, Active Person, indicated".

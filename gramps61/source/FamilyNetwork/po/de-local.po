@@ -1,11 +1,11 @@
-# German translation of the 0.0.4 Family Network gramplet addon for Gramps.
+# German translation of the Family Network gramplet addon for Gramps.
 # Copyright (C) 2026 Brian McCullough
 # This file is distributed under the same license as the Family Network package.
 # Claude AI (wish coding by Brian McCullough), 2026. Draft: to be checked by a native speaker.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Family Network 0.0.4\n"
+"Project-Id-Version: Family Network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-24 09:05-0600\n"
 "PO-Revision-Date: 2026-12-24 09:05-0600\n"

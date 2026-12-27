@@ -1,5 +1,16 @@
 [
   {
+    "n": "Familienetværk",
+    "i": "FamilyNetwork",
+    "t": 10,
+    "d": "En graf med knuder og kanter over familierne og personerne op til tre trin fra den aktive familie. Klik på en familie for at gøre den til den aktive familie, eller på en person for at gøre vedkommende til den aktive person.",
+    "v": "0.0.5",
+    "g": "5.2",
+    "s": 1,
+    "z": "FamilyNetwork.addon.tgz",
+    "h": "https://gramps.discourse.group/t/10398/4"
+  },
+  {
     "n": "Fuzzy Match API",
     "i": "Fuzzy Match API",
     "t": 6,

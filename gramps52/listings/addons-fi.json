@@ -119,5 +119,16 @@
     "s": 3,
     "z": "FuzzyRules.addon.tgz",
     "h": "https://github.com/emyoulation/CuratedGrampsPlugins/blob/main/gramps61/source/FuzzyRules/README.md"
+  },
+  {
+    "n": "Sukuverkko",
+    "i": "FamilyNetwork",
+    "t": 10,
+    "d": "Solmu- ja särmäkaavio perheistä ja henkilöistä enintään kolmen askeleen päässä aktiivisesta perheestä. Napsauta perhettä tehdäksesi siitä aktiivisen perheen tai henkilöä tehdäksesi hänestä aktiivisen henkilön.",
+    "v": "0.0.5",
+    "g": "5.2",
+    "s": 1,
+    "z": "FamilyNetwork.addon.tgz",
+    "h": "https://gramps.discourse.group/t/10398/4"
   }
 ]
