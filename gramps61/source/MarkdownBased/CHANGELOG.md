@@ -2,6 +2,10 @@
 
 [README.md](README.md) ● [CHANGELOG.md](CHANGELOG.md) ● [MarkdownUtils_PLAN.md](MarkdownUtils_PLAN.md) ● [MarkdownUtils_DEVELOPER.md](MarkdownUtils_DEVELOPER.md) ● [HelpDocButton.md](HelpDocButton.md)
 
+## v0.2.7
+### Changed
+- Released together with Plugin Manager plus 2.1.10, which is in the same package. Markdown Utils itself has no changes.
+
 ## v0.2.6
 ### Fixed
 - A README opened from a Help button inside a modal dialog, such as the Date selection dialog, is now an ordinary window: it takes the mouse and keyboard, and on GNOME it can be moved beside the dialog for reference. Before, it ignored input until the dialog was closed, and Gramps made it a modal child of the dialog. New public function: `release_from_modal_grab()`, called by `cb_show_help()`.

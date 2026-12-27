@@ -46,8 +46,11 @@ each imported Media object is checked to find its file.
 The last choice is remembered in PackageImportOptions.ini next to this
 module and is used without asking on the command line.
 
-It also makes the Import dialog's "Select file type" list show each
-format's extension, e.g. "Gramps package (portable XML) (.gpkg)".
+It also gives the two Gramps XML formats the same explicit names in the
+Export assistant ("Choose the output format") and in the Import dialog's
+"Select file type" list, which shows the extension of every format.
+
+The export options for both formats are in PackageExportOptions.py.
 """
 
 import gzip
@@ -67,6 +70,7 @@ from gramps.gen.db import DbTxn
 from gramps.gen.lib import Tag
 from gramps.gen.plug import BasePluginManager
 from gramps.gen.utils.file import media_path
+from gramps.version import VERSION_TUPLE
 
 # The media import code (dialogs, conflicts, extraction, summary), kept in
 # this addon; PR Gedcom has a copy for GEDZIP archives
@@ -93,6 +97,9 @@ from PackageImportMedia import (
     safe_parts,
 )
 
+# The export options, kept in this addon
+from PackageExportOptions import patch_exporters, use_settings
+
 # The import record and import change times, kept in this addon; PR Gedcom
 # has the same file
 from PackageImportRecord import change_times_from_file, record_import, snapshot
@@ -105,9 +112,12 @@ _ = _trans.gettext
 
 LOG = logging.getLogger(".PackageImportOptions")
 
+# The text file that the package exporter of this addon puts first in a package
+INVENTORY = re.compile(r"Inventory_\d{8}\.txt")
+
 PLUGIN_ID = "PackageImportOptions"
 CORE_PLUGIN_ID = "im_gpkg"
-CORE_XML_ID = "im_xml"
+CORE_XML_ID = "im_gramps"
 IMPORTER = "Package Import Options"
 IMPORTER_DESCRIPTION = _("Gramps XML and Gramps package importer")
 
@@ -118,10 +128,12 @@ CONFIG.register("meta.plugin_id", PLUGIN_ID)
 CONFIG.register("meta.schema_version", "1")
 CONFIG.register("import.media_mode", MODE_AS_PACKED)
 CONFIG.register("import.conflict_action", CONFLICT_KEEP)  # command line only
+use_settings(CONFIG)
 CONFIG.load()
 
-_CORE_IMPDATA = None  # the core im_gpkg import function, once patched
-_CORE_XMLDATA = None  # the core im_xml import function, once patched
+# The core import functions, once patched; kept when Gramps reloads its plugins
+_CORE_IMPDATA = globals().get("_CORE_IMPDATA")  # of im_gpkg
+_CORE_XMLDATA = globals().get("_CORE_XMLDATA")  # of im_gramps
 
 
 # ------------------------------------------------------------
@@ -132,11 +144,14 @@ _CORE_XMLDATA = None  # the core im_xml import function, once patched
 def media_members(archive):
     """
     Return {member name: Member} for the media files in a package:
-    regular files with safe names, excluding the XML data file.
+    regular files with safe names, excluding the XML data file and the
+    Inventory that the package exporter of this addon adds.
     """
     members = {}
     for info in archive.getmembers():
         if not info.isfile() or info.name == XMLFILE:
+            continue
+        if INVENTORY.fullmatch(info.name):
             continue
         if safe_parts(info.name) is None:
             LOG.warning("Skipping unsafe package member: %s", info.name)
@@ -755,7 +770,41 @@ class CaptureUser:
         return self._user.info(msg1, infotext, *args, **kwargs)
 
 
+def xml_parsers():
+    """
+    The GrampsParser classes of the core XML importer. Gramps loads the
+    importer of .gramps files as the plugin module "importxml", and the
+    package importer uses gramps.plugins.importer.importxml: the same file,
+    loaded twice, so there are two classes to patch.
+    """
+    # pylint: disable=import-outside-toplevel
+    from gramps.plugins.importer.importxml import GrampsParser
+
+    parsers = [GrampsParser]
+    plugin_parser = getattr(_CORE_XMLDATA, "__globals__", {}).get("GrampsParser")
+    if plugin_parser is not None and plugin_parser is not GrampsParser:
+        parsers.append(plugin_parser)
+    return parsers
+
+
 @contextmanager
+def patched_parsers(patch):
+    """
+    Call patch(parser class) for {method name: replacement} on each XML
+    parser class, and put the core methods back afterward.
+    """
+    core = []
+    try:
+        for parser in xml_parsers():
+            for name, method in patch(parser).items():
+                core.append((parser, name, getattr(parser, name)))
+                setattr(parser, name, method)
+        yield
+    finally:
+        for parser, name, method in reversed(core):
+            setattr(parser, name, method)
+
+
 def no_file_time():
     """
     The core XML importer gives an object with no change attribute the
@@ -763,22 +812,19 @@ def no_file_time():
     place of their own. While this is in effect it uses none (0) instead,
     so change_times_from_file keeps each object's own change time.
     """
-    # pylint: disable=import-outside-toplevel
-    from gramps.plugins.importer.importxml import GrampsParser
-
-    core_init = GrampsParser.__init__
-
-    def init(self, database, user, change, *args, **kwargs):
-        core_init(self, database, user, 0, *args, **kwargs)
-
-    GrampsParser.__init__ = init
-    try:
-        yield
-    finally:
-        GrampsParser.__init__ = core_init
 
 
-@contextmanager
+    def patch(parser):
+        core_init = parser.__init__
+
+        def init(self, database, user, change, *args, **kwargs):
+            core_init(self, database, user, 0, *args, **kwargs)
+
+        return {"__init__": init}
+
+    return patched_parsers(patch)
+
+
 def existing_tags_kept(database):
     """
     Gramps has no merge for tags. The core XML importer gives a tag whose
@@ -790,55 +836,52 @@ def existing_tags_kept(database):
     The handle is matched first, then the name. Gramps writes the tags at
     the top of its XML, before anything that uses them.
     """
-    # pylint: disable=import-outside-toplevel
-    from gramps.plugins.importer.importxml import GrampsParser
-
     existing = set(database.get_tag_handles())
     by_name = {}
     for tag_handle in existing:
         by_name.setdefault(database.get_tag_from_handle(tag_handle).get_name(), tag_handle)
-    core_inaugurate = GrampsParser.inaugurate
-    core_start_tag = GrampsParser.start_tag
-    core_stop_tag = GrampsParser.stop_tag
 
-    def inaugurate(self, handle, target, prim_obj):
-        if target == "tag":
-            key = str(handle.replace("_", ""))
-            if key in existing and key not in self.import_handles:
-                self.import_handles[key] = {"tag": [key, True]}
-                LOG.debug("tag %s is in the tree already; it is used as it is", key)
-        return core_inaugurate(self, handle, target, prim_obj)
+    def patch(parser):
+        core_inaugurate = parser.inaugurate
+        core_start_tag = parser.start_tag
+        core_stop_tag = parser.stop_tag
 
-    def start_tag(self, attrs):
-        if self.note is None:
-            key = str(attrs["handle"].replace("_", ""))
-            name = attrs.get("name")
-            if key not in existing and key not in self.import_handles and name in by_name:
-                self.import_handles[key] = {"tag": [by_name[name], True]}
-                LOG.debug("tag %r is in the tree already; it is used as it is", name)
-                key = by_name[name]
-            if key in existing:
-                inaugurate(self, attrs["handle"], "tag", Tag)  # map the handle only
-                self.tag = None
-                self.pio_existing_tag = True
-                return None
-        return core_start_tag(self, attrs)
+        def inaugurate(self, handle, target, prim_obj):
+            if target == "tag":
+                key = str(handle.replace("_", ""))
+                if key in existing and key not in self.import_handles:
+                    self.import_handles[key] = {"tag": [key, True]}
+                    LOG.debug("tag %s is in the tree already; it is used as it is", key)
+            return core_inaugurate(self, handle, target, prim_obj)
 
-    def stop_tag(self, *tag):
-        if self.note is None and getattr(self, "pio_existing_tag", False):
-            self.pio_existing_tag = False
-            return
-        core_stop_tag(self, *tag)
+        def start_tag(self, attrs):
+            if self.note is None:
+                key = str(attrs["handle"].replace("_", ""))
+                name = attrs.get("name")
+                if key not in existing and key not in self.import_handles and name in by_name:
+                    self.import_handles[key] = {"tag": [by_name[name], True]}
+                    LOG.debug("tag %r is in the tree already; it is used as it is", name)
+                    key = by_name[name]
+                if key in existing:
+                    inaugurate(self, attrs["handle"], "tag", Tag)  # map the handle only
+                    self.tag = None
+                    self.pio_existing_tag = True
+                    return None
+            return core_start_tag(self, attrs)
 
-    GrampsParser.inaugurate = inaugurate
-    GrampsParser.start_tag = start_tag
-    GrampsParser.stop_tag = stop_tag
-    try:
-        yield
-    finally:
-        GrampsParser.inaugurate = core_inaugurate
-        GrampsParser.start_tag = core_start_tag
-        GrampsParser.stop_tag = core_stop_tag
+        def stop_tag(self, *tag):
+            if self.note is None and getattr(self, "pio_existing_tag", False):
+                self.pio_existing_tag = False
+                return
+            core_stop_tag(self, *tag)
+
+        return {
+            "inaugurate": inaugurate,
+            "start_tag": start_tag,
+            "stop_tag": stop_tag,
+        }
+
+    return patched_parsers(patch)
 
 
 def recorded(database, filename, user, version, run):
@@ -865,7 +908,7 @@ def recorded(database, filename, user, version, run):
 
 
 def xml_imp_data(database, filename, user):
-    """Replacement for the core im_xml (.gramps) import function."""
+    """Replacement for the core im_gramps (.gramps) import function."""
     return recorded(
         database,
         filename,
@@ -911,13 +954,45 @@ imp_data.package_import_options = True
 
 # ------------------------------------------------------------
 #
-# Import dialog: show extensions in "Select file type"
+# Names of the Gramps XML formats in the Export and Import dialogs
 #
 # ------------------------------------------------------------
+# The same names for export and import. The export names mark the access
+# keys that Gramps uses for these two.
+EXPORT_NAMES = {
+    "ex_gramps": _("Gramps _XML (.gramps) family tree records"),
+    "ex_gpkg": _("Gra_mps XML Package (.gpkg) family tree records and media"),
+}
+IMPORT_NAMES = {
+    CORE_XML_ID: EXPORT_NAMES["ex_gramps"].replace("_", ""),
+    CORE_PLUGIN_ID: EXPORT_NAMES["ex_gpkg"].replace("_", ""),
+}
+
+
+def patch_export_names():
+    """
+    Use the explicit names on the "Choose the output format" page of the
+    Export assistant.
+    """
+    # pylint: disable=protected-access
+    pmgr = BasePluginManager.get_instance()
+    for plugin_id, name in EXPORT_NAMES.items():
+        pdata = pmgr.get_plugin(plugin_id)
+        if pdata is None:
+            LOG.warning("Core plugin %s not found; its name is unchanged", plugin_id)
+            continue
+        old_name, pdata.name_accell = pdata.name_accell, name
+        # If the export plugin list was already built, rename that copy too.
+        for exp in getattr(pmgr, "_BasePluginManager__export_plugins", []):
+            if exp.get_name() == old_name and exp.get_extension() == pdata.extension:
+                exp._Plugin__name = name
+
+
 def patch_format_selector():
     """
-    Make the Import dialog's "Select file type" list show each format as
-    "Name (.ext)", the same way the dialog's file filter list does.
+    Make the Import dialog's "Select file type" list use the explicit names
+    for the Gramps XML formats, and show the others as "Name (.ext)", the
+    same way the dialog's file filter list does.
     """
     # pylint: disable=import-outside-toplevel
     from gramps.gui.dbloader import GrampsFormatWidget
@@ -927,11 +1002,19 @@ def patch_format_selector():
         return
 
     def set_with_extensions(self, format_list):
-        labelled = [
-            (fmt, label if fmt == "auto" else "%s (.%s)" % (label, fmt))
-            for fmt, label in format_list
-        ]
-        core_set(self, labelled)
+        pmgr = BasePluginManager.get_instance()
+        names = {}
+        for plugin_id, name in IMPORT_NAMES.items():
+            pdata = pmgr.get_plugin(plugin_id)
+            if pdata is not None:
+                names[(pdata.extension, pdata.name)] = name
+
+        def label_of(fmt, label):
+            if fmt == "auto":
+                return label
+            return names.get((fmt, label)) or "%s (.%s)" % (label, fmt)
+
+        core_set(self, [(fmt, label_of(fmt, label)) for fmt, label in format_list])
 
     set_with_extensions.package_import_options = True
     GrampsFormatWidget.set = set_with_extensions
@@ -969,6 +1052,9 @@ def load_on_reg(dbstate, uistate, plugin):
     global _CORE_IMPDATA, _CORE_XMLDATA
     if uistate is not None:
         patch_format_selector()
+        patch_export_names()
+    if VERSION_TUPLE >= (6, 0, 0):  # not tested with earlier versions
+        patch_exporters(BasePluginManager.get_instance())
     core_xml = patch_core(CORE_XML_ID, xml_imp_data)
     if core_xml is not None:
         _CORE_XMLDATA = core_xml

@@ -1,5 +1,6 @@
 # Idle Hidden Bars
 <!-- undocked=false -->
+[README.md](README.md) ● [CHANGELOG.md](CHANGELOG.md)
 
 Idle Hidden Bars makes Gramps do less work behind the scenes. When you hide the Sidebar or the Bottombar, the gramplets in that bar now rest until you show the bar again. Gramplets that you undock into their own windows always stay up to date.
 

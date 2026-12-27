@@ -1,4 +1,8 @@
 # Changelog: Plugin Manager plus
+## 2.1.10 - 2026-12-26
+### Added
+- A help link, which opens the addon folder on GitHub.
+
 ## 2.1.9 - 2026-12-09
 ### Fixed
 - Opening **Help → Plugin Manager** while Plugin Manager plus is already open now brings the open window to the front. Before, the "window is already active" signal was treated as a failure: an error went to the terminal and Gramps' own Plugin Manager opened as a second window.

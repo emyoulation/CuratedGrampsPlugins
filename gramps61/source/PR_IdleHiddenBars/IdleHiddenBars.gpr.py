@@ -30,7 +30,7 @@ if (5, 2, 0) <= VERSION_TUPLE < (6, 3, 0):
             "catches up when the bar is shown again. Undocked gramplets keep "
             "updating."
         ),
-        version="0.1.0",  # build 20261126.1914
+        version="0.1.1",  # build 20261226.2229
         gramps_target_version=major_version,
         status=EXPERIMENTAL,
         fname="IdleHiddenBars.py",
@@ -39,5 +39,5 @@ if (5, 2, 0) <= VERSION_TUPLE < (6, 3, 0):
         maintainers=["Brian McCullough"],
         maintainers_email=[""],
         load_on_reg=True,
-        help_url="https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/IdleHiddenBars",
+        help_url="https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/PR_IdleHiddenBars",
     )

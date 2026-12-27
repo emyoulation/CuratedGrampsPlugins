@@ -1,7 +1,8 @@
 # Change log (AddonPackShip — Gramps Addon Packaging Tool)
 [**QuickStart.md**](QuickStart.md) ● [**README.md**](README.md) ● [**Change Log**](CHANGELOG.md)
 
-## Unreleased
+## 1.9.27
+- **An addon folder with a space in its name is no longer packed.** Gramps cannot open a download address with a space, so such an addon failed to install from the Addon Manager. The build now stops with an error that asks for the folder to be renamed.
 - **Documentation: new Known Issues section** in the README. Its first entry: the results dialog steals the keyboard focus when a run ends while you are typing in another window.
 
 ## 1.9.26

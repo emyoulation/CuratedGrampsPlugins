@@ -1,5 +1,10 @@
 # Package Import Options
+
+[README.md](README.md) ● [CHANGELOG.md](CHANGELOG.md)
+
 A Gramps package (a `.gpkg` file) holds a family tree together with its pictures, documents and other media files. When you import a package, this addon asks how those media files should be handled, and then makes sure Gramps can find them afterward.
+
+It also adds options when you export to Gramps XML: see [Export options](#export-options).
 
 ![The Import Gramps package dialog](media/ImportOptions.png)
 
@@ -66,14 +71,46 @@ These apply to `.gramps` files as well as to packages.
 - **A record of each import.** Each import adds a citation of the source **Package Import Options importer**, dated the day of the import, with the path of the file as its Volume/Page. Every import uses the same source and adds a new citation. Under the citation, a note of type "Import report" holds the number of new objects of each kind and the summary of the media files. The source, the citation and the note are private, so an export with **Do not include records marked private** leaves them out.
 - **Default source.** When **Add default source on GEDCOM import** is checked in **Preferences > Import**, the import citation is also added to each imported person, family and media object that has no citation of its own. Gramps itself applies this option only to GEDCOM imports. Feature request [0014420](https://gramps-project.org/bugs/view.php?id=14420) asks for it to apply to every importer.
 
-## File types in the Import dialog
-This addon also shows the file extension of each format in the **Select file type** list of the Import dialog, for example "Gramps package (portable XML) (.gpkg)" and "Gramps XML Family Tree (.gramps)". This makes it easier to tell the formats apart.
+## Export options
+These options are on the **Export options** page of the Export assistant (**Family Trees > Export...**), below the usual filters. They are for both Gramps formats, in Gramps 6.0 and newer.
+
+### Export only: Places, Repositories, Sources
+Use this to copy, for example, all places to a new family tree. Check one or more:
+
+- The records they use are included: enclosing places, citations, sources, repositories, notes, media and tags.
+- People, families and events are left out. The **Person Filter** changes to "None (no people, families or events)" automatically. This entry is just after "Include all selected people". If you select another person filter, the check marks are removed.
+- Links in notes to records that are not exported become plain text.
+- All sources are exported, not only the ones you use most.
+
+The **Privacy** and **Note** filters still work as usual. The check marks are not remembered, so the next export is complete again.
+
+### Description, Researcher and Database owner
+Type a description of the export, and choose the contact details to add. At first, only the researcher is included. An option is dimmed when its form is blank. The researcher is filled in with **Edit > Preferences > Researcher**, and the database owner with **Tools > Family Tree Processing > Edit Database Owner Information**.
+
+They are stored in these places, together with the date and the number of records of each kind:
+
+- **The Inventory** (packages only): a text file at the top of the package, such as `Inventory_20261226.txt`. It has the description first, then the number of records, then the contact details.
+- **A comment inside the file**, which programs such as ExifTool can read without decompressing the file: `exiftool -Comment data.gramps`. It is a shorter form of the Inventory, without the kinds of records that were not exported. It is limited to 500 characters. A `.gramps` file exported without **Use Compression** has no such comment.
+- **A comment in the file system** (Linux only), with the same short text: `getfattr -d data.gramps`. It can be lost when the file is copied or sent.
+
+These options do not change the Gramps XML. As always in Gramps, the XML contains the database owner. To leave the owner out, edit the family tree.
+
+### Reset
+The **Reset** button sets all the options on the page to their defaults: the filters and their order, the check marks, the contact details and the description.
+
+## File types in the Export and Import dialogs
+The two Gramps formats have similar names, so this addon makes clear what each one holds. The names are the same on the **Choose the output format** page of the Export assistant and in the **Select file type** list of the Import dialog:
+
+- **Gramps XML (.gramps) family tree records**
+- **Gramps XML Package (.gpkg) family tree records and media**
+
+The **Select file type** list also shows the file extension of every other format, for example "GEDCOM (.ged)".
 
 ## Using Gramps from the command line
 When you import a package from the command line, no dialog is shown. The addon uses the choice you made last time in the dialog. If a different file with the same name is already there, it keeps the existing file. To change that, edit `import.conflict_action` in the settings file below and set it to `keep`, `overwrite` or `rename`.
 
 ## Settings file
-The addon keeps its settings in `PackageImportOptions.ini`, in the same folder as the addon. It stores the last choice from the dialog and the command line answer for conflicts.
+The addon keeps its settings in `PackageImportOptions.ini`, in the same folder as the addon. It stores the last choice from the dialog, the command line answer for conflicts, the last description, and the choice of contact details.
 
 ## Assumptions I made
 This README is a draft for review. These are the assumptions behind it:
@@ -82,14 +119,16 @@ This README is a draft for review. These are the assumptions behind it:
 - The first choice is selected the first time the dialog opens. After that, the dialog opens on the last choice you made.
 - **Overwrite** does not keep a backup copy of the old file.
 - **Into matching folders** never changes the base media path, because the files it finds in matching folders depend on the current base media path.
-- The addon supports Gramps 5.2 and newer. It was tested with Gramps 6.0.8.
+- The addon supports Gramps 5.2 and newer. The export options need Gramps 6.0. It was tested with Gramps 6.0.8.
 
 ## For developers
-The dialogs, the conflict question, the extraction and the after-import steps are in `PackageImportMedia.py`. [PR Gedcom](../PR%20Gedcom/README.md) has the same file, as `PRGedcomMedia.py`, for GEDZIP archives. Change one, then copy it over the other. Its log messages go to the logger of the importer registered in the addon folder (`.PackageImportOptions` here), so that each addon installs on its own. If both importers become part of Gramps, the copies can become one shared module. `PackageImportRecord.py` (the import record, change dates and import tag) is shared with PR Gedcom the same way, as `PRGedcomImportRecord.py`.
+The dialogs, the conflict question, the extraction and the after-import steps are in `PackageImportMedia.py`. [PR Gedcom](../PR_Gedcom/README.md) has the same file, as `PRGedcomMedia.py`, for GEDZIP archives. Change one, then copy it over the other. Its log messages go to the logger of the importer registered in the addon folder (`.PackageImportOptions` here), so that each addon installs on its own. If both importers become part of Gramps, the copies can become one shared module. `PackageImportRecord.py` (the import record, change dates and import tag) is shared with PR Gedcom the same way, as `PRGedcomImportRecord.py`.
 
-The addon also replaces the import function of the core Gramps XML importer (plugin id `im_xml`), to keep the change dates, reuse existing tags and add the import record.
+The addon also replaces the import function of the core Gramps XML importer (plugin id `im_gramps`), to keep the change dates, reuse existing tags and add the import record.
 
-The addon is a monkey patch, loaded when Gramps starts (`load_on_reg`). It replaces the import function of the core Gramps package importer (plugin id `im_gpkg`) with one that shows the dialog and then either calls the core function (as packed) or extracts the media itself. It also wraps `GrampsFormatWidget.set` in `gramps/gui/dbloader.py` to add the extensions to the **Select file type** list.
+The addon is a monkey patch, loaded when Gramps starts (`load_on_reg`). It replaces the import function of the core Gramps package importer (plugin id `im_gpkg`) with one that shows the dialog and then either calls the core function (as packed) or extracts the media itself. It also wraps `GrampsFormatWidget.set` in `gramps/gui/dbloader.py` for the names in the **Select file type** list, and changes the `name_accell` of the core exporters `ex_gramps` and `ex_gpkg`.
+
+The export options are in `PackageExportOptions.py`. It replaces the export function and the options page of `ex_gramps` and `ex_gpkg`, and calls the XML writer of Gramps. The tests are in `test/PackageExportOptions_test.py`.
 
 - Media files are found in the archive by their stored path. The package writer removes the leading `/` from absolute paths, so "into matching folders" tries each path first inside the base media path and then (on Linux and macOS) as an absolute path.
 - Identical files are found by comparing md5 checksums, the same method Gramps uses for media.

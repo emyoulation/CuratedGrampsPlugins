@@ -57,7 +57,7 @@ if (5, 2, 0) <= VERSION_TUPLE <= (6,2,0):
             " listing import, and a locally-cached wiki addon catalog"
             " (with thumbnails) shared by installed and available addons."
         ),
-        version="2.1.9",  # build 20261209.2247
+        version="2.1.10",  # build 20261226.2229
         gramps_target_version=major_version,
         status=BETA,
         fname="PluginManagerPlusLoad.py",
@@ -65,6 +65,7 @@ if (5, 2, 0) <= VERSION_TUPLE <= (6,2,0):
         authors_email=["paulr2787@gmail.com"],
         maintainers=["Brian McCullough"],
         maintainers_email=["emyoulation@yahoo.com"],
+        help_url="https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/MarkdownBased/PluginMgrPlus",
         category=TOOL_UTILS,
         load_on_reg=True,
         #help_url="Addon:Plugin_Manager_Plus",

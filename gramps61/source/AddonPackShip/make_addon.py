@@ -754,6 +754,15 @@ def build_addon(addon_path: str, output_dir: str,
     mode_label = "β Beta" if build_mode == 'beta' else "Δ Release"
     
     print(f"Building {addon_name} [{mode_label}]...")
+
+    # The folder name becomes part of the download address. Gramps does not
+    # encode it, so an addon with a space in its name cannot be installed
+    # from the Addon Manager.
+    if not re.fullmatch(r"[A-Za-z0-9._-]+", addon_name):
+        print(f"  Error: '{addon_name}' cannot be downloaded by Gramps. Rename"
+              f" the folder: use only the letters A to Z, digits, '_', '-'"
+              f" and '.' (no spaces).")
+        return False
     
     # Compile translations first (both modes)
     compile_translations(addon_path, output_dir)

@@ -38,7 +38,7 @@ if (5, 2, 0) <= VERSION_TUPLE <= (6, 2, 0):
             "Matches people with a name field having the same custom"
             " Soundex phonetic encoding as a test name."
         ),
-        version="0.1.1",  # build 20261106.1730
+        version="0.1.2",  # build 20261226.2229
         authors=["Jerome Rapinat", "Claude"],
         maintainers=["Jerome Rapinat"],
         gramps_target_version=major_version,
@@ -48,6 +48,6 @@ if (5, 2, 0) <= VERSION_TUPLE <= (6, 2, 0):
         namespace="Person",  # one of the primary object classes
         help_url=(
             "https://github.com/emyoulation/CuratedGrampsPlugins"
-            "/blob/main/gramps61/source/FussyRules_romjerome"
+            "/blob/main/gramps61/source/FuzzyRules_romjerome"
         ),
     )

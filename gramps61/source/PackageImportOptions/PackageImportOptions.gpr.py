@@ -19,7 +19,8 @@
 
 """
 Registration for Package Import Options: a monkey patch that adds media
-choices to the core Gramps XML Package (.gpkg) importer.
+choices to the core Gramps XML Package (.gpkg) importer, and options to the
+core Gramps XML (.gramps) and Package exporters.
 """
 
 from gramps.version import major_version, VERSION_TUPLE
@@ -31,9 +32,11 @@ if (5, 2, 0) <= VERSION_TUPLE < (6, 2, 0):
         name=_("Package Import Options"),
         description=_(
             "Adds media choices when importing a Gramps XML Package (.gpkg): "
-            "Tree Data only, media as packed, or media with tidied folders."
+            "Tree Data only, media as packed, or media with tidied folders. "
+            "Adds options when exporting Gramps XML: only Places, Repositories "
+            "or Sources, a description, and an Inventory file in packages."
         ),
-        version="0.1.0",  # build 20261123.0344
+        version="0.2.0",  # build 20261226.1748
         gramps_target_version=major_version,
         status=EXPERIMENTAL,
         fname="PackageImportOptions.py",
