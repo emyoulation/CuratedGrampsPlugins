@@ -637,6 +637,20 @@
     "h": "https://gramps.discourse.group/t/10398/4"
   },
   {
+    "n": "Réseau familial 3D",
+    "i": "FamilyNetwork3D",
+    "t": 10,
+    "d": "Le graphe du Réseau familial avec le temps comme troisième dimension : chaque personne est une ligne, de la naissance au décès. Tournez-le pour le voir de dessus, de côté ou incliné. Nécessite l'extension Réseau familial.",
+    "v": "0.0.1",
+    "g": "6.1",
+    "s": 1,
+    "z": "FamilyNetwork3D.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/FamilyNetwork3D",
+    "do": [
+      "FamilyNetwork"
+    ]
+  },
+  {
     "n": "Soundex match of People with the <names>",
     "i": "FuzzyMatchingEncoder:soundex",
     "t": 13,

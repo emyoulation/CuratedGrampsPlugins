@@ -615,6 +615,20 @@
     "h": "https://gramps.discourse.group/t/10398/4"
   },
   {
+    "n": "Red familiar 3D",
+    "i": "FamilyNetwork3D",
+    "t": 10,
+    "d": "El grafo de la Red familiar con el tiempo como tercera dimensión: cada persona es una línea desde el nacimiento hasta la defunción. Gírelo para verlo desde arriba, de lado o inclinado. Necesita el complemento Red familiar.",
+    "v": "0.0.1",
+    "g": "6.1",
+    "s": 1,
+    "z": "FamilyNetwork3D.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/FamilyNetwork3D",
+    "do": [
+      "FamilyNetwork"
+    ]
+  },
+  {
     "n": "Reorganize Tags",
     "i": "ReorganizeTags",
     "t": 2,

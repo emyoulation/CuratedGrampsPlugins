@@ -23,6 +23,17 @@
     "h": "https://gramps.discourse.group/t/10398/4"
   },
   {
+    "n": "Familiennetz 3D",
+    "i": "FamilyNetwork3D",
+    "t": 10,
+    "d": "Der Graph des Familiennetzes mit der Zeit als dritter Dimension: Jede Person ist eine Linie von der Geburt bis zum Tod. Drehen Sie ihn, um ihn von oben, von der Seite oder geneigt zu sehen. Benötigt die Erweiterung Familiennetz.",
+    "v": "0.0.1",
+    "g": "5.2",
+    "s": 1,
+    "z": "FamilyNetwork3D.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/FamilyNetwork3D"
+  },
+  {
     "n": "Fuzzy Match API",
     "i": "Fuzzy Match API",
     "t": 6,

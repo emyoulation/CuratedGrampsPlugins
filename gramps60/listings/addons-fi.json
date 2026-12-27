@@ -659,6 +659,17 @@
     "h": "https://gramps.discourse.group/t/10398/4"
   },
   {
+    "n": "Sukuverkko 3D",
+    "i": "FamilyNetwork3D",
+    "t": 10,
+    "d": "Sukuverkon kaavio, jossa aika on kolmas ulottuvuus: jokainen henkilö on viiva syntymästä kuolemaan. Käännä kaaviota katsoaksesi sitä ylhäältä, sivulta tai kallistettuna. Vaatii Sukuverkko-lisäosan.",
+    "v": "0.0.1",
+    "g": "6.0",
+    "s": 1,
+    "z": "FamilyNetwork3D.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/FamilyNetwork3D"
+  },
+  {
     "n": "Tag Menu Colors",
     "i": "TagMenuColors",
     "t": 6,

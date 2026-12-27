@@ -23,6 +23,17 @@
     "h": "https://gramps.discourse.group/t/10398/4"
   },
   {
+    "n": "Family Network 3D",
+    "i": "FamilyNetwork3D",
+    "t": 10,
+    "d": "The Family Network graph with time as the third dimension: each person is a line from birth to death. Turn it to look from above, from the side or tilted. Needs the Family Network addon.",
+    "v": "0.0.1",
+    "g": "5.2",
+    "s": 1,
+    "z": "FamilyNetwork3D.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/FamilyNetwork3D"
+  },
+  {
     "n": "Fuzzy Match API",
     "i": "Fuzzy Match API",
     "t": 6,

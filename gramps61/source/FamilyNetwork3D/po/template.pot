@@ -1,0 +1,89 @@
+# Translation template for the 0.0.1 Family Network 3D gramplet addon for Gramps.
+# Copyright (C) 2026 Brian McCullough
+# This file is distributed under the same license as the Family Network 3D package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Family Network 3D 0.0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 14:40-0600\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: FamilyNetwork3D.gpr.py:32 FamilyNetwork3D.gpr.py:45
+msgid "Family Network 3D"
+msgstr ""
+
+#: FamilyNetwork3D.gpr.py:34
+msgid ""
+"The Family Network graph with time as the third dimension: each person is a "
+"line from birth to death. Turn it to look from above, from the side or "
+"tilted. Needs the Family Network addon."
+msgstr ""
+
+#: FamilyNetwork3D.py:181
+msgid "View from:"
+msgstr ""
+
+#: FamilyNetwork3D.py:183
+msgid ""
+"Ctrl and drag: turn around the dot pointed at.\n"
+"Ctrl and wheel: roll.\n"
+"Drag: move.\n"
+"Wheel: zoom."
+msgstr ""
+
+#: FamilyNetwork3D.py:187
+msgid "Top"
+msgstr ""
+
+#: FamilyNetwork3D.py:187
+msgid "From above: the flat Family Network graph"
+msgstr ""
+
+#: FamilyNetwork3D.py:188
+msgid "Tilted"
+msgstr ""
+
+#: FamilyNetwork3D.py:188
+msgid "Partly from above"
+msgstr ""
+
+#: FamilyNetwork3D.py:189
+msgid "Side"
+msgstr ""
+
+#: FamilyNetwork3D.py:189
+msgid "From the side: a timeline"
+msgstr ""
+
+#: FamilyNetwork3D.py:817
+msgid "Life line"
+msgstr ""
+
+#: FamilyNetwork3D.py:817
+msgid "From birth (dot) to death (bar)"
+msgstr ""
+
+#: FamilyNetwork3D.py:818
+msgid "Open ring"
+msgstr ""
+
+#: FamilyNetwork3D.py:818
+msgid "Probably still living"
+msgstr ""
+
+#: FamilyNetwork3D.py:819
+msgid "Thin life line"
+msgstr ""
+
+#: FamilyNetwork3D.py:819
+msgid "Estimated years: no birth or death date"
+msgstr ""

@@ -1,0 +1,72 @@
+# Family Network 3D
+[README.md](README.md) ● [Family Network](../FamilyNetwork/README.md)
+
+A gramplet that adds time to the [Family Network](../FamilyNetwork/README.md) graph as a third dimension. Each person is a line that rises from birth to death. Turn the graph to see who lived at the same time, how generations overlap, and where the gaps are.
+![The graph tilted: life lines rise from the distant past at the bottom, with the decades at the left](media/screenshot.png)
+
+This is an experimental addon. Comments and ideas are welcome.
+
+## What you need
+Family Network 3D is built on the **Family Network** addon, version 0.0.5 or later. Install both addons from the Addon Manager, then restart Gramps.
+
+## Getting started
+1. Open the Families view.
+2. Right-click the sidebar or bottombar, and choose **Add a gramplet** > **Family Network 3D**.
+3. Undock the gramplet, or make its panel wide. The graph needs space.
+4. The graph starts seen from above, and looks like Family Network.
+5. Point at a person, hold **Ctrl**, and move the mouse up. The graph tilts, and the life lines rise.
+6. Press **Top** at any time to return to the view from above.
+
+![The same family from above](media/top.png)
+
+## Moving around
+| Do this | What happens |
+|---|---|
+| **Top**, **Tilted**, **Side** | Shows the graph from above, partly from above, or from the side as a timeline |
+| **Fit** | Shows the whole graph again, from the current angle |
+| **Ctrl** and move the mouse | Turns and tilts the graph around the dot under the pointer |
+| **Ctrl** and drag on a row of Details | Turns the graph around the person or family of that row |
+| **Ctrl** and mouse wheel | Rolls the graph, as a steering wheel turns |
+| Drag | Moves the graph |
+| Mouse wheel | Zooms around the pointer |
+| Arrow keys | Turn and tilt the graph, after a click in it |
+| Point at a dot or a line | Shows the name and years, and fades everyone outside the close family |
+| Click | Makes the person or the family active |
+| Right-click | Opens the menu to edit the person or family, or to add a family |
+
+- The dot that the graph turns around stays in its place on the screen. With the pointer on an empty spot, the graph turns around the last dot you pointed at, or else around the Active Family.
+- From above, moving the mouse up keeps the distant past at the bottom. Moving it down tips the graph the other way, with the past at the top.
+- From above, you can drag a dot to move it by hand, as in Family Network.
+
+## Reading the graph
+- **Decades** are level lines behind the graph, with the years at the left. The distant past is at the bottom.
+- **People** are upright lines in the color of their sex. The dot is the birth. A short bar at the end is the death, and an open ring means that the person is probably still living.
+- **A thick line** covers the years known from the tree. **A thin line** covers estimated years.
+- **Families** are squares at the year of the marriage. Lines join each square to the partners in that year, and to each child at the birth.
+- The double, dashed, dotted and bold lines mean the same as in Family Network. The **Legend** tab explains all of them.
+
+![From the side, the graph is a timeline](media/side.png)
+
+## Estimated years
+Many people have no recorded birth or death date. The gramplet places them with a simple estimate, only for the drawing. It never changes the tree.
+
+- A missing birth is estimated from the closest relatives in the graph with dates: brothers and sisters, then partners, children, marriages and parents.
+- A missing death is drawn 60 years after the birth, or later when a child or a marriage shows that the person lived longer.
+- A missing marriage is placed one year before the first child, or else 25 years after the birth of the younger partner.
+- A baptism or a burial, for example, stands in for a missing birth or death, as elsewhere in Gramps.
+
+When nobody in the graph has a date, the decades are not shown.
+
+## Settings
+**Steps** sets how many families away the graph reaches: 1, 2 or 3. It starts at 1, because a larger graph is harder to read in three dimensions. The number is kept in `FamilyNetwork3D.ini` in the folder of this addon.
+
+The colors and the height of Details are shared with Family Network. A change in one gramplet is also used by the other.
+
+## Privacy
+The graph shows living people, with their names and years. Keep this in mind when you share a picture of it.
+
+## Credits
+- **Brian McCullough**, for the idea of a graph with the decades as an axis and each person as a line, and for the design of the controls.
+- **Renée Schmidt ([RenTheRoot](https://github.com/rentheroot))**, for the look of the original network graph. See the credits of [Family Network](../FamilyNetwork/README.md).
+
+*Written by Claude AI (Anthropic) from wish coding by Brian McCullough.*

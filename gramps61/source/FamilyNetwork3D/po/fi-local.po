@@ -1,0 +1,96 @@
+# Finnish translation of the Family Network 3D gramplet addon for Gramps.
+# Copyright (C) 2026 Brian McCullough
+# This file is distributed under the same license as the Family Network 3D package.
+# Claude AI (wish coding by Brian McCullough), 2026. Draft: to be checked by a native speaker.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Family Network 3D\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 14:37-0600\n"
+"PO-Revision-Date: 2026-12-27 15:00-0600\n"
+"Last-Translator: Claude AI (wish coding by Brian McCullough)\n"
+"Language-Team: Finnish\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: FamilyNetwork3D.gpr.py:32 FamilyNetwork3D.gpr.py:45
+msgid "Family Network 3D"
+msgstr "Sukuverkko 3D"
+
+#: FamilyNetwork3D.gpr.py:34
+msgid ""
+"The Family Network graph with time as the third dimension: each person is a "
+"line from birth to death. Turn it to look from above, from the side or "
+"tilted. Needs the Family Network addon."
+msgstr ""
+"Sukuverkon kaavio, jossa aika on kolmas ulottuvuus: jokainen henkilö on "
+"viiva syntymästä kuolemaan. Käännä kaaviota katsoaksesi sitä ylhäältä, "
+"sivulta tai kallistettuna. Vaatii Sukuverkko-lisäosan."
+
+#: FamilyNetwork3D.py:181
+msgid "View from:"
+msgstr "Näkymä:"
+
+#: FamilyNetwork3D.py:183
+msgid ""
+"Ctrl and drag: turn around the dot pointed at.\n"
+"Ctrl and wheel: roll.\n"
+"Drag: move.\n"
+"Wheel: zoom."
+msgstr ""
+"Ctrl ja vetäminen: käännä osoitetun pisteen ympäri.\n"
+"Ctrl ja rulla: kierrä.\n"
+"Vetäminen: siirrä.\n"
+"Rulla: zoomaa."
+
+#: FamilyNetwork3D.py:187
+msgid "Top"
+msgstr "Ylhäältä"
+
+#: FamilyNetwork3D.py:187
+msgid "From above: the flat Family Network graph"
+msgstr "Ylhäältä: Sukuverkon litteä kaavio"
+
+#: FamilyNetwork3D.py:188
+msgid "Tilted"
+msgstr "Kallistettu"
+
+#: FamilyNetwork3D.py:188
+msgid "Partly from above"
+msgstr "Osittain ylhäältä"
+
+#: FamilyNetwork3D.py:189
+msgid "Side"
+msgstr "Sivulta"
+
+#: FamilyNetwork3D.py:189
+msgid "From the side: a timeline"
+msgstr "Sivulta: aikajana"
+
+#: FamilyNetwork3D.py:817
+msgid "Life line"
+msgstr "Elinviiva"
+
+#: FamilyNetwork3D.py:817
+msgid "From birth (dot) to death (bar)"
+msgstr "Syntymästä (piste) kuolemaan (poikkiviiva)"
+
+#: FamilyNetwork3D.py:818
+msgid "Open ring"
+msgstr "Avoin rengas"
+
+#: FamilyNetwork3D.py:818
+msgid "Probably still living"
+msgstr "Luultavasti yhä elossa"
+
+#: FamilyNetwork3D.py:819
+msgid "Thin life line"
+msgstr "Ohut elinviiva"
+
+#: FamilyNetwork3D.py:819
+msgid "Estimated years: no birth or death date"
+msgstr "Arvioidut vuodet: syntymä- tai kuolinaika puuttuu"

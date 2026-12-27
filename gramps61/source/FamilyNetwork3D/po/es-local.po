@@ -1,0 +1,97 @@
+# Spanish translation of the Family Network 3D gramplet addon for Gramps.
+# Copyright (C) 2026 Brian McCullough
+# This file is distributed under the same license as the Family Network 3D package.
+# Claude AI (wish coding by Brian McCullough), 2026. Draft: to be checked by a native speaker.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Family Network 3D\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 14:37-0600\n"
+"PO-Revision-Date: 2026-12-27 15:00-0600\n"
+"Last-Translator: Claude AI (wish coding by Brian McCullough)\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: FamilyNetwork3D.gpr.py:32 FamilyNetwork3D.gpr.py:45
+msgid "Family Network 3D"
+msgstr "Red familiar 3D"
+
+#: FamilyNetwork3D.gpr.py:34
+msgid ""
+"The Family Network graph with time as the third dimension: each person is a "
+"line from birth to death. Turn it to look from above, from the side or "
+"tilted. Needs the Family Network addon."
+msgstr ""
+"El grafo de la Red familiar con el tiempo como tercera dimensión: cada "
+"persona es una línea desde el nacimiento hasta la defunción. Gírelo para "
+"verlo desde arriba, de lado o inclinado. Necesita el complemento Red "
+"familiar."
+
+#: FamilyNetwork3D.py:181
+msgid "View from:"
+msgstr "Vista:"
+
+#: FamilyNetwork3D.py:183
+msgid ""
+"Ctrl and drag: turn around the dot pointed at.\n"
+"Ctrl and wheel: roll.\n"
+"Drag: move.\n"
+"Wheel: zoom."
+msgstr ""
+"Ctrl y arrastrar: girar alrededor del punto indicado.\n"
+"Ctrl y rueda: rotar.\n"
+"Arrastrar: mover.\n"
+"Rueda: ampliar o reducir."
+
+#: FamilyNetwork3D.py:187
+msgid "Top"
+msgstr "Arriba"
+
+#: FamilyNetwork3D.py:187
+msgid "From above: the flat Family Network graph"
+msgstr "Desde arriba: el grafo plano de la Red familiar"
+
+#: FamilyNetwork3D.py:188
+msgid "Tilted"
+msgstr "Inclinada"
+
+#: FamilyNetwork3D.py:188
+msgid "Partly from above"
+msgstr "En parte desde arriba"
+
+#: FamilyNetwork3D.py:189
+msgid "Side"
+msgstr "Lado"
+
+#: FamilyNetwork3D.py:189
+msgid "From the side: a timeline"
+msgstr "De lado: una línea de tiempo"
+
+#: FamilyNetwork3D.py:817
+msgid "Life line"
+msgstr "Línea de vida"
+
+#: FamilyNetwork3D.py:817
+msgid "From birth (dot) to death (bar)"
+msgstr "Del nacimiento (punto) a la defunción (barra)"
+
+#: FamilyNetwork3D.py:818
+msgid "Open ring"
+msgstr "Anillo abierto"
+
+#: FamilyNetwork3D.py:818
+msgid "Probably still living"
+msgstr "Probablemente aún vive"
+
+#: FamilyNetwork3D.py:819
+msgid "Thin life line"
+msgstr "Línea de vida fina"
+
+#: FamilyNetwork3D.py:819
+msgid "Estimated years: no birth or death date"
+msgstr "Años estimados: sin fecha de nacimiento o defunción"

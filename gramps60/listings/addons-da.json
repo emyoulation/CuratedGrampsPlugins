@@ -214,6 +214,17 @@
     "h": "https://gramps.discourse.group/t/10398/4"
   },
   {
+    "n": "Familienetværk 3D",
+    "i": "FamilyNetwork3D",
+    "t": 10,
+    "d": "Familienetværkets graf med tiden som tredje dimension: hver person er en linje fra fødsel til død. Drej den for at se den ovenfra, fra siden eller på skrå. Kræver tilføjelsesprogrammet Familienetværk.",
+    "v": "0.0.1",
+    "g": "6.0",
+    "s": 1,
+    "z": "FamilyNetwork3D.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/FamilyNetwork3D"
+  },
+  {
     "n": "Families in the immediate families of <anchor>",
     "i": "ImmediateFamilyRules_ImmediateFamilyFamilies",
     "t": 13,
