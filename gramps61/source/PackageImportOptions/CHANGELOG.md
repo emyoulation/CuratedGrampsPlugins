@@ -2,6 +2,10 @@
 
 [README.md](README.md) ● [CHANGELOG.md](CHANGELOG.md)
 
+## 0.2.1
+- A **Gramps XML Package (.gpkg)** export now includes the sidecar files of the media, such as `photo.jpg.xmp`, which hold details that other programs saved about a photo. Each one is placed beside its media file.
+- Imports keep each sidecar file with its media file. If the photo goes to another folder, gets a new name, or is already in the tree, its sidecar files go to the same place and take the same name.
+
 ## 0.2.0
 - New export options for **Gramps XML (.gramps)** and **Gramps XML Package (.gpkg)**, in Gramps 6.0 and newer. They take the place of the built-in options pages.
 - **Export only** Places, Repositories or Sources, in any combination, with the records they use. A new person filter, "None (no people, families or events)", is selected automatically.

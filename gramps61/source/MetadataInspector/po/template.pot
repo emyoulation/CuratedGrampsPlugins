@@ -1,4 +1,4 @@
-# Translation template for the 0.0.2 Metadata Inspector gramplet addon for Gramps.
+# Translation template for the 0.0.3 Metadata Inspector gramplet addon for Gramps.
 # Copyright (C) 2026 Brian McCullough
 # This file is distributed under the same license as the Metadata Inspector package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Metadata Inspector 0.0.2\n"
+"Project-Id-Version: Metadata Inspector 0.0.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 01:27-0600\n"
+"POT-Creation-Date: 2026-12-27 18:44-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -28,354 +28,570 @@ msgid ""
 "current tree"
 msgstr ""
 
-#: metadatainspector.py:188 metadatainspector.py:236
+#: metadatainspector.py:197 metadatainspector.py:281
 msgid "Gramps media record"
 msgstr ""
 
-#: metadatainspector.py:189
+#: metadatainspector.py:198
 msgid "Gramps references"
 msgstr ""
 
-#: metadatainspector.py:194
+#: metadatainspector.py:203
 msgid "File information"
 msgstr ""
 
-#: metadatainspector.py:195
+#: metadatainspector.py:204
+msgid "File system metadata"
+msgstr ""
+
+#: metadatainspector.py:205
+msgid "Package Inventory"
+msgstr ""
+
+#: metadatainspector.py:206
+msgid "Gramps XML header"
+msgstr ""
+
+#: metadatainspector.py:207
+msgid "GEDCOM header"
+msgstr ""
+
+#: metadatainspector.py:208
+msgid "Gzip header"
+msgstr ""
+
+#: metadatainspector.py:209
 msgid "Technical & Capture"
 msgstr ""
 
-#: metadatainspector.py:199
+#: metadatainspector.py:213
 msgid "PDF document"
 msgstr ""
 
-#: metadatainspector.py:200
+#: metadatainspector.py:214
 msgid "Audio/Video tags"
 msgstr ""
 
-#: metadatainspector.py:201
+#: metadatainspector.py:215
 msgid "Sidecar file"
 msgstr ""
 
-#: metadatainspector.py:202
+#: metadatainspector.py:216
 msgid "XMP - sidecar"
 msgstr ""
 
-#: metadatainspector.py:213 metadatainspector.py:238
+#: metadatainspector.py:217
+msgid "GEDCOM export report"
+msgstr ""
+
+#: metadatainspector.py:228 metadatainspector.py:283
 msgid "File"
 msgstr ""
 
-#: metadatainspector.py:217
+#: metadatainspector.py:247
 msgid "Sidecar"
 msgstr ""
 
-#: metadatainspector.py:220
+#: metadatainspector.py:253
 msgid "Current Tree"
 msgstr ""
 
-#: metadatainspector.py:237
+#: metadatainspector.py:282
 msgid "XMP sidecar"
 msgstr ""
 
-#: metadatainspector.py:242
+#: metadatainspector.py:287
 msgid "Dimensions"
 msgstr ""
 
-#: metadatainspector.py:244 metadatainspector.py:288 metadatainspector.py:958
-#: metadatainspector.py:1550
+#: metadatainspector.py:289 metadatainspector.py:333 metadatainspector.py:1003
+#: metadatainspector.py:1595
 msgid "Title"
 msgstr ""
 
-#: metadatainspector.py:245 metadatainspector.py:314
+#: metadatainspector.py:290 metadatainspector.py:359
 msgid "Date/Time Original"
 msgstr ""
 
-#: metadatainspector.py:246 metadatainspector.py:302
+#: metadatainspector.py:291 metadatainspector.py:347
 msgid "Date/Time Digitized"
 msgstr ""
 
-#: metadatainspector.py:289
+#: metadatainspector.py:334
 msgid "Headline"
 msgstr ""
 
-#: metadatainspector.py:291
+#: metadatainspector.py:336 metadatainspector_exports.py:329
 msgid "Description"
 msgstr ""
 
-#: metadatainspector.py:298
+#: metadatainspector.py:343
 msgid "Keywords"
 msgstr ""
 
-#: metadatainspector.py:299
+#: metadatainspector.py:344
 msgid "Alt Text"
 msgstr ""
 
-#: metadatainspector.py:300
+#: metadatainspector.py:345
 msgid "People in Image"
 msgstr ""
 
-#: metadatainspector.py:326
+#: metadatainspector.py:371
 msgid "Software"
 msgstr ""
 
-#: metadatainspector.py:328
+#: metadatainspector.py:373
 msgid "Creator"
 msgstr ""
 
-#: metadatainspector.py:332
+#: metadatainspector.py:377
 msgid "Copyright Notice"
 msgstr ""
 
-#: metadatainspector.py:335
+#: metadatainspector.py:380
 msgid "Rights Usage Terms"
 msgstr ""
 
-#: metadatainspector.py:337
+#: metadatainspector.py:382
 msgid "Credit Line"
 msgstr ""
 
-#: metadatainspector.py:340
+#: metadatainspector.py:385
 msgid "Digital Source Type"
 msgstr ""
 
-#: metadatainspector.py:662
+#: metadatainspector.py:707
 msgid "GPS"
 msgstr ""
 
-#: metadatainspector.py:676
+#: metadatainspector.py:721
 msgid "Altitude"
 msgstr ""
 
-#: metadatainspector.py:701
+#: metadatainspector.py:746
 msgid "Make & Model"
 msgstr ""
 
-#: metadatainspector.py:708
+#: metadatainspector.py:753
 msgid "Exposure Settings"
 msgstr ""
 
-#: metadatainspector.py:709
+#: metadatainspector.py:754
 msgid "Lens Specifications"
 msgstr ""
 
-#: metadatainspector.py:967 metadatainspector.py:1535 metadatainspector.py:1554
+#: metadatainspector.py:1012 metadatainspector.py:1580
+#: metadatainspector.py:1599 metadatainspector_exports.py:318
+#: metadatainspector_exports.py:406
 msgid "Date"
 msgstr ""
 
-#: metadatainspector.py:990 metadatainspector.py:1005
+#: metadatainspector.py:1035 metadatainspector.py:1050
 #, python-format
 msgid "%(w)d x %(h)d pixels"
 msgstr ""
 
-#: metadatainspector.py:1040
+#: metadatainspector.py:1085
 msgid "Preferred value. Other sources differ:"
 msgstr ""
 
-#: metadatainspector.py:1045
+#: metadatainspector.py:1090
 #, python-format
 msgid "Overridden by %(source)s: %(value)s"
 msgstr ""
 
-#: metadatainspector.py:1142
+#: metadatainspector.py:1187
 msgid "Install the 'pypdf' Python module to view PDF metadata."
 msgstr ""
 
-#: metadatainspector.py:1152
+#: metadatainspector.py:1197
 msgid "This PDF could not be read (damaged or encrypted?)."
 msgstr ""
 
-#: metadatainspector.py:1154
+#: metadatainspector.py:1199
 msgid "Pages"
 msgstr ""
 
-#: metadatainspector.py:1219
+#: metadatainspector.py:1264
 msgid "Install the 'mutagen' Python module to view audio tags."
 msgstr ""
 
-#: metadatainspector.py:1231
+#: metadatainspector.py:1276
 msgid "Duration"
 msgstr ""
 
-#: metadatainspector.py:1232
+#: metadatainspector.py:1277
 msgid "Bit rate"
 msgstr ""
 
-#: metadatainspector.py:1233
+#: metadatainspector.py:1278
 msgid "Sample rate"
 msgstr ""
 
-#: metadatainspector.py:1234
+#: metadatainspector.py:1279
 msgid "Channels"
 msgstr ""
 
-#: metadatainspector.py:1239
+#: metadatainspector.py:1284
 msgid "Stream"
 msgstr ""
 
-#: metadatainspector.py:1246
+#: metadatainspector.py:1291
 msgid "Tags"
 msgstr ""
 
-#: metadatainspector.py:1301
+#: metadatainspector.py:1346
 msgid "Whole image (no region selected)"
 msgstr ""
 
-#: metadatainspector.py:1306
+#: metadatainspector.py:1351
 #, python-format
 msgid ""
 "Region (percent of the image, from its top-left corner):\n"
 "Left %(l)d%%, Top %(t)d%%, Right %(r)d%%, Bottom %(b)d%%"
 msgstr ""
 
-#: metadatainspector.py:1312
+#: metadatainspector.py:1357
 #, python-format
 msgid ""
 "About %(x1)d,%(y1)d to %(x2)d,%(y2)d pixels in a %(w)d x %(h)d pixel image"
 msgstr ""
 
-#: metadatainspector.py:1355
+#: metadatainspector.py:1400
 msgid "(no name)"
 msgstr ""
 
-#: metadatainspector.py:1372
+#: metadatainspector.py:1417
 msgid "The part of the image selected on this media reference."
 msgstr ""
 
-#: metadatainspector.py:1441
+#: metadatainspector.py:1486
 msgid "(no title)"
 msgstr ""
 
-#: metadatainspector.py:1492 metadatainspector.py:2016
+#: metadatainspector.py:1537 metadatainspector.py:2121
+#: metadatainspector_exports.py:206 metadatainspector_exports.py:330
 msgid "Name"
 msgstr ""
 
-#: metadatainspector.py:1493
+#: metadatainspector.py:1538
 msgid "Folder"
 msgstr ""
 
-#: metadatainspector.py:1494
+#: metadatainspector.py:1539
 msgid "Size"
 msgstr ""
 
-#: metadatainspector.py:1498
+#: metadatainspector.py:1543 metadatainspector_exports.py:245
 msgid "Created"
 msgstr ""
 
-#: metadatainspector.py:1499
+#: metadatainspector.py:1544
 msgid "Not available"
 msgstr ""
 
-#: metadatainspector.py:1504
+#: metadatainspector.py:1549
 msgid "Modified"
 msgstr ""
 
-#: metadatainspector.py:1509
+#: metadatainspector.py:1554
 msgid "Type"
 msgstr ""
 
-#: metadatainspector.py:1549
+#: metadatainspector.py:1594
 msgid "Gramps ID"
 msgstr ""
 
-#: metadatainspector.py:1555
+#: metadatainspector.py:1600
 msgid "Stored path"
 msgstr ""
 
-#: metadatainspector.py:1586
+#: metadatainspector.py:1622
+msgid "Part of this file could not be read (damaged?)."
+msgstr ""
+
+#: metadatainspector.py:1635
 msgid ""
 "Install the GExiv2 library (gir1.2-gexiv2-*) to view image metadata and XMP "
 "sidecars."
 msgstr ""
 
-#: metadatainspector.py:1591
+#: metadatainspector.py:1640
 msgid "No readable Exif/IPTC/XMP metadata in this image."
 msgstr ""
 
-#: metadatainspector.py:1598
+#: metadatainspector.py:1647
 #, python-format
 msgid ""
 "The file itself carries no Exif/IPTC/XMP metadata; the details come from its "
 "XMP sidecar (%s)."
 msgstr ""
 
-#: metadatainspector.py:1614
+#: metadatainspector.py:1663
 msgid "No embedded metadata found in this file."
 msgstr ""
 
-#: metadatainspector.py:1632
+#: metadatainspector.py:1715
 #, python-format
 msgid "File not found: %s"
 msgstr ""
 
-#: metadatainspector.py:1634
+#: metadatainspector.py:1717
 #, python-format
 msgid "File is not readable: %s"
 msgstr ""
 
-#: metadatainspector.py:1691 metadatainspector.py:1713
+#: metadatainspector.py:1774 metadatainspector.py:1796
 msgid "Metadata"
 msgstr ""
 
-#: metadatainspector.py:1827
+#: metadatainspector.py:1910
 msgid "Section:"
 msgstr ""
 
-#: metadatainspector.py:1828
+#: metadatainspector.py:1911
 msgid "Tag:"
 msgstr ""
 
-#: metadatainspector.py:1829
+#: metadatainspector.py:1912
 msgid "Description:"
 msgstr ""
 
-#: metadatainspector.py:1830
+#: metadatainspector.py:1913
 msgid "Sources:"
 msgstr ""
 
-#: metadatainspector.py:1846
+#: metadatainspector.py:1929
 msgid "Details"
 msgstr ""
 
-#: metadatainspector.py:2017
+#: metadatainspector.py:2042
+msgid "Inspect a File…"
+msgstr ""
+
+#: metadatainspector.py:2045
+msgid ""
+"Show the metadata of a file that is not in the tree, such as a Gramps XML, "
+"Gramps package or GEDCOM export"
+msgstr ""
+
+#: metadatainspector.py:2051
+msgid "Back to the Media Object"
+msgstr ""
+
+#: metadatainspector.py:2122
 msgid "Value"
 msgstr ""
 
-#: metadatainspector.py:2018
+#: metadatainspector.py:2123
 msgid "Tag"
 msgstr ""
 
-#: metadatainspector.py:2183
+#: metadatainspector.py:2153
+msgid "Inspect a File"
+msgstr ""
+
+#: metadatainspector.py:2166
+msgid "Gramps and GEDCOM exports"
+msgstr ""
+
+#: metadatainspector.py:2336
 msgid "Copy value"
 msgstr ""
 
-#: metadatainspector.py:2184
+#: metadatainspector.py:2337
 msgid "Copy tag name"
 msgstr ""
 
-#: metadatainspector.py:2282
+#: metadatainspector.py:2437
 msgid "The XMP sidecar has no readable metadata."
 msgstr ""
 
-#: metadatainspector.py:2283
+#: metadatainspector.py:2438
 #, python-format
 msgid "No XMP sidecar found. Looked for: %s"
 msgstr ""
 
-#: metadatainspector.py:2289
+#: metadatainspector.py:2444
 msgid "The file is not available."
 msgstr ""
 
-#: metadatainspector.py:2291
+#: metadatainspector.py:2446
+msgid "This file was opened from disk, not from the current tree."
+msgstr ""
+
+#: metadatainspector.py:2448
 msgid "Nothing is recorded in the current tree for this media object."
 msgstr ""
 
-#: metadatainspector.py:2310
+#: metadatainspector.py:2467
 msgid "value in use where sources differ"
 msgstr ""
 
-#: metadatainspector.py:2311
+#: metadatainspector.py:2468
 msgid "overridden by another source"
 msgstr ""
 
-#: metadatainspector.py:2341
+#: metadatainspector.py:2507
+#, python-format
+msgid "Opened file: %s"
+msgstr ""
+
+#: metadatainspector.py:2512
 msgid "Select a media object to view its metadata."
+msgstr ""
+
+#: metadatainspector_exports.py:158 metadatainspector_exports.py:195
+msgid "Comment"
+msgstr ""
+
+#: metadatainspector_exports.py:190 metadatainspector_exports.py:321
+msgid "Original file name"
+msgstr ""
+
+#: metadatainspector_exports.py:193
+msgid "Compressed on"
+msgstr ""
+
+#: metadatainspector_exports.py:207 metadatainspector_exports.py:331
+#: metadatainspector_exports.py:332
+msgid "Address"
+msgstr ""
+
+#: metadatainspector_exports.py:208
+msgid "Locality"
+msgstr ""
+
+#: metadatainspector_exports.py:209 metadatainspector_exports.py:333
+msgid "City"
+msgstr ""
+
+#: metadatainspector_exports.py:210 metadatainspector_exports.py:334
+msgid "State/County"
+msgstr ""
+
+#: metadatainspector_exports.py:211 metadatainspector_exports.py:336
+msgid "Country"
+msgstr ""
+
+#: metadatainspector_exports.py:212 metadatainspector_exports.py:335
+msgid "ZIP/Postal Code"
+msgstr ""
+
+#: metadatainspector_exports.py:213 metadatainspector_exports.py:337
+msgid "Phone"
+msgstr ""
+
+#: metadatainspector_exports.py:214 metadatainspector_exports.py:338
+msgid "Email"
+msgstr ""
+
+#: metadatainspector_exports.py:237
+msgid "Gramps XML version"
+msgstr ""
+
+#: metadatainspector_exports.py:246
+msgid "Gramps version"
+msgstr ""
+
+#: metadatainspector_exports.py:262
+msgid "Researcher"
+msgstr ""
+
+#: metadatainspector_exports.py:273
+msgid "Base media path"
+msgstr ""
+
+#: metadatainspector_exports.py:292
+msgid "Text"
+msgstr ""
+
+#: metadatainspector_exports.py:313
+msgid "Program ID"
+msgstr ""
+
+#: metadatainspector_exports.py:314
+msgid "Program"
+msgstr ""
+
+#: metadatainspector_exports.py:315
+msgid "Program version"
+msgstr ""
+
+#: metadatainspector_exports.py:316
+msgid "Program publisher"
+msgstr ""
+
+#: metadatainspector_exports.py:317
+msgid "Receiving program"
+msgstr ""
+
+#: metadatainspector_exports.py:319
+msgid "Time"
+msgstr ""
+
+#: metadatainspector_exports.py:320 metadatainspector_exports.py:369
+msgid "Submitter"
+msgstr ""
+
+#: metadatainspector_exports.py:322
+msgid "Copyright"
+msgstr ""
+
+#: metadatainspector_exports.py:323
+msgid "GEDCOM version"
+msgstr ""
+
+#: metadatainspector_exports.py:324
+msgid "GEDCOM form"
+msgstr ""
+
+#: metadatainspector_exports.py:325
+msgid "Character set"
+msgstr ""
+
+#: metadatainspector_exports.py:326
+msgid "Language"
+msgstr ""
+
+#: metadatainspector_exports.py:327
+msgid "Place types"
+msgstr ""
+
+#: metadatainspector_exports.py:328
+msgid "Extension tag"
+msgstr ""
+
+#: metadatainspector_exports.py:339
+msgid "Web address"
+msgstr ""
+
+#: metadatainspector_exports.py:369
+msgid "Header"
+msgstr ""
+
+#: metadatainspector_exports.py:402
+msgid "Report"
+msgstr ""
+
+#: metadatainspector_exports.py:404
+msgid "GEDCOM file"
+msgstr ""
+
+#: metadatainspector_exports.py:414
+msgid "Caution"
+msgstr ""
+
+#: metadatainspector_exports.py:415
+msgid "The report is older than the GEDCOM file."
+msgstr ""
+
+#: metadatainspector_exports.py:422 metadatainspector_exports.py:428
+msgid "Not written"
+msgstr ""
+
+#: metadatainspector_exports.py:430
+#, python-format
+msgid "%d more in the report file"
 msgstr ""

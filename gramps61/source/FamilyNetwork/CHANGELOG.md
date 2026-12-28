@@ -1,6 +1,12 @@
 # Family Network Changelog
 [README.md](README.md) ● [CHANGELOG.md](CHANGELOG.md)
 
+## 0.0.6
+- **View > Configure...** has a new setting, **Limit of people and families**, from 100 to 2000 (500 at first). Before, the limit could be changed only in `FamilyNetwork.ini`. Family Network 3D uses the same limit.
+- When the graph is stopped at the limit, the tooltip of the counts shows their full text and says where to change the limit.
+- Fixed: opening the Configure page could undo colors saved since from the page of Family Network 3D.
+- Translations of the new text in French, German, Spanish, Finnish and Danish.
+
 ## 0.0.5
 - In Details, the Active Person's dot is in the color of their sex, as in the graph. Before, it was always in the text color.
 - The graph starts fitted to the gramplet's space, whatever size Gramps settles on while it starts. Until you zoom or drag, it is fitted again when that space changes.

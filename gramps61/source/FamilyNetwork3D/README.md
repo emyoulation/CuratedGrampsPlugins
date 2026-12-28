@@ -1,5 +1,5 @@
 # Family Network 3D
-[README.md](README.md) ● [Family Network](../FamilyNetwork/README.md)
+[README.md](README.md) ● [CHANGELOG.md](CHANGELOG.md) ● [Family Network](../FamilyNetwork/README.md)
 
 A gramplet that adds time to the [Family Network](../FamilyNetwork/README.md) graph as a third dimension. Each person is a line that rises from birth to death. Turn the graph to see who lived at the same time, how generations overlap, and where the gaps are.
 ![The graph tilted: life lines rise from the distant past at the bottom, with the decades at the left](media/screenshot.png)
@@ -34,6 +34,7 @@ Family Network 3D is built on the **Family Network** addon, version 0.0.5 or lat
 | Click | Makes the person or the family active |
 | Right-click | Opens the menu to edit the person or family, or to add a family |
 
+- Rest the pointer on an empty spot of the graph to see a reminder of the main controls.
 - The dot that the graph turns around stays in its place on the screen. With the pointer on an empty spot, the graph turns around the last dot you pointed at, or else around the Active Family.
 - From above, moving the mouse up keeps the distant past at the bottom. Moving it down tips the graph the other way, with the past at the top.
 - From above, you can drag a dot to move it by hand, as in Family Network.
@@ -60,7 +61,9 @@ When nobody in the graph has a date, the decades are not shown.
 ## Settings
 **Steps** sets how many families away the graph reaches: 1, 2 or 3. It starts at 1, because a larger graph is harder to read in three dimensions. The number is kept in `FamilyNetwork3D.ini` in the folder of this addon.
 
-The colors and the height of Details are shared with Family Network. A change in one gramplet is also used by the other.
+The graph stops adding families at a limit of 500 people and families together, and says so beside the counts. To change it, choose **View > Configure...** in the Families view, open the page of this gramplet, set **Limit of people and families** and press **Save**. A larger graph takes longer to draw.
+
+The colors, the limit and the height of Details are shared with Family Network. A change in one gramplet is also used by the other, the next time it draws its graph.
 
 ## Privacy
 The graph shows living people, with their names and years. Keep this in mind when you share a picture of it.

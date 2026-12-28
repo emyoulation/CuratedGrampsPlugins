@@ -35,6 +35,8 @@ addon's folder, so each addon's --debug option shows them.
 - planning "into matching folders" (plan_matching) or into one folder,
   used again on a later import of the same archive (plan_into_folder),
   and extracting (extract);
+- sidecar files, such as photo.jpg.xmp, which go where their media file
+  goes and take its name there (split_sidecars, plan_sidecars);
 - media objects already in the tree, found by md5 checksum, used instead
   of new ones (media_by_checksum, reuse_media);
 - the after-import steps: pointing the catalog of media files at the
@@ -277,13 +279,17 @@ def ask_mode(user, title, header, choices, saved, header_tip=None):
     return chosen
 
 
-def ask_conflict(user, dest, member, remaining, source_label=None, question=None):
+def ask_conflict(
+    user, dest, member, remaining, source_label=None, question=None, can_rename=True
+):
     """
     Ask what to do when a different file with the same name already exists.
 
     :param source_label: the row label for the incoming file, such as
         "In the package" or "In the archive"
     :param question: the question text, naming where the file comes from
+    :param can_rename: offer Rename (not for a sidecar file, which has to
+        keep the name of its media file)
     :returns: (CONFLICT_* choice, apply to the remaining conflicts) or None
         if the import is cancelled
     """
@@ -296,7 +302,8 @@ def ask_conflict(user, dest, member, remaining, source_label=None, question=None
         modal=True,
     )
     dialog.add_button(_core("Cancel"), Gtk.ResponseType.CANCEL)
-    dialog.add_button(_("Rename"), 2)
+    if can_rename:
+        dialog.add_button(_("Rename"), 2)
     dialog.add_button(_core("_Overwrite").replace("_", ""), 3)
     dialog.add_button(_core("Keep"), 1)
     dialog.set_default_response(1)
@@ -472,6 +479,178 @@ def _plan_targets(targets, user, cli_action, source_label, question):
             actions.append((name, member, unique_file(dest, taken), absolute, "write"))
             counts["renamed"] += 1
     return actions, counts
+
+
+# The same rules as when a package is exported. ".json" only counts after the
+# full name, since "family.json" may be unrelated to "family.jpg".
+SIDECAR_FULL_NAME = (
+    ".xmp", ".pp3", ".dop", ".mie", ".json", ".supplemental-metadata.json"
+)
+SIDECAR_STEM = (".xmp", ".aae", ".mie", ".thm")
+SIDECAR_EXTENSIONS = {
+    os.path.splitext("x" + ext)[1] for ext in SIDECAR_FULL_NAME + SIDECAR_STEM
+}
+
+
+def split_sidecars(members):
+    """
+    Separate the sidecar files from the media files they belong to. A
+    sidecar file without its media file in the same folder of the archive
+    counts as a media file.
+
+    :param members: {name: Member}
+    :returns: (media members, {sidecar name: {media name: the part of the
+        media file name that the sidecar name starts with}})
+    """
+    owners = {}  # lower case sidecar name -> {media name: shared part}
+    for name in members:
+        folder, slash, file = name.rpartition("/")
+        stem, extension = os.path.splitext(file)
+        if extension.lower() in SIDECAR_EXTENSIONS:
+            continue
+        for shared, extensions in ((file, SIDECAR_FULL_NAME), (stem, SIDECAR_STEM)):
+            for ext in extensions:
+                key = folder + slash + (shared + ext).lower()
+                owners.setdefault(key, {}).setdefault(name, shared)
+    media, sidecars = {}, {}
+    for name, member in members.items():
+        folder, slash, file = name.rpartition("/")
+        found = None
+        if os.path.splitext(file)[1].lower() in SIDECAR_EXTENSIONS:
+            found = owners.get(folder + slash + file.lower())
+        if found:
+            sidecars[name] = found
+        else:
+            media[name] = member
+    return media, sidecars
+
+
+def plan_sidecars(
+    members, sidecars, actions, reused, user, cli_action, source_label=None
+):
+    """
+    Plan each sidecar file beside its media file, wherever that goes, and
+    with its new name if it gets one:
+
+    - media file extracted, or the same file is already there: the sidecar
+      goes beside it. If a different sidecar is there, the user chooses
+      Keep or Overwrite.
+    - media file overwritten: its sidecar is overwritten too.
+    - media file not extracted because a different file was kept: neither
+      is the sidecar, which would describe the wrong file.
+
+    :param sidecars: from split_sidecars
+    :param actions: the planned actions of the media files
+    :param reused: {media name: (path of the same file in the tree,
+        absolute)}, for media files that are not extracted
+    :param source_label: as for ask_conflict
+    :returns: (actions, counts), or None if cancelled
+    """
+    places = {name: (dest, absolute, "same") for name, (dest, absolute) in reused.items()}
+    for name, member, dest, absolute, operation in actions:
+        if operation == "none" and create_checksum(dest) != member.md5():
+            operation = "kept"
+        places[name] = (dest, absolute, operation)
+
+    planned = {}  # destination -> action
+    conflicts = []
+    counts = Counter()
+    for name, owners in sidecars.items():
+        member = members[name]
+        file = name.rpartition("/")[2]
+        for owner, shared in owners.items():
+            if owner not in places:
+                continue
+            media_dest, absolute, operation = places[owner]
+            if operation == "kept":
+                counts["left"] += 1
+                continue
+            folder, media_file = os.path.split(media_dest)
+            owner_file = owner.rpartition("/")[2]
+            new_name = file
+            if media_file != owner_file:  # renamed: so is the sidecar
+                if shared != owner_file:
+                    media_file = os.path.splitext(media_file)[0]
+                new_name = media_file + file[len(shared) :]
+            dest = os.path.join(folder, new_name)
+            if dest in planned:
+                if planned[dest][1].md5() != member.md5():
+                    LOG.warning("Sidecar %s not extracted: %s is taken", name, dest)
+                continue
+            if not os.path.lexists(dest):
+                what = "write"
+                if owner in reused and not os.access(folder, os.W_OK):
+                    # such as photos on a read-only drive: not worth
+                    # stopping the import for
+                    LOG.warning("Sidecar %s not extracted: cannot write %s", name, dest)
+                    counts["left"] += 1
+                    continue
+            elif os.path.isfile(dest) and create_checksum(dest) == member.md5():
+                what = "none"
+            elif operation == "replace" and os.path.isfile(dest):
+                what = "replace"
+            else:
+                what = "none"
+                if os.path.isfile(dest):
+                    conflicts.append(dest)
+            planned[dest] = (name, member, dest, absolute, what)
+
+    gui = getattr(user, "uistate", None) is not None
+    choice_for_all = None
+    for index, dest in enumerate(conflicts):
+        choice = choice_for_all or cli_action
+        if gui and not choice_for_all:
+            answer = ask_conflict(
+                user,
+                dest,
+                planned[dest][1],
+                len(conflicts) - index - 1,
+                source_label,
+                question=_(
+                    "A different sidecar file, with details about the same "
+                    "media file, is already in the folder. Keep the file that "
+                    "is there, or overwrite it with the new one?"
+                ),
+                can_rename=False,
+            )
+            if answer is None:
+                return None  # cancelled: nothing has been changed
+            choice, for_all = answer
+            if for_all:
+                choice_for_all = choice
+        if choice == CONFLICT_OVERWRITE:
+            planned[dest] = planned[dest][:4] + ("replace",)
+        else:
+            counts["kept"] += 1
+    actions = list(planned.values())
+    counts["written"] = sum(1 for action in actions if action[4] != "none")
+    return actions, counts
+
+
+def sidecar_lines(counts):
+    """Summary lines for the counts plan_sidecars returns."""
+    texts = (
+        (
+            "written",
+            "%d sidecar file was extracted beside its media file.",
+            "%d sidecar files were extracted beside their media files.",
+        ),
+        (
+            "kept",
+            "%d different sidecar file already there was kept.",
+            "%d different sidecar files already there were kept.",
+        ),
+        (
+            "left",
+            "%d sidecar file was not extracted, because its media file was not.",
+            "%d sidecar files were not extracted, because their media files were not.",
+        ),
+    )
+    return [
+        _trans.ngettext(singular, plural, counts[key]) % counts[key]
+        for key, singular, plural in texts
+        if counts[key]
+    ]
 
 
 def media_by_checksum(database):

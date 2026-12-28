@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Family Network 3D\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 14:37-0600\n"
-"PO-Revision-Date: 2026-12-27 15:00-0600\n"
+"POT-Creation-Date: 2026-12-27 18:37-0600\n"
+"PO-Revision-Date: 2026-12-27 18:37-0600\n"
 "Last-Translator: Claude AI (wish coding by Brian McCullough)\n"
 "Language-Team: Danish\n"
 "Language: da\n"
@@ -35,7 +35,7 @@ msgstr ""
 msgid "View from:"
 msgstr "Vis fra:"
 
-#: FamilyNetwork3D.py:183
+#: FamilyNetwork3D.py:182
 msgid ""
 "Ctrl and drag: turn around the dot pointed at.\n"
 "Ctrl and wheel: roll.\n"
@@ -47,50 +47,50 @@ msgstr ""
 "Træk: flyt.\n"
 "Hjul: zoom."
 
-#: FamilyNetwork3D.py:187
+#: FamilyNetwork3D.py:191
 msgid "Top"
 msgstr "Oven"
 
-#: FamilyNetwork3D.py:187
+#: FamilyNetwork3D.py:191
 msgid "From above: the flat Family Network graph"
 msgstr "Ovenfra: Familienetværkets flade graf"
 
-#: FamilyNetwork3D.py:188
+#: FamilyNetwork3D.py:192
 msgid "Tilted"
 msgstr "Skråt"
 
-#: FamilyNetwork3D.py:188
+#: FamilyNetwork3D.py:192
 msgid "Partly from above"
 msgstr "Delvis ovenfra"
 
-#: FamilyNetwork3D.py:189
+#: FamilyNetwork3D.py:193
 msgid "Side"
 msgstr "Siden"
 
-#: FamilyNetwork3D.py:189
+#: FamilyNetwork3D.py:193
 msgid "From the side: a timeline"
 msgstr "Fra siden: en tidslinje"
 
-#: FamilyNetwork3D.py:817
+#: FamilyNetwork3D.py:829
 msgid "Life line"
 msgstr "Livslinje"
 
-#: FamilyNetwork3D.py:817
+#: FamilyNetwork3D.py:829
 msgid "From birth (dot) to death (bar)"
 msgstr "Fra fødsel (prik) til død (streg)"
 
-#: FamilyNetwork3D.py:818
+#: FamilyNetwork3D.py:830
 msgid "Open ring"
 msgstr "Åben ring"
 
-#: FamilyNetwork3D.py:818
+#: FamilyNetwork3D.py:830
 msgid "Probably still living"
 msgstr "Lever sandsynligvis endnu"
 
-#: FamilyNetwork3D.py:819
+#: FamilyNetwork3D.py:831
 msgid "Thin life line"
 msgstr "Tynd livslinje"
 
-#: FamilyNetwork3D.py:819
+#: FamilyNetwork3D.py:831
 msgid "Estimated years: no birth or death date"
 msgstr "Anslåede år: ingen fødsels- eller dødsdato"

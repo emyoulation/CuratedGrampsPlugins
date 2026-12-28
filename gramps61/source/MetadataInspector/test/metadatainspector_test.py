@@ -71,7 +71,7 @@ from gramps.gen.errors import WindowActiveError
 from gramps.gen.lib import Date
 from gramps.gen.utils.place import conv_lat_lon
 
-DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+DATA = os.path.dirname(os.path.abspath(__file__))
 SAMPLE_XMP = os.path.join(DATA, "sample.xmp")
 
 
@@ -2607,7 +2607,21 @@ class GrampletTests(InspectorTestCase):
         sections = sorted(sum((list(tab[3]) for tab in mi._TABS), []))
         self.assertEqual(sections, sorted(section for section, _name in mi._SECTIONS))
         self.assertEqual(
-            mi._TABS[0][3], ("fileinfo", "capture", "exif", "iptc", "xmp", "pdf", "av")
+            mi._TABS[0][3],
+            (
+                "fileinfo",
+                "filesystem",
+                "inventory",
+                "gramps_xml",
+                "gedcom",
+                "gzip",
+                "capture",
+                "exif",
+                "iptc",
+                "xmp",
+                "pdf",
+                "av",
+            ),
         )
 
     def test_tab_state_follows_the_gramps_convention(self) -> None:
@@ -3446,6 +3460,42 @@ class WidgetBuildingTests(InspectorTestCase):
         inspector = self.blank_gramplet()
         inspector._widths = {}
         self.assertFalse(inspector.cb_apply_column_widths(mock.MagicMock()))
+
+    def test_open_a_file_and_go_back(self) -> None:
+        """A chosen file is shown until the button or another media object ends it."""
+        path = self.make_file("a.ged", b"0 HEAD\n1 SOUR Gramps\n0 TRLR\n")
+        inspector = GrampletTests.make_gramplet()
+        inspector.back_button = mock.MagicMock()
+        inspector.uistate = types.SimpleNamespace(window=None)
+        inspector.dbstate = types.SimpleNamespace(
+            db=types.SimpleNamespace(get_media_from_handle=lambda _handle: None)
+        )
+        active = ["H1"]
+        inspector.get_active = lambda _navtype: active[0]
+        inspector.set_has_data = mock.MagicMock()
+        inspector.update = lambda: mi.MetadataInspector.main(inspector)
+        dialog = mi.Gtk.FileChooserDialog.return_value
+        dialog.get_filename.return_value = path
+
+        dialog.run.return_value = mi.Gtk.ResponseType.CANCEL
+        inspector.cb_open_file(None)
+        self.assertEqual(inspector._opened_path, "")
+
+        dialog.run.return_value = mi.Gtk.ResponseType.OK
+        inspector.cb_open_file(None)
+        self.assertEqual(inspector._media_name, "a.ged")
+        inspector.back_button.set_visible.assert_called_with(True)
+        inspector.set_has_data.assert_called_with(True)
+        inspector.update()  # e.g. a media object was edited: the file stays
+        self.assertEqual(inspector._opened_path, path)
+
+        inspector.cb_close_file(None)
+        inspector.back_button.set_visible.assert_called_with(False)
+        inspector.cb_open_file(None)
+        active[0] = "H2"
+        inspector.update()
+        self.assertEqual(inspector._opened_path, "")
+        self.assertEqual(inspector._media_name, "")
 
     def test_main_when_the_media_object_is_gone(self) -> None:
         """If the active handle has no media object the display stays empty."""

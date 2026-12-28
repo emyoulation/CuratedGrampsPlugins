@@ -69,7 +69,7 @@ from gramps.gen.const import XMLFILE
 from gramps.gen.db import DbTxn
 from gramps.gen.lib import Tag
 from gramps.gen.plug import BasePluginManager
-from gramps.gen.utils.file import media_path
+from gramps.gen.utils.file import media_path, media_path_full
 from gramps.version import VERSION_TUPLE
 
 # The media import code (dialogs, conflicts, extraction, summary), kept in
@@ -92,9 +92,12 @@ from PackageImportMedia import (
     new_media,
     plan_into_folder,
     plan_matching,
+    plan_sidecars,
     point_media_at,
     reuse_media,
     safe_parts,
+    sidecar_lines,
+    split_sidecars,
 )
 
 # The export options, kept in this addon
@@ -371,12 +374,31 @@ def run_media_import(database, filename, user, planner):
                 handle = known.get(member.md5())
                 if handle:
                     reuse[name] = handle
-        members = {name: m for name, m in members.items() if name not in reuse}
-        plan = planner(archive, members, base) if members else {
+        # Sidecar files are planned after the media files, which they follow.
+        media, sidecars = split_sidecars(members)
+        media = {name: m for name, m in media.items() if name not in reuse}
+        plan = planner(archive, media, base) if media else {
             "actions": [], "lines": [], "folder": None, "may_set_base": False
         }
         if plan is None:
             return None
+        if sidecars:
+            reused = {}
+            for name, handle in reuse.items():
+                path = database.get_media_from_handle(handle).get_path()
+                reused[name] = (media_path_full(database, path), os.path.isabs(path))
+            planned = plan_sidecars(
+                members,
+                sidecars,
+                plan["actions"],
+                reused,
+                user,
+                CONFIG.get("import.conflict_action"),
+            )
+            if planned is None:
+                return None
+            plan["actions"] = plan["actions"] + planned[0]
+            plan["lines"] += sidecar_lines(planned[1])
         if reuse:
             plan["lines"].append(
                 _trans.ngettext(
@@ -594,7 +616,7 @@ def preview_info(database, filename):
     }
     try:
         with tarfile.open(filename) as archive:
-            names = sorted(media_members(archive))
+            names = sorted(split_sidecars(media_members(archive))[0])
     except (tarfile.TarError, OSError):
         return info
     if not names:

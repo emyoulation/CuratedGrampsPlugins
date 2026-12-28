@@ -15,6 +15,7 @@ Gramps XML (.gramps) and Gramps XML Package (.gpkg) exporters.
 
 - "Export only" Places, Repositories or Sources, with a "None" person filter;
 - an Inventory text file at the top of a package;
+- the sidecar files (such as photo.jpg.xmp) of the media in a package;
 - a description and contact details for the Inventory and the file metadata:
   in the gzip header, inside the file, and in the file system (Linux).
 
@@ -44,6 +45,8 @@ from gramps.gen.utils.config import get_researcher
 from gramps.gen.utils.file import media_path_full
 from gramps.gui.plug.export import WriterOptionBox, WriterOptionBoxWithCompression
 from gramps.plugins.export.exportxml import XmlWriter
+
+from PackageImportMedia import SIDECAR_FULL_NAME, SIDECAR_STEM
 
 try:
     _ = glocale.get_addon_translator(__file__).gettext
@@ -708,6 +711,30 @@ def whole_mtime(tarinfo):
     return tarinfo
 
 
+def find_sidecars(media_file, listings):
+    """
+    Return the names of the sidecar files beside media_file.
+
+    :param listings: {folder: file names}, filled in here, so that each
+                     folder is read only once in an export
+    """
+    folder, name = os.path.split(media_file)
+    if folder not in listings:
+        try:
+            with os.scandir(folder or ".") as entries:
+                listings[folder] = sorted(
+                    entry.name
+                    for entry in entries
+                    if entry.is_file(follow_symlinks=False)
+                )
+        except OSError:
+            listings[folder] = []
+    stem = os.path.splitext(name)[0]
+    wanted = {(name + ext).lower() for ext in SIDECAR_FULL_NAME}
+    wanted |= {(stem + ext).lower() for ext in SIDECAR_STEM}
+    return [x for x in listings[folder] if x != name and x.lower() in wanted]
+
+
 def prepare(database, filename, option_box):
     """
     Back up an existing file, and return the filtered database and the
@@ -750,7 +777,7 @@ def export_xml(database, filename, user, option_box=None):
 
 
 def export_package(database, filename, user, option_box=None):
-    """Write a .gpkg file: the Inventory, the media files, and the XML."""
+    """Write a .gpkg file: the Inventory, the media with sidecars, and the XML."""
     database, details = prepare(database, filename, option_box)
     comment = report_text(database, details, compact=True).strip()
     try:
@@ -760,12 +787,25 @@ def export_package(database, filename, user, option_box=None):
         ):
             add_inventory(archive, database, details)
             handles = database.get_media_handles(sort_handles=True)
+            added = set()  # a sidecar can belong to two files, or be in the catalog
+            listings = {}
             for index, handle in enumerate(handles):
                 user.callback(index * 100 / len(handles))
                 path = database.get_media_from_handle(handle).get_path()
                 full_path = media_path_full(database, path)
-                if os.path.isfile(full_path) and os.access(full_path, os.R_OK):
-                    archive.add(full_path, str(path), filter=whole_mtime)
+                if not os.path.isfile(full_path):
+                    continue
+                files = [(full_path, str(path))] + [
+                    (
+                        os.path.join(os.path.dirname(full_path), name),
+                        os.path.join(os.path.dirname(path), name),
+                    )
+                    for name in find_sidecars(full_path, listings)
+                ]
+                for source, name in files:
+                    if name not in added and os.access(source, os.R_OK):
+                        archive.add(source, name, filter=whole_mtime)
+                        added.add(name)
             data = BytesIO()
             XmlWriter(database, user, 2).write_handle(data)
             add_bytes(archive, "data.gramps", data.getvalue())

@@ -36,7 +36,7 @@ if (5, 2, 0) <= VERSION_TUPLE < (6, 2, 0):
             "Adds options when exporting Gramps XML: only Places, Repositories "
             "or Sources, a description, and an Inventory file in packages."
         ),
-        version="0.2.0",  # build 20261226.1748
+        version="0.2.2",  # build 20261227.1657
         gramps_target_version=major_version,
         status=EXPERIMENTAL,
         fname="PackageImportOptions.py",

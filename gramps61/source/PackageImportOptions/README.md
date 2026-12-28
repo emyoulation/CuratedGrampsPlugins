@@ -95,6 +95,26 @@ They are stored in these places, together with the date and the number of record
 
 These options do not change the Gramps XML. As always in Gramps, the XML contains the database owner. To leave the owner out, edit the family tree.
 
+### Sidecar files
+A sidecar file is a small file beside a photo or other media file, with the same name, in which another program keeps details such as captions, face names or photo edits. When a media file is included in a package, its sidecar files are always included with it.
+
+These are found for a media file named `photo.jpg`, in capital or small letters:
+
+- With the full name: `photo.jpg.xmp`, `.pp3`, `.dop`, `.mie`, `.json` or `.supplemental-metadata.json`.
+- With the name without its extension: `photo.xmp`, `.aae`, `.mie` or `.thm`.
+
+**Privacy.** The filters of the Export assistant choose which media files are exported, but they do not change what is inside a sidecar file. It can hold names of living people or the place where a photo was taken, as the photo itself can. If a media file is left out, a sidecar file that belongs only to it is left out too.
+
+**Importing.** Each sidecar file stays with its media file:
+
+- **Another folder:** the sidecar file goes to the folder of its media file.
+- **A new name:** if `photo.jpg` becomes `photo (2).jpg`, then `photo.jpg.xmp` becomes `photo (2).jpg.xmp`.
+- **Media already in the tree:** the photo is not extracted again, but its sidecar file is placed beside the photo you already have, and takes its name. If that folder cannot be written to, the sidecar file is left out.
+- **Overwrite:** if you overwrite a photo, its sidecar file is overwritten too.
+- **Keep:** if you keep a different photo that has the same name, the sidecar file is not extracted, because it describes the other photo.
+
+If the photo is the same but a different sidecar file is already beside it, the addon asks if you want to keep it or overwrite it. The summary counts sidecar files separately from media files, and no media objects are made for them.
+
 ### Reset
 The **Reset** button sets all the options on the page to their defaults: the filters and their order, the check marks, the contact details and the description.
 
@@ -128,7 +148,7 @@ The addon also replaces the import function of the core Gramps XML importer (plu
 
 The addon is a monkey patch, loaded when Gramps starts (`load_on_reg`). It replaces the import function of the core Gramps package importer (plugin id `im_gpkg`) with one that shows the dialog and then either calls the core function (as packed) or extracts the media itself. It also wraps `GrampsFormatWidget.set` in `gramps/gui/dbloader.py` for the names in the **Select file type** list, and changes the `name_accell` of the core exporters `ex_gramps` and `ex_gpkg`.
 
-The export options are in `PackageExportOptions.py`. It replaces the export function and the options page of `ex_gramps` and `ex_gpkg`, and calls the XML writer of Gramps. The tests are in `test/PackageExportOptions_test.py`.
+The export options are in `PackageExportOptions.py`. It replaces the export function and the options page of `ex_gramps` and `ex_gpkg`, and calls the XML writer of Gramps. The names of sidecar files are matched in `find_sidecars` for an export, and in `split_sidecars` and `plan_sidecars` in `PackageImportMedia.py` for an import. The tests are in the `test` folder.
 
 - Media files are found in the archive by their stored path. The package writer removes the leading `/` from absolute paths, so "into matching folders" tries each path first inside the base media path and then (on Linux and macOS) as an absolute path.
 - Identical files are found by comparing md5 checksums, the same method Gramps uses for media.

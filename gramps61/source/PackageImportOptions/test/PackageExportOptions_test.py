@@ -35,8 +35,9 @@ from gramps.gen.db import DbTxn
 from gramps.gen.db.utils import make_database
 from gramps.gen.dbstate import DbState
 from gramps.gen.filters import reload_custom_filters
-from gramps.gen.lib import Note, StyledText, StyledTextTag, StyledTextTagType
+from gramps.gen.lib import Media, Note, StyledText, StyledTextTag, StyledTextTagType
 from gramps.gen.user import User
+from gramps.gen.utils.file import media_path_full
 from gramps.plugins.export.exportxml import XmlWriter
 from gramps.plugins.importer.importxml import importData
 
@@ -327,6 +328,49 @@ class ExportTest(Base):
             text, xml = self.package(module, function)
             self.assertIn("Number of individuals: 2157", text)
             self.assertEqual(counts(xml)["person"], 2157)
+
+
+class SidecarTest(Base):
+    NAMES = ("a.jpg", "a.png", "a.xmp", "b.jpg", "B.JPG.XMP", "b.json", "c.jpg")
+    PACKED = ["pics/B.JPG.XMP", "pics/a.jpg", "pics/a.png", "pics/a.xmp"]
+
+    def tree(self, name):
+        db = make_database("sqlite")
+        os.makedirs(self.path(name))
+        db.load(self.path(name))
+        self.addCleanup(db.close)
+        return db
+
+    def test_sidecars_are_packed_and_imported(self):
+        """Each once, beside its photo, and not as new media objects."""
+        os.makedirs(self.path("old/pics"))
+        for name in self.NAMES:
+            with open(self.path("old/pics/" + name), "w") as file:
+                file.write(name)
+        db = self.tree("one")
+        db.set_mediapath(self.path("old"))
+        catalog = ["pics/a.jpg", "pics/a.png", "pics/a.xmp", "pics/b.jpg", "gone.jpg"]
+        with DbTxn("test", db) as trans:
+            for path in catalog:
+                media = Media()
+                media.set_path(path)
+                db.add_media(media, trans)
+        path = self.path("t.gpkg")
+        self.assertTrue(xeo.export_package(db, path, User()))
+        with tarfile.open(path) as archive:
+            names = [x for x in archive.getnames() if x.startswith("pics/")]
+        self.assertEqual(sorted(names), sorted(self.PACKED + ["pics/b.jpg"]))
+
+        for mode in ("import_as_packed", "import_tidy"):
+            other = self.tree(mode)
+            other.set_mediapath(self.path(mode + "_media"))
+            os.makedirs(self.path(mode + "_media"))
+            with mock.patch("PackageImportMedia.add_file_chooser_bookmark"):
+                getattr(pio, mode)(other, path, User())
+            self.assertEqual(other.get_number_of_media(), len(catalog))
+            photo = next(m for m in other.iter_media() if m.get_path().endswith("b.jpg"))
+            folder = os.path.dirname(media_path_full(other, photo.get_path()))
+            self.assertIn("B.JPG.XMP", os.listdir(folder))
 
 
 class OptionBoxTest(Base):

@@ -26,10 +26,16 @@ Media object, with one notebook tab for each place where the metadata lives:
 
 * File: the file information, how the image was made, and the Exif, IPTC and
   XMP tags, PDF information and audio/video tags embedded in the file.
-* Sidecar: the XMP sidecar of the file, if there is one.
+  For an export (Gramps XML, Gramps package, GEDCOM): what it says about
+  itself, see metadatainspector_exports.py.
+* Sidecar: the XMP sidecar of the file, if there is one, and the report of
+  what a GEDCOM export did not write.
 * Current Tree: the media record, everything that references it (with the
   region of the image that each reference selects), and its Attributes,
   Notes, Tags and Citations.
+
+The "Inspect a File" button shows a file that is not a Media object, such as an
+export, until another Media object becomes active.
 
 Where the sources disagree, the Current Tree outranks the sidecar, which
 outranks the file (for the pixel size, the file wins).  The value in use is
@@ -87,6 +93,7 @@ except (ImportError, ValueError):
 # Gramps modules
 #
 # -------------------------------------------------------------------------
+from gramps.gen.config import config
 from gramps.gen.const import GRAMPS_LOCALE as glocale
 from gramps.gen.datehandler import displayer as _dd
 from gramps.gen.db.exceptions import DbException
@@ -94,12 +101,14 @@ from gramps.gen.display.name import displayer as name_displayer
 from gramps.gen.display.place import displayer as place_displayer
 from gramps.gen.errors import DateError, HandleError, WindowActiveError
 from gramps.gen.lib import Date
-from gramps.gen.mime import get_description
+from gramps.gen.mime import get_description, get_type
 from gramps.gen.plug import Gramplet
 from gramps.gen.utils.db import family_name
 from gramps.gen.utils.file import media_path_full
 from gramps.gen.utils.place import conv_lat_lon
 from gramps.gui.managedwindow import ManagedWindow
+
+from metadatainspector_exports import read_exports
 
 if TYPE_CHECKING:
     from gramps.gen.db.base import DbReadBase
@@ -192,6 +201,11 @@ _SECTIONS = (
     ("tags", _gramps_gettext("Tags")),
     ("cites", _gramps_gettext("Citations")),
     ("fileinfo", _("File information")),
+    ("filesystem", _("File system metadata")),
+    ("inventory", _("Package Inventory")),
+    ("gramps_xml", _("Gramps XML header")),
+    ("gedcom", _("GEDCOM header")),
+    ("gzip", _("Gzip header")),
     ("capture", _("Technical & Capture")),
     ("exif", "Exif"),
     ("iptc", "IPTC"),
@@ -200,6 +214,7 @@ _SECTIONS = (
     ("av", _("Audio/Video tags")),
     ("sidecar_file", _("Sidecar file")),
     ("xmp_sidecar", _("XMP - sidecar")),
+    ("not_written", _("GEDCOM export report")),
 )
 
 # Notebook tabs: id, title, icon, sections shown.  Same convention as Gramps'
@@ -212,9 +227,27 @@ _TABS = (
         "file",
         _("File"),
         _ICON_LIST,
-        ("fileinfo", "capture", "exif", "iptc", "xmp", "pdf", "av"),
+        (
+            "fileinfo",
+            "filesystem",
+            "inventory",
+            "gramps_xml",
+            "gedcom",
+            "gzip",
+            "capture",
+            "exif",
+            "iptc",
+            "xmp",
+            "pdf",
+            "av",
+        ),
     ),
-    ("sidecar", _("Sidecar"), _ICON_LIST, ("sidecar_file", "xmp_sidecar")),
+    (
+        "sidecar",
+        _("Sidecar"),
+        _ICON_LIST,
+        ("sidecar_file", "xmp_sidecar", "not_written"),
+    ),
     (
         "gramps",
         _("Current Tree"),
@@ -226,7 +259,19 @@ _TAB_SECTIONS = {tab_id: sections for tab_id, _title, _icon, sections in _TABS}
 
 # sections that hold real metadata (embedded in the file, or in its XMP
 # sidecar); they drive the "has data" highlight of the gramplet's own tab
-_EMBEDDED = ("capture", "exif", "iptc", "xmp", "xmp_sidecar", "pdf", "av")
+_EMBEDDED = (
+    "inventory",
+    "gramps_xml",
+    "gedcom",
+    "gzip",
+    "capture",
+    "exif",
+    "iptc",
+    "xmp",
+    "xmp_sidecar",
+    "pdf",
+    "av",
+)
 # what makes the Current Tree tab "have data" (besides a date or a real Title)
 _GRAMPS_DATA = ("refs", "attrs", "notes", "tags", "cites")
 
@@ -1571,6 +1616,10 @@ def _embedded_metadata(
     rows: list[Row] = []
     marks: list[Mark] = []
     notes: list[str] = []
+    items, sound = read_exports(path)
+    rows += [_row(*item) for item in items]
+    if not sound:
+        notes.append(_("Part of this file could not be read (damaged?)."))
     is_image = mime.startswith("image/")
     reads_file = is_image or mime.startswith("video/")
     if reads_file or sidecar:
@@ -1626,6 +1675,40 @@ def collect_metadata(db: DbReadBase, media: Media) -> Collected:
     )
     size = _image_size(path) if mime.startswith("image/") else None
     rows = _gramps_rows(db, media, size)
+    more_rows, marks, notes = _path_metadata(
+        path, mime, _gramps_candidates(media, path), size
+    )
+    return _finish(rows + more_rows, notes, marks, media, path, sidecar_names)
+
+
+def collect_file(path: str) -> Collected:
+    """
+    Gather all the metadata of a file that is not a Media object, such as an export.
+    """
+    mime = get_type(path) or ""
+    size = _image_size(path) if mime.startswith("image/") else None
+    rows, marks, notes = _path_metadata(path, mime, {}, size)
+    rows = _apply_marks(rows, marks)
+    sections = {row.section for row in rows}
+    has_data = {
+        tab_id: bool(sections & set(shown)) for tab_id, shown in _TAB_SECTIONS.items()
+    }
+    names = tuple(os.path.basename(cand) for cand in _sidecar_candidates(path)[::2])
+    return Collected(rows, notes, has_data, names)
+
+
+def _path_metadata(
+    path: str,
+    mime: str,
+    gramps: dict[str, Candidate],
+    size: tuple[int, int] | None,
+) -> tuple[list[Row], list[Mark], list[str]]:
+    """
+    Read a file and its sidecar.
+
+    :returns: The rows, the marks, and the messages for the user.
+    """
+    rows: list[Row] = []
     notes: list[str] = []
     marks: list[Mark] = []
     if not os.path.isfile(path):
@@ -1640,11 +1723,11 @@ def collect_metadata(db: DbReadBase, media: Media) -> Collected:
         if sidecar:
             rows += _file_info_rows("sidecar_file", sidecar)
         more_rows, marks, more_notes = _embedded_metadata(
-            path, mime, sidecar, _gramps_candidates(media, path), size
+            path, mime, sidecar, gramps, size
         )
         rows += more_rows
         notes += more_notes
-    return _finish(rows, notes, marks, media, path, sidecar_names)
+    return rows, marks, notes
 
 
 # ------------------------------------------------------------
@@ -1904,6 +1987,12 @@ class MetadataInspector(Gramplet):
         COL_NAME,
     ) = range(9)
 
+    # The file shown instead of the active Media object, if any, and the handle
+    # that was active when it was opened: another active object closes it.
+    _opened_path = ""
+    _opened_for: Any = None
+    back_button: Any = None
+
     def init(self) -> None:
         """
         Build the display.
@@ -1948,6 +2037,22 @@ class MetadataInspector(Gramplet):
         """
         vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
         vbox.set_border_width(6)
+
+        buttons = Gtk.Box(spacing=6)
+        open_button = Gtk.Button(label=_("Inspect a File\u2026"))
+        open_button.set_tooltip_text(
+            _(
+                "Show the metadata of a file that is not in the tree, such as a "
+                "Gramps XML, Gramps package or GEDCOM export"
+            )
+        )
+        open_button.connect("clicked", self.cb_open_file)
+        buttons.pack_start(open_button, False, False, 0)
+        self.back_button = Gtk.Button(label=_("Back to the Media Object"))
+        self.back_button.set_no_show_all(True)
+        self.back_button.connect("clicked", self.cb_close_file)
+        buttons.pack_start(self.back_button, False, False, 0)
+        vbox.pack_start(buttons, False, False, 0)
 
         self.note_label = Gtk.Label(xalign=0)
         self.note_label.set_line_wrap(True)
@@ -2040,6 +2145,54 @@ class MetadataInspector(Gramplet):
             page.tab_label.set_text(page.name)
 
     # -- callbacks ------------------------------------------------------------
+    def cb_open_file(self, _button: Gtk.Button) -> None:
+        """
+        Ask for a file, and show its metadata.
+        """
+        dialog = Gtk.FileChooserDialog(
+            title=_("Inspect a File"),
+            transient_for=self.uistate.window,
+            action=Gtk.FileChooserAction.OPEN,
+        )
+        dialog.add_buttons(
+            _gramps_gettext("_Cancel"),
+            Gtk.ResponseType.CANCEL,
+            _gramps_gettext("_Open"),
+            Gtk.ResponseType.OK,
+        )
+        dialog.set_default_response(Gtk.ResponseType.OK)
+        for name, patterns in (
+            (
+                _("Gramps and GEDCOM exports"),
+                ("*.gramps", "*.gpkg", "*.ged", "*.gdz", "*.bak"),
+            ),
+            (_gramps_gettext("All files"), ("*",)),
+        ):
+            file_filter = Gtk.FileFilter()
+            file_filter.set_name(name)
+            for pattern in patterns:
+                file_filter.add_pattern(pattern)
+            dialog.add_filter(file_filter)
+        # start where the last file was opened, or the last export was saved
+        folder = os.path.dirname(self._opened_path) or config.get(
+            "paths.recent-export-dir"
+        )
+        if folder and os.path.isdir(folder):
+            dialog.set_current_folder(folder)
+        chosen = dialog.run() == Gtk.ResponseType.OK and dialog.get_filename()
+        dialog.destroy()
+        if chosen:
+            self._opened_path = chosen
+            self._opened_for = self.get_active("Media")
+            self.update()
+
+    def cb_close_file(self, _button: Gtk.Button) -> None:
+        """
+        Go back to the active Media object.
+        """
+        self._opened_path = ""
+        self.update()
+
     def cb_tree_size_allocate(
         self, tree: Gtk.TreeView, allocation: Gdk.Rectangle
     ) -> None:
@@ -2270,13 +2423,15 @@ class MetadataInspector(Gramplet):
         return [name, "", "", "", "", "", "", "", name]
 
     @staticmethod
-    def _empty_message(page: _Page, result: Collected) -> str:
+    def _empty_message(page: _Page, result: Collected, opened: bool = False) -> str:
         """
         Return the text for a tab with nothing to list, or "".
         """
         sections = {row.section for row in result.rows}
         if page.tab_id == "sidecar":
             if "xmp_sidecar" in sections:
+                return ""
+            if "not_written" in sections:
                 return ""
             if "sidecar_file" in sections:
                 return _("The XMP sidecar has no readable metadata.")
@@ -2287,8 +2442,10 @@ class MetadataInspector(Gramplet):
             return ""
         return {
             "file": _("The file is not available."),
-            "gramps": _(
-                "Nothing is recorded in the current tree for this media object."
+            "gramps": (
+                _("This file was opened from disk, not from the current tree.")
+                if opened
+                else _("Nothing is recorded in the current tree for this media object.")
             ),
         }.get(page.tab_id, "")
 
@@ -2300,7 +2457,7 @@ class MetadataInspector(Gramplet):
         for tab_id, page in self.pages.items():
             counts += self._populate(page, result.rows)
             self._set_tab_state(page, result.has_data[tab_id])
-            message = self._empty_message(page, result)
+            message = self._empty_message(page, result, bool(self._opened_path))
             page.message.set_text(message)
             page.message.set_visible(bool(message))
             page.scroll.set_visible(not message or bool(page.store.get_iter_first()))
@@ -2337,6 +2494,20 @@ class MetadataInspector(Gramplet):
         self._media_handle = None
 
         handle = self.get_active("Media")
+        if self._opened_path and handle != self._opened_for:
+            self._opened_path = ""
+        if self.back_button is not None:
+            self.back_button.set_visible(bool(self._opened_path))
+        if self._opened_path:
+            self._media_name = os.path.basename(self._opened_path)
+            self._media_handle = self._opened_path  # tells the dialogs apart
+            result = collect_file(self._opened_path)
+            self._show_result(result)
+            self.note_label.set_text(
+                "\n".join([_("Opened file: %s") % self._media_name, *result.notes])
+            )
+            self.set_has_data(any(row.section in _EMBEDDED for row in result.rows))
+            return
         if not handle:
             self.note_label.set_text(_("Select a media object to view its metadata."))
             return
