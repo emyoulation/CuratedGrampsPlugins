@@ -179,9 +179,13 @@ class FamilyNetwork3D(flat.FamilyNetwork):
         row = Gtk.Box(spacing=6)
         row.set_border_width(2)
         label = Gtk.Label(label=_("View from:"))
-        label.set_tooltip_text(
-            _("Ctrl and drag: turn around the dot pointed at.\n"
-              "Ctrl and wheel: roll.\nDrag: move.\nWheel: zoom."))
+        controls = _("Ctrl and drag: turn around the dot pointed at.\n"
+                     "Ctrl and wheel: roll.\nDrag: move.\nWheel: zoom.")
+        label.set_tooltip_text(controls)
+        # The same over an empty spot of the graph, once the pointer rests
+        self.controls = controls
+        self.area.set_has_tooltip(True)
+        self.area.connect("query-tooltip", self.cb_controls_tip)
         row.pack_start(label, False, False, 0)
         for key, label, tip in (
                 ("top", _("Top"), _("From above: the flat Family Network graph")),
@@ -576,6 +580,14 @@ class FamilyNetwork3D(flat.FamilyNetwork):
             self.pivot, self.wait_ctrl = None, True
             return True
         return super().cb_release(area, event)
+
+    def cb_controls_tip(self, _area, x, y, keyboard, tooltip):
+        """How to turn the graph, while the pointer rests on no dot."""
+        if (keyboard or not self.nodes or self.press is not None
+                or self.pivot is not None or self.node_at(x, y) is not None):
+            return False
+        tooltip.set_text(self.controls)
+        return True
 
     # -- drawing ---------------------------------------------------------------
     def related(self, node):

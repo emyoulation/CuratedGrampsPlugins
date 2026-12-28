@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Family Network 3D 0.0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 14:40-0600\n"
+"POT-Creation-Date: 2026-12-27 18:12-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -32,7 +32,7 @@ msgstr ""
 msgid "View from:"
 msgstr ""
 
-#: FamilyNetwork3D.py:183
+#: FamilyNetwork3D.py:182
 msgid ""
 "Ctrl and drag: turn around the dot pointed at.\n"
 "Ctrl and wheel: roll.\n"
@@ -40,50 +40,50 @@ msgid ""
 "Wheel: zoom."
 msgstr ""
 
-#: FamilyNetwork3D.py:187
+#: FamilyNetwork3D.py:191
 msgid "Top"
 msgstr ""
 
-#: FamilyNetwork3D.py:187
+#: FamilyNetwork3D.py:191
 msgid "From above: the flat Family Network graph"
 msgstr ""
 
-#: FamilyNetwork3D.py:188
+#: FamilyNetwork3D.py:192
 msgid "Tilted"
 msgstr ""
 
-#: FamilyNetwork3D.py:188
+#: FamilyNetwork3D.py:192
 msgid "Partly from above"
 msgstr ""
 
-#: FamilyNetwork3D.py:189
+#: FamilyNetwork3D.py:193
 msgid "Side"
 msgstr ""
 
-#: FamilyNetwork3D.py:189
+#: FamilyNetwork3D.py:193
 msgid "From the side: a timeline"
 msgstr ""
 
-#: FamilyNetwork3D.py:817
+#: FamilyNetwork3D.py:829
 msgid "Life line"
 msgstr ""
 
-#: FamilyNetwork3D.py:817
+#: FamilyNetwork3D.py:829
 msgid "From birth (dot) to death (bar)"
 msgstr ""
 
-#: FamilyNetwork3D.py:818
+#: FamilyNetwork3D.py:830
 msgid "Open ring"
 msgstr ""
 
-#: FamilyNetwork3D.py:818
+#: FamilyNetwork3D.py:830
 msgid "Probably still living"
 msgstr ""
 
-#: FamilyNetwork3D.py:819
+#: FamilyNetwork3D.py:831
 msgid "Thin life line"
 msgstr ""
 
-#: FamilyNetwork3D.py:819
+#: FamilyNetwork3D.py:831
 msgid "Estimated years: no birth or death date"
 msgstr ""

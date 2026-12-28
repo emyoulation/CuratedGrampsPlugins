@@ -54,7 +54,7 @@ from gramps.gen.errors import HandleError
 from gramps.gen.display.name import displayer as name_displayer
 from gramps.gen.lib import ChildRef, Family, Person
 from gramps.gen.plug import Gramplet
-from gramps.gen.plug.menu import ColorOption
+from gramps.gen.plug.menu import ColorOption, NumberOption
 from gramps.gen.utils.db import get_birth_or_fallback, get_death_or_fallback
 
 try:
@@ -75,7 +75,7 @@ META_START = "[meta]"
 CONFIG_SCHEMA_VERSION = 1
 CONFIG = config.register_manager(MY_PLUGIN_ID, __file__, use_plugins_path=False)
 CONFIG.register("graph.degrees", 2)
-CONFIG.register("graph.limit", 500)
+CONFIG.register("graph.limit", 500)  # most people and families drawn
 CONFIG.register("details.lines", 10.5)  # height of the details, in lines of text
 # Dot colors; an empty one uses the border color of Preferences > Colors.
 # Women are a clear red: the Gramps default (#861f69) reads as mauve, too
@@ -84,7 +84,7 @@ CONFIG.register("colors.male", "")
 CONFIG.register("colors.female", "#D7263D")
 CONFIG.register("colors.other", "#A020F0")  # vivid purple
 CONFIG.register("colors.unknown", "#C8C8C8")  # light gray
-CONFIG.register("colors.family", "#39FF14")  # neon green  # of the height, for the details  # most people and families drawn
+CONFIG.register("colors.family", "#39FF14")  # neon green
 
 
 def read_meta_block(path):
@@ -140,6 +140,9 @@ def save_config():
 
 CONFIG_WRITABLE = load_config()
 
+# The least and the most the limit can be set to in View > Configure. Four
+# times the time for twice the dots: about 5 seconds for 1000, 20 for 2000.
+LIMIT_RANGE = (100, 2000)
 EDGE = 30.0  # the length a line settles at, before zoom
 DOT = 4.0  # radius of a person dot, in pixels whatever the zoom
 FAMILY = 6.0  # half the side of a family square: 1.5 times a person dot
@@ -282,6 +285,8 @@ class FamilyNetwork(Gramplet):
         # Locked: the graph stays on this family while the Active Family
         # changes (click the Active Family row of Details to toggle)
         self.locked = None
+        self.drawn_limit = None  # the limit the graph was last built with
+        self.option_start = {}  # label: value when the Configure page was made
 
         container = self.gui.get_container_widget()
         container.remove(self.gui.textview)
@@ -672,6 +677,7 @@ class FamilyNetwork(Gramplet):
         self.center = None
         self.hover = None
         self.broken = None
+        self.status.set_tooltip_text(None)
         try:
             self.build_graph()
         except HandleError as err:
@@ -725,7 +731,8 @@ class FamilyNetwork(Gramplet):
         if center != self.moves_center:
             self.moves, self.moves_center = [], center
         started = time.perf_counter()
-        self.build(center, int(self.spin.get_value()), CONFIG.get("graph.limit"))
+        self.drawn_limit = CONFIG.get("graph.limit")
+        self.build(center, int(self.spin.get_value()), self.drawn_limit)
         built = time.perf_counter()
         self.layout()
         self.apply_moves()
@@ -739,6 +746,9 @@ class FamilyNetwork(Gramplet):
             "people": people, "families": len(self.nodes) - people}
         if self.cut_short:
             text += " " + _("(stopped at the limit)")
+            # The whole text too: a narrow sidebar cuts it off
+            self.status.set_tooltip_text("%s\n%s" % (
+                text, _("Use View > Configure to change the limit")))
         self.status.set_text(text)
         self.show_details()
         self.fit()
@@ -1061,6 +1071,23 @@ class FamilyNetwork(Gramplet):
                 ("other", _("Other")), ("unknown", _("Unknown")),
                 ("family", _("Families")))
 
+    @staticmethod
+    def limit_label():
+        return _("Limit of people and families")
+
+    def option_changed(self, label):
+        """Whether the option was changed on the Configure page. Gramps also
+        saves the options of the page opened before, each time the page
+        opens: unchanged ones must not undo what was saved since, as in
+        Family Network 3D, which has the same settings."""
+        if label not in self.option_dict or self.option_dict[label][1] is None:
+            return False
+        value = self.get_option(label).get_value()
+        if value == self.option_start.get(label):
+            return False
+        self.option_start[label] = value
+        return True
+
     def preference_color(self, sex):
         """The living border color of Preferences > Colors for a sex."""
         try:
@@ -1093,6 +1120,17 @@ class FamilyNetwork(Gramplet):
                 # Gramps puts the page in a grid with no border: give it
                 # room at the left and top once the button is placed in it
                 button.connect("parent-set", self.cb_pad_page)
+        limit = NumberOption(self.limit_label(), CONFIG.get("graph.limit"),
+                             *LIMIT_RANGE, 100)
+        limit.set_help(_("The graph stops adding families at this many people "
+                         "and families together. A larger graph takes longer "
+                         "to draw."))
+        self.add_option(limit)
+        self.option_dict[self.limit_label()][0].set_halign(Gtk.Align.START)
+        self.option_start = {
+            label: self.get_option(label).get_value()
+            for label in [name for _key, name in self.color_options()]
+            + [self.limit_label()]}
         # The rest of the legend: a drawn sample of each line and mark, with
         # what it means. Gramps lays out the page from option_dict, so these
         # rows go there too, with no option behind them.
@@ -1262,11 +1300,11 @@ class FamilyNetwork(Gramplet):
             cr.stroke()
 
     def save_options(self):
-        """Keep the chosen colors. A person color equal to the Preferences
+        """Keep the chosen colors and limit. A person color equal to the Preferences
         color is kept empty, so it follows Preferences later."""
         changed = False
         for key, label in self.color_options():
-            if label not in self.option_dict or self.option_dict[label][1] is None:
+            if not self.option_changed(label):
                 continue
             value = self.get_option(label).get_value()
             if key != "family" and value.upper() == self.preference_color(key).upper():
@@ -1274,11 +1312,16 @@ class FamilyNetwork(Gramplet):
             if value != CONFIG.get("colors.%s" % key):
                 CONFIG.set("colors.%s" % key, value)
                 changed = True
+        if self.option_changed(self.limit_label()):
+            CONFIG.set("graph.limit", int(self.get_option(self.limit_label()).get_value()))
+            changed = True
         if changed:
             save_config()
 
     def save_update_options(self, widget=None):
         self.save_options()
+        if self.drawn_limit not in (None, CONFIG.get("graph.limit")):
+            self.update()  # more or fewer families
         self.area.queue_draw()  # the same graph, in the new colors
         self.lower.queue_draw()  # the marks and the legend too
 
