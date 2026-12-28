@@ -2538,7 +2538,13 @@ class MarkdownDash(Gramplet):  # pylint: disable=too-many-instance-attributes
                   text placeholder instead
         """
         return insert_image_into_buffer(
-            buf, it, self._tags, img_path, alt_text, max_width=self._max_image_width()
+            buf,
+            it,
+            self._tags,
+            img_path,
+            alt_text,
+            max_width=self._max_image_width(),
+            textview=self.textview,
         )
 
     # ── event handlers ─────────────────────────────────────────────────

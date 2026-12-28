@@ -634,7 +634,9 @@ class FamilyNetwork3D(flat.FamilyNetwork):
         bold = set(self.ancestry) | {
             (p, f) for p, f, k in self.edges if k == "parent"
             and (f in homes and p not in children or f in others)}
-        things = []  # (near, number, how to draw it, its arguments)
+        # (shown, order, number, near, how to draw it, its arguments): first
+        # what is dimmed, then from the back to the front
+        things = []
         for person, family, kind in self.edges:
             node, home = self.nodes[person], self.nodes[family]
             year = self.weddings[family][0]
@@ -643,8 +645,10 @@ class FamilyNetwork3D(flat.FamilyNetwork):
                              year if kind == "parent" else self.lives[person].birth)
             shown = bright is None or (person in bright and family in bright)
             style = self.link_style(person, family, kind, styled, bold)
-            things.append(((start[2] + end[2]) / 2 - 0.1, len(things), self.draw_link,
-                           (start, end, style, shown)))
+            near = (start[2] + end[2]) / 2 - 0.1
+            # Always before the square of its family, so the square is on top
+            things.append((shown, min(near, start[2] - 0.1), len(things), near,
+                           self.draw_link, (start, end, style)))
         for node in self.nodes.values():
             shown = bright is None or node.handle in bright
             ringed = node.handle in active or node is self.hover
@@ -655,15 +659,17 @@ class FamilyNetwork3D(flat.FamilyNetwork):
                 life = self.lives[node.handle]
                 near = self.place(node.x, node.y, (life.birth + life.death) / 2)[2]
                 draw = self.draw_life
-            things.append((near, len(things), draw, (node, ringed, shown)))
-        things.sort(key=lambda thing: thing[:2])
-        first, last = things[0][0], things[-1][0]
-        for near, _number, draw, arguments in things:
+            things.append((shown, near, len(things), near, draw, (node, ringed)))
+        things.sort(key=lambda thing: thing[:3])
+        first = min(thing[3] for thing in things)
+        last = max(thing[3] for thing in things)
+        self.paper = paper
+        for shown, _order, _number, near, draw, arguments in things:
             # What is further away is fainter, less so from above
             depth = (near - first) / (last - first) if last - first > 1 else 1.0
             fade = 0.5 * abs(math.cos(math.radians(self.tilt)))
-            alpha = 1 - fade * (1 - depth) if arguments[-1] else DIM
-            draw(cr, fg, alpha, *arguments[:-1])
+            alpha = 1 - fade * (1 - depth) if shown else DIM
+            draw(cr, fg, alpha, *arguments)
         if self.hover is not None:
             self.draw_name(cr, fg, paper, width, self.hover)
 
@@ -784,12 +790,17 @@ class FamilyNetwork3D(flat.FamilyNetwork):
     def draw_family(self, cr, fg, alpha, node, ringed):
         x, y = self.screen(node)
         size = flat.FAMILY * (1.4 if ringed or node.handle == self.center else 1.0)
-        color = self.family_color()
+        # By family type, from the Family Network version that has it on
+        color = (self.family_color(node) if hasattr(flat, "FAMILY_TYPES")
+                 else self.family_color())
         if self.locked and node.handle == self.center:
             self.draw_padlock(cr, x, y, size, color)
         else:
             cr.set_dash([])
             cr.rectangle(x - size, y - size, size * 2, size * 2)
+            # On the plain ground, or its lines show through a faint square
+            cr.set_source_rgb(self.paper.red, self.paper.green, self.paper.blue)
+            cr.fill_preserve()
             cr.set_source_rgba(color.red, color.green, color.blue, alpha)
             cr.fill_preserve()
             cr.set_source_rgba(0, 0, 0, 0.6 * alpha)

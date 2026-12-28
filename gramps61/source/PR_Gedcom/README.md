@@ -58,7 +58,9 @@ A GEDZIP archive holds a GEDCOM 7 file and the media files it names. Before impo
 
 A file that is the same (md5 checksum) as a media object already in the tree is not extracted again, and no new media object is made for it: the imported records link to the media object already there. A web link already in the tree is used the same way. Importing the same archive again uses the same folder, not a `(2)` folder: identical files are skipped, and for a different file with the same name you choose Keep, Overwrite or Rename.
 
-Files in the archive that no media object uses go into an `unlinked` folder inside that folder. Web links stay links. As for packages, the base media path is set when the tree had no media (the import record note gives the old and the new path), every media object is checked for its file, the folder is added to the file selector bookmarks, and a summary is shown. The last choice is remembered, and used on the command line.
+**Sidecar files.** A sidecar file, such as `photo.jpg.xmp`, holds details that another program saved about a photo. It stays with its media file: it goes to the same folder, and takes the same name if the photo is renamed or is already in the tree. If you keep a different photo that has the same name, the sidecar file is not extracted. If the photo is the same but a different sidecar file is already beside it, you choose Keep or Overwrite. The [Package Import Options](../PackageImportOptions/README.md#sidecar-files) README lists the file names that are recognized.
+
+Other files in the archive that no media object uses go into an `unlinked` folder inside that folder. Web links stay links. As for packages, the base media path is set when the tree had no media (the import record note gives the old and the new path), every media object is checked for its file, the folder is added to the file selector bookmarks, and a summary is shown. The last choice is remembered, and used on the command line.
 
 The media code is in `PRGedcomMedia.py`. [Package Import Options](../PackageImportOptions/README.md) has the same file as `PackageImportMedia.py`, so that each addon installs on its own.
 
@@ -97,7 +99,7 @@ A GEDCOM place is one line of names separated by commas, from the smallest place
 - A place whose types differ gets its own FORM, under its PLAC.
 - In GEDCOM 5.5.1, the place names follow the place format chosen in Preferences. A format with fewer levels writes fewer names, with the matching types. So the zero-level format suggested in [0012938](https://gramps-project.org/bugs/view.php?id=12938), which exports only the place name, still works.
 - In GEDCOM 7, gramps-gedcom7 always writes the whole hierarchy. PR Gedcom moves its most common FORM into the header.
-- A comma inside a place name becomes a space, because a comma would shift every name after it against the FORM.
+- A comma inside the name of a place that has a type, such as the city "Washington, D.C.", becomes a space, because a comma would shift every name after it against the FORM. If the place has no type, its name is taken as a whole place line, such as "Thornton, Yorkshire, England", and keeps its commas.
 
 ### Import
 

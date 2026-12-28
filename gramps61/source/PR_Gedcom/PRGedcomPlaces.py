@@ -100,6 +100,19 @@ def clean_name(name):
     return " ".join(name.replace(",", " ").split())
 
 
+def split_levels(name, word):
+    """
+    Return the (name, type word) levels in one place name. A place with no
+    known type and commas in its name, such as "Thornton, Yorkshire,
+    England", is a whole place line that was never split up: each part is a
+    level of its own. In the name of a place with a type, such as the city
+    "Washington, D.C.", a comma is only punctuation, and is left out.
+    """
+    if word:
+        return [(clean_name(name), word)]
+    return [(" ".join(part.split()), "") for part in name.split(",")]
+
+
 def jurisdictions(db, place, date=None, fmt=-1):
     """
     List (name, type word) pairs of a place and the places enclosing it, from
@@ -155,10 +168,11 @@ def jurisdictions(db, place, date=None, fmt=-1):
                 name = places[idx + 1][0] + " " + places[idx][0]
             places = places[:idx] + [(name, places[idx + 1][1])] + places[idx + 2 :]
 
-    result = [(clean_name(name), form_word(ptype)) for name, ptype in places]
     if pf.reverse:
-        result.reverse()
-    return result
+        places = places[::-1]
+    return [
+        level for name, ptype in places for level in split_levels(name, form_word(ptype))
+    ]
 
 
 def common_form(db):

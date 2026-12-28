@@ -1,4 +1,4 @@
-# Translation template for the 0.2.7 Markdown Utils general addon for Gramps.
+# Translation template for the 0.2.8 Markdown Utils general addon for Gramps.
 # Copyright (C) 2026 Brian McCullough
 # This file is distributed under the same license as the Markdown Utils package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Markdown Utils 0.2.7\n"
+"Project-Id-Version: Markdown Utils 0.2.8\n"
 "Report-Msgid-Bugs-To: emyoulation@yahoo.com\n"
-"POT-Creation-Date: 2026-12-26 16:29-0600\n"
+"POT-Creation-Date: 2026-12-28 15:09-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -68,23 +68,23 @@ msgstr ""
 msgid "Create %s"
 msgstr ""
 
-#: MarkdownUtils.py:3978
+#: MarkdownUtils.py:4114
 msgid "No documentation available"
 msgstr ""
 
-#: MarkdownUtils.py:3979
+#: MarkdownUtils.py:4115
 msgid "This plugin has neither a README.md nor a registered help_url."
 msgstr ""
 
-#: MarkdownUtils.py:4090 help_doc_button.py:48
+#: MarkdownUtils.py:4235 help_doc_button.py:48
 msgid "Help"
 msgstr ""
 
-#: MarkdownUtils.py:4095
+#: MarkdownUtils.py:4240
 #, python-format
 msgid "Show the documentation of %s"
 msgstr ""
 
-#: MarkdownUtils.py:4097
+#: MarkdownUtils.py:4242
 msgid "Show the documentation of this plugin"
 msgstr ""

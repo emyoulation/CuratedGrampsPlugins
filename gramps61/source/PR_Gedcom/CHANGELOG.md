@@ -4,6 +4,12 @@
 
 Changes made to the forked baselines. Each baseline links to the branch it was taken from.
 
+## 0.1.2
+
+- GEDZIP (.gdz) imports keep each sidecar file, such as `photo.jpg.xmp`, with its media file. It goes to the same folder and takes the same name, also when the photo is renamed or is already in the tree. Before, sidecar files went into the `unlinked` folder.
+- Fixed: a GEDCOM 5.5.1 export removed the commas from a place that has no type and holds a whole place line in its name, so "Thornton, Yorkshire, England" became "Thornton Yorkshire England".
+- Fixed: a GEDCOM 7 export failed when a person had an LDS sealing, or other data kept from an import, with an empty link or a link to a record that is not in the export. The link is now written as `@VOID@`.
+
 ## 0.1.1
 
 - Fixed: the addon could not be installed from the addon list. Gramps showed only "The following addons had errors". The name of the download had a space in it, which Gramps cannot open.
@@ -73,7 +79,8 @@ Baseline: [exportgedcom.py](https://github.com/gramps-project/gramps/blob/mainte
 
 ### Planned / not yet implemented
 
-- GEDZIP export.
+- More safety checks for files that come from someone else. Details: [SECURITY_TODO.md](SECURITY_TODO.md) (a working file of the developer, not included in the download).
+- GEDZIP export, with the sidecar files of the media.
 
 ### Needs discussion
 

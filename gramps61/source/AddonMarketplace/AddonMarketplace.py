@@ -95,6 +95,7 @@ from gramps.gen.plug.utils import urlopen_maybe_no_check_cert
 from gramps.gen.plug.utils import version_str_to_tup
 from gramps.gen.utils.requirements import Requirements
 from gramps.version import major_version
+from gramps.gui import displaystate
 from gramps.gui.managedwindow import ManagedWindow
 from gramps.gui.glade import Glade
 from gramps.gui.listmodel import ListModel, NOSORT, TOGGLE
@@ -3862,7 +3863,6 @@ class AddonMarketplace(ManagedWindow):
         if getattr(self, "ini_btn", None) is None:
             return  # no projects file when the window opened
         path = _projects_ini_path()
-        self._ini_file = os.path.basename(path) if path else ""
         self._ini_projects = _read_ini_projects(path) if path else []
         self.__update_ini_button()
 
@@ -3891,26 +3891,19 @@ class AddonMarketplace(ManagedWindow):
         if getattr(self, "ini_btn", None) is None:
             return
         count = len(self.__new_ini_projects())
-        filename = getattr(self, "_ini_file", "") or PROJECTS_INI_NAMES[-1]
         self.ini_btn.set_sensitive(count > 0)
         if count:
             self.ini_btn.set_tooltip_text(
                 ngettext(
-                    "Add projects from the %(file)s file of the Addon "
-                    "Marketplace (%(count)d project not in your list yet)",
-                    "Add projects from the %(file)s file of the Addon "
-                    "Marketplace (%(count)d projects not in your list yet)",
+                    "Add an existing addon catalog (%d not in your list yet)",
+                    "Add an existing addon catalog (%d not in your list yet)",
                     count,
                 )
-                % {"file": filename, "count": count}
+                % count
             )
         else:
             self.ini_btn.set_tooltip_text(
-                _(
-                    "Every project in the %s file of the Addon "
-                    "Marketplace is in your list"
-                )
-                % filename
+                _("Every known addon catalog is already in your list")
             )
 
     def __add_ini_projects(self, button):
@@ -5590,10 +5583,13 @@ class _UpdateAddons(_CORE_UPDATE_ADDONS):
 
     def install_addons(self, obj):
         """
-        Record the checked offers, then let Gramps install them.
+        Let Gramps install the checked offers, then record the ones that
+        succeeded. A failed or cancelled one is not recorded, so it is
+        offered again.
         """
         model = self.list.model
         chosen = {}
+        urls = {}
         category = model.get_iter_first()
         while category:
             for row in range(model.iter_n_children(category)):
@@ -5601,10 +5597,31 @@ class _UpdateAddons(_CORE_UPDATE_ADDONS):
                 addon_id = model.get_value(child, 5)
                 if model.get_value(child, 0) and addon_id in self._offer_versions:
                     chosen[addon_id] = self._offer_versions[addon_id]
+                    urls[addon_id] = model.get_value(child, 4)
             category = model.iter_next(category)
-        _remember_installed_offers(chosen)
         self.__install_modules_of(chosen)
-        super().install_addons(obj)
+
+        # Gramps' install_addons() does not say which downloads succeeded,
+        # so note the result of each while it runs
+        results = {}
+        core_load = PluginWindows.load_addon_file
+
+        def noting_load(path, callback=None):
+            results[path] = core_load(path, callback=callback)
+            return results[path]
+
+        PluginWindows.load_addon_file = noting_load
+        try:
+            super().install_addons(obj)
+        finally:
+            PluginWindows.load_addon_file = core_load
+            _remember_installed_offers(
+                {
+                    addon_id: version
+                    for addon_id, version in chosen.items()
+                    if results.get(urls[addon_id])
+                }
+            )
         if self.rescan:
             # Gramps' callers would rescan every plugin on rescan=True,
             # re-importing every loaded addon module; register only the
@@ -5703,7 +5720,16 @@ def _relabel_menu(uistate):
     Rename the Edit menu item from "Addon Manager..." to
     "Addon Marketplace...". Only the stored menu XML is changed; Gramps
     rebuilds the menu from it shortly after startup (and on view changes).
+    The tooltip of the toolbar button (puzzle piece) is changed with it.
     """
+    tooltip = _("Open Addon Marketplace")
+    # Gramps builds the toolbar buttons from this table, after the addons
+    # load and whenever the toolbar preferences change
+    tools = getattr(displaystate, "TOOLS", {})
+    if "addons" in tools:
+        icon, tool_action, _old_tooltip, tool_label = tools["addons"]
+        tools["addons"] = (icon, tool_action, tooltip, tool_label)
+
     uimanager = getattr(uistate, "uimanager", None)
     et_xml = getattr(uimanager, "et_xml", None)
     if et_xml is None:
@@ -5717,6 +5743,12 @@ def _relabel_menu(uistate):
             label.text = _("_Addon Marketplace...")
             # already translated here, so stop Gtk.Builder looking it up
             label.attrib.pop("translatable", None)
+    # a toolbar that is already built, when installed while Gramps runs
+    for button in et_xml.iter("object"):
+        action = button.find("property[@name='action-name']")
+        tip = button.find("property[@name='tooltip_text']")
+        if tip is not None and getattr(action, "text", "") == "win.AddonManager":
+            tip.text = tooltip
 
 
 # Gramps' own Addon Manager, kept across module reloads (a reload would

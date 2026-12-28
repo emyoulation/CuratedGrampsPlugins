@@ -7,7 +7,7 @@ A gramplet that adds time to the [Family Network](../FamilyNetwork/README.md) gr
 This is an experimental addon. Comments and ideas are welcome.
 
 ## What you need
-Family Network 3D is built on the **Family Network** addon, version 0.0.5 or later. Install both addons from the Addon Manager, then restart Gramps.
+Family Network 3D is built on the **Family Network** addon, version 0.0.5 or later. The colors by family type and the buttons on the Configure page need version 0.0.7. Install both addons from the Addon Manager, then restart Gramps.
 
 ## Getting started
 1. Open the Families view.
@@ -39,12 +39,16 @@ Family Network 3D is built on the **Family Network** addon, version 0.0.5 or lat
 - From above, moving the mouse up keeps the distant past at the bottom. Moving it down tips the graph the other way, with the past at the top.
 - From above, you can drag a dot to move it by hand, as in Family Network.
 
+![Pointing at a person shows their name and fades everyone outside the close family](media/indicated.png)
+
 ## Reading the graph
 - **Decades** are level lines behind the graph, with the years at the left. The distant past is at the bottom.
 - **People** are upright lines in the color of their sex. The dot is the birth. A short bar at the end is the death, and an open ring means that the person is probably still living.
-- **A thick line** covers the years known from the tree. **A thin line** covers estimated years.
-- **Families** are squares at the year of the marriage. Lines join each square to the partners in that year, and to each child at the birth.
-- The double, dashed, dotted and bold lines mean the same as in Family Network. The **Legend** tab explains all of them.
+- **A thick line** covers the years known from the tree. **A thin line** covers estimated years. The line of the Active Person, or of the person you point at, is heavier and has a ring.
+- **Families** are squares at the year of the marriage, in the color of their family type, or of Divorced. Lines join each square to the partners in that year, and to each child at the birth.
+- The double, dashed, dotted and bold lines mean the same as in Family Network. The **Legend** tab explains all of them, and has the colors of the people and of the family types.
+
+![The Legend tab: the colors of the person nodes and family nodes, then the lines and marks](media/legend.png)
 
 ![From the side, the graph is a timeline](media/side.png)
 
@@ -62,6 +66,10 @@ When nobody in the graph has a date, the decades are not shown.
 **Steps** sets how many families away the graph reaches: 1, 2 or 3. It starts at 1, because a larger graph is harder to read in three dimensions. The number is kept in `FamilyNetwork3D.ini` in the folder of this addon.
 
 The graph stops adding families at a limit of 500 people and families together, and says so beside the counts. To change it, choose **View > Configure...** in the Families view, open the page of this gramplet, set **Limit of people and families** and press **Save**. A larger graph takes longer to draw.
+
+The colors of the people and of the family types are on the same page. **Reset** sets the colors and the limit back to the defaults, and **Use Preferences Colors** takes the background colors of Edit > Preferences > Colors.
+
+![The Family Network 3D page of View > Configure: the colors, the limit and the buttons](media/configure.png)
 
 The colors, the limit and the height of Details are shared with Family Network. A change in one gramplet is also used by the other, the next time it draws its graph.
 

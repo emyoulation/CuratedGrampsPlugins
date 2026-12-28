@@ -1,0 +1,13 @@
+# MANIFEST.beta for PackageImportOptions
+# EXCLUDED on purpose: SECURITY_TODO.md (safety gaps that are not fixed yet).
+# Do not add it, and do not use *.md here: that would publish it.
+# A new .md file or a new subfolder needs its own line below.
+
+PackageImportOptions/README.md
+PackageImportOptions/CHANGELOG.md
+PackageImportOptions/media/*
+PackageImportOptions/po/*.po
+PackageImportOptions/po/*.pot
+PackageImportOptions/test/*
+PackageImportOptions/MANIFEST
+PackageImportOptions/MANIFEST.beta

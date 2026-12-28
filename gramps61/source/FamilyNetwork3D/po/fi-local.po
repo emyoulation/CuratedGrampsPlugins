@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Family Network 3D\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 18:37-0600\n"
-"PO-Revision-Date: 2026-12-27 18:37-0600\n"
+"POT-Creation-Date: 2026-12-28 14:15-0600\n"
+"PO-Revision-Date: 2026-12-28 14:15-0600\n"
 "Last-Translator: Claude AI (wish coding by Brian McCullough)\n"
 "Language-Team: Finnish\n"
 "Language: fi\n"
@@ -71,26 +71,26 @@ msgstr "Sivulta"
 msgid "From the side: a timeline"
 msgstr "Sivulta: aikajana"
 
-#: FamilyNetwork3D.py:829
+#: FamilyNetwork3D.py:840
 msgid "Life line"
 msgstr "Elinviiva"
 
-#: FamilyNetwork3D.py:829
+#: FamilyNetwork3D.py:840
 msgid "From birth (dot) to death (bar)"
 msgstr "Syntymästä (piste) kuolemaan (poikkiviiva)"
 
-#: FamilyNetwork3D.py:830
+#: FamilyNetwork3D.py:841
 msgid "Open ring"
 msgstr "Avoin rengas"
 
-#: FamilyNetwork3D.py:830
+#: FamilyNetwork3D.py:841
 msgid "Probably still living"
 msgstr "Luultavasti yhä elossa"
 
-#: FamilyNetwork3D.py:831
+#: FamilyNetwork3D.py:842
 msgid "Thin life line"
 msgstr "Ohut elinviiva"
 
-#: FamilyNetwork3D.py:831
+#: FamilyNetwork3D.py:842
 msgid "Estimated years: no birth or death date"
 msgstr "Arvioidut vuodet: syntymä- tai kuolinaika puuttuu"

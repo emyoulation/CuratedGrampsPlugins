@@ -1,0 +1,15 @@
+# MANIFEST.beta for PR_Gedcom
+# EXCLUDED on purpose: SECURITY_TODO.md (safety gaps that are not fixed yet).
+# Do not add it, and do not use *.md here: that would publish it.
+# A new .md file or a new subfolder needs its own line below.
+
+PR_Gedcom/README.md
+PR_Gedcom/CHANGELOG.md
+PR_Gedcom/.core/*
+PR_Gedcom/media/*
+PR_Gedcom/po/*.po
+PR_Gedcom/po/*.pot
+PR_Gedcom/test/*
+PR_Gedcom/test/data/*
+PR_Gedcom/MANIFEST
+PR_Gedcom/MANIFEST.beta

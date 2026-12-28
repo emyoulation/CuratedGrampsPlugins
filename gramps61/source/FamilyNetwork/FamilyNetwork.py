@@ -40,6 +40,8 @@ Draft. Drawn with Cairo; no Graphviz needed. Uses numpy when present.
 
 import logging
 import math
+import os
+import shutil
 import time
 from collections import deque
 
@@ -52,7 +54,8 @@ from gramps.gen.config import config
 from gramps.gen.const import GRAMPS_LOCALE as glocale
 from gramps.gen.errors import HandleError
 from gramps.gen.display.name import displayer as name_displayer
-from gramps.gen.lib import ChildRef, Family, Person
+from gramps.gen.lib import (
+    ChildRef, EventRoleType, EventType, Family, FamilyRelType, Person)
 from gramps.gen.plug import Gramplet
 from gramps.gen.plug.menu import ColorOption, NumberOption
 from gramps.gen.utils.db import get_birth_or_fallback, get_death_or_fallback
@@ -68,23 +71,34 @@ LOG = logging.getLogger(".FamilyNetwork")
 
 # Settings: FamilyNetwork.ini next to this module, with a ";; [meta]" block
 # at the top naming the plugin and the settings version, as in the other
-# addons of this workshop. A file of another plugin, or of a newer version,
-# is not read and never saved over.
+# addons of this workshop. Any other file is set aside as .bak, not read.
 MY_PLUGIN_ID = "FamilyNetwork"
 META_START = "[meta]"
-CONFIG_SCHEMA_VERSION = 1
+CONFIG_SCHEMA_VERSION = 2  # 2: the colors of the family types, and new defaults
 CONFIG = config.register_manager(MY_PLUGIN_ID, __file__, use_plugins_path=False)
 CONFIG.register("graph.degrees", 2)
 CONFIG.register("graph.limit", 500)  # most people and families drawn
 CONFIG.register("details.lines", 10.5)  # height of the details, in lines of text
-# Dot colors; an empty one uses the border color of Preferences > Colors.
-# Women are a clear red: the Gramps default (#861f69) reads as mauve, too
-# near the men's dark blue.
-CONFIG.register("colors.male", "")
-CONFIG.register("colors.female", "#D7263D")
-CONFIG.register("colors.other", "#A020F0")  # vivid purple
-CONFIG.register("colors.unknown", "#C8C8C8")  # light gray
-CONFIG.register("colors.family", "#39FF14")  # neon green
+# Colors as #RRGGBB, or PREFERENCES to follow Preferences > Colors. An empty
+# family type has the color of Families.
+PREFERENCES = "preferences"
+CONFIG.register("colors.male", "#62A0EA")
+CONFIG.register("colors.female", "#FFA4A7")
+CONFIG.register("colors.other", "#F6D32D")
+CONFIG.register("colors.unknown", "#C8C8C8")
+CONFIG.register("colors.family", "#BDF8B6")
+# The family types: (ini key, name in Gramps, default color)
+FAMILY_TYPES = {
+    FamilyRelType.MARRIED: ("family-married", "Married", "#66FD5D"),
+    FamilyRelType.UNMARRIED: ("family-unmarried", "Unmarried", "#D9EBD8"),
+    FamilyRelType.CIVIL_UNION: ("family-civil-union", "Civil Union", "#4ECE47"),
+    FamilyRelType.UNKNOWN: ("family-unknown", "Unknown", "#EBFFEA"),
+    FamilyRelType.CUSTOM: ("family-custom", "Custom", "#1DAA15"),
+    # Not a type: a family of any type with a Divorce event
+    "divorced": ("family-divorced", "Divorced", "#FFDEDE"),
+}
+for _key, _name, _color in FAMILY_TYPES.values():
+    CONFIG.register("colors.%s" % _key, _color)
 
 
 def read_meta_block(path):
@@ -110,35 +124,30 @@ def read_meta_block(path):
 
 
 def load_config():
-    """Load the .ini when it is this plugin's, of this settings version or
-    older (a file with no meta block is an older one of ours). Returns
-    False when the file must be left alone: the defaults are used, and
-    nothing is saved over it."""
-    meta = read_meta_block(CONFIG.filename)
-    if meta:
-        if meta.get("plugin_id") != MY_PLUGIN_ID:
-            LOG.warning("%s belongs to %s: not read", CONFIG.filename,
-                        meta.get("plugin_id"))
-            return False
-        try:
-            version = int(meta.get("schema_version", 1))
-        except ValueError:
-            version = CONFIG_SCHEMA_VERSION + 1
-        if version > CONFIG_SCHEMA_VERSION:
-            LOG.warning("%s is from a newer Family Network (settings version %s): "
-                        "not read", CONFIG.filename, meta.get("schema_version"))
-            return False
-    CONFIG.load()
-    return True
+    """Load the .ini when it is this plugin's and of this settings version;
+    else keep the defaults and set the file aside as .bak. The next save
+    writes a new one."""
+    path = CONFIG.filename
+    if not os.path.exists(path):
+        return
+    meta = read_meta_block(path)
+    if (meta.get("plugin_id"), meta.get("schema_version")) == (
+            MY_PLUGIN_ID, str(CONFIG_SCHEMA_VERSION)):
+        CONFIG.load()
+        return
+    LOG.warning("%s is not compatible: defaults used, old file kept as .bak", path)
+    try:
+        shutil.copy2(path, path + ".bak")
+    except OSError as err:
+        LOG.warning("no .bak made: %s", err)
 
 
 def save_config():
-    if CONFIG_WRITABLE:
-        CONFIG.save(comments=[META_START, "plugin_id=%r" % MY_PLUGIN_ID,
-                              "schema_version='%d'" % CONFIG_SCHEMA_VERSION])
+    CONFIG.save(comments=[META_START, "plugin_id=%r" % MY_PLUGIN_ID,
+                          "schema_version='%d'" % CONFIG_SCHEMA_VERSION])
 
 
-CONFIG_WRITABLE = load_config()
+load_config()
 
 # The least and the most the limit can be set to in View > Configure. Four
 # times the time for twice the dots: about 5 seconds for 1000, 20 for 2000.
@@ -248,6 +257,7 @@ class Node:
         self.label = ""  # shown for the active nodes and the one pointed at
         self.tip = ""
         self.sex = Person.UNKNOWN
+        self.color_key = "family"  # of a family: its type, in FAMILY_TYPES
         self.dead = False
         self.degree = 0
 
@@ -286,7 +296,10 @@ class FamilyNetwork(Gramplet):
         # changes (click the Active Family row of Details to toggle)
         self.locked = None
         self.drawn_limit = None  # the limit the graph was last built with
-        self.option_start = {}  # label: value when the Configure page was made
+        # The Configure pages that exist: each {label: [option, value saved]}.
+        # More than one, as Gramps makes new pages when Configure is chosen
+        # while its dialog is open, and then drops them (see build_options).
+        self.pages = []
 
         container = self.gui.get_container_widget()
         container.remove(self.gui.textview)
@@ -814,7 +827,19 @@ class FamilyNetwork(Gramplet):
 
         name = family_name(family, self.dbstate.db)
         node.label = "%s [%s]" % (name, family.get_gramps_id())
+        kind = "divorced" if self.divorced(family) else int(family.get_relationship())
+        node.color_key = FAMILY_TYPES.get(kind, ("family",))[0]
         node.tip = node.label
+
+    def divorced(self, family):
+        """Whether the family has a Divorce event, as Gramps' own charts
+        decide it (color_graph_family)."""
+        for ref in family.get_event_ref_list():
+            event = self.dbstate.db.get_event_from_handle(ref.ref)
+            if (event is not None and event.get_type() == EventType.DIVORCE
+                    and ref.get_role() in (EventRoleType.FAMILY, EventRoleType.PRIMARY)):
+                return True
+        return False
 
     def layout(self):
         """Force directed: each line a spring of length EDGE, every pair
@@ -1069,31 +1094,52 @@ class FamilyNetwork(Gramplet):
         """(ini key, label) of the colors that can be chosen."""
         return (("male", _("Male")), ("female", _("Female")),
                 ("other", _("Other")), ("unknown", _("Unknown")),
-                ("family", _("Families")))
+                ("family", _("Families"))) + self.family_type_options()
+
+    @staticmethod
+    def family_type_names():
+        """(ini key, name) of the family types, named as Gramps does."""
+        core = glocale.translation.gettext
+        # Gramps has no translation of Divorced
+        return tuple((key, _("Divorced") if key == "family-divorced" else core(name))
+                     for key, name, _color in FAMILY_TYPES.values())
+
+    def family_type_options(self):
+        """(ini key, label) of the family types on the Configure page. The
+        labels start with Families: options are kept by label, and Unknown
+        is a sex too."""
+        return tuple((key, "%s: %s" % (_("Families"), name))
+                     for key, name in self.family_type_names())
 
     @staticmethod
     def limit_label():
         return _("Limit of people and families")
 
-    def option_changed(self, label):
-        """Whether the option was changed on the Configure page. Gramps also
-        saves the options of the page opened before, each time the page
-        opens: unchanged ones must not undo what was saved since, as in
-        Family Network 3D, which has the same settings."""
-        if label not in self.option_dict or self.option_dict[label][1] is None:
-            return False
-        value = self.get_option(label).get_value()
-        if value == self.option_start.get(label):
-            return False
-        self.option_start[label] = value
-        return True
+    def changed_options(self):
+        """{label: value} of the options changed on the Configure page. The
+        unchanged ones must not undo what was saved since, as in Family
+        Network 3D, which has the same settings."""
+        changed = {}
+        for page in self.pages:
+            for label, entry in page.items():
+                value = entry[0].get_value()
+                if value != entry[1]:
+                    changed[label] = entry[1] = value
+        return changed
 
-    def preference_color(self, sex):
-        """The living border color of Preferences > Colors for a sex."""
+    def preference_color(self, key):
+        """The background color of Preferences > Colors for key: of a living
+        person (many schemes give the dead one color), or of a family type."""
+        name = key if key.startswith("family") else "%s-alive" % key
+        if key == "family-custom":
+            name = "family"  # Preferences has none for custom types
+        rgba = Gdk.RGBA()
         try:
-            return config.get("colors.border-%s-alive" % sex)[config.get("colors.scheme")]
+            if rgba.parse(config.get("colors.%s" % name)[config.get("colors.scheme")]):
+                return self.hex_of(rgba)
         except Exception:  # pylint: disable=broad-except
-            return "#808080"
+            pass
+        return "#808080"
 
     @staticmethod
     def hex_of(rgba):
@@ -1104,9 +1150,13 @@ class FamilyNetwork(Gramplet):
         """The color in use for key, as #RRGGBB."""
         rgba = Gdk.RGBA()
         own = CONFIG.get("colors.%s" % key)
+        if own == PREFERENCES:
+            return self.preference_color(key)
         if own and rgba.parse(own):
             return self.hex_of(rgba)
-        return "#39FF14" if key == "family" else self.preference_color(key)
+        if key.startswith("family-"):
+            return self.shown_color("family")
+        return CONFIG.get_default("colors.%s" % key)  # not a color
 
     def build_options(self):
         for number, (key, label) in enumerate(self.color_options()):
@@ -1127,48 +1177,109 @@ class FamilyNetwork(Gramplet):
                          "to draw."))
         self.add_option(limit)
         self.option_dict[self.limit_label()][0].set_halign(Gtk.Align.START)
-        self.option_start = {
-            label: self.get_option(label).get_value()
-            for label in [name for _key, name in self.color_options()]
-            + [self.limit_label()]}
-        # The rest of the legend: a drawn sample of each line and mark, with
-        # what it means. Gramps lays out the page from option_dict, so these
-        # rows go there too, with no option behind them.
-        for kind, label, text in self.legend_rows():
-            row = Gtk.Box(spacing=8)
-            # Room from the labels on the left, and above the first row,
-            # to set the legend apart from the colors
-            row.set_margin_start(6)
-            row.set_margin_top(10 if kind == "parents" else 0)
+        # No legend here: it made the dialog taller than the screen, and the
+        # Legend tab has it
+        buttons = Gtk.Box(spacing=6)
+        buttons.set_margin_top(6)
+        for label, tip, clicked in (
+                (_("Reset"), _("Set the colors and the limit back to the defaults "
+                               "now, in both Family Network gramplets"),
+                 self.cb_reset),
+                (_("Use Preferences Colors"),
+                 _("Use the colors of Edit > Preferences > Colors now, and "
+                   "follow them when they change"), self.cb_use_preferences)):
+            button = Gtk.Button(label=label)
+            button.set_tooltip_text(tip)
+            button.connect("clicked", clicked)
+            buttons.pack_start(button, False, False, 0)
+        buttons.connect("map", self.cb_hide_heading)
+        # Configure chosen while its dialog is open: Gramps makes this page
+        # and destroys it at once, but option_dict is left with its widgets,
+        # and setting a color of a destroyed button stops Gramps. So only
+        # pages that still exist are used, whichever is the one on screen.
+        page = {label: [option, option.get_value()] for label, option in
+                ((name, self.get_option(name)) for name in
+                 [name for _key, name in self.color_options()] + [self.limit_label()])}
+        self.pages.append(page)
+        buttons.connect("destroy", self.cb_page_gone, page)
+        self.option_dict[_("Reset")] = [buttons, None]
+        self.option_order.append(_("Reset"))
+
+    def cb_page_gone(self, _widget, page):
+        self.pages = [one for one in self.pages if one is not page]
+
+    @staticmethod
+    def cb_hide_heading(widget):
+        """Gramps puts a heading before every row: none for the buttons."""
+        grid = widget.get_parent()
+        if isinstance(grid, Gtk.Grid):
+            heading = grid.get_child_at(0, grid.child_get_property(widget, "top-attach"))
+            if heading is not None:
+                heading.hide()
+
+    def cb_reset(self, _button):
+        for key, _label in self.color_options():
+            CONFIG.set("colors.%s" % key, CONFIG.get_default("colors.%s" % key))
+        CONFIG.set("graph.limit", CONFIG.get_default("graph.limit"))
+        self.options_set()
+
+    def cb_use_preferences(self, _button):
+        for key, _label in self.color_options():
+            CONFIG.set("colors.%s" % key, PREFERENCES)
+        self.options_set()
+
+    def options_set(self):
+        """A button set the options: save them, and show them on the page and
+        in the graph."""
+        save_config()
+        shown = {label: self.shown_color(key) for key, label in self.color_options()}
+        shown[self.limit_label()] = CONFIG.get("graph.limit")
+        for page in list(self.pages):
+            for label, entry in page.items():
+                entry[0].set_value(shown[label])
+                entry[1] = shown[label]
+        self.show_options()
+
+    def legend_colors(self, items):
+        """A dot or square in each color, then its name, in a row. It goes
+        on in a second row where there is no room, as in a sidebar."""
+        row = Gtk.FlowBox(column_spacing=6, row_spacing=2)
+        row.set_selection_mode(Gtk.SelectionMode.NONE)
+        row.set_max_children_per_line(len(items))
+        row.set_hexpand(True)
+        row.set_margin_start(12)
+        for key, label in items:
             sample = Gtk.DrawingArea()
-            sample.set_size_request(48, 18)
-            sample.connect("draw", self.cb_draw_sample, kind)
-            row.pack_start(sample, False, False, 0)
-            row.pack_start(Gtk.Label(label=text, xalign=0, wrap=True,
-                                     max_width_chars=50), False, False, 0)
-            self.option_dict[label] = [row, None]
-            self.option_order.append(label)
+            sample.set_size_request(16, 18)
+            sample.connect("draw", self.cb_draw_sample, "color-" + key)
+            item = Gtk.Box(spacing=4)
+            item.pack_start(sample, False, False, 0)
+            item.pack_start(Gtk.Label(label=label), False, False, 0)
+            child = Gtk.FlowBoxChild()
+            child.set_can_focus(False)
+            child.add(item)
+            row.add(child)
+        return row
 
     def legend_grid(self):
         """The legend of the Legend tab: the colors of the dots and squares,
         then each line and mark, with what it means."""
         grid = Gtk.Grid(column_spacing=8, row_spacing=2)
         grid.set_border_width(6)
-        # The four sexes on one line: a dot in each color, then its name
-        sexes = Gtk.Box(spacing=4)
-        for key, label in self.color_options():
-            if key == "family":
-                continue
-            sample = Gtk.DrawingArea()
-            sample.set_size_request(14, 18)
-            sample.connect("draw", self.cb_draw_sample, "color-" + key)
-            sexes.pack_start(sample, False, False, 0)
-            sexes.pack_start(Gtk.Label(label=label), False, False, 0)
-            sexes.pack_start(Gtk.Box(), False, False, 6)  # a gap
-        grid.attach(sexes, 0, 0, 3, 1)
-        rows = [("color-family", _("Families"), "")]
-        rows += list(self.legend_rows())
-        for number, (kind, label, text) in enumerate(rows, 1):
+        people = [(key, label) for key, label in self.color_options()
+                  if not key.startswith("family")]
+        number = 0
+        for title, items in ((_("Person Nodes:"), people),
+                             (_("Family Nodes:"), self.family_type_names())):
+            heading = Gtk.Label(xalign=0)
+            heading.set_markup("<b>%s</b>" % GLib.markup_escape_text(title))
+            grid.attach(heading, 0, number, 3, 1)
+            colors = self.legend_colors(items)
+            colors.set_margin_bottom(6)  # a gap before what follows
+            grid.attach(colors, 0, number + 1, 3, 1)
+            number += 2
+        rows = self.legend_rows()
+        for number, (kind, label, text) in enumerate(rows, number):
             sample = Gtk.DrawingArea()
             sample.set_size_request(48, 18)
             sample.connect("draw", self.cb_draw_sample, kind)
@@ -1246,7 +1357,8 @@ class FamilyNetwork(Gramplet):
             # The graph's padlock, ringed as there when the locked family is
             # also the Active Family
             size = FAMILY * 1.4
-            self.draw_padlock(cr, x, y, size, self.family_color())
+            self.draw_padlock(cr, x, y, size,
+                              self.family_color(self.nodes.get(self.center)))
             if self.locked and self.locked == self.get_active("Family"):
                 cr.set_source_rgba(fg.red, fg.green, fg.blue, 1)
                 cr.set_line_width(1.5)
@@ -1271,9 +1383,15 @@ class FamilyNetwork(Gramplet):
                 cr.arc(x, y, DOT + 2.5, 0, 2 * math.pi)
                 cr.stroke()
                 return
-        if kind in ("mark-family", "color-family", "pointed-family"):
+        if kind.startswith(("mark-family", "color-family", "pointed-family")):
             size = FAMILY * (1.4 if kind == "mark-family" else 1.0)
-            square = self.family_color()
+            if kind.startswith("color-"):
+                square = Gdk.RGBA()
+                square.parse(self.shown_color(kind[len("color-"):]))
+            else:
+                square = self.family_color(
+                    self.hover if kind == "pointed-family"
+                    else self.nodes.get(self.center))
             cr.rectangle(x - size, y - size, size * 2, size * 2)
             cr.set_source_rgb(square.red, square.green, square.blue)
             cr.fill_preserve()
@@ -1300,54 +1418,54 @@ class FamilyNetwork(Gramplet):
             cr.stroke()
 
     def save_options(self):
-        """Keep the chosen colors and limit. A person color equal to the Preferences
-        color is kept empty, so it follows Preferences later."""
+        """Keep the chosen colors and limit. A color equal to that of
+        Preferences follows Preferences from then on; else, a family type in
+        the color of Families follows that."""
         changed = False
+        options = self.changed_options()
         for key, label in self.color_options():
-            if not self.option_changed(label):
+            if label not in options:
                 continue
-            value = self.get_option(label).get_value()
-            if key != "family" and value.upper() == self.preference_color(key).upper():
+            value = options[label]
+            if value.upper() == self.preference_color(key).upper():
+                value = PREFERENCES
+            elif (key.startswith("family-")
+                  and value.upper() == self.shown_color("family").upper()):
                 value = ""
             if value != CONFIG.get("colors.%s" % key):
                 CONFIG.set("colors.%s" % key, value)
                 changed = True
-        if self.option_changed(self.limit_label()):
-            CONFIG.set("graph.limit", int(self.get_option(self.limit_label()).get_value()))
+        if self.limit_label() in options:
+            CONFIG.set("graph.limit", int(options[self.limit_label()]))
             changed = True
         if changed:
             save_config()
 
     def save_update_options(self, widget=None):
         self.save_options()
+        self.show_options()
+
+    def show_options(self):
+        """Draw with the options as they are now."""
         if self.drawn_limit not in (None, CONFIG.get("graph.limit")):
             self.update()  # more or fewer families
         self.area.queue_draw()  # the same graph, in the new colors
         self.lower.queue_draw()  # the marks and the legend too
 
-    def family_color(self):
+    def family_color(self, node=None):
+        """The color of a family's square, by its type."""
         rgba = Gdk.RGBA()
-        if not rgba.parse(CONFIG.get("colors.family") or ""):
-            rgba.parse("#39FF14")
+        rgba.parse(self.shown_color(node.color_key if node else "family"))
         return rgba
 
     def color(self, node):
-        """The dot color: the color of the person's sex in FamilyNetwork.ini,
-        else the border color in Preferences > Colors (the living one: many
-        schemes make every dead person black); None for a family."""
+        """The dot color, by the person's sex; None for a family."""
         if node.kind == "Family":
             return None
-        scheme = config.get("colors.scheme")
-        sex = {Person.MALE: "male", Person.FEMALE: "female",
-               getattr(Person, "OTHER", -1): "other"}.get(node.sex, "unknown")
         rgba = Gdk.RGBA()
-        own = CONFIG.get("colors.%s" % sex)
-        if own and rgba.parse(own):
-            return rgba
-        try:
-            rgba.parse(config.get("colors.border-%s-alive" % sex)[scheme])
-        except Exception:  # pylint: disable=broad-except
-            return None
+        rgba.parse(self.shown_color(
+            {Person.MALE: "male", Person.FEMALE: "female",
+             getattr(Person, "OTHER", -1): "other"}.get(node.sex, "unknown")))
         return rgba
 
     def screen(self, node):
@@ -1429,10 +1547,10 @@ class FamilyNetwork(Gramplet):
         for node in self.nodes.values():
             x, y = self.screen(node)
             active = node.handle in (ringed, active_person)
-            if node.kind == "Family":  # a neon green square, outlined
+            if node.kind == "Family":  # a square, outlined
                 # the family in the middle stays large, ringed or not
                 size = FAMILY * (1.4 if active or node.handle == self.center else 1.0)
-                square = self.family_color()
+                square = self.family_color(node)
                 if self.locked and node.handle == self.center:
                     # The locked family: a padlock in the family color
                     self.draw_padlock(cr, x, y, size, square)
@@ -1808,6 +1926,7 @@ class FamilyNetwork(Gramplet):
             self.person_node = Node("Person", person.get_handle())
             self.person_node.sex = person.get_gender()
         self.person_mark.queue_draw()
+        self.family_mark.queue_draw()  # in the color of its type
         node = self.hover
         text = ""
         if node is not None and db is not None:

@@ -4,6 +4,18 @@
 
 All notable changes to the Addon Marketplace addon are listed here, newest first. Changes are compared with the Addon Manager of Gramps.
 
+## 0.1.8 - 2026-12-28
+Offers a failed update again, and has clearer tooltips.
+
+### Fixed
+- **An update that fails in the startup update window is offered again.** Before, every checked addon was recorded as installed before its download started, so an update that failed, or that was skipped with Cancel, might not be offered again until its next version. Now an addon is recorded only after its download succeeds.
+
+### Changed
+- The puzzle piece button on the toolbar now has the tooltip "Open Addon Marketplace". Before, it still said "Open Addon Manager", although it opened the Addon Marketplace.
+- The tooltip of the index card button on the Projects tab is now "Add an existing addon catalog", with the number that are not in your list yet, in the style of the other Gramps buttons with that icon. Before, it named the file that the list comes from.
+- The README links to the [beta testing thread](https://gramps.discourse.group/t/beta-testing-addon-marketplace-addon-manager-plus/10194) for reporting problems and ideas.
+- The README tells how to remove an addon. Before, it said to use the Addon Manager, which cannot remove addons.
+
 ## 0.1.7 - 2026-12-26
 Says clearly when the problem is the internet connection, instead of sending you to the project addresses.
 

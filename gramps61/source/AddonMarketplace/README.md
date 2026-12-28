@@ -14,7 +14,7 @@ Addon Marketplace is a friendlier way to find, install and update Gramps addons.
 
 ![The Addons tab of the Addon Marketplace](media/screenshot.png)
 
-The addon makes these changes when Gramps starts, without changing any Gramps files, so you can switch it off at any time. It is for field testing, so please report problems and ideas.
+The addon makes these changes when Gramps starts, without changing any Gramps files, so you can switch it off at any time. It is for field testing, so please report problems and ideas in the [Addon Marketplace beta testing thread](https://gramps.discourse.group/t/beta-testing-addon-marketplace-addon-manager-plus/10194) on the Gramps Discourse forum.
 
 ## Contents
 - [Install](#install)
@@ -135,7 +135,7 @@ The Projects tab lists the addon projects (the places addons come from). Each pr
 - A **red name** marks a project that could not be read. The tooltip says why. See [Without an internet connection](#without-an-internet-connection) for an example. The name of the selected project is white instead of red. **Refresh** checks the folder of every local or network project too, whether the project is on or off.
 
 The buttons below the list are, from the left:
-- **Add projects from the list** (the index card icon): opens the list of known addon collections, described below.
+- **Add an existing addon catalog** (the index card icon): opens the list of known addon collections, described below.
 - **Insert a project** (**+**): opens an empty project dialog.
 - **Remove**, **move up** and **move down** the selected project. The first project, Gramps, cannot be removed or moved.
 - **Revert to the project defaults**: goes back to the Gramps project only.
@@ -194,7 +194,7 @@ The project names, addresses and check boxes are kept in the `gramps.ini` file o
 - The texts of the addon are not translated yet. Texts it shares with the Addon Manager show in your language.
 
 ## Turn the addon off
-To switch the addon off without removing it, open the Plugin Manager, hide "Addon Marketplace", and restart Gramps. The menu item then opens the Addon Manager again. To remove the addon, use the Addon Manager.
+To switch the addon off without removing it, open the Plugin Manager, hide "Addon Marketplace", and restart Gramps. The menu item then opens the Addon Manager again. The Addon Marketplace finds, installs and updates addons; it does not uninstall them. To remove this or any other addon, use the **Uninstall** button of Plugin Manager plus, or close Gramps and delete the folder of the addon from your Gramps user `plugins` folder.
 
 ## Credits
 - The Addon Marketplace is built on the Addon Manager of Gramps, by the Gramps developers.
@@ -214,9 +214,3 @@ Prompted by: Brian McCullough
 ## Assumptions I made (draft review)
 This section is for review while the addon is in draft. Remove it before release.
 - The menu item is renamed "Addon Marketplace..." as well as the window. If the name should stay "Addon Manager..." in the menu, that is a small change.
-- The README describes the Edit menu, which is where the menu item is in Gramps 5.2 to 6.1.
-- The Settings tab and the window size stay shared with the Addon Manager, so switching the addon off loses nothing.
-- The lozenge colors are described by name (green, gold, dark gold, red), as they look in the default theme. A dark theme can change the red, because it comes from the theme.
-- I called the button with the index card icon "Add projects from the list", after its purpose. Its tooltip says "Add projects from the addons-projects.ini file of the Addon Marketplace", or names `gramps.ini` when that file is used.
-- The Help button falls back to the GitHub folder of the addon, which only works after the addon is committed to the repository.
-- "Report problems" has no link yet: I assumed you will start a Gramps Discourse thread, as for other field-test addons.

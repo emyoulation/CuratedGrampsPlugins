@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Family Network 3D\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 18:37-0600\n"
-"PO-Revision-Date: 2026-12-27 18:37-0600\n"
+"POT-Creation-Date: 2026-12-28 14:15-0600\n"
+"PO-Revision-Date: 2026-12-28 14:15-0600\n"
 "Last-Translator: Claude AI (wish coding by Brian McCullough)\n"
 "Language-Team: French\n"
 "Language: fr\n"
@@ -71,26 +71,26 @@ msgstr "Côté"
 msgid "From the side: a timeline"
 msgstr "De côté : une chronologie"
 
-#: FamilyNetwork3D.py:829
+#: FamilyNetwork3D.py:840
 msgid "Life line"
 msgstr "Ligne de vie"
 
-#: FamilyNetwork3D.py:829
+#: FamilyNetwork3D.py:840
 msgid "From birth (dot) to death (bar)"
 msgstr "De la naissance (point) au décès (barre)"
 
-#: FamilyNetwork3D.py:830
+#: FamilyNetwork3D.py:841
 msgid "Open ring"
 msgstr "Anneau ouvert"
 
-#: FamilyNetwork3D.py:830
+#: FamilyNetwork3D.py:841
 msgid "Probably still living"
 msgstr "Probablement encore en vie"
 
-#: FamilyNetwork3D.py:831
+#: FamilyNetwork3D.py:842
 msgid "Thin life line"
 msgstr "Ligne de vie fine"
 
-#: FamilyNetwork3D.py:831
+#: FamilyNetwork3D.py:842
 msgid "Estimated years: no birth or death date"
 msgstr "Années estimées : pas de date de naissance ou de décès"

@@ -81,6 +81,7 @@ try:
 except ImportError:
     RULE = object()  # sentinel that will never equal a real pdata.ptype
 from gramps.gen.utils.configmanager import safe_eval
+from gramps.gui import display
 from gramps.gui.dialog import OkDialog
 from gramps.gui.managedwindow import ManagedWindow
 from gramps.gui.navigator import CATEGORY_ICON
@@ -282,7 +283,8 @@ R_TYPE_SORT = 8
 # see button_press_reg.
 R_HAS_README = 9
 # R_HAS_HELP holds a 24px "web-browser" icon if the plugin has a
-# help_url, else None. Double-clicking this cell selects the row and
+# help_url, else None; a PDF icon instead if that help opens in the PDF of
+# the addons manual (see _help_in_pdf). Double-clicking this cell selects the row and
 # opens the help link, same as clicking the "Help:" link in the details
 # pane — see button_press_reg / _cb_open_help_url.
 R_HAS_HELP = 10
@@ -583,6 +585,37 @@ def _canonical_navtypes(navtypes: object) -> list[str]:
 _STRIP_CACHE: dict = {}
 
 
+def _help_in_pdf(help_url: str | None) -> bool:
+    """
+    Tell whether a help link opens in the PDF of the addons manual.
+
+    The Manual PDF addon decides this. When it takes over the Help buttons
+    of Gramps, it adds ``manual_pdf_has_addon`` to ``display_url``. Without
+    that addon, its PDF reader, the PDF, or a chapter for the plugin, the
+    link opens in the browser.
+
+    :param help_url: a plugin's ``help_url``, or its full URL
+    :returns: ``True`` if ``display.display_url`` shows it in the PDF
+    """
+    has_addon = getattr(display.display_url, "manual_pdf_has_addon", None)
+    return bool(help_url and has_addon and has_addon(help_url))
+
+
+def _load_pdf_icon_pixbuf(size: int) -> "GdkPixbuf.Pixbuf | None":
+    """
+    Load the bundled PDF icon; not every icon theme has one.
+
+    :param size: the desired pixel size (square)
+    :returns: a pixbuf, or ``None`` if the file cannot be read
+    """
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "media", "help-pdf.png")
+    try:
+        return GdkPixbuf.Pixbuf.new_from_file_at_size(path, size, size)
+    except GLib.Error:
+        LOG.debug("Could not load '%s'", path, exc_info=True)
+        return None
+
+
 def _load_named_icon_pixbuf(icon_name: str, size: int) -> "GdkPixbuf.Pixbuf | None":
     """
     Resolve a themed/Gramps icon name to a pixbuf at the given size.
@@ -748,6 +781,8 @@ class _MdInfoPane:
     def __init__(self, uistate) -> None:
         self._uistate = uistate
         self._link_uris: dict = {}
+        # The selected plugin's help link: it may open in the addons manual
+        self.help_link: str | None = None
         self.image_max_width = 560
         # None: scale by width only; a number fits images into a
         # image_max_width x image_max_height box (fixed-size thumbnails).
@@ -913,7 +948,9 @@ class _MdInfoPane:
                       links to sibling doc files in the same plugin
                       folder), rather than shelling out to the OS
         """
-        if style in ("hyperlink", "gramps_link", "mailto_link"):
+        if uri == self.help_link and _help_in_pdf(uri):
+            display.display_url(uri)  # the Manual PDF addon shows it
+        elif style in ("hyperlink", "gramps_link", "mailto_link"):
             self._launch_uri(uri)
         elif style == "file_link":
             path = uri[len("file://") :] if uri.startswith("file://") else uri
@@ -1010,7 +1047,7 @@ def _is_own_plugin_data(pdata: object, own_dir: str) -> bool:
     Primarily compares this running file's own directory (``own_dir``)
     against the candidate's registered directory (``pdata.fpath``) — the
     same fact Gramps' registry already records and this file already
-    displays elsewhere (its "Directory Path" detail line) — rather than
+    displays elsewhere (its "Location" detail line) — rather than
     trusting a separately hand-maintained id/name constant to still
     agree with the ``.gpr.py`` registration after a rename. Falls back
     to matching :data:`OWN_PLUGIN_ID` against ``pdata.id`` only when
@@ -1428,7 +1465,7 @@ class PluginStatus(tool.Tool, ManagedWindow):
         ``self._own_pdata`` is set as a side effect of
         :meth:`__populate_reg_list`, which walks the full plugin registry
         (``PTYPE_STR`` / ``self._preg.type_plugins``) the same way it
-        already does to show each plugin's "Directory Path" — this just
+        already does to show each plugin's "Location" — this just
         keeps the entry :func:`_is_own_plugin_data` identifies as this
         addon's own.
 
@@ -2311,7 +2348,9 @@ class PluginStatus(tool.Tool, ManagedWindow):
                     )
                 help_icon = None
                 if getattr(pdata, "help_url", None):
-                    help_icon = _load_named_icon_pixbuf(
+                    if _help_in_pdf(pdata.help_url):
+                        help_icon = _load_pdf_icon_pixbuf(_INDICATOR_ICON_SIZE)
+                    help_icon = help_icon or _load_named_icon_pixbuf(
                         "web-browser", _INDICATOR_ICON_SIZE
                     )
 
@@ -3119,6 +3158,10 @@ class PluginStatus(tool.Tool, ManagedWindow):
         model = widget.get_model()
         if model.get_value(model.get_iter(path), indicator_col) is None:
             return False
+        if column is self._col_help:
+            pdata = self._preg.get_plugin(model.get_value(model.get_iter(path), R_ID))
+            if _help_in_pdf(getattr(pdata, "help_url", None)):
+                text = _("Double-click to open Help in the addons manual (PDF)")
         tooltip.set_text(text)
         widget.set_tooltip_cell(tooltip, path, column, None)
         return True
@@ -3243,6 +3286,7 @@ class PluginStatus(tool.Tool, ManagedWindow):
         if not help_url:
             return
         full_url = self._md_pane.resolve_help_full_url(help_url)
+        self._md_pane.help_link = full_url
         try:
             self._md_pane.open_uri(full_url)
         except Exception:  # pylint: disable=broad-except
@@ -4021,6 +4065,7 @@ class PluginStatus(tool.Tool, ManagedWindow):
         :returns: a markdown ``**Help:** [...](...)`` line
         """
         full_url = self._md_pane.resolve_help_full_url(help_url)
+        self._md_pane.help_link = full_url
         return "**%s:** [%s](%s)" % (_("Help"), help_url, full_url)
 
     def _show_plugin_details(self, pdata: object) -> None:
@@ -4114,11 +4159,11 @@ class PluginStatus(tool.Tool, ManagedWindow):
         if getattr(pdata, "fname", None):
             lines.append("**%s:** `%s`" % (_("File Name"), pdata.fname))
 
-        # Hotlinked Folder/Directory Path
+        # Hotlinked folder
         if getattr(pdata, "fpath", None):
             lines.append(
                 "**%s:** [%s](file://%s)"
-                % (_("Directory Path"), pdata.fpath, pdata.fpath)
+                % (_("Location"), pdata.fpath, pdata.fpath)
             )
 
         if getattr(pdata, "help_url", None):

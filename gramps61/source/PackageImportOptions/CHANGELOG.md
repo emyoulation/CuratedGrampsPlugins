@@ -2,7 +2,7 @@
 
 [README.md](README.md) ● [CHANGELOG.md](CHANGELOG.md)
 
-## 0.2.1
+## 0.2.2
 - A **Gramps XML Package (.gpkg)** export now includes the sidecar files of the media, such as `photo.jpg.xmp`, which hold details that other programs saved about a photo. Each one is placed beside its media file.
 - Imports keep each sidecar file with its media file. If the photo goes to another folder, gets a new name, or is already in the tree, its sidecar files go to the same place and take the same name.
 
@@ -19,6 +19,7 @@
 ## Outstanding issues
 
 ### Planned / not yet implemented
+- More safety checks for files that come from someone else. Details: [SECURITY_TODO.md](SECURITY_TODO.md) (a working file of the developer, not included in the download).
 - The comment in the file system is written on Linux only. macOS and Windows get the comment inside the file.
 
 ### Needs discussion

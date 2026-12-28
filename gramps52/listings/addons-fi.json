@@ -1,5 +1,16 @@
 [
   {
+    "n": "Addon Marketplace",
+    "i": "AddonMarketplace",
+    "t": 6,
+    "d": "Replaces the Addon Manager with the Addon Marketplace: clickable filter lozenges, Update and Downgrade buttons, and a project dialog that tests web and local addon repositories. To switch it off, hide this plugin and restart Gramps.",
+    "v": "0.1.8",
+    "g": "5.2",
+    "s": 1,
+    "z": "AddonMarketplace.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/AddonMarketplace"
+  },
+  {
     "n": "Fuzzy Match API",
     "i": "Fuzzy Match API",
     "t": 6,
@@ -48,7 +59,7 @@
     "i": "MarkdownUtils",
     "t": 6,
     "d": "Shared Markdown rendering and icon-resolution library used by Markdown Dash, Plugin Manager plus, and other addons. Not a tool or gramplet itself -- installed so those addons can import it.",
-    "v": "0.2.7",
+    "v": "0.2.8",
     "g": "5.2",
     "s": 3,
     "z": "MarkdownBased.addon.tgz",
@@ -136,7 +147,7 @@
     "i": "FamilyNetwork",
     "t": 10,
     "d": "Solmu- ja särmäkaavio perheistä ja henkilöistä enintään kolmen askeleen päässä aktiivisesta perheestä. Napsauta perhettä tehdäksesi siitä aktiivisen perheen tai henkilöä tehdäksesi hänestä aktiivisen henkilön.",
-    "v": "0.0.6",
+    "v": "0.0.7",
     "g": "5.2",
     "s": 1,
     "z": "FamilyNetwork.addon.tgz",
@@ -147,7 +158,7 @@
     "i": "FamilyNetwork3D",
     "t": 10,
     "d": "Sukuverkon kaavio, jossa aika on kolmas ulottuvuus: jokainen henkilö on viiva syntymästä kuolemaan. Käännä kaaviota katsoaksesi sitä ylhäältä, sivulta tai kallistettuna. Vaatii Sukuverkko-lisäosan.",
-    "v": "0.0.2",
+    "v": "0.0.3",
     "g": "5.2",
     "s": 1,
     "z": "FamilyNetwork3D.addon.tgz",

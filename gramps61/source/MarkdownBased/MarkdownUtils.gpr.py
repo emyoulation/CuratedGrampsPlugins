@@ -70,7 +70,7 @@ if (5, 2, 0) <= VERSION_TUPLE <= (6, 2, 0):
             "tool or gramplet itself -- installed so those addons can "
             "import it."
         ),
-        version="0.2.7",  # build 20261226.2229
+        version="0.2.8",  # build 20261228.2109
         gramps_target_version=major_version,
         status=STABLE,
         fname="MarkdownUtils.py",

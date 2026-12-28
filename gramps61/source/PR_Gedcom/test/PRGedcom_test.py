@@ -232,7 +232,35 @@ class RoundTrip(unittest.TestCase):
         self.assertLines(text, "1 _FSFTID ABCD-123", "2 _AGNC County clerk")
         self.assertNoLines(text, "1 SEX U")
 
+    def test_7_void_links(self):
+        """An empty link, and one to a record left out, do not stop the export."""
+        import PRGedcomUnread
+
+        text = self.export("voidlinks7.ged", "7.0")
+        self.assertEqual(text.count("1 SLGC"), 2)
+        self.assertLines(text, "2 FAMC @VOID@", "2 FAMC @F1@")
+        lines = [(1, "SLGC", ""), (2, "FAMC", "@F9@"), (2, "_ODD", "@F9@")]
+        famc, odd = PRGedcomUnread.gedcom7_tree(lines, {"@F1@"}).children
+        self.assertEqual((famc.pointer, famc.text or ""), ("@VOID@", ""))
+        self.assertEqual((odd.pointer or "", odd.text), ("", "@F9@"))
+
     # GEDCOM 5.5.1 ------------------------------------------------------------
+
+    def test_551_place_commas(self):
+        """A place line with no FORM keeps its commas, beside one with a FORM."""
+        text = self.export("places551.ged", "5.5.1")
+        self.assertLines(
+            text, "2 PLAC Thornton, Yorkshire, England", "2 PLAC Austin, Travis, Texas"
+        )
+        # as many FORM words as names, so the header FORM is not used for it
+        self.assertRegex(
+            text, "2 PLAC Thornton, Yorkshire, England\n3 FORM Unknown, Unknown, Unknown\n"
+        )
+
+    def test_typed_place_comma(self):
+        from PRGedcomPlaces import split_levels
+
+        self.assertEqual(split_levels("Washington, D.C.", "City"), [("Washington D.C.", "City")])
 
     def test_551_to_7(self):
         text = self.export("ancestry551.ged", "7.0")

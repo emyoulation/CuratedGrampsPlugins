@@ -1,0 +1,17 @@
+0 HEAD
+1 SOUR TEST
+1 SUBM @S@
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR UTF-8
+0 @S@ SUBM
+1 NAME Test
+0 @I1@ INDI
+1 NAME Ann /Lee/
+1 BIRT
+2 PLAC Thornton, Yorkshire, England
+1 DEAT
+2 PLAC Austin, Travis, Texas
+3 FORM City, County, State
+0 TRLR

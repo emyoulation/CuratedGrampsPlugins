@@ -35,7 +35,7 @@ if (5, 2) <= VERSION_TUPLE < (6, 2):
             "person is a line from birth to death. Turn it to look from "
             "above, from the side or tilted. Needs the Family Network addon."
         ),
-        version="0.0.2",  # build 20261228.0037
+        version="0.0.3",  # build 20261228.2058
         gramps_target_version=major_version,
         status=EXPERIMENTAL,
         fname="FamilyNetwork3D.py",

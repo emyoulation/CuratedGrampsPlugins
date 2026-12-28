@@ -46,7 +46,7 @@ _ = _trans.gettext
 from gramps.gen.errors import DbError, GedcomError
 from gramps.plugins.lib.libmixin import DbMixin
 from gramps.gen.utils.libformatting import ImportInfo
-from gramps.gen.utils.file import media_path
+from gramps.gen.utils.file import media_path, media_path_full
 import importlib
 import os
 import time
@@ -542,8 +542,10 @@ def importGedzip(database, filename, user):
         folder = os.path.join(base, folder_name)
     with archive:
         members = gedzip_members(archive, mic)
-        linked = {name: member for name, member in members.items() if name in referenced}
-        unlinked = [name for name in members if name not in referenced]
+        # Sidecar files (such as photo.jpg.xmp) follow their media files
+        media, sidecars = mic.split_sidecars(members)
+        linked = {name: member for name, member in media.items() if name in referenced}
+        unlinked = [name for name in media if name not in referenced]
 
         if getattr(user, "uistate", None) is not None and members:
             mode = ask_gedzip_mode(database, filename, user, mic, linked, unlinked, folder)
@@ -644,6 +646,25 @@ def importGedzip(database, filename, user):
                     )
                     % len(unlinked)
                 )
+        if sidecars and mode != mic.MODE_DATA_ONLY:
+            moved = {"unlinked/" + name: name for name in unlinked}
+            reused = {}
+            for name, handle in reuse.items():
+                path = database.get_media_from_handle(handle).get_path()
+                reused[name] = (media_path_full(database, path), os.path.isabs(path))
+            planned = mic.plan_sidecars(
+                members,
+                sidecars,
+                [(moved.get(action[0], action[0]), *action[1:]) for action in actions],
+                reused,
+                user,
+                cli_action,
+                source_label,
+            )
+            if planned is None:
+                return None
+            actions += planned[0]
+            lines += mic.sidecar_lines(planned[1])
         if reuse:
             lines.append(
                 _trans.ngettext(
@@ -694,7 +715,7 @@ def importGedzip(database, filename, user):
     lookup = {
         name: (dest, absolute)
         for name, _member, dest, absolute, _operation in actions
-        if name in linked
+        if name in referenced
     }
     mic.point_media_at(database, before, lookup, media_path(database))
     lines = mic.finish_media_import(database, before, lines, used_folder, base_set)

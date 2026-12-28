@@ -1,4 +1,11 @@
 # Changelog: Plugin Manager plus
+## 2.1.11 - 2026-12-28
+### Added
+- When the Manual PDF addon is installed and has a page for a plugin, the help link of that plugin opens in the PDF of the addons manual. A PDF icon and a tooltip in the Help column show this. Without the Manual PDF addon, help opens as before.
+
+### Changed
+- The "Directory Path" line in the Details pane is now named "Location".
+
 ## 2.1.10 - 2026-12-26
 ### Added
 - A help link, which opens the addon folder on GitHub.

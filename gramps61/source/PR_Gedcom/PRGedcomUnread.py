@@ -96,6 +96,9 @@ def split_unread(attribute):
     return context, lines
 
 
+VOID = "@VOID@"
+
+
 def is_pointer(payload):
     return len(payload) > 2 and payload.startswith("@") and payload.endswith("@") and " " not in payload
 
@@ -116,11 +119,19 @@ def same_payload(written, stored):
     return not stored  # a context line with no payload matches any
 
 
+# GEDCOM 7 structures that hold a link to a record, never text
+POINTER_TAGS = {
+    "ALIA", "ANCI", "ASSO", "CHIL", "DESI", "FAMC", "FAMS", "HUSB", "OBJE", "REPO",
+    "SNOTE", "SOUR", "SUBM", "WIFE",
+}
+
+
 def gedcom7_tree(lines, records_xrefs):
     """
     The GEDCOM 7 structure for the lines. CONT lines join the text above
-    them. A pointer payload stays a pointer only if the export has that
-    record; otherwise it is written as text.
+    them. A pointer payload stays a pointer if the export has that record.
+    If not, a standard link such as FAMC becomes @VOID@, the GEDCOM 7 way to
+    say that the record is not in the file, and any other tag gets text.
     """
     from gedcom7 import types as g7types
 
@@ -136,6 +147,8 @@ def gedcom7_tree(lines, records_xrefs):
         node = g7types.GedcomStructure(tag=tag)
         if is_pointer(payload) and payload in records_xrefs:
             node.pointer = payload
+        elif payload == VOID or (is_pointer(payload) and tag in POINTER_TAGS):
+            node.pointer = VOID
         else:
             node.text = payload
         while stack and stack[-1][0] >= level:

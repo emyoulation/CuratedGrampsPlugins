@@ -1,6 +1,16 @@
 # Family Network Changelog
 [README.md](README.md) ● [CHANGELOG.md](CHANGELOG.md)
 
+## 0.0.7
+- **Settings from earlier versions are not kept.** The settings file has a new version (2), and older files are not compatible. The old file is saved as `FamilyNetwork.ini.bak`, and the gramplet starts with the defaults. Colors, the limit, the steps and the height of Details have to be set again.
+- The squares of the families are colored by family type: Married, Unmarried, Civil Union, Unknown and Custom. A family with a Divorce event has a color of its own, whatever its type. **View > Configure...** has a color for each.
+- New default colors. Men have a color of their own, blue. Before, they had the border color of Preferences, which could be close to the color of the women.
+- **Reset**, on the Configure page, sets the colors and the limit back to the defaults.
+- **Use Preferences Colors**, on the Configure page, takes the background colors of Edit > Preferences > Colors, and follows them when they change.
+- The Configure page no longer repeats the legend, which made the dialog taller than the screen. The **Legend** tab has it.
+- The Legend tab starts with **Person Nodes**, the colors of the people, and **Family Nodes**, the colors of the family types.
+- Translations of the new text in French, German, Spanish, Finnish and Danish.
+
 ## 0.0.6
 - **View > Configure...** has a new setting, **Limit of people and families**, from 100 to 2000 (500 at first). Before, the limit could be changed only in `FamilyNetwork.ini`. Family Network 3D uses the same limit.
 - When the graph is stopped at the limit, the tooltip of the counts shows their full text and says where to change the limit.

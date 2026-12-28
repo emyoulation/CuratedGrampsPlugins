@@ -23,7 +23,7 @@ if (6, 0, 0) <= VERSION_TUPLE < (6, 3, 0):
         id="PR GedcomImport",
         name=_("GEDCOM 5.5.1 or 7"),
         description=_DESCRIPTION,
-        version="0.1.1",  # build 20261226.2229
+        version="0.1.2",  # build 20261227.1709
         gramps_target_version=major_version,
         status=EXPERIMENTAL,
         fname="PR GedcomImport.py",
@@ -40,7 +40,7 @@ if (6, 0, 0) <= VERSION_TUPLE < (6, 3, 0):
         id="PR GedzipImport",
         name=_("GEDZIP (GEDCOM 7 with media)"),
         description=_("A GEDCOM 7 file and its media files in one ZIP archive."),
-        version="0.1.1",  # build 20261226.2229
+        version="0.1.2",  # build 20261227.1709
         gramps_target_version=major_version,
         status=EXPERIMENTAL,
         fname="PR GedcomImport.py",
@@ -58,7 +58,7 @@ if (6, 0, 0) <= VERSION_TUPLE < (6, 3, 0):
         name=_("GEDCOM 5.5.1 or 7"),
         name_accell=_("GE_DCOM 5.5.1 or 7"),
         description=_DESCRIPTION,
-        version="0.1.1",  # build 20261226.2229
+        version="0.1.2",  # build 20261227.1709
         gramps_target_version=major_version,
         status=EXPERIMENTAL,
         fname="PR GedcomExport.py",
@@ -81,7 +81,7 @@ if (6, 0, 0) <= VERSION_TUPLE < (6, 3, 0):
             "Gedcom importer and exporter are registered, so that .ged files "
             "open with PR Gedcom and the export list has one GEDCOM entry."
         ),
-        version="0.1.1",  # build 20261226.2229
+        version="0.1.2",  # build 20261227.1709
         gramps_target_version=major_version,
         status=EXPERIMENTAL,
         fname="PR GedcomReplace.py",

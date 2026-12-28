@@ -2312,6 +2312,127 @@ def _load_scaled_image(
     return pixbuf
 
 
+#: Larger GIF files are shown as a still picture (reading one holds up Gramps).
+_MAX_ANIMATION_BYTES = 20 * 1024 * 1024
+
+#: How often to look whether a hidden animation is in sight again (ms).
+_ANIMATION_HIDDEN_POLL = 500
+
+
+class _ImageAnimation:
+    """
+    Plays an animated GIF that is already in a text buffer as a still picture.
+
+    Each frame is copied into the pixels of the picture in the buffer, and
+    that part of the view is drawn again. The buffer itself never changes, so
+    text positions, links and the selection stay valid, and no widget has to
+    be embedded in the text.
+
+    The view and the buffer are held by weak reference only. The animation
+    ends by itself when the view shows another buffer or is gone. It rests
+    while the picture is out of sight.
+    """
+
+    def __init__(
+        self,
+        textview: Gtk.TextView,
+        buf: Gtk.TextBuffer,
+        start: Gtk.TextIter,
+        pixbuf: GdkPixbuf.Pixbuf,
+        img_path: str,
+    ) -> None:
+        self._view_ref = textview.weak_ref()
+        self._buf_ref = buf.weak_ref()
+        self._mark = buf.create_mark(None, start, True)
+        self._pixbuf = pixbuf
+        self._path = img_path
+        self._frames = None  # read at the first tick, not while rendering
+        # A clock of its own: it stands still while the picture is hidden,
+        # so the animation goes on where it stopped.
+        self._clock = GLib.TimeVal()
+        self._clock.tv_sec = 1
+        GLib.timeout_add(100, self._tick)
+
+    def _tick(self) -> bool:
+        """Show the next frame and set the timer for the one after it."""
+        try:
+            delay = self._next_delay()
+        except Exception:  # pylint: disable=broad-except
+            LOG.debug("Animation stopped: %s", self._path, exc_info=True)
+            delay = None
+        if delay is not None:
+            GLib.timeout_add(delay, self._tick)
+        return GLib.SOURCE_REMOVE
+
+    def _next_delay(self) -> int | None:
+        """
+        Draw a frame if the picture is in sight.
+
+        :returns: milliseconds until the next call, or ``None`` to stop
+        """
+        view = self._view_ref()
+        buf = self._buf_ref()
+        if view is None or buf is None or view.get_buffer() != buf:
+            return None
+        where = buf.get_iter_at_mark(self._mark)
+        if where.get_pixbuf() != self._pixbuf:
+            return None  # the picture was deleted from the text
+        if not view.get_mapped():
+            return _ANIMATION_HIDDEN_POLL
+        area = view.get_iter_location(where)
+        if not Gdk.rectangle_intersect(area, view.get_visible_rect())[0]:
+            return _ANIMATION_HIDDEN_POLL
+
+        if self._frames is None:
+            animation = GdkPixbuf.PixbufAnimation.new_from_file(self._path)
+            if animation.is_static_image():
+                return None
+            self._frames = animation.get_iter(self._clock)
+        else:
+            self._frames.advance(self._clock)
+        self._copy_frame(self._frames.get_pixbuf())
+        x, y = view.buffer_to_window_coords(
+            Gtk.TextWindowType.WIDGET, area.x, area.y
+        )
+        view.queue_draw_area(x, y, area.width, area.height)
+
+        delay = self._frames.get_delay_time()
+        if delay < 0:
+            return None  # the last frame of a GIF that does not repeat
+        if delay < 20:
+            delay = 100  # as web browsers do for GIFs without a real delay
+        micros = self._clock.tv_usec + delay * 1000
+        self._clock.tv_sec += micros // 1000000
+        self._clock.tv_usec = micros % 1000000
+        return delay
+
+    def _copy_frame(self, frame: GdkPixbuf.Pixbuf) -> None:
+        """Copy *frame*, scaled to fit, over the pixels in the buffer."""
+        width, height = self._pixbuf.get_width(), self._pixbuf.get_height()
+        if (frame.get_width(), frame.get_height()) != (width, height):
+            frame = frame.scale_simple(width, height, GdkPixbuf.InterpType.BILINEAR)
+        if not frame.get_has_alpha():
+            frame = frame.add_alpha(False, 0, 0, 0)
+        frame.copy_area(0, 0, width, height, self._pixbuf, 0, 0)
+
+
+def _wants_animation(textview: Gtk.TextView | None, img_path: str) -> bool:
+    """
+    Tell whether *img_path* should be played in *textview*.
+
+    Not when the desktop is set to reduce or switch off animations.
+    """
+    if textview is None or not img_path.lower().endswith(".gif"):
+        return False
+    settings = textview.get_settings()
+    if settings and not settings.get_property("gtk-enable-animations"):
+        return False
+    try:
+        return os.path.getsize(img_path) <= _MAX_ANIMATION_BYTES
+    except OSError:
+        return False
+
+
 def insert_image_into_buffer(
     buf: Gtk.TextBuffer,
     it: Gtk.TextIter,
@@ -2323,6 +2444,7 @@ def insert_image_into_buffer(
     show_caption: bool = True,
     add_trailing_newline: bool = True,
     max_height: int | None = None,
+    textview: Gtk.TextView | None = None,
 ) -> bool:
     """
     Insert a local image file into *buf* at *it*, scaled to fit.
@@ -2359,6 +2481,8 @@ def insert_image_into_buffer(
                                   whitespace would just waste space
     :param max_height: fit the image inside a *max_width* x *max_height*
                        box (fixed-size thumbnail); ``None`` limits width only
+    :param textview: the view that shows *buf*; needed to play an animated
+                     GIF. Without it, only the first frame is shown.
     :returns: ``True`` if the image was inserted, ``False`` on any
                failure (caller falls back to a text placeholder)
     """
@@ -2366,8 +2490,16 @@ def insert_image_into_buffer(
         pixbuf = _load_scaled_image(img_path, max_width, max_height)
         if pixbuf is None:
             raise ValueError("image could not be loaded")
+        animate = _wants_animation(textview, img_path)
+        if animate and not pixbuf.get_has_alpha():
+            pixbuf = pixbuf.add_alpha(False, 0, 0, 0)  # GIF frames have alpha
         image_start = buf.create_mark(None, it, True)
         buf.insert_pixbuf(it, pixbuf)
+        if animate:
+            # Kept alive by its own timer until it ends
+            _ImageAnimation(
+                textview, buf, buf.get_iter_at_mark(image_start), pixbuf, img_path
+            )
         # Remember the source file on the image itself, so a double-click
         # can open it (see markdown_image_double_click). The tag name holds
         # the path, so it lives in GTK's tag table with the buffer.
@@ -2702,6 +2834,7 @@ def render_markdown(
                     show_caption=show_image_captions,
                     add_trailing_newline=image_adds_newline,
                     max_height=image_max_height,
+                    textview=textview,
                 )
             if not inserted:
                 display = f"[image: {seg.text or seg.image_path}]"
@@ -3966,6 +4099,9 @@ def open_help_url(pdata, parent: Gtk.Window | None) -> None:
     bare wiki page title is resolved against gramps-project.org; a full
     http(s) URL is used as-is.
 
+    A plugin without a README.md of its own is shown in the PDF of the
+    addons manual instead, when the Manual PDF addon offers its page there.
+
     :param pdata: the PluginData of the plugin.
     :param parent: transient parent for the "no documentation" notice.
     """
@@ -3984,8 +4120,17 @@ def open_help_url(pdata, parent: Gtk.Window | None) -> None:
         help_url
         if help_url.startswith(("http://", "https://"))
         else "https://gramps-project.org/wiki/index.php?title="
-        + quote(help_url, safe=":")
+        + quote(help_url, safe=":#")
     )
+    if find_local_readme(pdata) is None:
+        # pylint: disable-next=import-outside-toplevel
+        from gramps.gui import display
+
+        # Only there when the Manual PDF addon handles the Help buttons
+        has_addon = getattr(display.display_url, "manual_pdf_has_addon", None)
+        if has_addon is not None and has_addon(full_url):
+            display.display_url(full_url)
+            return
     try:
         Gio.AppInfo.launch_default_for_uri(full_url, None)
     except GLib.Error:

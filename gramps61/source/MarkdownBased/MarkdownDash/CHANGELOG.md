@@ -4,6 +4,10 @@
 
 All notable changes to the Markdown Dash gramplet. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.5.7]
+### Added
+- Animated GIF images play in a document. This needs Markdown Utils 0.2.8 or newer, which is in the same package.
+
 ## [1.5.6]
 ### Added
 - Find in the document: a small Find box in the bottom bar (left of Close in the reader window, at the right end of the footer in a Dashboard gramplet, shown only while in use). Typing in the text puts the letters in the box; Ctrl+F goes to it. Every match is highlighted; Enter or F3 goes to the next one, Shift+Enter or Shift+F3 to the previous one, and Esc or the clear icon in the box clears the search.
