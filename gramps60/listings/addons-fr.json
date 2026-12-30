@@ -22,6 +22,28 @@
     "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/AddonMarketplace"
   },
   {
+    "n": "Aide hors ligne",
+    "i": "OfflineHelpViewer",
+    "t": 10,
+    "d": "Affiche les manuels de référence de Gramps à partir de fichiers PDF sur cet ordinateur. Permet d'y chercher et d'aller à un titre.",
+    "v": "0.0.1",
+    "g": "6.0",
+    "s": 1,
+    "z": "OfflineHelp.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/OfflineHelp"
+  },
+  {
+    "n": "Aide hors ligne : choix de l'aide, boutons d'aide et F1",
+    "i": "OfflineHelpButtons",
+    "t": 6,
+    "d": "Les boutons d'aide de Gramps peuvent ouvrir le manuel PDF sur cet ordinateur, à la section sur ce sujet. Pour l'activer, choisissez « Utiliser l'aide hors ligne » dans le menu Aide. Un sujet absent du PDF s'ouvre sur le wiki. F1 dans un Gramplet ouvre l'aide de ce Gramplet. Le menu Aide propose aussi « Extensions recommandées ».",
+    "v": "0.0.1",
+    "g": "6.0",
+    "s": 1,
+    "z": "OfflineHelp.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/OfflineHelp"
+  },
+  {
     "n": "Auto Active and Home Person",
     "i": "AutoActiveHome",
     "t": 6,

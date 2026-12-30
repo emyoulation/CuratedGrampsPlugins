@@ -1,0 +1,189 @@
+[
+  {
+    "n": "Addon Marketplace",
+    "i": "AddonMarketplace",
+    "t": 6,
+    "d": "Replaces the Addon Manager with the Addon Marketplace: clickable filter lozenges, Update and Downgrade buttons, and a project dialog that tests web and local addon repositories. To switch it off, hide this plugin and restart Gramps.",
+    "v": "0.1.8",
+    "g": "5.2",
+    "s": 1,
+    "z": "AddonMarketplace.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/AddonMarketplace"
+  },
+  {
+    "n": "Addon Pack and Ship",
+    "i": "addonpackship",
+    "t": 2,
+    "d": "Packaging and distribution tool - create release-ready Gramps addon plugin packages and listings for GitHub publishing",
+    "v": "1.9.27",
+    "g": "5.2",
+    "s": 3,
+    "z": "AddonPackShip.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/AddonPackShip",
+    "a": 1
+  },
+  {
+    "n": "Family Network",
+    "i": "FamilyNetwork",
+    "t": 10,
+    "d": "A node and edge graph of the families and people up to three steps from the Active Family. Click a family to make it the Active Family, or a person to make them the Active Person.",
+    "v": "0.0.7",
+    "g": "5.2",
+    "s": 1,
+    "z": "FamilyNetwork.addon.tgz",
+    "h": "https://gramps.discourse.group/t/10398/4"
+  },
+  {
+    "n": "Family Network 3D",
+    "i": "FamilyNetwork3D",
+    "t": 10,
+    "d": "The Family Network graph with time as the third dimension: each person is a line from birth to death. Turn it to look from above, from the side or tilted. Needs the Family Network addon.",
+    "v": "0.0.3",
+    "g": "5.2",
+    "s": 1,
+    "z": "FamilyNetwork3D.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/FamilyNetwork3D"
+  },
+  {
+    "n": "Fuzzy Match API",
+    "i": "Fuzzy Match API",
+    "t": 6,
+    "d": "Library for other addons: phonetic surname matching (fuzzy_match_index.py), person-display formatting (fuzzy_match_display.py), and a standalone lookup window (FuzzyMatchLookupWindow.py) for a quick 'does someone like this already exist' check from another plugin. See FuzzyMatchAPI.md in this addon's own folder for the calling convention.",
+    "v": "0.6.0",
+    "g": "5.2",
+    "s": 3,
+    "z": "Fuzzy.addon.tgz"
+  },
+  {
+    "n": "Fuzzy Matching",
+    "i": "Fuzzy Matching",
+    "t": 10,
+    "d": "Gramplet for finding people in the Family Tree whose surname phonetically matches a given surname, using a cached per-tree index so it stays fast on large Family Trees",
+    "v": "0.6.0",
+    "g": "5.2",
+    "s": 3,
+    "z": "Fuzzy.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/blob/main/gramps61/source/Fuzzy/README.md"
+  },
+  {
+    "n": "Idle Hidden Bars",
+    "i": "IdleHiddenBars",
+    "t": 6,
+    "d": "A monkey patch so that a hidden sidebar or bottombar does no work: its gramplet stops updating while the bar is hidden and catches up when the bar is shown again. Undocked gramplets keep updating.",
+    "v": "0.1.1",
+    "g": "5.2",
+    "s": 1,
+    "z": "PR_IdleHiddenBars.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/PR_IdleHiddenBars"
+  },
+  {
+    "n": "Markdown Utils",
+    "i": "MarkdownUtils",
+    "t": 6,
+    "d": "Shared Markdown rendering and icon-resolution library used by Markdown Dash, Plugin Manager plus, and other addons. Not a tool or gramplet itself -- installed so those addons can import it.",
+    "v": "0.2.8",
+    "g": "5.2",
+    "s": 3,
+    "z": "MarkdownBased.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/blob/main/gramps61/source/MarkdownBased"
+  },
+  {
+    "n": "Metadata Inspector",
+    "i": "Metadata Inspector",
+    "t": 10,
+    "d": "Gramplet to view the metadata of a media object: embedded in the file (Exif, IPTC, XMP, PDF, audio/video tags), in its XMP sidecar, and recorded in the current tree",
+    "v": "0.0.3",
+    "g": "5.2",
+    "s": 1,
+    "z": "MetadataInspector.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/MetadataInspector"
+  },
+  {
+    "n": "Package Import Options",
+    "i": "PackageImportOptions",
+    "t": 6,
+    "d": "Adds media choices when importing a Gramps XML Package (.gpkg): Tree Data only, media as packed, or media with tidied folders. Adds options when exporting Gramps XML: only Places, Repositories or Sources, a description, and an Inventory file in packages.",
+    "v": "0.2.2",
+    "g": "5.2",
+    "s": 1,
+    "z": "PackageImportOptions.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/PackageImportOptions"
+  },
+  {
+    "n": "Phonex (French) match of People with the <names>",
+    "i": "FuzzyMatchingEncoder:phonex_french",
+    "t": 13,
+    "d": "Matches people with a name field having the same Phonex (French) phonetic encoding as a test name.",
+    "v": "0.1.2",
+    "g": "5.2",
+    "s": 1,
+    "z": "FuzzyRules_romjerome.addon.tgz",
+    "h": "https://gramps.discourse.group/t/9951/49"
+  },
+  {
+    "n": "PR Format Editor Choice",
+    "i": "PR FormatEditorChoice",
+    "t": 6,
+    "d": "A monkey patch for the Name format and Place format editors in Preferences: each editor opens with the format chosen in Preferences selected, and when it closes, Preferences chooses the format that was selected last in the editor (instead of going back to the first format).",
+    "v": "0.1.1",
+    "g": "5.2",
+    "s": 1,
+    "z": "PR_FormatEditorChoice.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/PR_FormatEditorChoice"
+  },
+  {
+    "n": "PR Home Place Format",
+    "i": "PR HomePlaceFormat",
+    "t": 6,
+    "d": "A monkey patch that adds 'Relative to home place' place formats. Each such format has its own home place, chosen in the place format editor, and stops each place name at the first place it shares with that home place: with Hickory township in the home place, 'Laurel School District, Hickory township, Lawrence county, Pennsylvania, USA' shows as 'Laurel School District, Hickory township'. Optionally the shared places show as ⌂, with a tooltip saying what ⌂ stands for. The formats, their home places and the chosen place format are kept with the family tree.",
+    "v": "0.1.1",
+    "g": "5.2",
+    "s": 1,
+    "z": "PR_HomePlaceFormat.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/PR_HomePlaceFormat"
+  },
+  {
+    "n": "PR Navigator Tweaks",
+    "i": "PR NavigatorTweaks",
+    "t": 6,
+    "d": "A monkey patch for the Navigator sidebar: the sidebar type selector no longer widens the Navigator: it becomes a right-click menu, which also offers Hide Navigator. Dragging across the category buttons only changes the category after a short pause over a button. Navigator buttons that show a text label drop the tooltip that only repeats it. The chosen sidebar type is remembered between sessions. With the Navigator hidden, the View menu lists all categories and views. A view switch made while a view is still loading is no longer dropped.",
+    "v": "0.1.2",
+    "g": "5.2",
+    "s": 1,
+    "z": "PR_NavigatorTweaks.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/PR_NavigatorTweaks"
+  },
+  {
+    "n": "Soundex match of People with the <names>",
+    "i": "FuzzyMatchingEncoder:soundex",
+    "t": 13,
+    "d": "Matches people with a name field having the same Soundex phonetic encoding as a test name.",
+    "v": "0.3.2",
+    "g": "5.2",
+    "s": 3,
+    "z": "FuzzyRules.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/blob/main/gramps61/source/FuzzyRules/README.md"
+  },
+  {
+    "n": "Офлайн-справка",
+    "i": "OfflineHelpViewer",
+    "t": 10,
+    "d": "Показывает справочные руководства Gramps из файлов PDF на этом компьютере. Выполняет в них поиск и переходит к заголовку.",
+    "v": "0.0.1",
+    "g": "5.2",
+    "s": 1,
+    "z": "OfflineHelp.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/OfflineHelp"
+  },
+  {
+    "n": "Офлайн-справка: переключатель, кнопки справки и F1",
+    "i": "OfflineHelpButtons",
+    "t": 6,
+    "d": "Кнопки справки Gramps могут открывать руководство в PDF на этом компьютере на разделе по этой теме. Чтобы включить это, выберите «Использовать офлайн-справку» в меню «Справка». Тема, которой нет в PDF, открывается в вики. F1 в мини-модуле открывает справку этого мини-модуля. В меню «Справка» также появляется пункт «Рекомендуемые дополнения».",
+    "v": "0.0.1",
+    "g": "5.2",
+    "s": 1,
+    "z": "OfflineHelp.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/OfflineHelp"
+  }
+]

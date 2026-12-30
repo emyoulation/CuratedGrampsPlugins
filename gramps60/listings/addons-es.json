@@ -425,6 +425,28 @@
     "a": 0
   },
   {
+    "n": "Offline Help",
+    "i": "OfflineHelpViewer",
+    "t": 10,
+    "d": "Shows the Gramps reference manuals from PDF files on this computer. It searches them, and goes to a heading.",
+    "v": "0.0.1",
+    "g": "6.0",
+    "s": 1,
+    "z": "OfflineHelp.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/OfflineHelp"
+  },
+  {
+    "n": "Offline Help switch, buttons and F1",
+    "i": "OfflineHelpButtons",
+    "t": 6,
+    "d": "The Help buttons of Gramps can open the manual PDF on this computer at the section for that topic. Turn it on with Use offline Help in the Help menu. A topic that is not in the PDF opens on the wiki. F1 in a gramplet opens the help of that gramplet. The Help menu also gets Recommended Addons.",
+    "v": "0.0.1",
+    "g": "6.0",
+    "s": 1,
+    "z": "OfflineHelp.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/OfflineHelp"
+  },
+  {
     "n": "Package Import Options",
     "i": "PackageImportOptions",
     "t": 6,

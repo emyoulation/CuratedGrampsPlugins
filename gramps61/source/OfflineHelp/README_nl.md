@@ -1,0 +1,114 @@
+# Offline hulp
+Klik op een hulpknop in Gramps, en de handleiding opent bij het gedeelte over de huidige taak: het actieve venster, scherm of onderdeel. De hele Gramps-handleiding staat op de computer zelf, in één venster, met een zoekfunctie voor alle bladzijden.
+
+## Waarom een offline handleiding?
+Zonder deze handleiding openen de hulpknoppen van Gramps pagina's van de wiki, op de website `gramps-project.org`. Dat gaat redelijk goed, zolang de computer online is en de website ook. Elke klik wacht op de website, en laat weer een tabblad achter in de browser.
+
+De offline handleiding biedt dezelfde hulp in een vorm die gemakkelijker te gebruiken is:
+- **Niet wachten.** Soms is de website overbelast. De pagina's openen dan langzaam, of helemaal niet. Een handleiding op de computer zelf is er altijd.
+- **Ze volgt het werk.** Klik op **Hulp** in Voorkeuren, en de handleiding opent bij het gedeelte over Voorkeuren. Klik erop in een ander venster, en dezelfde handleiding gaat naar dat onderwerp.
+- **Eén venster, geen rij tabbladen.** De handleiding komt naar voren als er hulp nodig is. Met **Esc** gaat het terug naar dezelfde plek in Gramps.
+- **Zoeken dat bij het onderwerp blijft.** De wiki heeft duizenden pagina's, in veel talen en voor veel versies van Gramps, en een zoekopdracht kan daar elk van die pagina's vinden. Offline zoeken gaat over één boek, in één taal, voor één versie. De resultaten verschijnen tijdens het typen, en **Tab** gaat van het ene naar het volgende.
+- **Het werkt overal.** In een archief, in de trein, of waar de verbinding slecht is.
+
+Eén knop is genoeg, en maar één keer. De wiki blijft ook beschikbaar: een onderwerp dat niet in de handleiding staat, wordt nog steeds daar geopend, en de wiki heeft de nieuwste wijzigingen en meer talen. Eén keuze in het menu Hulp zet alle hulp weer op de wiki, op elk moment.
+
+## De handleiding installeren
+Hiervoor is internet nodig. De afbeeldingen in deze gids tonen Gramps in het Engels.
+
+1. Kies **Hulp > Aanbevolen uitbreidingen**.
+![Het menu Hulp in het Engels, met Recommended Addons gekozen](media/helpMenu.png)
+2. Klik op de eerste knop **Installeren**. Die haalt de handleiding en een kleine PDF-lezer samen op: 29 MB in het Engels, of 34 MB in het Duits.
+![Het venster met aanbevolen uitbreidingen, met twee installatieknoppen](media/recommended.png)
+3. Wacht tot het downloaden klaar is. Gramps is intussen gewoon te gebruiken, en dit venster mag zelfs dicht. **Annuleren** stopt het downloaden.
+![De eerste download loopt, met een knop om te annuleren en een voortgangsbalk](media/installing.png)
+4. De handleiding opent vanzelf, bij het gedeelte over het menu Hulp. De offline hulp staat vanaf nu aan. Gramps hoeft niet opnieuw gestart te worden.
+5. Klik voor hulp bij uitbreidingen ook op de tweede knop **Installeren**. Die haalt de handleiding van de uitbreidingen op (18 MB, in het Engels). Deze knop werkt pas als de eerste handleiding geïnstalleerd is.
+
+De handleiding komt in de taal die voor Gramps gekozen is, als ze vertaald is. Voorlopig is ze er in het Engels en het Duits. Bij andere talen wordt de Engelse handleiding aangeboden, en de lijst meldt dat vóór het downloaden. Handleidingen in andere talen staan onderaan in de lijst, zodra de eerste geïnstalleerd is.
+
+**Handleiding openen**, naast een geïnstalleerde handleiding, opent die opnieuw. De knop **Hulp**, linksonder in het venster, opent deze gids.
+
+## Als het installeren niet lukt
+De reden staat in de kleur voor fouten, onder de tekst naast de knop **Installeren**.
+
+![Een foutmelding in het Engels: Gramps kon het internet niet bereiken](media/error.png)
+
+- **Gramps kon het internet niet bereiken**: controleer de internetverbinding, en klik opnieuw op **Installeren**.
+- **De website deed er te lang over om te antwoorden**, of **heeft een probleem**: de website is overbelast of in onderhoud. Probeer het later opnieuw.
+- **De website stuurde een webpagina en niet de PDF**: sommige netwerken, bijvoorbeeld in een hotel of bibliotheek, vragen eerst om aanmelding. Open een willekeurige webpagina in de browser, meld aan, en klik opnieuw op **Installeren**.
+- **Gramps kon geen beveiligde verbinding met de website maken**: controleer de datum en tijd van de computer.
+- **Er is niet genoeg ruimte op de schijf**: maak ruimte vrij, en probeer het opnieuw.
+
+Er gaat niets stuk als het installeren niet lukt. De hulp opent dan de wiki, net als voorheen.
+
+## Wisselen tussen handleiding en wiki
+**Hulp > Offline hulp gebruiken** zet de offline hulp aan. Hetzelfde menu-item heet daarna **Hulp op de wiki gebruiken**, en zet haar weer uit. De knoppen **Wiki** en **PDF**, onderaan in het venster van de handleiding, zijn dezelfde schakelaar.
+
+Als de offline hulp aan staat:
+
+- **Handleiding**, **FAQ**, **Sneltoetsen** en de hulpknoppen openen de handleiding bij het gedeelte over dat onderwerp.
+- Hulp bij een uitbreiding opent het hoofdstuk erover in de handleiding van de uitbreidingen, als die geïnstalleerd is en zo'n hoofdstuk heeft.
+- Een onderwerp dat in geen handleiding staat, wordt op de wiki geopend.
+- Een hulpknop die de README van een uitbreiding toont, verandert niet.
+
+## Het venster van de handleiding
+![Het venster van de handleiding in het Engels, met een nummer bij elk onderdeel](media/GUI-numbered.png)
+
+1. **Hamburger**: de knop met drie streepjes. Die kiest de taal van het document en de bladzijdeweergave: Doorlopend, Eén bladzijde of Halve bladzijde. Halve bladzijde toont grotere letters: eerst de bovenste helft van de bladzijde, dan de onderste.
+2. **Terug**: gaat terug naar de plaats vóór de laatste sprong.
+3. **Bladzijdenummer**: typ een nummer en druk op Enter om naar die bladzijde te gaan.
+4. **Bladzijdepijlen**: gaan naar de vorige of de volgende bladzijde.
+5. **Documentmenu**: kiest de handleiding van Gramps, de handleiding van de uitbreidingen, of deze gids.
+6. **Titelbalk**: dubbelklik op een leeg deel om het venster te maximaliseren of te herstellen.
+7. **Uitzoomen**: maakt de bladzijde kleiner.
+8. **Inzoomen**: maakt de bladzijde groter.
+9. **Sluiten**: sluit het venster. **Esc** doet hetzelfde, maar beëindigt eerst een zoekopdracht.
+10. **Aanpassen aan de breedte**: maakt de bladzijde zo breed als het venster.
+11. **Getoonde treffer**: is groen. De andere treffers zijn geel.
+12. **Inhoudsopgave**: de smalle knop met een driehoekje, aan de linkerrand. De inhoudsopgave schuift over de bladzijde. Kies een kop om erheen te gaan.
+13. **Bladzijde**: houd de muis op een koppeling om te zien waar die heen gaat. Een koppeling naar een webpagina opent in de browser. Sleep over tekst om die te kopiëren, of dubbelklik op een woord, en druk op Ctrl+C. Klik voor een lang stuk aan het begin, houd dan Shift ingedrukt en klik aan het einde.
+14. **Schuifbalk**: sleep eraan om door de bladzijden te gaan. Het muiswiel doet hetzelfde.
+15. **Openen**: opent de handleiding in het PDF-programma van de computer, bijvoorbeeld om bladzijden af te drukken. Als de schakelaar op Wiki staat, opent deze knop de wikipagina. Bij deze gids is dat de discussie op het Gramps-forum.
+16. **Wiki en PDF**: zet alle hulpknoppen op de wiki of op de handleiding.
+17. **Zoekveld**: toont de tekst die gezocht wordt. Typen op een willekeurige plek in het venster begint een zoekopdracht.
+18. **Wisknop**: maakt het zoekveld leeg en beëindigt de zoekopdracht.
+19. **Aantal treffers**: vertelt welke treffer getoond wordt, en hoeveel er zijn.
+20. **Trefferpijlen**: gaan naar de vorige of de volgende treffer. **Shift+Tab** en **Tab** doen hetzelfde.
+21. **Resultatenlijst**: toont de lijst met gevonden plaatsen opnieuw.
+
+## Het document en de taal kiezen
+Het **documentmenu**, in de titelbalk van het venster, bevat de documenten:
+- **Naslagwerk Gramps**: de handleiding van Gramps, in het Engels of Duits.
+- **Naslagwerk uitbreidingen van Gramps**: de handleiding van de uitbreidingen, in het Engels.
+- **Offline hulp**: deze gids. Die staat in het menu zodra hij één keer in dit venster geopend is.
+
+De **hamburger**, de knop met drie streepjes, bevat de talen van het gekozen document. Engels is er altijd bij. Het venster blijft bij hetzelfde gedeelte als de taal verandert.
+
+Ook een document met de aanduiding "(niet gedownload)" is te kiezen. Het venster toont dan een knop om het te downloaden.
+
+## Hulp met F1
+**In een Gramplet**: Klik in een Gramplet en druk op **F1**. De hulppagina die voor die Gramplet is opgegeven, gaat open. Dat werkt op het Dashboard, in een zijbalk of onderbalk, en in een Gramplet met een eigen venster.
+
+Als de Gramplet een README heeft, en de uitbreiding Markdown Utils geïnstalleerd is, toont F1 die README.
+
+**In een verslag of hulpmiddel**: druk op **F1** in het venster ervan. De handleiding opent bij het gedeelte over dat verslag of hulpmiddel. Bij een uitbreiding opent het hoofdstuk in de handleiding van de uitbreidingen. Is er geen hoofdstuk, dan opent de README of de hulppagina van de uitbreiding. In de keuzevensters voor verslagen en hulpmiddelen gaat F1 over het gekozen onderdeel.
+
+In het hoofdvenster opent F1 de handleiding, net als voorheen.
+
+## Zoeken in de handleiding
+Begin gewoon te typen om te zoeken. De tekst verschijnt in het veld **Zoeken in de handleiding**, en de treffers staan meteen in een lijst, koppen eerst. Hoofdletters en accenten maken niet uit. Zoek in de Engelse handleiding met Engelse woorden.
+
+- **Meerdere woorden**: eerst de plaatsen waar ze bij elkaar staan, dan de bladzijden waar ze allemaal op staan.
+- **Een woordgroep tussen aanhalingstekens**: alleen precies die woordgroep. `"family tree"` vindt ook "family trees". Met een spatie aan het einde, `"family tree "`, niet.
+- **Klik op een plaats** om erheen te gaan. De knop **Resultatenlijst** toont de lijst opnieuw.
+- **Tab** gaat naar de volgende treffer, en **Shift+Tab** naar de vorige. **Esc** beëindigt de zoekopdracht.
+- **Het adres van een bladzijde van de handleiding op de wiki**: plak het, en druk op Enter. Die bladzijde opent dan in de handleiding.
+
+## De handleiding in het Gramps-venster houden
+Voeg de Gramplet **Offline hulp** toe aan een zijbalk, een onderbalk of het Dashboard. Die heeft dezelfde knoppen als het venster van de handleiding, zonder de titelbalk en **Sluiten**.
+
+## Nieuwere handleidingen
+Een nieuwere versie van deze uitbreiding kan een lijst met nieuwere handleidingen bevatten. Er wordt niets gedownload voordat er op een knop geklikt is. Een bestand dat niet precies overeenkomt met het bestand in de lijst, wordt geweigerd.
+
+Dit bestand is geschreven door Claude (Anthropic). De vertaling is een eerste versie. Verbeteringen zijn welkom.

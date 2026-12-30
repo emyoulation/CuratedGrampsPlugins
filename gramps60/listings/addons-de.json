@@ -447,6 +447,28 @@
     "a": 0
   },
   {
+    "n": "Offline-Hilfe",
+    "i": "OfflineHelpViewer",
+    "t": 10,
+    "d": "Zeigt die Gramps-Referenzhandbücher aus PDF-Dateien auf diesem Computer. Durchsucht sie und springt zu einer Überschrift.",
+    "v": "0.0.1",
+    "g": "6.0",
+    "s": 1,
+    "z": "OfflineHelp.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/OfflineHelp"
+  },
+  {
+    "n": "Offline-Hilfe: Umschalter, Hilfe-Schaltflächen und F1",
+    "i": "OfflineHelpButtons",
+    "t": 6,
+    "d": "Die Hilfe-Schaltflächen von Gramps können das PDF-Handbuch auf diesem Computer beim Abschnitt zu diesem Thema öffnen. Eingeschaltet wird das mit „Offline-Hilfe verwenden“ im Menü Hilfe. Ein Thema, das nicht im PDF steht, wird im Wiki geöffnet. F1 in einem Gramplet öffnet die Hilfe zu diesem Gramplet. Das Menü Hilfe erhält außerdem den Eintrag „Empfohlene Erweiterungen“.",
+    "v": "0.0.1",
+    "g": "6.0",
+    "s": 1,
+    "z": "OfflineHelp.addon.tgz",
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/OfflineHelp"
+  },
+  {
     "n": "Package Import Options",
     "i": "PackageImportOptions",
     "t": 6,
