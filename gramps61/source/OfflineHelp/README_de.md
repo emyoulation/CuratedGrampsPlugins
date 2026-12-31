@@ -18,7 +18,7 @@ Dafür ist das Internet nötig.
 
 1. **Hilfe > Empfohlene Erweiterungen** wählen.
 
-2. Die erste Schaltfläche **Installieren** drücken. Sie holt das Handbuch und eine kleine PDF-Anzeige zusammen: 34 MB auf Deutsch oder 29 MB auf Englisch.
+2. Die erste Schaltfläche **Installieren** drücken. Sie holt das Handbuch und eine kleine PDF-Anzeige zusammen: 34 MB auf Deutsch oder 29 MB auf Englisch. Die PDF-Anzeige ist das freie Python-Modul `pypdfium2` von `pypi.org`. Wenn es noch fehlt, nennt ein Fenster seinen Ordner und bittet zuerst um Erlaubnis. **Abbrechen** installiert nichts.
 
 ![Das Fenster „Empfohlene Erweiterungen“ mit zwei Schaltflächen „Installieren“](media/recommended-de.png)
 

@@ -4,6 +4,11 @@
 
 All notable changes to the Addon Marketplace addon are listed here, newest first. Changes are compared with the Addon Manager of Gramps.
 
+## 0.1.11 - 2026-12-31
+### Changed
+- **Recommended Addons asks before it installs a Python module.** The offline manuals need the PDF reader `pypdfium2`. When it is not there yet, a window names it, its source and its folder, and asks for permission. This needs Offline Help 0.0.4.
+- **Recommended Addons lists what each Install button installs**, with the size of each part. When only the PDF reader is missing, it says that, and not what the manual is good for.
+
 ## 0.1.10 - 2026-12-30
 ### Changed
 - The text after an installation in Recommended Addons names the item of the Help menu by its new label, **Restore Wiki Help**. Offline Help 0.0.3 has the new labels.

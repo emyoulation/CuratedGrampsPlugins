@@ -18,7 +18,7 @@ Cette partie demande une connexion à Internet. Les images de ce guide montrent 
 
 1. Choisir **Aide > Extensions recommandées**.
 ![Le menu Aide en anglais, avec Recommended Addons choisi](media/helpMenu.png)
-2. Cliquer sur le premier bouton **Installer**. Il télécharge ensemble le manuel et un petit lecteur PDF : 29 Mo en anglais, ou 34 Mo en allemand.
+2. Cliquer sur le premier bouton **Installer**. Il télécharge ensemble le manuel et un petit lecteur PDF : 29 Mo en anglais, ou 34 Mo en allemand. Le lecteur est le module Python libre `pypdfium2`, de `pypi.org`. S'il n'est pas encore là, une fenêtre indique son dossier et demande d'abord l'autorisation. **Annuler** n'installe rien.
 ![La fenêtre des extensions recommandées, avec deux boutons d'installation](media/recommended.png)
 3. Attendre la fin du téléchargement. Pendant ce temps, Gramps reste utilisable, et cette fenêtre peut même être fermée. **Annuler** arrête le téléchargement.
 ![Le premier téléchargement est en cours, avec un bouton pour annuler et une barre de progression](media/installing.png)

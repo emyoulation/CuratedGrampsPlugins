@@ -33,7 +33,9 @@ import threading
 import time
 import urllib.request
 
-from gramps.gen.const import GRAMPS_LOCALE as glocale
+from gi.repository import GLib
+
+from gramps.gen.const import GRAMPS_LOCALE as glocale, LIB_PATH
 
 from OfflineHelpEngine import explain
 
@@ -197,6 +199,27 @@ class Together:
         self.problem, self.refused = self.part.problem, self.part.refused
         if self.part.cancelled:  # perhaps in the window of the viewer
             self.cancelled = True
+
+
+def allow_reader(parent=None):
+    """Ask before the PDF reader is installed: it is a Python module that is
+    not part of Gramps, and other addons can use it. Returns True for yes."""
+    from gramps.gui.dialog import QuestionDialog2
+    import OfflineHelpEngine
+
+    return QuestionDialog2(
+        _("Install a Python module too?"),
+        # The dialog reads this as markup
+        GLib.markup_escape_text(_(
+            "To show the manual, Gramps needs a PDF reader: the free Python module "
+            "%(module)s. It is not part of Gramps.\n\n"
+            "It comes from pypi.org (about %(size)d MB), and goes in this folder:\n"
+            "%(folder)s\n\n"
+            "Other addons can use it too. It stays there when Offline Help is "
+            "removed.") % {
+                "module": "pypdfium2 " + OfflineHelpEngine.ENGINE_VERSION,
+                "size": READER_BYTES / 1e6, "folder": LIB_PATH}),
+        _("Install"), _("Cancel"), parent=parent).run()
 
 
 def size_together(items, get_reader):

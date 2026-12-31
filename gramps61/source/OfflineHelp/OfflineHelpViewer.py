@@ -1156,6 +1156,9 @@ class ManualView:
         if running:
             running.cancel()
             return
+        if OfflineHelpEngine.load_engine() and not OfflineHelpDownload.allow_reader(
+                self.box.get_toplevel()):
+            return
         self.trouble = ""
         self.watch_together(OfflineHelpDownload.start_together(
             self.first_items(), OfflineHelpFolders.for_downloads(), get_reader))

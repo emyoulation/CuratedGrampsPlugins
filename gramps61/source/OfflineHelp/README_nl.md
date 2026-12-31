@@ -18,7 +18,7 @@ Hiervoor is internet nodig. De afbeeldingen in deze gids tonen Gramps in het Eng
 
 1. Kies **Hulp > Aanbevolen uitbreidingen**.
 ![Het menu Hulp in het Engels, met Recommended Addons gekozen](media/helpMenu.png)
-2. Klik op de eerste knop **Installeren**. Die haalt de handleiding en een kleine PDF-lezer samen op: 29 MB in het Engels, of 34 MB in het Duits.
+2. Klik op de eerste knop **Installeren**. Die haalt de handleiding en een kleine PDF-lezer samen op: 29 MB in het Engels, of 34 MB in het Duits. De lezer is de vrije Python-module `pypdfium2`, van `pypi.org`. Als die er nog niet is, noemt een venster de map en vraagt het eerst om toestemming. **Annuleren** installeert niets.
 ![Het venster met aanbevolen uitbreidingen, met twee installatieknoppen](media/recommended.png)
 3. Wacht tot het downloaden klaar is. Gramps is intussen gewoon te gebruiken, en dit venster mag zelfs dicht. **Annuleren** stopt het downloaden.
 ![De eerste download loopt, met een knop om te annuleren en een voortgangsbalk](media/installing.png)

@@ -17,27 +17,29 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: OfflineHelp.gpr.py:34 OfflineHelp.gpr.py:46 OfflineHelpViewer.py:175
+#: OfflineHelp.gpr.py:34 OfflineHelp.gpr.py:48 OfflineHelpViewer.py:175
 msgid "Offline Help"
 msgstr "Офлайн-справка"
 
 #: OfflineHelp.gpr.py:36
 msgid ""
 "Shows the Gramps reference manuals from PDF files on this computer. It "
-"searches them, and goes to a heading."
-msgstr "Показывает справочные руководства Gramps из файлов PDF на этом компьютере. Выполняет в них поиск и переходит к заголовку."
+"searches them, and goes to a heading. It needs the Python module pypdfium2, "
+"and asks before it installs that."
+msgstr "Показывает справочные руководства Gramps из файлов PDF на этом компьютере. Выполняет в них поиск и переходит к заголовку. Нужен модуль Python pypdfium2; он устанавливается только с вашего разрешения."
 
-#: OfflineHelp.gpr.py:60
+#: OfflineHelp.gpr.py:62
 msgid "Offline Help switch, buttons and F1"
 msgstr "Офлайн-справка: переключатель, кнопки справки и F1"
 
-#: OfflineHelp.gpr.py:62
+#: OfflineHelp.gpr.py:64
 msgid ""
 "The Help buttons of Gramps can open the manual PDF on this computer at the "
 "section for that topic. Turn it on with Enable offline Help in the Help "
 "menu. A topic that is not in the PDF opens on the wiki. F1 in a gramplet "
-"opens the help of that gramplet. The Help menu also gets Recommended Addons."
-msgstr "Кнопки справки Gramps могут открывать руководство в PDF на этом компьютере на разделе по этой теме. Чтобы включить это, выберите «Включить офлайн-справку» в меню «Справка». Тема, которой нет в PDF, открывается в вики. F1 в мини-модуле открывает справку этого мини-модуля. В меню «Справка» также появляется пункт «Рекомендуемые дополнения»."
+"opens the help of that gramplet. The Help menu also gets Recommended Addons. "
+"It needs the Python module pypdfium2, and asks before it installs that."
+msgstr "Кнопки справки Gramps могут открывать руководство в PDF на этом компьютере на разделе по этой теме. Чтобы включить это, выберите «Включить офлайн-справку» в меню «Справка». Тема, которой нет в PDF, открывается в вики. F1 в мини-модуле открывает справку этого мини-модуля. В меню «Справка» также появляется пункт «Рекомендуемые дополнения». Нужен модуль Python pypdfium2; он устанавливается только с вашего разрешения."
 
 #: OfflineHelpButtons.py:145 OfflineHelpButtons.py:176
 msgid "Enable _offline Help"
@@ -59,21 +61,50 @@ msgstr "Руководство Gramps"
 msgid "Double-click to maximize or restore the window"
 msgstr "Дважды щёлкните, чтобы развернуть или восстановить окно"
 
-#: OfflineHelpDownload.py:105
+#: OfflineHelpDownload.py:107
 msgid "The file is not the one that Gramps expects, so it was not kept."
 msgstr "Это не тот файл, которого ожидает Gramps, поэтому он не сохранён."
 
-#: OfflineHelpDownload.py:119
+#: OfflineHelpDownload.py:121
 msgid ""
 "The website sent a web page, not the PDF. Some networks ask you to sign in "
 "first. Open any web page in your browser, and then try again."
 msgstr "Сайт прислал веб-страницу, а не PDF. В некоторых сетях сначала нужно войти. Откройте любую страницу в браузере и повторите попытку."
 
-#: OfflineHelpDownload.py:134 OfflineHelpEngine.py:163
+#: OfflineHelpDownload.py:136 OfflineHelpEngine.py:163
 msgid "The connection was lost. Try again."
 msgstr "Соединение прервано. Повторите попытку."
 
-#: OfflineHelpDownload.py:259
+#: OfflineHelpDownload.py:211
+msgid "Install a Python module too?"
+msgstr "Установить также модуль Python?"
+
+#: OfflineHelpDownload.py:214
+#, python-format
+msgid ""
+"To show the manual, Gramps needs a PDF reader: the free Python module "
+"%(module)s. It is not part of Gramps.\n"
+"\n"
+"It comes from pypi.org (about %(size)d MB), and goes in this folder:\n"
+"%(folder)s\n"
+"\n"
+"Other addons can use it too. It stays there when Offline Help is removed."
+msgstr ""
+"Чтобы показать руководство, Gramps нужна программа чтения PDF: свободный модуль Python %(module)s. Он не входит в состав Gramps.\n\n"
+"Он загружается с pypi.org (около %(size)d МБ) и помещается в эту папку:\n"
+"%(folder)s\n\n"
+"Другие дополнения тоже могут его использовать. Он останется там после удаления офлайн-справки."
+
+#: OfflineHelpDownload.py:222
+msgid "Install"
+msgstr "Установить"
+
+#: OfflineHelpDownload.py:222 OfflineHelpViewer.py:703
+#: OfflineHelpViewer.py:1167 OptionalExtras.py:299
+msgid "Cancel"
+msgstr "Отменить"
+
+#: OfflineHelpDownload.py:282
 #, python-format
 msgid ""
 "There is no %(wanted)s translation available. This manual is in %(language)s."
@@ -173,11 +204,11 @@ msgstr "неизвестная ошибка"
 msgid "Addons"
 msgstr "Дополнения"
 
-#: OfflineHelpViewer.py:165
+#: OfflineHelpViewer.py:165 OptionalExtras.py:140 OptionalExtras.py:184
 msgid "Gramps Addon Reference Manual"
 msgstr "Справочное руководство по дополнениям Gramps"
 
-#: OfflineHelpViewer.py:166 OptionalExtras.py:170
+#: OfflineHelpViewer.py:166 OptionalExtras.py:141 OptionalExtras.py:192
 msgid "Gramps Reference Manual"
 msgstr "Справочное руководство Gramps"
 
@@ -307,7 +338,7 @@ msgid ""
 "pages"
 msgstr "Открывает это руководство в программе для PDF на вашем компьютере, например, чтобы напечатать страницы"
 
-#: OfflineHelpViewer.py:654 OfflineHelpViewer.py:1591
+#: OfflineHelpViewer.py:654 OfflineHelpViewer.py:1594
 #, python-format
 msgid ""
 "Opens in the web browser:\n"
@@ -323,10 +354,6 @@ msgstr "Найденные места"
 #: OfflineHelpViewer.py:701
 msgid "Download this manual"
 msgstr "Загрузить это руководство"
-
-#: OfflineHelpViewer.py:703 OfflineHelpViewer.py:1164 OptionalExtras.py:275
-msgid "Cancel"
-msgstr "Отменить"
 
 #: OfflineHelpViewer.py:705
 msgid "Get it with the web browser"
@@ -406,7 +433,7 @@ msgstr "Язык"
 msgid "Page view"
 msgstr "Вид страницы"
 
-#: OfflineHelpViewer.py:1061 OptionalExtras.py:92 OptionalExtras.py:360
+#: OfflineHelpViewer.py:1061 OptionalExtras.py:94 OptionalExtras.py:386
 #, python-format
 msgid "%d MB"
 msgstr "%d МБ"
@@ -456,74 +483,74 @@ msgstr "Получить более старое руководство от %s"
 msgid "%(got)d of %(total)d MB"
 msgstr "%(got)d из %(total)d МБ"
 
-#: OfflineHelpViewer.py:1176
+#: OfflineHelpViewer.py:1179
 #, python-format
 msgid "Downloading: %(got)d of %(total)d MB"
 msgstr "Загрузка: %(got)d из %(total)d МБ"
 
-#: OfflineHelpViewer.py:1182
+#: OfflineHelpViewer.py:1185
 #, python-format
 msgid "The download did not work. %s"
 msgstr "Загрузка не удалась. %s"
 
-#: OfflineHelpViewer.py:1257
+#: OfflineHelpViewer.py:1260
 #, python-format
 msgid "Cannot open %(file)s: %(error)s"
 msgstr "Не удаётся открыть %(file)s: %(error)s"
 
-#: OfflineHelpViewer.py:1350
+#: OfflineHelpViewer.py:1353
 #, python-format
 msgid "No heading found for: %s"
 msgstr "Заголовок не найден: %s"
 
-#: OfflineHelpViewer.py:1405
+#: OfflineHelpViewer.py:1408
 #, python-format
 msgid "Heading, page %(page)d, %(chapter)s"
 msgstr "Заголовок, страница %(page)d, %(chapter)s"
 
-#: OfflineHelpViewer.py:1420
+#: OfflineHelpViewer.py:1423
 #, python-format
 msgid "Page %(page)d, %(chapter)s"
 msgstr "Страница %(page)d, %(chapter)s"
 
-#: OfflineHelpViewer.py:1420
+#: OfflineHelpViewer.py:1423
 #, python-format
 msgid " (%(more)d more)"
 msgstr " (ещё %(more)d)"
 
-#: OfflineHelpViewer.py:1447
+#: OfflineHelpViewer.py:1450
 msgid "Searching..."
 msgstr "Поиск..."
 
-#: OfflineHelpViewer.py:1447
+#: OfflineHelpViewer.py:1450
 msgid "Nothing found"
 msgstr "Ничего не найдено"
 
-#: OfflineHelpViewer.py:1449
+#: OfflineHelpViewer.py:1452
 #, python-format
 msgid "%d found"
 msgstr "Найдено: %d"
 
-#: OfflineHelpViewer.py:1451
+#: OfflineHelpViewer.py:1454
 #, python-format
 msgid "%(number)d of %(count)d"
 msgstr "%(number)d из %(count)d"
 
-#: OfflineHelpViewer.py:1590
+#: OfflineHelpViewer.py:1593
 #, python-format
 msgid "Go to page %d"
 msgstr "Перейти на страницу %d"
 
-#: OfflineHelpViewer.py:1616
+#: OfflineHelpViewer.py:1619
 #, python-format
 msgid "of %d"
 msgstr "из %d"
 
-#: OptionalExtras.py:98
+#: OptionalExtras.py:100
 msgid "Use the offline PDF manual for Help buttons"
 msgstr "Использовать офлайн-руководство в PDF для кнопок справки"
 
-#: OptionalExtras.py:99
+#: OptionalExtras.py:101
 msgid ""
 "Help opens at the section about what you are doing in Gramps, with no wait "
 "for a website. It stays in one window, not a new browser tab each time, and "
@@ -531,73 +558,93 @@ msgid ""
 "internet."
 msgstr "Справка открывается на разделе о том, что вы сейчас делаете в Gramps, без ожидания сайта. Она остаётся в одном окне, а не открывает каждый раз новую вкладку браузера, и можно искать по всему руководству. После загрузки она работает без интернета."
 
-#: OptionalExtras.py:134
+#: OptionalExtras.py:136
 msgid ""
 "Offline Help is on now: User Manual and the Help buttons open the manual. To "
 "go back, choose Restore Wiki Help in the Help menu."
 msgstr "Офлайн-справка включена: «Руководство пользователя» и кнопки справки открывают руководство. Чтобы вернуться, выберите «Вернуть справку вики» в меню «Справка»."
 
-#: OptionalExtras.py:158
+#: OptionalExtras.py:144
+#, python-format
+msgid "PDF reader %s"
+msgstr "программа чтения PDF %s"
+
+#: OptionalExtras.py:167
+msgid "Install the PDF reader"
+msgstr "Установить программу чтения PDF"
+
+#: OptionalExtras.py:168
+msgid ""
+"The manual is on this computer, but the PDF reader that shows it is missing. "
+"Without it, the Help buttons open the wiki."
+msgstr "Руководство есть на этом компьютере, но нет программы чтения PDF, которая его показывает. Без неё кнопки справки открывают вики."
+
+#: OptionalExtras.py:175
 msgid "Use an offline PDF manual for addons too"
 msgstr "Использовать офлайн-руководство в PDF и для дополнений"
 
-#: OptionalExtras.py:159
+#: OptionalExtras.py:176
 msgid ""
 "The Help buttons of addons then open the Gramps Addon Reference Manual, when "
 "it has a chapter about that addon."
 msgstr "Тогда кнопки справки дополнений открывают справочное руководство по дополнениям Gramps, если в нём есть глава об этом дополнении."
 
-#: OptionalExtras.py:172
+#: OptionalExtras.py:194
 msgid "This manual in another language."
 msgstr "Это руководство на другом языке."
 
-#: OptionalExtras.py:232
+#: OptionalExtras.py:254
 msgid ""
 "Gramps works without these. Each one adds something, and nothing is "
 "downloaded until you press its button."
 msgstr "Gramps работает и без этих дополнений. Каждое из них добавляет что-то новое, и ничего не загружается, пока вы не нажмёте его кнопку."
 
-#: OptionalExtras.py:267
+#: OptionalExtras.py:287
+#, python-format
+msgid "Installs: %s"
+msgstr "Будет установлено: %s"
+
+#: OptionalExtras.py:291
 msgid "Install the one above first."
 msgstr "Сначала установите пункт выше."
 
-#: OptionalExtras.py:272
+#: OptionalExtras.py:296
 msgid "Downloading..."
 msgstr "Загрузка..."
 
-#: OptionalExtras.py:280
+#: OptionalExtras.py:304
 msgid "Installed"
 msgstr "Установлено"
 
-#: OptionalExtras.py:282
+#: OptionalExtras.py:306
 msgid "Open the manual"
 msgstr "Открыть руководство"
 
-#: OptionalExtras.py:289
+#: OptionalExtras.py:313
 #, python-format
 msgid "It needs the addon %s."
 msgstr "Для этого нужно дополнение %s."
 
-#: OptionalExtras.py:290
+#: OptionalExtras.py:314
 msgid "Find the addon"
 msgstr "Найти дополнение"
 
-#: OptionalExtras.py:293
+#: OptionalExtras.py:317
 #, python-format
 msgid "Install (%s)"
 msgstr "Установить (%s)"
 
-#: OptionalExtras.py:331
+#: OptionalExtras.py:357
 #, python-format
 msgid "It is installed, but the manual did not open (%s)."
 msgstr "Установлено, но руководство не открылось (%s)."
 
-#: OptionalExtras.py:345
+#: OptionalExtras.py:371
 #, python-format
 msgid "It was not installed. %s"
 msgstr "Не удалось установить. %s"
 
-#: OptionalExtras.py:359
+#: OptionalExtras.py:385
 #, python-format
 msgid "%(got)s of %(total)s"
 msgstr "%(got)s из %(total)s"

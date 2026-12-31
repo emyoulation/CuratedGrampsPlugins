@@ -62,6 +62,8 @@ class Extra:
         self.first = False  # the extra above this one has to be there first
         self.path = ""  # of its file, once it is here
         self.open = None  # shows it; returns "" or why that did not work
+        self.contents = ""  # what the button installs
+        self.allow = None  # asks permission before the download, if needed
 
 
 def plugin_folder(plugin_id):
@@ -133,10 +135,20 @@ def manual_extras():
             start=lambda told: start(missing, told),
             after=_("Offline Help is on now: User Manual and the Help buttons open "
                     "the manual. To go back, choose Restore Wiki Help in the Help menu."))
+        parts = []
+        if missing:
+            name = (_("Gramps Addon Reference Manual") if item["kind"] == "addons"
+                    else _("Gramps Reference Manual"))
+            parts.append("%s (%s)" % (name, megabytes(item["bytes"])))
+        if reader:
+            parts.append(_("PDF reader %s") % "pypdfium2 (%s)" % megabytes(download.READER_BYTES))
+        result.contents = ", ".join(parts)
         if item and result.state == READY:
             result.path = os.path.normpath(here[item["file"]])
             result.open = lambda: load_from(
                 folder, "OfflineHelpButtons").open_file(item["file"])
+        if reader:  # an Offline Help before 0.0.4 cannot ask
+            result.allow = getattr(download, "allow_reader", None)
         if warn:
             result.warning = download.no_translation(item)
         # Only one runs at a time. The viewer can have started it.
@@ -150,6 +162,11 @@ def manual_extras():
                 result.wait = True
         return result
 
+    if reader and main and main["file"] in here:
+        # Say what is missing, not what the addon is good for
+        title = _("Install the PDF reader")
+        gain = _("The manual is on this computer, but the PDF reader that shows it "
+                 "is missing. Without it, the Help buttons open the wiki.")
     result = [extra("manuals", title, gain, main, warn=True)]
     ready = not reader and any(
         item["kind"] == "manual" and item["file"] in here for item in listed)
@@ -159,8 +176,13 @@ def manual_extras():
             _("The Help buttons of addons then open the Gramps Addon Reference "
               "Manual, when it has a chapter about that addon."), addons, warn=True)
         if not ready:  # without the first one, offline Help does not work
-            second.size = megabytes(addons["bytes"])
-            second.wait, second.first = True, True
+            second.allow = None
+            if addons["file"] in here:
+                second.state = READY
+            else:
+                second.size = megabytes(addons["bytes"])
+                second.contents = "%s (%s)" % (_("Gramps Addon Reference Manual"), second.size)
+                second.wait, second.first = True, True
         result.append(second)
     if ready:
         for item in listed:
@@ -261,6 +283,8 @@ class ExtrasPage(Gtk.Box):
         texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
         texts.pack_start(text_label(extra.title, bold=True), False, False, 0)
         texts.pack_start(text_label(extra.gain), False, False, 0)
+        if extra.contents and not extra.job:
+            texts.pack_start(text_label(_("Installs: %s") % extra.contents), False, False, 0)
         if extra.warning:
             texts.pack_start(text_label(extra.warning, bold=True), False, False, 0)
         if extra.first and not extra.job:
@@ -302,6 +326,8 @@ class ExtrasPage(Gtk.Box):
         return row
 
     def cb_install(self, _button, extra):
+        if extra.allow and not extra.allow(self.get_toplevel()):
+            return
         self.forget_note(extra)
         job = None
         try:

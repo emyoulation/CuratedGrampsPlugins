@@ -3,6 +3,14 @@
 
 All notable changes to the Offline Help addon are listed here, newest first.
 
+## 0.0.4 - 2026-12-31
+Gramps asks before it installs the Python module that shows the manual.
+
+### Changed
+- **A question before a Python module is installed.** The PDF reader is the module `pypdfium2`, which is not part of Gramps. Before, it was downloaded together with the first manual, and nothing named it. Now a window gives its name and version, where it comes from, its size, and the folder it goes in. Cancel installs nothing. There is no question when the module is there already.
+- The description of the addon and the guide name the module too.
+- **Recommended Addons lists what each Install button installs**, with the size of each part. When only the PDF reader is missing, it says that, and not what the manual is good for.
+
 ## 0.0.3 - 2026-12-30
 Installing a manual always sets up offline Help, and the Help menu says more clearly what a click does.
 

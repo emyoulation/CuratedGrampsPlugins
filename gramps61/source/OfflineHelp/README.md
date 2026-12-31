@@ -18,7 +18,7 @@ This part needs the internet.
 
 1. Choose **Help > Recommended Addons**.
 ![The Help menu, with Recommended Addons chosen](media/helpMenu.png)
-2. Press the first **Install** button. It gets the manual and a small PDF reader together: 29 MB in English, or 34 MB in German.
+2. Press the first **Install** button. It gets the manual and a small PDF reader together: 29 MB in English, or 34 MB in German. The reader is the free Python module `pypdfium2`, from `pypi.org`. When it is not there yet, a window names its folder and asks for permission first. **Cancel** installs nothing.
 ![The window Recommended Addons, with two Install buttons](media/recommended.png)
 3. Wait until the download ends. Gramps can be used in the meantime, and this window can even be closed. **Cancel** stops the download.
 ![The first download is running, with a Cancel button and a progress bar](media/installing.png)
