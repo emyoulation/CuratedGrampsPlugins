@@ -4100,7 +4100,7 @@ def open_help_url(pdata, parent: Gtk.Window | None) -> None:
     http(s) URL is used as-is.
 
     A plugin without a README.md of its own is shown in the PDF of the
-    addons manual instead, when the Manual PDF addon offers its page there.
+    addons manual instead, when the Offline Help addon offers its page there.
 
     :param pdata: the PluginData of the plugin.
     :param parent: transient parent for the "no documentation" notice.
@@ -4126,7 +4126,7 @@ def open_help_url(pdata, parent: Gtk.Window | None) -> None:
         # pylint: disable-next=import-outside-toplevel
         from gramps.gui import display
 
-        # Only there when the Manual PDF addon handles the Help buttons
+        # Only there when the Offline Help addon handles the Help buttons
         has_addon = getattr(display.display_url, "manual_pdf_has_addon", None)
         if has_addon is not None and has_addon(full_url):
             display.display_url(full_url)

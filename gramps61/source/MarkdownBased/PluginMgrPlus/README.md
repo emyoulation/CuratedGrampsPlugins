@@ -34,6 +34,7 @@ Double-click a category icon or text on that second line — or double-click the
 | Icon| Meaning |
 |---|---|
 | ![Web Connect](gramps:icon:web-browser:32:color) | This plug-in has an online help page — double-click to open it in your browser. |
+| ![Help in the PDF](media/help-pdf.png) | The help opens in the PDF of the addons manual. This needs the **Offline Help** addon, with offline Help turned on. |
 | ![Markdown](gramps:icon:document-page-setup:32:color) | This plug-in has its own README — double-click to read it. |
 | ![](gramps:icon:view-list-rtl-symbolic:32) | Show this plug-in's full registration details. |
 | ![Help](gramps:icon:help-browser:32:color) | Toggle between the details view and the README view. |

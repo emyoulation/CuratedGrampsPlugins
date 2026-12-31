@@ -10,7 +10,8 @@ Addon Marketplace is a friendlier way to find, install and update Gramps addons.
 - a clear message when there is **no internet connection**,
 - messages that **tell you what to do** when the list is empty, with a button that clears all the filters,
 - a **list of known addon collections** that you can add to your projects with a few clicks,
-- a **project dialog** that tests an addon project address before you save it, fixes common address mistakes for you, and can read a project in another language.
+- a **project dialog** that tests an addon project address before you save it, fixes common address mistakes for you, and can read a project in another language,
+- a **Recommended Addons** tab, which gets the offline manuals for the Help buttons.
 
 ![The Addons tab of the Addon Marketplace](media/screenshot.png)
 
@@ -22,6 +23,7 @@ The addon makes these changes when Gramps starts, without changing any Gramps fi
 - [The Addons tab](#the-addons-tab)
 - [The Settings tab](#the-settings-tab)
 - [The Projects tab](#the-projects-tab)
+- [The Recommended Addons tab](#the-recommended-addons-tab)
 - [The Help button](#the-help-button)
 - [Where the settings are kept](#where-the-settings-are-kept)
 - [If something does not work](#if-something-does-not-work)
@@ -42,7 +44,7 @@ Addon Manager projects URLs:
 ## Open the Addon Marketplace
 Choose **Edit > Addon Marketplace...** from the menu. Before the addon is active, this menu item is named "Addon Manager...". Only one Addon Marketplace window opens at a time: if it is already open, the menu item brings it to the front.
 
-The window has three tabs: Addons, Settings and Projects. At the bottom are the **Help** button (at the left), a count such as "149 of 209 addons" (how many addons the filters show, of all the addons listed), and the **Refresh** and **Close** buttons.
+The window has four tabs: Addons, Settings, Projects and Recommended Addons. At the bottom are the **Help** button (at the left), a count such as "149 of 209 addons" (how many addons the filters show, of all the addons listed), and the **Refresh** and **Close** buttons.
 
 The addon catalogs of your projects are downloaded when the window opens, and kept until you close it. **Refresh** downloads them all again, for example after a project has published new versions.
 
@@ -172,6 +174,14 @@ When you test or save a project, the dialog changes some common mistakes into th
 - A **catalog file or listings folder** at the end of the address, such as `listings/addons-en.json`, is removed, because Gramps adds it itself.
 - A **folder path** typed or pasted from your file manager, such as `C:\Users\Name\addons\` or `/home/name/addons`, becomes a `file:///` address.
 - A **slash at the end** of the address is removed.
+
+## The Recommended Addons tab
+Gramps works without these. Nothing is downloaded until you press a button.
+- **Use the offline PDF manual for Help buttons**: help opens at the section about what you are doing in Gramps, with no wait for a website. It stays in one window, not a new browser tab each time, and you can search the whole manual. Once downloaded, it works without the internet. This needs the addon Offline Help. One button gets the PDF reader and the manual of Gramps, 29 MB together in English. When there is no manual in the language of Gramps, the English one is offered, and the list says so. When they are here, offline Help is turned on and the manual opens, at the section about the Help menu. From then on the Help buttons open the manual. To go back, choose **Help > Use Wiki Help**.
+- **Use an offline PDF manual for addons too**: the Help buttons of addons then open the Gramps Addon Reference Manual (18 MB), when it has a chapter about that addon. Install the first one before this one.
+- After that, the list also offers the manual in another language.
+
+When you do not have the addon that is needed, **Find the addon** shows that addon in the Addons tab. A download goes on when you close the window. **Cancel** stops it.
 
 ## The Help button
 The Help button at the lower left opens this document in Markdown Dash, when Markdown Dash is installed and active. Otherwise it opens the web page of this addon. The colored Help button comes from the Markdown Utils library. Without it, the Help button is a plain text button that opens the web page of this addon.

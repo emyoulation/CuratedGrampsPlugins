@@ -1,7 +1,16 @@
 # Changelog: Plugin Manager plus
+## 2.1.12 - 2026-12-30
+### Added
+- When help opens in the PDF of the addons manual, the Help line in the Details pane names the manual and the page. The web address is on the line below it, and opens the browser.
+- **The reports, tools and gramplets of Gramps itself also open in the PDF manual**, each at its own section, when the Offline Help addon (0.0.2 or later) is installed and its offline Help is on. The Help column shows the PDF icon for them, and the Details pane names the manual and the page. Before, only addons did.
+- An addon whose help link goes elsewhere opens its chapter in the PDF of the addons manual, if there is one with its name.
+
+### Changed
+- A click on the heading of the Help column sorts plugins with help in the PDF first, then those with help on a web page, then those without help.
+
 ## 2.1.11 - 2026-12-28
 ### Added
-- When the Manual PDF addon is installed and has a page for a plugin, the help link of that plugin opens in the PDF of the addons manual. A PDF icon and a tooltip in the Help column show this. Without the Manual PDF addon, help opens as before.
+- When the Offline Help addon is installed and has a page for a plugin, the help link of that plugin opens in the PDF of the addons manual. A PDF icon and a tooltip in the Help column show this. Without the Offline Help addon, help opens as before.
 
 ### Changed
 - The "Directory Path" line in the Details pane is now named "Location".

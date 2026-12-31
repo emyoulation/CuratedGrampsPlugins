@@ -61,6 +61,7 @@ import filecmp
 import tempfile
 import time
 import json
+import warnings
 
 LOG = logging.getLogger(__name__)
 
@@ -233,6 +234,42 @@ def get_version_from_gpr(addon_path):
     
     return "0.0.0"
 
+def misnamed_marker_warnings(addon_path):
+    """
+    Find strings marked with _N() in the addon's *.py files.
+
+    xgettext is run with the usual gettext name N_(), as in the Gramps
+    project's make scripts, so strings marked _N() are left out of
+    template.pot without any message.
+
+    :param addon_path: Path to the addon's (bundle's) top folder.
+    :returns: List of warnings, one for each file that uses _N().
+    """
+    found = []
+    for path in sorted(glob.glob(os.path.join(addon_path, '*.py'))):
+        try:
+            with open(path, 'rb') as fh, warnings.catch_warnings():
+                # Other people's code: keep Python's own remarks quiet.
+                warnings.simplefilter('ignore')
+                tree = ast.parse(fh.read())
+        except (OSError, SyntaxError, ValueError):
+            continue  # xgettext or Gramps reports an unreadable file
+        lines = [node.lineno for node in ast.walk(tree)
+                 if isinstance(node, ast.Call)
+                 and isinstance(node.func, ast.Name)
+                 and node.func.id == '_N'
+                 and node.args
+                 and isinstance(node.args[0], ast.Constant)
+                 and isinstance(node.args[0].value, str)]
+        if lines:
+            found.append(
+                f"Warning: {os.path.basename(path)} uses _N() {len(lines)}"
+                f" time(s), first on line {min(lines)}. These strings were"
+                f" left out of template.pot. Rename _N to N_ in the"
+                f" addon's code.")
+    return found
+
+
 def prepare_template(addon_path):
     """
     Make po/template.pot current: regenerate it from the addon's *.py
@@ -299,6 +336,9 @@ def prepare_template(addon_path):
             except FileNotFoundError:
                 pass
 
+    for warning in misnamed_marker_warnings(addon_path):
+        print(f"  {warning}")
+
     if os.path.exists(fresh_pot):
         if info:
             _customize_pot_header(fresh_pot, info)
@@ -357,6 +397,9 @@ def prepare_local_po(addon_path, lang):
     po_rel = os.path.join('po', f'{lang}-local.po')
     po_path = os.path.join(addon_path, po_rel)
     template_pot = prepare_template(addon_path)
+    # The "Edit translation" button shows only the notes, not the
+    # printed output of prepare_template().
+    notes.extend(misnamed_marker_warnings(addon_path))
     pot_rel = os.path.join('po', 'template.pot')
 
     if not os.path.exists(po_path):

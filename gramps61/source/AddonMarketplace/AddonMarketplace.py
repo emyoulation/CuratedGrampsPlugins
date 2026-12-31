@@ -95,7 +95,7 @@ from gramps.gen.plug.utils import urlopen_maybe_no_check_cert
 from gramps.gen.plug.utils import version_str_to_tup
 from gramps.gen.utils.requirements import Requirements
 from gramps.version import major_version
-from gramps.gui import displaystate
+from gramps.gui import display, displaystate
 from gramps.gui.managedwindow import ManagedWindow
 from gramps.gui.glade import Glade
 from gramps.gui.listmodel import ListModel, NOSORT, TOGGLE
@@ -161,7 +161,7 @@ def _projects_ini_path():
 
 # Gramps Discourse list of curated third-party addon collections
 CURATED_COLLECTIONS_URL = (
-    "https://gramps.discourse.group/t/" "curated-third-party-addon-collections/7170/18"
+    "https://gramps.discourse.group/t/" "curated-third-party-addon-collections/7170/1"
 )
 
 
@@ -3316,8 +3316,14 @@ class AddonRow(Gtk.ListBoxRow):
 
     def __on_wiki_clicked(self, button, url):
         """
-        Display the wiki page for the addon.
+        Display the wiki page for the addon, or its chapter in the PDF of the
+        addons manual when the Offline Help addon has it.
         """
+        find = getattr(display.display_url, "manual_pdf_plugin_url", None)
+        address = find(self.addon) if find else None
+        if address:
+            display.display_url(address)
+            return
         if url.startswith(("http://", "https://")):
             display_url(url)
         else:
@@ -3676,6 +3682,19 @@ class AddonMarketplace(ManagedWindow):
 
         grid = self.create_projects_panel()
         book.append_page(grid, Gtk.Label(label=_("Projects")))
+
+        self.extras = None
+        try:
+            # Imported here, so a problem in it cannot stop the Marketplace
+            folder = os.path.dirname(os.path.abspath(__file__))
+            if folder not in sys.path:
+                sys.path.append(folder)
+            import OptionalExtras  # pylint: disable=import-outside-toplevel
+
+            self.extras = OptionalExtras.ExtrasPage(self.__show_addon_named)
+            book.append_page(self.extras, Gtk.Label(label=_("Recommended Addons")))
+        except Exception:  # pylint: disable=broad-except
+            LOG.exception("Addon Marketplace: no Recommended Addons tab")
         # after the pages are added: adding them emits switch-page too
         book.connect("switch-page", self.__on_switch_page)
 
@@ -3791,10 +3810,13 @@ class AddonMarketplace(ManagedWindow):
     def __on_switch_page(self, _book, _page, page_num):
         """
         Read the projects file again each time the Projects tab is shown,
-        so the gtk-index button there is up to date.
+        so the gtk-index button there is up to date. The Recommended Addons tab
+        looks again at what is installed.
         """
         if page_num == 2:
             self.__reread_ini()
+        elif page_num == 3:
+            self.extras.fill()
         self.__update_network_bar(page_num)
 
     def __update_network_bar(self, page_num):
@@ -4434,6 +4456,26 @@ class AddonMarketplace(ManagedWindow):
             max(adj.get_lower(), min(middle, adj.get_upper() - adj.get_page_size()))
         )
         return False
+
+    def show_extras(self):
+        """
+        Switch to the Recommended Addons tab.
+
+        :returns: False when there is no such tab
+        """
+        if self.extras is None:
+            return False
+        self.book.set_current_page(self.book.page_num(self.extras))
+        return True
+
+    def __show_addon_named(self, name):
+        """
+        Show the addons with *name* in the Addons tab, for the Optional
+        extras tab.
+        """
+        self.__clear_all_filters()
+        self.search.set_text(name)
+        self.book.set_current_page(0)
 
     def __show_projects_tab(self, *_args):
         """
@@ -5775,6 +5817,20 @@ def _open_addon_manager(dbstate, uistate, track):
         return _CORE_ADDON_MANAGER(dbstate, uistate, track)
 
 
+def _show_optional_extras(dbstate, uistate):
+    """
+    Open the Marketplace, or bring it to the front, at the Recommended Addons
+    tab. For other addons, such as Offline Help.
+
+    :returns: False when there is no such tab
+    """
+    try:
+        window = AddonMarketplace(dbstate, uistate, [])
+    except WindowActiveError:
+        window = uistate.gwm.get_item_from_id(AddonMarketplace)
+    return window is not None and window.show_extras()
+
+
 def load_on_reg(dbstate, uistate, plugin):
     """
     Called by the Gramps plugin manager at registration. The command line
@@ -5783,6 +5839,7 @@ def load_on_reg(dbstate, uistate, plugin):
     if uistate is None:
         return []
     PluginWindows.AddonManager = _open_addon_manager
+    PluginWindows.show_optional_extras = _show_optional_extras
     # also used by the startup check for addon updates (viewmanager)
     PluginWindows.UpdateAddons = _UpdateAddons
     _load_css()

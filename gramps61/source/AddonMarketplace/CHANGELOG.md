@@ -4,6 +4,22 @@
 
 All notable changes to the Addon Marketplace addon are listed here, newest first. Changes are compared with the Addon Manager of Gramps.
 
+## 0.1.9 - 2026-12-30
+Has a new tab, Recommended Addons, and offers nine more addon projects in the Add projects dialog.
+
+### Added
+- **A new tab, Recommended Addons.** It has a button that gets the offline PDF manuals, so the Help buttons can open them inside Gramps. It shows the size of the download. Nothing is downloaded until you press the button.
+- For addon developers: `show_optional_extras(dbstate, uistate)` in `gramps.gui.plug._windows` opens the window at that tab. The Offline Help addon uses it.
+- **Nine more projects in the list of known addon collections:** Contextual Family Trees, CustomDetails and CustomGOVImport, Descendants Timeline, Expanded Ancestor Tree, FamilySearch Sync, GeneHelp, Import DNA Segments, PDF Thumbnailer, and Woodys Toolbox.
+- Two samples at the end of that list, **Network Folder project** and **Local Addon Repo**, show how the address of a folder is written. After you add one, edit it to use the address of your own folder.
+
+### Changed
+- **The Wiki button of an addon opens its chapter in the PDF of the addons manual**, when the Offline Help addon (0.0.2 or later) is installed and its offline Help is on. An addon without a chapter still opens its web page in the browser. Without Offline Help, nothing changes.
+- The list of known addon collections starts with the projects that offer the most addons. Before, it was mostly alphabetical. Projects by the same developer are together. ChatWithTree is listed with the one-addon projects, because the rest of its catalog repeats addons of the Gramps project.
+
+### Fixed
+- The link in the Add projects dialog opens the first post of the forum topic, which has the list of collections. Before, it opened a later post.
+
 ## 0.1.8 - 2026-12-28
 Offers a failed update again, and has clearer tooltips.
 

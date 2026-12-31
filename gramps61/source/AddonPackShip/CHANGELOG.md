@@ -1,6 +1,9 @@
 # Change log (AddonPackShip — Gramps Addon Packaging Tool)
 [**QuickStart.md**](QuickStart.md) ● [**README.md**](README.md) ● [**Change Log**](CHANGELOG.md)
 
+## 1.9.28
+- **Fixed two rows for the same plugin in the Addon List.** When an addon was registered again while Gramps was running (an install, an update or a plugin reload), the list could show its plugin twice, and a click on the version number of the first row changed the number in the second row. Each plugin now has one row, with the data of its latest registration.
+
 ## 1.9.27
 - **An addon folder with a space in its name is no longer packed.** Gramps cannot open a download address with a space, so such an addon failed to install from the Addon Manager. The build now stops with an error that asks for the folder to be renamed.
 - **Documentation: new Known Issues section** in the README. Its first entry: the results dialog steals the keyboard focus when a run ends while you are typing in another window.

@@ -2,10 +2,14 @@
 
 [README.md](README.md) ● [CHANGELOG.md](CHANGELOG.md) ● [MarkdownUtils_PLAN.md](MarkdownUtils_PLAN.md) ● [MarkdownUtils_DEVELOPER.md](MarkdownUtils_DEVELOPER.md) ● [HelpDocButton.md](HelpDocButton.md)
 
+## v0.2.9
+### Changed
+- Released together with Plugin Manager plus 2.1.12, which is in the same package. Markdown Utils itself has no changes.
+
 ## v0.2.8
 ### Added
 - Animated GIF images play in a document. The animation rests while the picture is out of sight. A still picture is shown for a GIF larger than 20 MB, and when animations are switched off in the desktop settings. For addon developers: `insert_image_into_buffer()` has a new argument, `textview`. Without it, only the first frame is shown.
-- Help of an addon that has no README.md opens in the PDF of the addons manual, when the Manual PDF addon is installed and has a page for that addon. Without the Manual PDF addon, nothing changes.
+- Help of an addon that has no README.md opens in the PDF of the addons manual, when the Offline Help addon is installed and has a page for that addon. Without the Offline Help addon, nothing changes.
 
 ### Fixed
 - A help link that goes to a section of a page (with a `#`) now keeps that section.

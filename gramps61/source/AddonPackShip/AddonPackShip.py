@@ -471,7 +471,15 @@ class AddonPackShip(tool.Tool, ManagedWindow):
         pmgr = GuiPluginManager.get_instance()
         addon_dirs = {}
 
+        # When an addon is registered again while Gramps runs (an install,
+        # an update or a plugin reload), the register replaces its data, but
+        # the success list of the plugin manager keeps the old data as well.
+        # Always use the data in the register: one row for each plugin id.
+        registered = {pdata.id: pdata for ptype in PTYPE_STR
+                      for pdata in pgr.type_plugins(ptype)}
+
         def _register_pdata(pdata, ptype_label, source=''):
+            pdata = registered.get(getattr(pdata, 'id', None), pdata)
             fpath = getattr(pdata, 'fpath', None)
             fname = getattr(pdata, 'fname', None)
             pid   = getattr(pdata, 'id',    '?')

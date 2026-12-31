@@ -45,6 +45,7 @@ import shutil
 import threading
 import time
 from operator import itemgetter
+from urllib.parse import quote
 
 # ------------------------
 # Gramps modules
@@ -288,6 +289,9 @@ R_HAS_README = 9
 # opens the help link, same as clicking the "Help:" link in the details
 # pane — see button_press_reg / _cb_open_help_url.
 R_HAS_HELP = 10
+# R_HELP_RANK orders the Help column: 0 for help in the PDF, 1 for a
+# webpage, 2 for none. The icons themselves cannot be compared.
+R_HELP_RANK = 11
 
 _STABLE_PREVIEW_ICON = "gramps-addon"
 # Placeholder icons for non-stable plugins, tried in order; the first one
@@ -587,9 +591,9 @@ _STRIP_CACHE: dict = {}
 
 def _help_in_pdf(help_url: str | None) -> bool:
     """
-    Tell whether a help link opens in the PDF of the addons manual.
+    Tell whether a help link opens in the PDF of a manual.
 
-    The Manual PDF addon decides this. When it takes over the Help buttons
+    The Offline Help addon decides this. When it takes over the Help buttons
     of Gramps, it adds ``manual_pdf_has_addon`` to ``display_url``. Without
     that addon, its PDF reader, the PDF, or a chapter for the plugin, the
     link opens in the browser.
@@ -599,6 +603,41 @@ def _help_in_pdf(help_url: str | None) -> bool:
     """
     has_addon = getattr(display.display_url, "manual_pdf_has_addon", None)
     return bool(help_url and has_addon and has_addon(help_url))
+
+
+def _plugin_help_url(pdata) -> str | None:
+    """
+    Get the help link of a plugin.
+
+    All reports of Gramps share a few general links, and so do its tools and
+    gramplets. The Offline Help addon knows the section for each of them, and
+    the chapter of an addon that registered another link. It adds
+    ``manual_pdf_plugin_url`` to ``display_url`` for this.
+
+    :param pdata: the registration of the plugin
+    :returns: the link of its own page if that opens in a PDF manual, else
+              the registered ``help_url``
+    """
+    find = getattr(display.display_url, "manual_pdf_plugin_url", None)
+    return (find(pdata) if find and pdata else None) or getattr(pdata, "help_url", None)
+
+
+def _help_pdf_place(help_url: str) -> "tuple[str, str] | None":
+    """
+    Describe the place in the PDF where a help link opens.
+
+    :param help_url: a plugin's ``help_url``, or its full URL
+    :returns: the text to show and the ``file://`` address of the page, or
+              ``None`` if the link opens in the browser
+    """
+    find = getattr(display.display_url, "manual_pdf_addon_place", None)
+    place = find(help_url) if find else None
+    if place is None:
+        return None
+    title, path, page = place
+    text = _("%(title)s (PDF), page %(page)d") % {"title": title, "page": page}
+    # quote() because a ")" or a space would end the Markdown link
+    return text, "file://%s#page=%d" % (quote(path.replace(os.sep, "/")), page)
 
 
 def _load_pdf_icon_pixbuf(size: int) -> "GdkPixbuf.Pixbuf | None":
@@ -783,6 +822,8 @@ class _MdInfoPane:
         self._link_uris: dict = {}
         # The selected plugin's help link: it may open in the addons manual
         self.help_link: str | None = None
+        # When it does, the link to the PDF; help_link then opens the browser
+        self.pdf_link: str | None = None
         self.image_max_width = 560
         # None: scale by width only; a number fits images into a
         # image_max_width x image_max_height box (fixed-size thumbnails).
@@ -948,8 +989,10 @@ class _MdInfoPane:
                       links to sibling doc files in the same plugin
                       folder), rather than shelling out to the OS
         """
-        if uri == self.help_link and _help_in_pdf(uri):
-            display.display_url(uri)  # the Manual PDF addon shows it
+        if self.pdf_link and uri == self.pdf_link:
+            display.display_url(self.help_link)  # the Offline Help addon shows it
+        elif uri == self.help_link and not self.pdf_link and _help_in_pdf(uri):
+            display.display_url(uri)  # turned on after the pane was filled
         elif style in ("hyperlink", "gramps_link", "mailto_link"):
             self._launch_uri(uri)
         elif style == "file_link":
@@ -2197,6 +2240,7 @@ class PluginStatus(tool.Tool, ManagedWindow):
                         # indicator icon is possible here.
                         None,
                         None,
+                        2,
                     ]
                 )
 
@@ -2347,8 +2391,12 @@ class PluginStatus(tool.Tool, ManagedWindow):
                         "document-page-setup", _INDICATOR_ICON_SIZE
                     )
                 help_icon = None
-                if getattr(pdata, "help_url", None):
-                    if _help_in_pdf(pdata.help_url):
+                help_rank = 2
+                help_url = _plugin_help_url(pdata)
+                if help_url:
+                    help_rank = 1
+                    if _help_in_pdf(help_url):
+                        help_rank = 0
                         help_icon = _load_pdf_icon_pixbuf(_INDICATOR_ICON_SIZE)
                     help_icon = help_icon or _load_named_icon_pixbuf(
                         "web-browser", _INDICATOR_ICON_SIZE
@@ -2367,6 +2415,7 @@ class PluginStatus(tool.Tool, ManagedWindow):
                         type_sort_key,
                         readme_icon,
                         help_icon,
+                        help_rank,
                     ]
                 )
 
@@ -2898,6 +2947,7 @@ class PluginStatus(tool.Tool, ManagedWindow):
             GObject.TYPE_STRING,
             GdkPixbuf.Pixbuf,
             GdkPixbuf.Pixbuf,
+            int,
         )
         self._selection_reg = self._list_reg.get_selection()
 
@@ -2912,7 +2962,8 @@ class PluginStatus(tool.Tool, ManagedWindow):
         self._list_reg.get_model().set_sort_func(R_TYPE_SORT, self._cb_type_sort, None)
         # The Notes/Source indicator columns hold a GdkPixbuf-or-None,
         # which Gtk can't compare directly — sort by presence of the
-        # icon instead (rows with it first), then by Name.
+        # icon instead (rows with it first; help in the PDF before help on
+        # a webpage), then by Name.
         self._list_reg.get_model().set_sort_func(
             R_HAS_README, self._cb_indicator_sort, R_HAS_README
         )
@@ -3160,8 +3211,8 @@ class PluginStatus(tool.Tool, ManagedWindow):
             return False
         if column is self._col_help:
             pdata = self._preg.get_plugin(model.get_value(model.get_iter(path), R_ID))
-            if _help_in_pdf(getattr(pdata, "help_url", None)):
-                text = _("Double-click to open Help in the addons manual (PDF)")
+            if _help_in_pdf(_plugin_help_url(pdata)):
+                text = _("Double-click to open Help in the PDF manual")
         tooltip.set_text(text)
         widget.set_tooltip_cell(tooltip, path, column, None)
         return True
@@ -3279,16 +3330,18 @@ class PluginStatus(tool.Tool, ManagedWindow):
         :param pid: id of the plugin whose help link should be opened
         """
         pdata = self._preg.get_plugin(pid)
-        help_url = getattr(pdata, "help_url", None) if pdata else None
+        help_url = _plugin_help_url(pdata)
         if not help_url:
             wiki_entry = self._match_wiki_entry(pdata) if pdata else None
             help_url = wiki_entry.get("help_url") if wiki_entry else None
         if not help_url:
             return
         full_url = self._md_pane.resolve_help_full_url(help_url)
-        self._md_pane.help_link = full_url
         try:
-            self._md_pane.open_uri(full_url)
+            if _help_in_pdf(full_url):
+                display.display_url(full_url)  # the Offline Help addon shows it
+            else:
+                self._md_pane.open_uri(full_url)
         except Exception:  # pylint: disable=broad-except
             LOG.exception("PluginManagerPlus: could not open help_url for '%s'", pid)
 
@@ -3428,7 +3481,8 @@ class PluginStatus(tool.Tool, ManagedWindow):
         :data:`R_HAS_README`/:data:`R_HAS_HELP`), which Gtk cannot
         compare directly, hence this custom comparator: rows that have
         the icon sort before rows that don't, and rows with the same
-        presence/absence are then further ordered by Name.
+        presence/absence are then further ordered by Name. The Help column
+        has two icons: the PDF sorts before the webpage (:data:`R_HELP_RANK`).
 
         :param model: the sorting model (``self._list_reg.get_model()``)
         :param iter_a: iterator for the first row being compared
@@ -3438,14 +3492,15 @@ class PluginStatus(tool.Tool, ManagedWindow):
                         user-data
         :returns: -1, 0, or 1, per :class:`Gtk.TreeIterCompareFunc`
         """
-        key_a = (
-            model.get_value(iter_a, column) is None,
-            model.get_value(iter_a, R_NAME),
-        )
-        key_b = (
-            model.get_value(iter_b, column) is None,
-            model.get_value(iter_b, R_NAME),
-        )
+
+        def key(row: Gtk.TreeIter) -> tuple:
+            if column == R_HAS_HELP:
+                rank = model.get_value(row, R_HELP_RANK)
+            else:
+                rank = model.get_value(row, column) is None
+            return rank, model.get_value(row, R_NAME)
+
+        key_a, key_b = key(iter_a), key(iter_b)
         if key_a < key_b:
             return -1
         if key_a > key_b:
@@ -4062,11 +4117,19 @@ class PluginStatus(tool.Tool, ManagedWindow):
         Build a markdown link line for a plugin's help/documentation URL.
 
         :param help_url: either a full URL or a Gramps wiki page title
-        :returns: a markdown ``**Help:** [...](...)`` line
+        :returns: a markdown ``**Help:** [...](...)`` line. When the help
+                  opens in the PDF of the addons manual, that is the link,
+                  and the web address is on an indented line below it.
         """
         full_url = self._md_pane.resolve_help_full_url(help_url)
         self._md_pane.help_link = full_url
-        return "**%s:** [%s](%s)" % (_("Help"), help_url, full_url)
+        self._md_pane.pdf_link = None
+        web = "[%s](%s)" % (help_url, full_url)
+        place = _help_pdf_place(full_url)
+        if place is None:
+            return "**%s:** %s" % (_("Help"), web)
+        text, self._md_pane.pdf_link = place
+        return "**%s:** [%s](%s)\n        %s" % (_("Help"), text, place[1], web)
 
     def _show_plugin_details(self, pdata: object) -> None:
         """
@@ -4166,8 +4229,9 @@ class PluginStatus(tool.Tool, ManagedWindow):
                 % (_("Location"), pdata.fpath, pdata.fpath)
             )
 
-        if getattr(pdata, "help_url", None):
-            lines.append(self._format_help_link(pdata.help_url))
+        help_url = _plugin_help_url(pdata)
+        if help_url:
+            lines.append(self._format_help_link(help_url))
         elif wiki_entry and wiki_entry.get("help_url"):
             lines.append(self._format_help_link(wiki_entry["help_url"]))
 

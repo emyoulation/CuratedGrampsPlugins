@@ -1,0 +1,11 @@
+# Files for the package, besides *.py.
+# Left out on purpose: test, the settings files, and pictures not in use
+README.md
+CHANGELOG.md
+PLAN-addons-full-catalog.md
+MANIFEST.beta
+po/*
+media/*.css
+media/*.svg
+media/*.ini
+media/[!P]*.png

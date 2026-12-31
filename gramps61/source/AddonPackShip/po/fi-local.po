@@ -5,10 +5,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: AddonPackShip 1.5.5\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-17 00:00+0000\n"
-"PO-Revision-Date: 2026-02-17 00:00+0000\n"
+"Project-Id-Version: AddonPackShip\n"
+"Report-Msgid-Bugs-To: emyoulation@yahoo.com\n"
+"POT-Creation-Date: 2026-12-26 16:29-0600\n"
+"PO-Revision-Date: 2026-12-27 19:30+0000\n"
 "Last-Translator: Claude (Anthropic AI)\n"
 "Language-Team: Finnish\n"
 "Language: fi\n"
@@ -17,182 +17,1673 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: AddonPackShip.py
+#: AddonPackShip.gpr.py:43 AddonPackShip.py:2022 AddonPackShip.py:2023
+#: AddonPackShip.py:6316 AddonPackShip.py:6393
 msgid "Addon Pack and Ship"
 msgstr "Lisäosa: Pakkaa ja Lähetä"
 
-#: AddonPackShip.py
-msgid "Packaging and distribution tool - create release-ready addon packages and listings for GitHub publishing"
-msgstr "Pakkaus- ja jakelutökalu - luo julkaisuvalmiit lisäosapaketit ja listat GitHub-julkaisua varten"
+#: AddonPackShip.gpr.py:45
+msgid ""
+"Packaging and distribution tool - create release-ready Gramps addon plugin "
+"packages and listings for GitHub publishing"
+msgstr ""
+"Pakkaus- ja jakelutyökalu - luo julkaisuvalmiit Gramps-lisäosapaketit ja "
+"listat GitHub-julkaisua varten"
 
-#: AddonPackShip.py
-msgid "Select installed addons to package and publish.\nFound {} addon(s) in your Gramps installation."
-msgstr "Valitse pakattavat ja julkaistavat asennetut lisäosat.\nGramps-asennuksestasi löytyi {} lisäosa(a)."
-
-#: AddonPackShip.py
+#: AddonPackShip.py:412
 msgid "No Addons Found"
 msgstr "Lisäosia Ei Löydy"
 
-#: AddonPackShip.py
+#: AddonPackShip.py:413
 msgid "No third-party addons found. Install some addons first."
 msgstr "Kolmannen osapuolen lisäosia ei löydy. Asenna ensin joitakin lisäosia."
 
-#: AddonPackShip.py
-msgid "Filter Addons"
-msgstr "Suodata Lisäosia"
+#: AddonPackShip.py:960
+msgid "Could Not Save Configuration"
+msgstr "Asetusten tallennus epäonnistui"
 
-#: AddonPackShip.py
-msgid "Name/Contributor contains:"
-msgstr "Nimi/Tekijä sisältää:"
+#: AddonPackShip.py:1230
+msgid "No source folder is kept."
+msgstr "Lähdekansiota ei säilytetä."
 
-#: AddonPackShip.py
-msgid "e.g., addon name, your name, or email"
-msgstr "esim. lisäosan nimi, nimesi tai sähköposti"
+#: AddonPackShip.py:1234
+msgid "Not inside a local GitHub clone."
+msgstr "Ei paikallisessa GitHub-kloonissa."
 
-#: AddonPackShip.py
-msgid "Clear"
-msgstr "Tyhjennä"
+#: AddonPackShip.py:1267 AddonPackShip.py:1296 AddonPackShip.py:6384
+msgid "Folder Not Found"
+msgstr "Kansiota ei löydy"
 
-#: AddonPackShip.py
+#: AddonPackShip.py:1268
+#, python-brace-format
+msgid ""
+"Output location folder does not exist yet:\n"
+"{}"
+msgstr ""
+"Tulostuskansiota ei ole vielä olemassa:\n"
+"{}"
+
+#: AddonPackShip.py:1297
+#, python-brace-format
+msgid ""
+"Addon folder does not exist:\n"
+"{}"
+msgstr ""
+"Lisäosan kansiota ei ole olemassa:\n"
+"{}"
+
+#: AddonPackShip.py:1628
+msgid ""
+"GitHub Desktop was not found on this computer. Install it from https://"
+"desktop.github.com/ (on Linux, the community-maintained build at https://"
+"github.com/shiftkey/desktop)."
+msgstr ""
+"GitHub Desktopia ei löytynyt tästä tietokoneesta. Asenna se osoitteesta "
+"https://desktop.github.com/ (Linuxissa yhteisön ylläpitämä versio "
+"osoitteesta https://github.com/shiftkey/desktop)."
+
+#: AddonPackShip.py:1654
+#, python-brace-format
+msgid "Could not start GitHub Desktop: {}"
+msgstr "GitHub Desktopin käynnistys epäonnistui: {}"
+
+#: AddonPackShip.py:1761
+msgid "Could Not Open GitHub Desktop"
+msgstr "GitHub Desktopia ei voitu avata"
+
+#: AddonPackShip.py:1765
+msgid "Brought GitHub Desktop to the front."
+msgstr "GitHub Desktop tuotiin etualalle."
+
+#: AddonPackShip.py:1768
+msgid "Launched GitHub Desktop."
+msgstr "GitHub Desktop käynnistettiin."
+
+#: AddonPackShip.py:1807
+msgid "GitHub Desktop"
+msgstr "GitHub Desktop"
+
+#: AddonPackShip.py:1827
+#, python-brace-format
+msgid ""
+"Start GitHub Desktop, or bring it to the front if it's already running.\n"
+"Detected local repositories: {}"
+msgstr ""
+"Käynnistä GitHub Desktop tai tuo se etualalle, jos se on jo käynnissä.\n"
+"Löydetyt paikalliset tietovarastot: {}"
+
+#: AddonPackShip.py:1833
+msgid "Start GitHub Desktop, or bring it to the front if it's already running."
+msgstr "Käynnistä GitHub Desktop tai tuo se etualalle, jos se on jo käynnissä."
+
+#: AddonPackShip.py:1936
+msgid "No Versions Found"
+msgstr "Versioita ei löytynyt"
+
+#: AddonPackShip.py:1937
+msgid ""
+"Could not find any local make<NN>.py to update, and the GitHub branch list "
+"could not be reached (check your network connection)."
+msgstr ""
+"Paikallista päivitettävää make<NN>.py-tiedostoa ei löytynyt, eikä GitHubin "
+"haaraluetteloa saatu haettua (tarkista verkkoyhteys)."
+
+#: AddonPackShip.py:1946
+msgid "Update existing scripts:"
+msgstr "Päivitä olemassa olevat komentosarjat:"
+
+#: AddonPackShip.py:1952
+msgid "Add newly available scripts:"
+msgstr "Lisää uudet saatavilla olevat komentosarjat:"
+
+#: AddonPackShip.py:1958
+msgid "Existing files are backed up (.bak) before being overwritten. Continue?"
+msgstr ""
+"Olemassa olevat tiedostot varmuuskopioidaan (.bak) ennen korvaamista. "
+"Jatketaanko?"
+
+#: AddonPackShip.py:1963
+msgid "Update Scripts from GitHub?"
+msgstr "Päivitetäänkö komentosarjat GitHubista?"
+
+#: AddonPackShip.py:1965
+msgid "Yes, Update"
+msgstr "Kyllä, päivitä"
+
+#: AddonPackShip.py:1966 AddonPackShip.py:4394 AddonPackShip.py:5203
+#: AddonPackShip.py:5731 AddonPackShip.py:5779 AddonPackShip.py:5870
+msgid "Cancel"
+msgstr "Peruuta"
+
+#: AddonPackShip.py:2009
+msgid "Update Scripts Results"
+msgstr "Komentosarjojen päivityksen tulokset"
+
+#: AddonPackShip.py:2010
+msgid "Checked gramps-project/addons-source on GitHub:"
+msgstr "Tarkistettiin gramps-project/addons-source GitHubissa:"
+
+#: AddonPackShip.py:2012
+msgid ""
+"Restart Addon Pack and Ship (or re-open this tool) to see any newly added "
+"Gramps version checkboxes."
+msgstr ""
+"Käynnistä Pakkaa ja Lähetä uudelleen (tai avaa tämä työkalu uudelleen), niin "
+"näet uusien Gramps-versioiden valintaruudut."
+
+#: AddonPackShip.py:2063
+msgid "Filter Addons:"
+msgstr "Suodata lisäosia:"
+
+#: AddonPackShip.py:2071
 msgid "Select All Visible"
 msgstr "Valitse Kaikki Näkyvät"
 
-#: AddonPackShip.py
+#: AddonPackShip.py:2075
 msgid "Deselect All"
 msgstr "Poista Kaikki Valinnat"
 
-#: AddonPackShip.py
+#: AddonPackShip.py:2084 AddonPackShip.py:2931 AddonPackShip.py:2955
+#: AddonPackShip.py:2968
+msgid "All Types"
+msgstr "Kaikki tyypit"
+
+#: AddonPackShip.py:2086 AddonPackShip.py:2927
+msgid "Selected"
+msgstr "Valitut"
+
+#: AddonPackShip.py:2096
+msgid ""
+"Filter list by plugin type.\n"
+"Selected = only the plugins that are checked now\n"
+"VIEW = views/panels  GRAMPLET = dashboard gramplets\n"
+"TOOL = tools  REPORT = reports  GENERAL = utilities"
+msgstr ""
+"Suodata luettelo liitännäisen tyypin mukaan.\n"
+"Valitut = vain nyt valittuina olevat liitännäiset\n"
+"VIEW = näkymät/paneelit  GRAMPLET = kojelaudan grampletit\n"
+"TOOL = työkalut  REPORT = raportit  GENERAL = apuohjelmat"
+
+#: AddonPackShip.py:2107 AddonPackShip.py:3646
+msgid "Search bundles and plugins…"
+msgstr "Etsi paketteja ja liitännäisiä…"
+
+#: AddonPackShip.py:2109
+msgid ""
+"Search across all plugin fields: name, type, id, path, authors, version, "
+"category, and more.\n"
+"All words must match (order ignored, case-insensitive)."
+msgstr ""
+"Etsi kaikista liitännäisten kentistä: nimi, tyyppi, tunniste, polku, "
+"tekijät, versio, luokka ja muut.\n"
+"Kaikkien sanojen on löydyttävä (järjestyksellä ja kirjainkoolla ei ole "
+"väliä)."
+
+#: AddonPackShip.py:2126
 msgid "Build Selected"
 msgstr "Rakenna Valitut"
 
-#: AddonPackShip.py
+#: AddonPackShip.py:2130
 msgid "Compile Translations"
 msgstr "Käännä Lokalisaatiot"
 
-#: AddonPackShip.py
-msgid "Create Listings"
-msgstr "Luo Listat"
+#: AddonPackShip.py:2138
+#, python-brace-format
+msgid "{tool} missing"
+msgstr "{tool} puuttuu"
 
-#: AddonPackShip.py
-msgid "Clean"
-msgstr "Siivoa"
+#: AddonPackShip.py:2141
+#, python-brace-format
+msgid ""
+"The gettext translation tools are not installed, so translations cannot be "
+"compiled.\n"
+"Fedora: {fedora}\n"
+"Debian/Ubuntu: {debian}\n"
+"macOS: {macos}\n"
+"Windows: see the {readme} of this tool.\n"
+"Then close and reopen Addon Pack and Ship (on Windows, restart Gramps)."
+msgstr ""
+"Gettext-käännöstyökaluja ei ole asennettu, joten lokalisaatioita ei voi "
+"kääntää.\n"
+"Fedora: {fedora}\n"
+"Debian/Ubuntu: {debian}\n"
+"macOS: {macos}\n"
+"Windows: katso tämän työkalun {readme}.\n"
+"Sulje sitten Pakkaa ja Lähetä ja avaa se uudelleen (Windowsissa käynnistä "
+"Gramps uudelleen)."
 
-#: AddonPackShip.py
-msgid "📦 Pack and Ship (Build + Listing)"
-msgstr "📦 Pakkaa ja Lähetä (Rakenna + Listaa)"
+#: AddonPackShip.py:2155
+msgid "Amend Listings"
+msgstr "Täydennä listoja"
 
-#: AddonPackShip.py
+#: AddonPackShip.py:2157
+#, python-brace-format
+msgid ""
+"Create or amend the {listing} listing(s) for selected addons, for each "
+"checked Gramps version above. English plus any language the addon has a "
+"{po_file} for is listed automatically.\n"
+"Adds/updates entries — other entries are preserved.\n"
+"To shrink a listing, delete the {listings_dir} folder of that version first, "
+"then rebuild only the addons you want listed."
+msgstr ""
+"Luo tai täydennä valittujen lisäosien {listing} jokaiselle yllä valitulle "
+"Gramps-versiolle. Englanti ja jokainen kieli, jolle lisäosalla on {po_file}, "
+"listataan automaattisesti.\n"
+"Lisää tai päivittää merkintöjä — muut merkinnät säilyvät.\n"
+"Voit pienentää listaa poistamalla ensin kyseisen version kansion "
+"{listings_dir} ja rakentamalla sitten uudelleen vain ne lisäosat, jotka "
+"haluat listalle."
+
+#: AddonPackShip.py:2175
+msgid "Package Targets:"
+msgstr "Pakettien kohteet:"
+
+#: AddonPackShip.py:2183
+msgid "<b>Gramps Versions:</b>"
+msgstr "<b>Gramps-versiot:</b>"
+
+#: AddonPackShip.py:2196
+#, python-brace-format
+msgid ""
+"Build and list packages for Gramps {label} (using {script}).\n"
+"The same {tgz} is reused (duplicated) across every checked version — it is "
+"only rebuilt once.\n"
+"Listing entries are generated by delegating to the real {script} from "
+"{repo}, so every language the addon has a {po_files} for is listed "
+"automatically."
+msgstr ""
+"Rakenna ja listaa paketit Grampsille {label} (käyttäen: {script}).\n"
+"Samaa pakettia ({tgz}) käytetään (kopioidaan) jokaiselle valitulle versiolle "
+"— se rakennetaan vain kerran.\n"
+"Listamerkinnät tuottaa varsinainen {script} lähteestä {repo}, joten jokainen "
+"kieli, jolle lisäosalla on {po_files}, listataan automaattisesti."
+
+#: AddonPackShip.py:2211
+#, python-brace-format
+msgid "No make<NN>.py scripts found — using default '{}'."
+msgstr "make<NN>.py-komentosarjoja ei löytynyt — käytetään oletusta '{}'."
+
+#: AddonPackShip.py:2215
+msgid "Listing actions…"
+msgstr "Listatoiminnot…"
+
+#: AddonPackShip.py:2217
+#, python-brace-format
+msgid ""
+"Filter the addon list to the {listing} of the checked version, find listed "
+"addons changed since they were last packed, or open the {listing} for "
+"editing."
+msgstr ""
+"Suodata lisäosat valitun version listan ({listing}) mukaan, etsi listatut "
+"lisäosat, jotka ovat muuttuneet viime pakkauksen jälkeen, tai avaa {listing} "
+"muokattavaksi."
+
+#: AddonPackShip.py:2253
+msgid "<b>Output location:</b>"
+msgstr "<b>Tulostuskansio:</b>"
+
+#: AddonPackShip.py:2256
+msgid "Open the output location folder in your file browser."
+msgstr "Avaa tulostuskansio tiedostonhallinnassa."
+
+#: AddonPackShip.py:2268
+msgid "Choose a parent folder for the generated version folders"
+msgstr "Valitse yläkansio luotaville versiokansioille"
+
+#: AddonPackShip.py:2273
+#, python-brace-format
+msgid ""
+"Where the {version_dirs} output folders (each with {download_dir} and "
+"{listings_dir} subfolders) are created. Defaults to the folder of this "
+"tool.\n"
+"Save a named configuration (see the icon and box to the right) to remember a "
+"different folder across sessions -- point it at a local Git repository clone "
+"if you plan to commit and push the generated packages and listings with "
+"GitHub Desktop."
+msgstr ""
+"Mihin tulostuskansiot {version_dirs} (kussakin alikansiot {download_dir} ja "
+"{listings_dir}) luodaan. Oletus on tämän työkalun kansio.\n"
+"Tallenna nimetty asetusjoukko (katso oikealla oleva kuvake ja kenttä), jos "
+"haluat muistaa toisen kansion istuntojen välillä -- valitse Git-"
+"tietovaraston paikallinen klooni, jos aiot viedä luodut paketit ja listat "
+"GitHubiin GitHub Desktopilla."
+
+#: AddonPackShip.py:2293
+msgid "(pick a detected Git repo folder…)"
+msgstr "(valitse löydetty Git-tietovaraston kansio…)"
+
+#: AddonPackShip.py:2298
+msgid ""
+"Local Git repository clones found under common GitHub Desktop / developer "
+"folders (e.g. ~/Documents/GitHub). Selecting one sets the parent folder on "
+"the right."
+msgstr ""
+"Git-tietovarastojen paikalliset kloonit, jotka löytyivät GitHub Desktopin ja "
+"kehittäjien tavallisista kansioista (esim. ~/Documents/GitHub). Valinta "
+"asettaa oikealla olevan yläkansion."
+
+#: AddonPackShip.py:2320
+msgid ""
+"Save the current settings under the name typed in the box to the right (same "
+"as pressing Enter there). Overwrites a configuration of that name if one "
+"already exists."
+msgstr ""
+"Tallenna nykyiset asetukset oikealla olevaan kenttään kirjoitetulla nimellä "
+"(sama kuin Enterin painaminen kentässä). Korvaa samannimisen asetusjoukon, "
+"jos sellainen on jo olemassa."
+
+#: AddonPackShip.py:2336
+#, python-brace-format
+msgid ""
+"Named configurations, saved to {ini} in the folder of this tool. Each one "
+"remembers build mode, Gramps version checkboxes, output location, filters, "
+"and which addons are selected.\n"
+"Pick one to load it. Type a name (new or existing) and press Enter -- or "
+"click the icon to the left -- to save the current settings under that name, "
+"overwriting it if it already exists. The name shown here is also restored "
+"automatically the next time this tool is opened."
+msgstr ""
+"Nimetyt asetusjoukot, tallennettu tiedostoon {ini} tämän työkalun kansiossa. "
+"Kukin muistaa rakennustilan, valitut Gramps-versiot, tulostuskansion, "
+"suodattimet ja valitut lisäosat.\n"
+"Lataa asetusjoukko valitsemalla se. Kirjoita nimi (uusi tai olemassa oleva) "
+"ja paina Enter -- tai napsauta vasemmalla olevaa kuvaketta -- niin nykyiset "
+"asetukset tallennetaan sillä nimellä; samanniminen asetusjoukko korvataan. "
+"Tässä näkyvä nimi palautetaan automaattisesti, kun työkalu avataan seuraavan "
+"kerran."
+
+#: AddonPackShip.py:2348
+msgid "Configuration name…"
+msgstr "Asetusjoukon nimi…"
+
+#: AddonPackShip.py:2387
+#, python-brace-format
+msgid ""
+"Select installed addons to package and publish.\n"
+"Right-click for listing actions (filter by / open {listing})."
+msgstr ""
+"Valitse pakattavat ja julkaistavat asennetut lisäosat.\n"
+"Napsauta hiiren kakkospainikkeella, niin saat listatoiminnot (suodata listan "
+"mukaan / avaa {listing})."
+
+#: AddonPackShip.py:2392
+msgid "Installed Addons:"
+msgstr "Asennetut lisäosat:"
+
+#: AddonPackShip.py:2433
+msgid "Open this tool's documentation."
+msgstr "Avaa tämän työkalun ohjeet."
+
+#: AddonPackShip.py:2454
+msgid "📦 Pack and Ship"
+msgstr "📦 Pakkaa ja Lähetä"
+
+#: AddonPackShip.py:2463
 msgid "Close"
 msgstr "Sulje"
 
-#: AddonPackShip.py
+#: AddonPackShip.py:2479
+msgid "Build Mode:"
+msgstr "Rakennustila:"
+
+#: AddonPackShip.py:2485
+msgid "β  Beta"
+msgstr "β  Beeta"
+
+#: AddonPackShip.py:2487
+#, python-brace-format
+msgid ""
+"Beta build — includes everything for testers and translators:\n"
+"• All core files ({core})\n"
+"• {readme} and all {md} files\n"
+"• {po} translation source files\n"
+"• {pot} translation template\n"
+"• {manifest} and {manifest_beta} files\n"
+"• All subdirectory contents (data, layouts, etc.)\n"
+"• {mo} compiled translations\n"
+"\n"
+"Uses {manifest_beta} if present, otherwise auto-includes all extras."
+msgstr ""
+"Beetapaketti — sisältää kaiken testaajille ja kääntäjille:\n"
+"• Kaikki ydintiedostot ({core})\n"
+"• {readme} ja kaikki {md}-tiedostot\n"
+"• Käännösten lähdetiedostot {po}\n"
+"• Käännösmalli {pot}\n"
+"• Tiedostot {manifest} ja {manifest_beta}\n"
+"• Alikansioiden koko sisältö (data, asettelut jne.)\n"
+"• Käännetyt lokalisaatiot {mo}\n"
+"\n"
+"Käyttää tiedostoa {manifest_beta}, jos se on olemassa; muuten kaikki "
+"lisätiedostot otetaan mukaan automaattisesti."
+
+#: AddonPackShip.py:2504
+msgid "Δ  Release"
+msgstr "Δ  Julkaisu"
+
+#: AddonPackShip.py:2507
+#, python-brace-format
+msgid ""
+"Release build — clean end-user package:\n"
+"• All core files ({core})\n"
+"• {readme} only (no other {md} files)\n"
+"• {mo} compiled translations only\n"
+"• {manifest} extras (if {manifest} present)\n"
+"\n"
+"⚠ Intentionally lossy — {po_dir} source files,\n"
+"{changelog}, dev notes are NOT included.\n"
+"Uses {manifest} if present."
+msgstr ""
+"Julkaisupaketti — siisti paketti loppukäyttäjille:\n"
+"• Kaikki ydintiedostot ({core})\n"
+"• Vain {readme} (ei muita {md}-tiedostoja)\n"
+"• Vain käännetyt lokalisaatiot {mo}\n"
+"• Lisätiedostot, jotka {manifest} luettelee (jos se on olemassa)\n"
+"\n"
+"⚠ Tarkoituksella vajaa — kansion {po_dir} lähdetiedostot,\n"
+"{changelog} ja kehitysmuistiinpanot EIVÄT ole mukana.\n"
+"Käyttää tiedostoa {manifest}, jos se on olemassa."
+
+#: AddonPackShip.py:2525
+msgid "Source:"
+msgstr "Lähde:"
+
+#: AddonPackShip.py:2534
+msgid "Source location:"
+msgstr "Lähdekansion sijainti:"
+
+#: AddonPackShip.py:2536
+msgid "Choose a parent folder for the uncompressed addon source folders"
+msgstr "Valitse yläkansio lisäosien pakkaamattomille lähdekansioille"
+
+#: AddonPackShip.py:2540
+#, python-brace-format
+msgid ""
+"Each build also copies the files it packs, uncompressed, into {addon_dir} in "
+"this folder -- the same files as the {beta} or {release} package. Only "
+"changed files are copied, and files that are not in the package are removed "
+"from {addon_dir}.\n"
+"Point it at a source folder in a local Git repository clone (for example "
+"{example}) to publish the source with GitHub Desktop.\n"
+"Empty (the default): no source folder is kept."
+msgstr ""
+"Jokainen rakennus kopioi pakkaamansa tiedostot myös pakkaamattomina tämän "
+"kansion alikansioon {addon_dir} -- samat tiedostot kuin {beta}- tai "
+"{release}-paketissa. Vain muuttuneet tiedostot kopioidaan, ja tiedostot, "
+"joita paketissa ei ole, poistetaan kansiosta {addon_dir}.\n"
+"Valitse lähdekansio Git-tietovaraston paikallisesta kloonista (esimerkiksi "
+"{example}), jos haluat julkaista lähdekoodin GitHub Desktopilla.\n"
+"Tyhjä (oletus): lähdekansiota ei säilytetä."
+
+#: AddonPackShip.py:2564
+msgid "Empty the source location: no source folder is kept."
+msgstr "Tyhjennä lähdekansion sijainti: lähdekansiota ei säilytetä."
+
+#: AddonPackShip.py:2576
+#, python-brace-format
+msgid ""
+"GitHub web address of the source location. The source folder of an addon "
+"(this address plus its folder name) is a good {help_url} for an addon in "
+"development."
+msgstr ""
+"Lähdekansion GitHub-verkko-osoite. Lisäosan lähdekansio (tämä osoite ja "
+"lisäosan kansion nimi) on hyvä {help_url} kehitteillä olevalle lisäosalle."
+
+#: AddonPackShip.py:2586
+msgid "Listings:"
+msgstr "Listat:"
+
+#: AddonPackShip.py:2599
+msgid "Multilingual"
+msgstr "Monikielinen"
+
+#: AddonPackShip.py:2602
+#, python-brace-format
+msgid ""
+"Every {listing} that already exists is always updated with the selected "
+"addons (translated where a translation exists, English otherwise).\n"
+"Off (default): no new {listing} is created.\n"
+"On: a new {listing} is created when the name or description in the {gpr} of "
+"the addon is actually translated into that language."
+msgstr ""
+"Jokainen jo olemassa oleva {listing} päivitetään aina valituilla lisäosilla "
+"(käännettynä, jos käännös on olemassa, muuten englanniksi).\n"
+"Pois (oletus): uutta tiedostoa {listing} ei luoda.\n"
+"Päällä: uusi {listing} luodaan, kun lisäosan {gpr} sisältää nimen tai "
+"kuvauksen, joka on todella käännetty kyseiselle kielelle."
+
+#: AddonPackShip.py:2625
+msgid "Duplicate into unverified/incompatible versions anyway"
+msgstr "Kopioi silti varmistamattomiin/yhteensopimattomiin versioihin"
+
+#: AddonPackShip.py:2628
+#, python-brace-format
+msgid ""
+"Off (default): an addon with an adaptive {gpr} (one with a version check) is "
+"not packed or listed for a checked Gramps version that its version check "
+"rejects.\n"
+"On: it is packed and listed for every checked version regardless.\n"
+"Addons whose {gpr} is not adaptive (no version check, or a hardcoded "
+"{target}) are never packed for several versions silently: Pack and Ship "
+"warns and asks first. Nothing about the {gpr} itself is ever changed."
+msgstr ""
+"Pois (oletus): lisäosaa, jonka {gpr} on mukautuva (sisältää "
+"versiotarkistuksen), ei pakata eikä listata valitulle Gramps-versiolle, "
+"jonka sen versiotarkistus hylkää.\n"
+"Päällä: se pakataan ja listataan joka tapauksessa jokaiselle valitulle "
+"versiolle.\n"
+"Lisäosia, joiden {gpr} ei ole mukautuva (ei versiotarkistusta tai kiinteä "
+"{target}), ei koskaan pakata huomaamatta usealle versiolle: Pakkaa ja Lähetä "
+"varoittaa ja kysyy ensin. Itse tiedostoa {gpr} ei koskaan muuteta."
+
+#: AddonPackShip.py:2644
+msgid "Remove untranslated listings…"
+msgstr "Poista kääntämättömät listat…"
+
+#: AddonPackShip.py:2647
+#, python-brace-format
+msgid ""
+"For each checked Gramps Version, find every {listing} whose names and "
+"descriptions are all identical to {en_listing} -- files that only repeat the "
+"English catalog -- and offer to delete them. The Addon Manager falls back to "
+"{en_listing} for any language without its own file. Files with any "
+"translated name or description are kept, and no {po_dir} or {locale_dir} "
+"translation files are touched."
+msgstr ""
+"Etsi jokaiselle valitulle Gramps-versiolle jokainen {listing}, jonka kaikki "
+"nimet ja kuvaukset ovat samat kuin tiedostossa {en_listing} -- tiedostot, "
+"jotka vain toistavat englanninkielisen luettelon -- ja tarjoudu poistamaan "
+"ne. Laajennusten hallinta käyttää tiedostoa {en_listing} kielille, joilla ei "
+"ole omaa tiedostoa. Tiedostot, joissa on yksikin käännetty nimi tai kuvaus, "
+"säilytetään, eikä kansioiden {po_dir} tai {locale_dir} käännöstiedostoihin "
+"kosketa."
+
+#: AddonPackShip.py:2664
+msgid "Remove all language listings…"
+msgstr "Poista kaikki kielilistat…"
+
+#: AddonPackShip.py:2666
+#, python-brace-format
+msgid ""
+"For each checked Gramps Version, offer to delete every {listing} except "
+"{en_listing}, including files with translated names and descriptions. "
+"Afterwards the Addon Manager shows the English catalog in every language. "
+"Files that contain translations are marked in the list before you confirm. "
+"No {po_dir} or {locale_dir} translation files are touched, and a later "
+"listing run with Multilingual on can create the files again."
+msgstr ""
+"Tarjoudu poistamaan jokaiselta valitulta Gramps-versiolta jokainen {listing} "
+"paitsi {en_listing}, myös tiedostot, joissa on käännettyjä nimiä ja "
+"kuvauksia. Sen jälkeen Laajennusten hallinta näyttää englanninkielisen "
+"luettelon kaikilla kielillä. Käännöksiä sisältävät tiedostot on merkitty "
+"luetteloon ennen vahvistusta. Kansioiden {po_dir} tai {locale_dir} "
+"käännöstiedostoihin ei kosketa, ja tiedostot voidaan luoda uudelleen "
+"myöhemmin, kun Monikielinen on päällä."
+
+#: AddonPackShip.py:2682
+msgid "Remove an addon from the repo…"
+msgstr "Poista lisäosa tietovarastosta…"
+
+#: AddonPackShip.py:2684
+#, python-brace-format
+msgid ""
+"Choose one addon and remove all of its entries from every {listing} of every "
+"Gramps Version folder in the Output Location, checked or not. Addons that "
+"are no longer installed can be chosen too, and so can addons that are packed "
+"but not listed (for example a retired beta fork). Optionally also delete its "
+"{tgz} packages from the {download_dir} folders. The addon itself, and its "
+"{po_dir} translation files, are never touched."
+msgstr ""
+"Valitse yksi lisäosa ja poista kaikki sen merkinnät jokaisesta tiedostosta "
+"{listing} tulostuskansion jokaisessa Gramps-versiokansiossa, oli versio "
+"valittuna tai ei. Myös lisäosat, joita ei enää ole asennettu, voi valita, "
+"samoin lisäosat, jotka on pakattu mutta joita ei ole listattu (esimerkiksi "
+"käytöstä poistettu beetahaarauma). Halutessasi voit poistaa myös sen {tgz}-"
+"paketit kansioista {download_dir}. Itse lisäosaan ja sen kansion {po_dir} "
+"käännöstiedostoihin ei koskaan kosketa."
+
+#: AddonPackShip.py:2707
+msgid "Maintenance:"
+msgstr "Ylläpito:"
+
+#: AddonPackShip.py:2713
+msgid "Update Scripts…"
+msgstr "Päivitä komentosarjat…"
+
+#: AddonPackShip.py:2720
+msgid ""
+"Fetch the current Gramps 5.2+ packaging scripts from gramps-project/addons-"
+"source on GitHub, overwriting this tool's bundled copies (a timestamped "
+"backup is kept). Also offers to add a script for any newly released Gramps "
+"version not yet bundled here.\n"
+"This is the only way these files are ever changed — they are never edited "
+"automatically."
+msgstr ""
+"Hae nykyiset Gramps 5.2+ -pakkauskomentosarjat GitHubista (gramps-project/"
+"addons-source) ja korvaa tämän työkalun mukana tulevat kopiot (aikaleimattu "
+"varmuuskopio säilytetään). Tarjoutuu myös lisäämään komentosarjan uudelle "
+"Gramps-versiolle, joka ei vielä ole mukana.\n"
+"Näitä tiedostoja muutetaan vain tällä tavalla — niitä ei koskaan muokata "
+"automaattisesti."
+
+#: AddonPackShip.py:2742
+msgid "Session Logs"
+msgstr "Istuntolokit"
+
+#: AddonPackShip.py:2743
+msgid "Open the session logs folder."
+msgstr "Avaa istuntolokien kansio."
+
+#: AddonPackShip.py:2752
+msgid "Build"
+msgstr "Rakenna"
+
+#: AddonPackShip.py:2754
+msgid "Options"
+msgstr "Valinnat"
+
+#: AddonPackShip.py:3119
+#, python-brace-format
+msgid "Will bump {} to {} on next build. Click to cancel."
+msgstr ""
+"Nostaa lisäosan {} versioon {} seuraavassa rakennuksessa. Peruuta "
+"napsauttamalla."
+
+#: AddonPackShip.py:3127
+#, python-brace-format
+msgid "Click to flag {} for a patch version bump ({} → {}) on its next build."
+msgstr ""
+"Napsauta merkitäksesi, että lisäosan {} korjausversiota nostetaan ({} → {}) "
+"seuraavassa rakennuksessa."
+
+#: AddonPackShip.py:3210
+#, python-brace-format
+msgid ""
+"Listed or packed, but not installed (not shown): {}. If an addon is retired, "
+"remove it with Remove an addon from the repo… (Options tab)."
+msgstr ""
+"Listattu tai pakattu, mutta ei asennettu (ei näytetä): {}. Jos lisäosa on "
+"poistettu käytöstä, poista se toiminnolla Poista lisäosa tietovarastosta… "
+"(Valinnat-välilehti)."
+
+#: AddonPackShip.py:3255
+#, python-brace-format
+msgid ""
+"Open {} for {}\n"
+"\n"
+"File exists — will append a refreshed directory listing and open in your "
+"text editor.\n"
+"\n"
+"Path: {}"
+msgstr ""
+"Avaa {} lisäosalle {}\n"
+"\n"
+"Tiedosto on olemassa — siihen lisätään ajantasainen kansioluettelo ja se "
+"avataan tekstieditorissa.\n"
+"\n"
+"Polku: {}"
+
+#: AddonPackShip.py:3261
+#, python-brace-format
+msgid ""
+"Create {} for {}\n"
+"\n"
+"File does not exist yet — will create it with a header and directory "
+"listing, then open in your text editor.\n"
+"\n"
+"Folder: {}"
+msgstr ""
+"Luo {} lisäosalle {}\n"
+"\n"
+"Tiedostoa ei vielä ole — se luodaan otsikon ja kansioluettelon kera ja "
+"avataan sitten tekstieditorissa.\n"
+"\n"
+"Kansio: {}"
+
+#: AddonPackShip.py:3335 AddonPackShip.py:3403
+#, python-brace-format
+msgid "Open the folder for {} in your file browser."
+msgstr "Avaa lisäosan {} kansio tiedostonhallinnassa."
+
+#: AddonPackShip.py:3507
+msgid "selected version"
+msgstr "valittu versio"
+
+#: AddonPackShip.py:3515
+msgid "Check exactly one Gramps version first."
+msgstr "Valitse ensin täsmälleen yksi Gramps-versio."
+
+#: AddonPackShip.py:3542
+msgid "Show all addons (clear listing filter)"
+msgstr "Näytä kaikki lisäosat (poista listasuodatin)"
+
+#: AddonPackShip.py:3545
+#, python-brace-format
+msgid "Filter list to addons in {}'s listing"
+msgstr "Suodata listalla olevat lisäosat: {}"
+
+#: AddonPackShip.py:3550
+#, python-brace-format
+msgid "Find addons changed since last packed for {}"
+msgstr "Etsi viime pakkauksen jälkeen muuttuneet lisäosat: {}"
+
+#: AddonPackShip.py:3553
+#, python-brace-format
+msgid "Open the {listing} of {version} for editing"
+msgstr "Avaa {listing} muokattavaksi: {version}"
+
+#: AddonPackShip.py:3654
+#, python-brace-format
+msgid "Showing addons changed since last packed for {}"
+msgstr "Näytetään viime pakkauksen jälkeen muuttuneet lisäosat: {}"
+
+#: AddonPackShip.py:3657
+#, python-brace-format
+msgid "Showing addons in the {listing}"
+msgstr "Näytetään lisäosat, jotka {listing} sisältää"
+
+#: AddonPackShip.py:3662
+msgid "Clear the search text and show all addons"
+msgstr "Tyhjennä hakuteksti ja näytä kaikki lisäosat"
+
+#: AddonPackShip.py:3701
+msgid "Could Not Open File"
+msgstr "Tiedostoa ei voitu avata"
+
+#: AddonPackShip.py:3702
+#, python-brace-format
+msgid ""
+"Could not open {}:\n"
+"{}"
+msgstr ""
+"Ei voitu avata: {}\n"
+"{}"
+
+#: AddonPackShip.py:3739
+msgid ""
+"not installed: if it is retired, remove it with Remove an addon from the "
+"repo… (Options tab)"
+msgstr ""
+"ei asennettu: jos se on poistettu käytöstä, poista se toiminnolla Poista "
+"lisäosa tietovarastosta… (Valinnat-välilehti)"
+
+#: AddonPackShip.py:3744
+msgid "listed, but no packed archive found"
+msgstr "listattu, mutta pakattua arkistoa ei löytynyt"
+
+#: AddonPackShip.py:3760
+#, python-brace-format
+msgid "removed: {}"
+msgstr "poistettu: {}"
+
+#: AddonPackShip.py:3764
+#, python-brace-format
+msgid "changed: {}"
+msgstr "muuttunut: {}"
+
+#: AddonPackShip.py:3766
+#, python-brace-format
+msgid "could not read archive: {}"
+msgstr "arkistoa ei voitu lukea: {}"
+
+#: AddonPackShip.py:3774
+#, python-brace-format
+msgid "new: {}"
+msgstr "uusi: {}"
+
+#: AddonPackShip.py:3777
+#, python-brace-format
+msgid "packed, but not in the {listing}"
+msgstr "pakattu, mutta puuttuu listasta {listing}"
+
+#: AddonPackShip.py:3796
+#, python-brace-format
+msgid "Every addon in the {} listing matches its packed archive."
+msgstr "Jokainen version {} listan lisäosa vastaa pakattua arkistoaan."
+
+#: AddonPackShip.py:3799 AddonPackShip.py:3803
+msgid "Nothing to ship"
+msgstr "Ei lähetettävää"
+
+#: AddonPackShip.py:3805
+msgid "Show All Addons"
+msgstr "Näytä kaikki lisäosat"
+
+#: AddonPackShip.py:3806
+msgid "Keep Filter"
+msgstr "Pidä suodatin"
+
+#: AddonPackShip.py:3927
+#, python-brace-format
+msgid ""
+"The {gpr} of the selected addon is not adaptive: it has no version check. "
+"Packing it for this Gramps version lists it there as compatible without any "
+"check. Pack and Ship asks before doing so."
+msgstr ""
+"Valitun lisäosan {gpr} ei ole mukautuva: siinä ei ole versiotarkistusta. Jos "
+"lisäosa pakataan tälle Gramps-versiolle, se listataan yhteensopivaksi ilman "
+"mitään tarkistusta. Pakkaa ja Lähetä kysyy ennen sitä."
+
+#: AddonPackShip.py:4067
+#, python-brace-format
+msgid ""
+"<small>Found <b>{bundle_count}</b> bundles (<b>{plugin_count}</b> registered "
+"plugins) in your Gramps installation.</small>"
+msgstr ""
+"<small>Gramps-asennuksestasi löytyi <b>{bundle_count}</b> pakettia "
+"(<b>{plugin_count}</b> rekisteröityä liitännäistä).</small>"
+
+#: AddonPackShip.py:4193
+msgid "make_addon.py not found in AddonPackShip directory"
+msgstr "Tiedostoa make_addon.py ei löydy AddonPackShip-kansiosta"
+
+#: AddonPackShip.py:4305
+#, python-brace-format
+msgid ""
+"  Not packed or listed for {versions}: the version check in the {gpr} of "
+"this addon rejects them."
+msgstr ""
+"  Ei pakattu eikä listattu versioille {versions}: tämän lisäosan {gpr} "
+"hylkää ne versiotarkistuksessaan."
+
+#: AddonPackShip.py:4313
+#, python-brace-format
+msgid "its {gpr} names one Gramps version in {target}"
+msgstr "sen {gpr} nimeää yhden Gramps-version kohdassa {target}"
+
+#: AddonPackShip.py:4318
+#, python-brace-format
+msgid "its {gpr} has no version check"
+msgstr "sen {gpr} ei sisällä versiotarkistusta"
+
+#: AddonPackShip.py:4332
+#, python-brace-format
+msgid ""
+"  ⚠ Packed for every checked Gramps version on request, although its {gpr} "
+"is not adaptive. Make sure that the code really works in each of them."
+msgstr ""
+"  ⚠ Pakattu pyynnöstä jokaiselle valitulle Gramps-versiolle, vaikka sen "
+"{gpr} ei ole mukautuva. Varmista, että koodi todella toimii niissä kaikissa."
+
+#: AddonPackShip.py:4341
+#, python-brace-format
+msgid "  Packed and listed only for {versions}: its {gpr} is not adaptive."
+msgstr ""
+"  Pakattu ja listattu vain versioille {versions}: sen {gpr} ei ole mukautuva."
+
+#: AddonPackShip.py:4346
+#, python-brace-format
+msgid ""
+"  Skipped: its {gpr} is not adaptive, and the Gramps version it was written "
+"for is not checked."
+msgstr ""
+"  Ohitettu: sen {gpr} ei ole mukautuva, eikä Gramps-versiota, jolle se on "
+"kirjoitettu, ole valittu."
+
+#: AddonPackShip.py:4366
+msgid "none of the checked versions"
+msgstr "ei mikään valituista versioista"
+
+#: AddonPackShip.py:4367
+#, python-brace-format
+msgid "  • {addon}: {reason}. Safe: {target}"
+msgstr "  • {addon}: {reason}. Turvallinen: {target}"
+
+#: AddonPackShip.py:4375
+msgid ""
+"Packing these addons for several Gramps versions can break them for users"
+msgstr ""
+"Näiden lisäosien pakkaaminen usealle Gramps-versiolle voi rikkoa ne "
+"käyttäjiltä"
+
+#: AddonPackShip.py:4378
+#, python-brace-format
+msgid ""
+"You checked Gramps {checked}. These addons are not adaptive:\n"
+"\n"
+"{addons}\n"
+"\n"
+"An adaptive {gpr} checks the running Gramps version before it registers the "
+"addon (for example {example}). Without that check, the same package is "
+"listed in the Addon Manager of every checked Gramps version as compatible, "
+"although it was written for one version only. Users of the other versions "
+"can then install an addon that fails to load or does not work correctly.\n"
+"\n"
+"Only the safe versions (recommended): pack and list each of these addons "
+"only for the version shown.\n"
+"All checked versions anyway: only when you have tested the addon in every "
+"checked version."
+msgstr ""
+"Valitsit Gramps-versiot {checked}. Nämä lisäosat eivät ole mukautuvia:\n"
+"\n"
+"{addons}\n"
+"\n"
+"Mukautuva {gpr} tarkistaa käynnissä olevan Gramps-version ennen lisäosan "
+"rekisteröintiä (esimerkiksi {example}). Ilman tätä tarkistusta sama paketti "
+"listataan yhteensopivaksi jokaisen valitun Gramps-version Laajennusten "
+"hallinnassa, vaikka se on kirjoitettu vain yhdelle versiolle. Muiden "
+"versioiden käyttäjät voivat silloin asentaa lisäosan, joka ei lataudu tai ei "
+"toimi oikein.\n"
+"\n"
+"Vain turvalliset versiot (suositus): pakkaa ja listaa kukin näistä "
+"lisäosista vain näytetylle versiolle.\n"
+"Silti kaikki valitut versiot: vain, jos olet testannut lisäosan jokaisessa "
+"valitussa versiossa."
+
+#: AddonPackShip.py:4396
+msgid "All checked versions anyway"
+msgstr "Silti kaikki valitut versiot"
+
+#: AddonPackShip.py:4399
+msgid "Only the safe versions"
+msgstr "Vain turvalliset versiot"
+
+#: AddonPackShip.py:4463
+#, python-brace-format
+msgid ""
+"  Version not bumped for {}: no plain version string found in its "
+"registration"
+msgstr ""
+"  Versiota ei nostettu lisäosalle {}: rekisteröinnistä ei löytynyt "
+"tavallista versiomerkkijonoa"
+
+#: AddonPackShip.py:4468
+#, python-brace-format
+msgid "  Version bumped in {} ({}): {} → {}"
+msgstr "  Versio nostettu: {} ({}): {} → {}"
+
+#: AddonPackShip.py:4498
+#, python-brace-format
+msgid ""
+"  Skipped {version}: the {gpr} of this addon does not register under that "
+"version (its own version-range gate excludes it) — not duplicating a "
+"possibly-incompatible package. Re-run with the override to duplicate anyway "
+"if you know it is actually compatible."
+msgstr ""
+"  Ohitettiin {version}: tämän lisäosan {gpr} ei rekisteröidy tässä versiossa "
+"(sen oma versioalue sulkee sen pois) — mahdollisesti yhteensopimatonta "
+"pakettia ei kopioida. Jos tiedät, että se on todella yhteensopiva, suorita "
+"uudelleen pakotetun kopioinnin kanssa."
+
+#: AddonPackShip.py:4509
+#, python-brace-format
+msgid ""
+"  Warning: duplicating for {version} anyway (forced) — the {gpr} of this "
+"addon does not register under that version."
+msgstr ""
+"  Varoitus: kopioidaan silti versiolle {version} (pakotettu) — tämän "
+"lisäosan {gpr} ei rekisteröidy tässä versiossa."
+
+#: AddonPackShip.py:4525
+#, python-brace-format
+msgid ""
+"  Note: the {gpr} of {addon} has no version-range gate, so compatibility "
+"with {version} was not verified — only assumed. Confirm that the actual code "
+"of the addon supports that Gramps version before publishing."
+msgstr ""
+"  Huomautus: tiedostossa {gpr} (lisäosa {addon}) ei ole versioaluetta, joten "
+"yhteensopivuutta version {version} kanssa ei varmistettu — se vain "
+"oletettiin. Varmista ennen julkaisua, että lisäosan koodi tukee kyseistä "
+"Gramps-versiota."
+
+#: AddonPackShip.py:4546
+#, python-brace-format
+msgid "  Duplicated package for {}"
+msgstr "  Paketti kopioitu versiolle {}"
+
+#: AddonPackShip.py:4549
+#, python-brace-format
+msgid "  Could not duplicate package for {}: {}"
+msgstr "  Pakettia ei voitu kopioida versiolle {}: {}"
+
+#: AddonPackShip.py:4553
+#, python-brace-format
+msgid "  Warning: built package not found — nothing to duplicate for {}"
+msgstr ""
+"  Varoitus: rakennettua pakettia ei löytynyt — ei kopioitavaa versiolle {}"
+
+#: AddonPackShip.py:4876
+msgid "Single Selection Required"
+msgstr "Valitse vain yksi"
+
+#: AddonPackShip.py:4877
+#, python-brace-format
+msgid "Please select exactly one addon to edit its {manifest}."
+msgstr "Valitse täsmälleen yksi lisäosa, jonka {manifest} muokataan."
+
+#: AddonPackShip.py:5055
+#, python-brace-format
+msgid ""
+"{file} is ready for {addon}.\n"
+"\n"
+"Location:\n"
+"  {path}\n"
+"\n"
+"The file has been opened in your default text editor.\n"
+"\n"
+"The bottom of the file shows files not yet in the {manifest}\n"
+"(auto-included files like {auto} are omitted).\n"
+"Copy any lines you want to include into the body above."
+msgstr ""
+"{file} on valmis lisäosalle {addon}.\n"
+"\n"
+"Sijainti:\n"
+"  {path}\n"
+"\n"
+"Tiedosto on avattu oletustekstieditorissa.\n"
+"\n"
+"Tiedoston lopussa näkyvät tiedostot, joita {manifest} ei vielä sisällä\n"
+"(automaattisesti mukaan tulevat, kuten {auto}, on jätetty pois).\n"
+"Kopioi haluamasi rivit ylempänä olevaan varsinaiseen osaan."
+
+#: AddonPackShip.py:5073
+#, python-brace-format
+msgid ""
+"{file} is ready for {addon}.\n"
+"\n"
+"Location:\n"
+"  {path}\n"
+"\n"
+"Could not open editor automatically: {error}\n"
+"Please open the file manually."
+msgstr ""
+"{file} on valmis lisäosalle {addon}.\n"
+"\n"
+"Sijainti:\n"
+"  {path}\n"
+"\n"
+"Editoria ei voitu avata automaattisesti: {error}\n"
+"Avaa tiedosto itse."
+
+#: AddonPackShip.py:5089 AddonPackShip.py:5192 AddonPackShip.py:5258
+#: AddonPackShip.py:5273 AddonPackShip.py:5356 AddonPackShip.py:5412
 msgid "No Selection"
 msgstr "Ei Valintaa"
 
-#: AddonPackShip.py
+#: AddonPackShip.py:5090
 msgid "Please select at least one addon to build."
 msgstr "Valitse vähintään yksi rakennettava lisäosa."
 
-#: AddonPackShip.py
+#: AddonPackShip.py:5104
+#, python-brace-format
+msgid "Cannot build - the following addon(s) have malformed {gpr} files:"
+msgstr ""
+"Rakentaminen epäonnistui - seuraavilla lisäosilla on virheellisiä {gpr}-"
+"tiedostoja:"
+
+#: AddonPackShip.py:5109 AddonPackShip.py:5293 AddonPackShip.py:5432
+msgid ""
+"\n"
+"\n"
+"Problem: These fields contain commas INSIDE quoted strings.\n"
+"\n"
+msgstr ""
+"\n"
+"\n"
+"Ongelma: Nämä kentät sisältävät pilkkuja lainausmerkkien SISÄLLÄ olevissa "
+"merkkijonoissa.\n"
+"\n"
+
+#: AddonPackShip.py:5110 AddonPackShip.py:5294 AddonPackShip.py:5433
+msgid "Wrong:"
+msgstr "Väärin:"
+
+#: AddonPackShip.py:5111 AddonPackShip.py:5295 AddonPackShip.py:5434
+msgid "Correct:"
+msgstr "Oikein:"
+
+#: AddonPackShip.py:5113 AddonPackShip.py:5297 AddonPackShip.py:5436
+#, python-brace-format
+msgid "Please fix the {gpr} file(s) and try again."
+msgstr "Korjaa {gpr}-tiedosto(t) ja yritä uudelleen."
+
+#: AddonPackShip.py:5117 AddonPackShip.py:5301 AddonPackShip.py:5440
+#, python-brace-format
+msgid "Malformed {gpr} File"
+msgstr "Virheellinen {gpr}-tiedosto"
+
+#: AddonPackShip.py:5137
+msgid "Translation:"
+msgstr "Käännös:"
+
+#: AddonPackShip.py:5140
+msgid "Choose a language"
+msgstr "Valitse kieli"
+
+#: AddonPackShip.py:5157
+#, python-brace-format
+msgid ""
+"Language of the translation to edit. The file name uses this code: {po_file}"
+msgstr ""
+"Muokattavan käännöksen kieli. Tiedostonimessä käytetään tätä koodia: "
+"{po_file}"
+
+#: AddonPackShip.py:5161
+msgid "Edit translation…"
+msgstr "Muokkaa käännöstä…"
+
+#: AddonPackShip.py:5163
+#, python-brace-format
+msgid ""
+"For each selected addon, open {po_file} in the default editor for {po_ext} "
+"files (for example Poedit or a text editor). The file is created from {pot} "
+"when it does not exist yet, and new strings from {pot} are merged into an "
+"existing file.\n"
+"After saving, click Compile Translations, then restart Gramps to see the "
+"result."
+msgstr ""
+"Avaa jokaisen valitun lisäosan {po_file} {po_ext}-tiedostojen "
+"oletuseditorissa (esimerkiksi Poedit tai tekstieditori). Tiedosto luodaan "
+"mallista {pot}, jos sitä ei vielä ole, ja mallin {pot} uudet merkkijonot "
+"yhdistetään olemassa olevaan tiedostoon.\n"
+"Napsauta tallennuksen jälkeen Käännä Lokalisaatiot ja käynnistä sitten "
+"Gramps uudelleen, niin näet tuloksen."
+
+#: AddonPackShip.py:5193
+msgid "Please select at least one addon to translate."
+msgstr "Valitse vähintään yksi lisäosa, jonka tekstit käännetään."
+
+#: AddonPackShip.py:5199
+msgid "Open Many Files?"
+msgstr "Avataanko monta tiedostoa?"
+
+#: AddonPackShip.py:5200
+#, python-brace-format
+msgid "This opens {count} translation files, one for each selected addon."
+msgstr ""
+"Tämä avaa {count} käännöstiedostoa, yhden kutakin valittua lisäosaa kohti."
+
+#: AddonPackShip.py:5202
+msgid "Open them"
+msgstr "Avaa ne"
+
+#: AddonPackShip.py:5211
+msgid "Missing make_addon.py"
+msgstr "make_addon.py puuttuu"
+
+#: AddonPackShip.py:5212
+msgid "make_addon.py was not found next to this tool."
+msgstr "Tiedostoa make_addon.py ei löytynyt tämän työkalun vierestä."
+
+#: AddonPackShip.py:5230
+msgid ""
+"Next steps: translate and save each file, then click Compile Translations."
+msgstr ""
+"Seuraavat vaiheet: käännä ja tallenna kukin tiedosto ja napsauta sitten "
+"Käännä Lokalisaatiot."
+
+#: AddonPackShip.py:5233
+msgid ""
+"⚠ Restart Gramps to see the new translations. Gramps keeps the translations "
+"cached until it restarts. Reloading the plugin is not enough to see updated "
+"strings."
+msgstr ""
+"⚠ Käynnistä Gramps uudelleen, niin näet uudet käännökset. Gramps pitää "
+"käännökset muistissa uudelleenkäynnistykseen asti. Liitännäisen lataaminen "
+"uudelleen ei riitä päivitettyjen tekstien näkemiseen."
+
+#: AddonPackShip.py:5236
+msgid "Edit Translation"
+msgstr "Muokkaa käännöstä"
+
+#: AddonPackShip.py:5259
 msgid "Please select at least one addon to compile."
 msgstr "Valitse vähintään yksi käännettävä lisäosa."
 
-#: AddonPackShip.py
+#: AddonPackShip.py:5274
 msgid "Please select at least one addon to list."
 msgstr "Valitse vähintään yksi listattava lisäosa."
 
-#: AddonPackShip.py
-msgid "Please select at least one addon to clean."
-msgstr "Valitse vähintään yksi siivottava lisäosa."
+#: AddonPackShip.py:5288
+#, python-brace-format
+msgid ""
+"Cannot create listing - the following addon(s) have malformed {gpr} files:"
+msgstr ""
+"Listan luominen epäonnistui - seuraavilla lisäosilla on virheellisiä {gpr}-"
+"tiedostoja:"
 
-#: AddonPackShip.py
-msgid "Please select at least one addon to package."
-msgstr "Valitse vähintään yksi pakattava lisäosa."
-
-#: AddonPackShip.py
-msgid "Malformed .gpr.py File"
-msgstr "Virheellinen .gpr.py-Tiedosto"
-
-#: AddonPackShip.py
-msgid "Cannot build - the following addon(s) have malformed .gpr.py files:\n\n"
-msgstr "Rakentaminen epäonnistui - seuraavilla lisäosilla on virheellisiä .gpr.py-tiedostoja:\n\n"
-
-#: AddonPackShip.py
-msgid "Cannot create listing - the following addon(s) have malformed .gpr.py files:\n\n"
-msgstr "Listan luominen epäonnistui - seuraavilla lisäosilla on virheellisiä .gpr.py-tiedostoja:\n\n"
-
-#: AddonPackShip.py
-msgid "Cannot package - the following addon(s) have malformed .gpr.py files:\n\n"
-msgstr "Pakkaaminen epäonnistui - seuraavilla lisäosilla on virheellisiä .gpr.py-tiedostoja:\n\n"
-
-#: AddonPackShip.py
-msgid "\n\nProblem: These fields contain commas INSIDE quoted strings.\n\n"
-msgstr "\n\nOngelma: Nämä kentät sisältävät pilkkuja lainausmerkkien SISÄLLÄ olevissa merkkijonoissa.\n\n"
-
-#: AddonPackShip.py
-msgid "Wrong:  authors = [\"Name1, Name2\"]\n"
-msgstr "Väärin:  authors = [\"Nimi1, Nimi2\"]\n"
-
-#: AddonPackShip.py
-msgid "Correct: authors = [\"Name1\", \"Name2\"]\n\n"
-msgstr "Oikein: authors = [\"Nimi1\", \"Nimi2\"]\n\n"
-
-#: AddonPackShip.py
-msgid "Please fix the .gpr.py file(s) and try again."
-msgstr "Korjaa .gpr.py-tiedosto(t) ja yritä uudelleen."
-
-#: AddonPackShip.py
+#: AddonPackShip.py:5325
 msgid "Missing Package Files"
 msgstr "Pakettitiedostot Puuttuvat"
 
-#: AddonPackShip.py
-msgid "The following addons don't have .addon.tgz files yet:\n\n{}\n\nListings require built packages. Would you like to:\n• Build these addons first (recommended), or\n• Try creating listings anyway (may result in empty entries)"
-msgstr "Seuraavilla lisäosilla ei ole vielä .addon.tgz-tiedostoja:\n\n{}\n\nListat vaativat rakennettuja paketteja. Haluatko:\n• Rakentaa nämä lisäosat ensin (suositeltavaa), vai\n• Yrittää luoda listat joka tapauksessa (saattaa johtaa tyhjiin merkintöihin)"
+#: AddonPackShip.py:5327
+#, python-brace-format
+msgid ""
+"The following addons do not have {tgz} files yet:\n"
+"\n"
+"{addons}\n"
+"\n"
+"Listings require built packages. Would you like to:\n"
+"• Build these addons first (recommended), or\n"
+"• Try creating listings anyway (may result in empty entries)"
+msgstr ""
+"Seuraavilla lisäosilla ei ole vielä {tgz}-tiedostoja:\n"
+"\n"
+"{addons}\n"
+"\n"
+"Listat vaativat rakennettuja paketteja. Haluatko:\n"
+"• Rakentaa nämä lisäosat ensin (suositeltavaa), vai\n"
+"• Yrittää luoda listat joka tapauksessa (saattaa johtaa tyhjiin merkintöihin)"
 
-#: AddonPackShip.py
+#: AddonPackShip.py:5335
 msgid "Build First"
 msgstr "Rakenna Ensin"
 
-#: AddonPackShip.py
+#: AddonPackShip.py:5336
 msgid "Create Anyway"
 msgstr "Luo Joka Tapauksessa"
 
-#: AddonPackShip.py
+#: AddonPackShip.py:5357
+msgid "Please select at least one addon to clean."
+msgstr "Valitse vähintään yksi siivottava lisäosa."
+
+#: AddonPackShip.py:5368
 msgid "Clean Selected Addons?"
 msgstr "Siivotaanko Valitut Lisäosat?"
 
-#: AddonPackShip.py
-msgid "This will remove Python cache files from:\n\n{}\n\n═══════════════════════════════════════════\nWILL BE REMOVED (Python regenerates these):\n═══════════════════════════════════════════\n• __pycache__/ directories\n• *.pyc and *.pyo files (bytecode)\n• *~ backup files (editor temps)\n\n═══════════════════════════════════════════\nWILL BE PRESERVED (your work):\n═══════════════════════════════════════════\n• locale/ (compiled translations - needed!)\n• po/template.pot (translator reference)\n• po/*.po (translation source files)\n• All source code and data files\n\nPython will automatically regenerate cache files\nwhen you restart Gramps.\n\nContinue with Clean?"
-msgstr "Tämä poistaa Python-välimuistitiedostot kohteesta:\n\n{}\n\n═══════════════════════════════════════════\nPOISTETAAN (Python luo nämä uudelleen):\n═══════════════════════════════════════════\n• __pycache__/-hakemistot\n• *.pyc- ja *.pyo-tiedostot (tavukoodi)\n• *~-varmuuskopiotiedostot (editorin väliaikaiset)\n\n═══════════════════════════════════════════\nSÄILYTETÄÄN (sinun työsi):\n═══════════════════════════════════════════\n• locale/ (käännetyt lokalisaatiot - tarvitaan!)\n• po/template.pot (kääntäjän viite)\n• po/*.po (lokalisaation lähdetiedostot)\n• Kaikki lähdekoodi ja datatiedostot\n\nPython luo välimuistitiedostot automaattisesti uudelleen\nkunn Gramps käynnistetään uudelleen.\n\nJatketaanko siivousta?"
+#: AddonPackShip.py:5370
+#, python-brace-format
+msgid ""
+"This will remove Python cache files from:\n"
+"\n"
+"{addons}\n"
+"\n"
+"═══════════════════════════════════════════\n"
+"WILL BE REMOVED (Python regenerates these):\n"
+"═══════════════════════════════════════════\n"
+"• {pycache} directories\n"
+"• {pyc} files (bytecode)\n"
+"• {backup} backup files (editor temps)\n"
+"\n"
+"═══════════════════════════════════════════\n"
+"WILL BE PRESERVED (your work):\n"
+"═══════════════════════════════════════════\n"
+"• {locale_dir} (compiled translations - needed!)\n"
+"• {pot} (translator reference)\n"
+"• {po} (translation source files)\n"
+"• All source code and data files\n"
+"\n"
+"Python will automatically regenerate cache files\n"
+"when you restart Gramps.\n"
+"\n"
+"Continue with Clean?"
+msgstr ""
+"Tämä poistaa Python-välimuistitiedostot lisäosista:\n"
+"\n"
+"{addons}\n"
+"\n"
+"═══════════════════════════════════════════\n"
+"POISTETAAN (Python luo nämä uudelleen):\n"
+"═══════════════════════════════════════════\n"
+"• {pycache}-hakemistot\n"
+"• {pyc}-tiedostot (tavukoodi)\n"
+"• {backup}-varmuuskopiot (editorin väliaikaistiedostot)\n"
+"\n"
+"═══════════════════════════════════════════\n"
+"SÄILYTETÄÄN (sinun työsi):\n"
+"═══════════════════════════════════════════\n"
+"• {locale_dir} (käännetyt lokalisaatiot - tarvitaan!)\n"
+"• {pot} (kääntäjien viite)\n"
+"• {po} (käännösten lähdetiedostot)\n"
+"• Kaikki lähdekoodi ja datatiedostot\n"
+"\n"
+"Python luo välimuistitiedostot automaattisesti uudelleen,\n"
+"kun Gramps käynnistetään uudelleen.\n"
+"\n"
+"Jatketaanko siivousta?"
 
-#: AddonPackShip.py
+#: AddonPackShip.py:5390
 msgid "Yes, Clean Cache"
 msgstr "Kyllä, Siivoa Välimuisti"
 
-#: AddonPackShip.py
+#: AddonPackShip.py:5391 AddonPackShip.py:5481
 msgid "No, Cancel"
 msgstr "Ei, Peruuta"
 
-#: AddonPackShip.py
+#: AddonPackShip.py:5413
+msgid "Please select at least one addon to package."
+msgstr "Valitse vähintään yksi pakattava lisäosa."
+
+#: AddonPackShip.py:5427
+#, python-brace-format
+msgid "Cannot package - the following addon(s) have malformed {gpr} files:"
+msgstr ""
+"Pakkaaminen epäonnistui - seuraavilla lisäosilla on virheellisiä {gpr}-"
+"tiedostoja:"
+
+#: AddonPackShip.py:5453
+msgid "Δ Release Build — Intentionally Lossy"
+msgstr "Δ Julkaisupaketti — tarkoituksella vajaa"
+
+#: AddonPackShip.py:5455
+#, python-brace-format
+msgid ""
+"You are about to create a RELEASE package for:\n"
+"\n"
+"{addons}\n"
+"\n"
+"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
+"WILL BE INCLUDED:\n"
+"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
+"• All core files ({core})\n"
+"• {readme} (if present)\n"
+"• Compiled translations ({mo})\n"
+"• {manifest} extras (if {manifest} present)\n"
+"\n"
+"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
+"INTENTIONALLY EXCLUDED:\n"
+"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
+"• {po} translation source files\n"
+"• {pot}\n"
+"• {changelog} and other {md} files\n"
+"• {manifest_beta} and development files\n"
+"\n"
+"⚠  This package is NOT suitable for translators\n"
+"   or beta testers who need source files.\n"
+"\n"
+"Use β Beta mode for development sharing.\n"
+"\n"
+"Continue with Release build?"
+msgstr ""
+"Olet luomassa JULKAISUPAKETTIA lisäosille:\n"
+"\n"
+"{addons}\n"
+"\n"
+"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
+"MUKAAN TULEVAT:\n"
+"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
+"• Kaikki ydintiedostot ({core})\n"
+"• {readme} (jos se on olemassa)\n"
+"• Käännetyt lokalisaatiot ({mo})\n"
+"• Lisätiedostot, jotka {manifest} luettelee (jos {manifest} on olemassa)\n"
+"\n"
+"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
+"TARKOITUKSELLA POIS JÄTETYT:\n"
+"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
+"• Käännösten lähdetiedostot {po}\n"
+"• {pot}\n"
+"• {changelog} ja muut {md}-tiedostot\n"
+"• {manifest_beta} ja kehitystiedostot\n"
+"\n"
+"⚠  Tämä paketti EI sovi kääntäjille\n"
+"   eikä beetatestaajille, jotka tarvitsevat lähdetiedostoja.\n"
+"\n"
+"Käytä β Beeta -tilaa kehitysaikaiseen jakamiseen.\n"
+"\n"
+"Jatketaanko julkaisupaketin rakentamista?"
+
+#: AddonPackShip.py:5480
+msgid "Yes, Build Release"
+msgstr "Kyllä, rakenna julkaisu"
+
+#: AddonPackShip.py:5545 AddonPackShip.py:5559 AddonPackShip.py:5568
+msgid "Remove untranslated listings"
+msgstr "Poista kääntämättömät listat"
+
+#: AddonPackShip.py:5546 AddonPackShip.py:5595 AddonPackShip.py:5650
+msgid "This needs a newer make_addon.py in the AddonPackShip folder."
+msgstr "Tämä vaatii uudemman make_addon.py-tiedoston AddonPackShip-kansioon."
+
+#: AddonPackShip.py:5560
+msgid ""
+"No untranslated language listings were found for the checked Gramps Versions."
+msgstr "Valituille Gramps-versioille ei löytynyt kääntämättömiä kielilistoja."
+
+#: AddonPackShip.py:5569
+msgid "Remove untranslated listings?"
+msgstr "Poistetaanko kääntämättömät listat?"
+
+#: AddonPackShip.py:5571
+#, python-brace-format
+msgid ""
+"These language listings contain no translated names or descriptions -- every "
+"entry is identical to {en_listing}:\n"
+"\n"
+"{files}\n"
+"\n"
+"The Addon Manager uses {en_listing} for any language without its own file. "
+"Delete them?"
+msgstr ""
+"Näissä kielilistoissa ei ole käännettyjä nimiä eikä kuvauksia -- jokainen "
+"merkintä on sama kuin tiedostossa {en_listing}:\n"
+"\n"
+"{files}\n"
+"\n"
+"Laajennusten hallinta käyttää tiedostoa {en_listing} kielille, joilla ei ole "
+"omaa tiedostoa. Poistetaanko ne?"
+
+#: AddonPackShip.py:5589
+msgid "Remove all language listings"
+msgstr "Poista kaikki kielilistat"
+
+#: AddonPackShip.py:5612
+#, python-brace-format
+msgid ""
+"No language listings other than {en_listing} were found for the checked "
+"Gramps Versions."
+msgstr ""
+"Valituille Gramps-versioille ei löytynyt muita kielilistoja kuin "
+"{en_listing}."
+
+#: AddonPackShip.py:5618
+msgid "contains translations"
+msgstr "sisältää käännöksiä"
+
+#: AddonPackShip.py:5627
+msgid "Remove all language listings?"
+msgstr "Poistetaanko kaikki kielilistat?"
+
+#: AddonPackShip.py:5629
+#, python-brace-format
+msgid ""
+"These language listings will be deleted, so that only {en_listing} remains:\n"
+"\n"
+"{files}\n"
+"\n"
+"Translated names and descriptions in files marked ⚠ are lost from the "
+"listings (the {po_dir} translation files of each addon are kept). Delete "
+"them?"
+msgstr ""
+"Nämä kielilistat poistetaan, ja jäljelle jää vain {en_listing}:\n"
+"\n"
+"{files}\n"
+"\n"
+"Merkillä ⚠ merkittyjen tiedostojen käännetyt nimet ja kuvaukset katoavat "
+"listoista (kunkin lisäosan kansion {po_dir} käännöstiedostot säilyvät). "
+"Poistetaanko ne?"
+
+#: AddonPackShip.py:5644
+msgid "Remove an addon from listings"
+msgstr "Poista lisäosa listoista"
+
+#: AddonPackShip.py:5671
+msgid "(packed, not listed)"
+msgstr "(pakattu, ei listattu)"
+
+#: AddonPackShip.py:5678
+#, python-brace-format
+msgid ""
+"No {listing} files with addon entries were found in the Output Location:\n"
+"{folder}"
+msgstr ""
+"Tulostuskansiosta ei löytynyt tiedostoa {listing}, jossa olisi lisäosien "
+"merkintöjä:\n"
+"{folder}"
+
+#: AddonPackShip.py:5712
+#, python-brace-format
+msgid "{folder}: {count} listing(s) ({langs})"
+msgstr "{folder}: {count} lista(a) ({langs})"
+
+#: AddonPackShip.py:5720
+#, python-brace-format
+msgid "Remove {} from listings?"
+msgstr "Poistetaanko {} listoista?"
+
+#: AddonPackShip.py:5722
+#, python-brace-format
+msgid ""
+"The entries of {addon} will be removed from these listings{packages_note}:\n"
+"\n"
+"{files}\n"
+"\n"
+"A language listing left empty is deleted, so the Addon Manager falls back to "
+"{en_listing}. Continue?"
+msgstr ""
+"Lisäosan {addon} merkinnät poistetaan näistä listoista{packages_note}:\n"
+"\n"
+"{files}\n"
+"\n"
+"Tyhjäksi jäävä kielilista poistetaan, jolloin Laajennusten hallinta käyttää "
+"tiedostoa {en_listing}. Jatketaanko?"
+
+#: AddonPackShip.py:5728
+msgid ", and these packages deleted"
+msgstr ", ja nämä paketit poistetaan"
+
+#: AddonPackShip.py:5730
+msgid "Remove"
+msgstr "Poista"
+
+#: AddonPackShip.py:5746
+#, python-brace-format
+msgid "Removed {count} entries of {addon} from {files} listing file(s)."
+msgstr ""
+"Poistettiin {count} merkintää lisäosalta {addon}, {files} listatiedostosta."
+
+#: AddonPackShip.py:5751
+msgid "Deleted emptied language listings:"
+msgstr "Poistetut tyhjentyneet kielilistat:"
+
+#: AddonPackShip.py:5755
+msgid "Deleted packages:"
+msgstr "Poistetut paketit:"
+
+#: AddonPackShip.py:5759
+msgid "Could not change:"
+msgstr "Ei voitu muuttaa:"
+
+#: AddonPackShip.py:5780
+msgid "Remove…"
+msgstr "Poista…"
+
+#: AddonPackShip.py:5787
+#, python-brace-format
+msgid ""
+"Choose the addon to remove from every {listing} of every branch. Type to "
+"search."
+msgstr ""
+"Valitse lisäosa, joka poistetaan jokaisen haaran jokaisesta tiedostosta "
+"{listing}. Etsi kirjoittamalla."
+
+#: AddonPackShip.py:5808
+msgid "Addon"
+msgstr "Lisäosa"
+
+#: AddonPackShip.py:5808
+msgid "Name"
+msgstr "Nimi"
+
+#: AddonPackShip.py:5808
+msgid "Versions"
+msgstr "Versiot"
+
+#: AddonPackShip.py:5808
+msgid "Languages"
+msgstr "Kielet"
+
+#: AddonPackShip.py:5825
+#, python-brace-format
+msgid "Also delete its {tgz} packages from {download_dir}"
+msgstr "Poista myös sen {tgz}-paketit kansiosta {download_dir}"
+
+#: AddonPackShip.py:5869
+msgid "Delete"
+msgstr "Poista"
+
+#: AddonPackShip.py:5882
+#, python-brace-format
+msgid "Removed {} file(s)."
+msgstr "Poistettiin {} tiedosto(a)."
+
+#: AddonPackShip.py:5884
+msgid "Could not remove:"
+msgstr "Ei voitu poistaa:"
+
+#: AddonPackShip.py:5968
+#, python-brace-format
+msgid "– {}: skipped (see the notes below)"
+msgstr "– {}: ohitettu (katso huomautukset alla)"
+
+#: AddonPackShip.py:5975 AddonPackShip.py:6121
+#, python-brace-format
+msgid "Building {}"
+msgstr "Rakennetaan: {}"
+
+#: AddonPackShip.py:5990 AddonPackShip.py:6164
+#, python-brace-format
+msgid "Listing {} for {}"
+msgstr "Listataan: {}, versio {}"
+
+#: AddonPackShip.py:6011
+#, python-brace-format
 msgid "{} completed:"
 msgstr "{} valmistui:"
 
-#: AddonPackShip.py
+#: AddonPackShip.py:6021 AddonPackShip.py:6228
+#, python-brace-format
 msgid "{} Complete"
 msgstr "{} Valmis"
 
-#: AddonPackShip.py
+#: AddonPackShip.py:6056
 msgid "OK"
 msgstr "OK"
 
-#: AddonPackShip.py
-msgid "Pack and Ship Complete"
-msgstr "Pakkaus ja Lähetys Valmis"
+#: AddonPackShip.py:6116
+#, python-brace-format
+msgid "– Build: {}: skipped (see the notes below)"
+msgstr "– Rakennus: {}: ohitettu (katso huomautukset alla)"
 
-#: AddonPackShip.py
-msgid "\n\nYour addons are ready to share!"
-msgstr "\n\nLisäosasi ovat valmiita jaettavaksi!"
+#: AddonPackShip.py:6208
+#, python-brace-format
+msgid "Build mode: {}"
+msgstr "Rakennustila: {}"
 
-#: AddonPackShip.py
-msgid "\n\n📁 Output location:\n  {}/download/\n  {}/listings/"
-msgstr "\n\n📁 Tulostushakemisto:\n  {}/download/\n  {}/listings/"
+#: AddonPackShip.py:6218
+msgid "📁 Output location(s):"
+msgstr "📁 Tulostuskansio(t):"
+
+#: AddonPackShip.py:6225
+msgid "Your addons are ready to share!"
+msgstr "Lisäosasi ovat valmiita jaettavaksi!"
+
+#: AddonPackShip.py:6331
+msgid "No Help URL"
+msgstr "Ei ohjeosoitetta"
+
+#: AddonPackShip.py:6333
+#, python-brace-format
+msgid "This tool has no {field} registered in its {gpr}."
+msgstr ""
+"Tällä työkalulla ei ole kenttää {field} rekisteröitynä tiedostossa {gpr}."
+
+#: AddonPackShip.py:6345
+msgid "Could Not Open Browser"
+msgstr "Selainta ei voitu avata"
+
+#: AddonPackShip.py:6346
+#, python-brace-format
+msgid "Could not open {}"
+msgstr "Ei voitu avata: {}"
+
+#: AddonPackShip.py:6385
+#, python-brace-format
+msgid ""
+"No session logs yet — nothing has been run in this session:\n"
+"{}"
+msgstr ""
+"Istuntolokeja ei vielä ole — tässä istunnossa ei ole suoritettu mitään:\n"
+"{}"
+
+#: AddonPackShip.py:6430
+msgid "Preparing..."
+msgstr "Valmistellaan..."
