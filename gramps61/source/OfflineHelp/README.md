@@ -85,6 +85,8 @@ The **document menu**, in the title bar of the window, has the documents:
 
 The **hamburger**, the button with three lines, has the languages of the chosen document. English is always one of the choices. The window stays at the same section when the language changes.
 
+When the document is in another language than the one chosen for Gramps, a flag for its language appears at the left of the title. A click on the flag goes back to the language of Gramps, or to English, at the same section.
+
 A document marked "(not downloaded)" can be chosen too. The window then shows a button to download it.
 
 ## Press F1 for help
@@ -94,7 +96,11 @@ If the gramplet has a README, and the addon Markdown Utils is installed, F1 show
 
 **In a report or a tool**: press **F1** in its window. The manual opens at the section about that report or tool. For an addon, it opens the chapter in the manual of the addons. If there is no such chapter, the README or the help page of the addon opens. In the windows Report Selection and Tool Selection, F1 is about the one that is selected.
 
-In the main window, F1 opens the user manual, as before.
+**The Wiki buttons**: in Report Selection, Tool Selection, the Addon Manager and the Addon Marketplace, the button **Wiki** opens the manual in the same way, at the section or chapter about the selected item. An addon without a chapter opens its README or its web page.
+
+**In any other window with a Help button**, such as Family Trees: **F1** does the same as that button.
+
+**In a view**, such as Grouped People or Pedigree: when no gramplet is active, **F1** opens the manual at the section about that view. For the view of an addon, it opens the help of that addon. **Help > User Manual** opens the manual itself, as before.
 
 ## Search the manual
 Simply type to begin searching. The text appears in the field **Search the manual**, and the matches are listed at once, headings first. Capitals and accents do not matter.
@@ -110,5 +116,7 @@ Add the gramplet **Offline Help** to a sidebar, a bottom bar or the Dashboard. I
 
 ## Newer manuals
 An update of this addon can have a list with newer manuals. Nothing is downloaded until a button is pressed. A download that does not exactly match the file in the list is refused.
+
+What is new in each version is in the [changelog](CHANGELOG.md).
 
 This file was written by Claude (Anthropic).

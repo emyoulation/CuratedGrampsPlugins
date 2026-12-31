@@ -217,14 +217,14 @@ def missing_manuals(manuals):
                   key=lambda m: m.title)
 
 
-def default_manual(manuals, kind=None):
+def default_manual(manuals, kind=None, last=True):
     """The manual chosen last, if it is still on this computer, else the one
     in the language of Gramps, else the English one. With a kind, only among
-    the manuals of that kind."""
+    the manuals of that kind. last: False leaves out the one chosen last."""
     if kind:
         manuals = [manual for manual in manuals if manual.kind == kind]
     for manual in manuals:
-        if manual.file == CONFIG.get("manual.last") and manual.item is None:
+        if last and manual.file == CONFIG.get("manual.last") and manual.item is None:
             return manual
     wanted = [lang for full in glocale.language for lang in (full, full[:2])]
     for lang in wanted + ["en"]:
@@ -392,7 +392,7 @@ class ManualView:
     MODES = (("scroll", _("Scrolling")), ("page", _("One page")), ("half", _("Half a page")))
 
     def __init__(self, in_window=False):
-        """in_window: a window of its own, which puts back_box and kinds in
+        """in_window: a window of its own, which puts back_box and title_box in
         its title bar. In a sidebar there is no title bar, and less width."""
         self.in_window = in_window
         self.last_of = {}  # the manual chosen last of each group, by its file
@@ -405,6 +405,7 @@ class ManualView:
         self.reading = False  # True while the text is read for the search
         self.wanted = ""  # the text to find
         self.headings = []  # (heading, chapter, (page, top))
+        self.content_places = []  # (page, top, path) of the rows of the contents
         self.found = []  # headings as above, then OfflineHelpEngine.Hits
         self.current = None  # the number of the found place that is shown
         self.offered = None  # the Manual that can be downloaded, when shown
@@ -461,10 +462,22 @@ class ManualView:
         self.back.set_sensitive(False)
         self.back_box = Gtk.Box()
         self.back_box.add(self.back)
+        # The flag for the language of the manual, while it is not the one that
+        # belongs to the language of Gramps. The tooltip has its name.
+        self.flag = OfflineHelpSigns.new_flag(33, 22)
+        self.flag.show()
+        self.other_language = Gtk.Button(relief=Gtk.ReliefStyle.NONE)
+        self.other_language.add(self.flag)
+        add_css(self.other_language, b"button { padding: 2px 5px; }")
+        self.other_language.set_no_show_all(True)
+        self.other_language.connect("clicked", self.cb_usual_language)
+        self.title_box = Gtk.Box(spacing=4)
+        self.title_box.pack_start(self.other_language, False, False, 0)
+        self.title_box.pack_start(self.kinds, True, True, 0)
         if not self.in_window:
             row = Gtk.Box(spacing=4)
             row.pack_start(self.back_box, False, False, 0)
-            row.pack_start(self.kinds, True, True, 0)
+            row.pack_start(self.title_box, True, True, 0)
             self.box.pack_start(row, False, False, 0)
             self.top_row = row
 
@@ -785,9 +798,35 @@ class ManualView:
         if opened:
             room = self.overlay.get_allocated_width() - self.stack.get_margin_start()
             self.panel.set_size_request(max(min(self.PANEL, room), 1), -1)
+            # Later: the list has to know its size before it can scroll
+            GLib.idle_add(self.show_in_contents)
         elif self.tree.has_focus():
             self.focus_page()
         self.revealer.set_reveal_child(opened)
+
+    def row_shown(self):
+        """The path in the contents list of the section that is shown now:
+        the last one that starts at the top of the window or before. None
+        when nothing is shown, or something before the first chapter."""
+        here = self.whereabouts()
+        if here is None:
+            return None
+        page, top = here[2:]
+        # A heading may be a little below the top
+        before = [row for row in self.content_places if row[:2] <= (page, top + 12)]
+        return max(before)[2] if before else None
+
+    def show_in_contents(self):
+        """Mark the section that is shown now in the contents list."""
+        path = None if self.closed else self.row_shown()
+        if path is None:
+            self.tree.get_selection().unselect_all()
+            return False
+        path = Gtk.TreePath(path)
+        self.tree.expand_to_path(path)
+        self.tree.set_cursor(path)  # the arrow keys start there too
+        self.tree.scroll_to_cell(path, None, True, 0.3, 0)
+        return False
 
     def say(self, text, error=False):
         OfflineHelpPages.show_text(self.status, text, error)
@@ -917,8 +956,43 @@ class ManualView:
         # Before the first one is chosen, the title names the manual of Gramps
         self.kinds.set_active_id(manual.group if manual else "user")
         self.kinds.handler_unblock(self.kinds_id)
+        self.show_other_language(manual)
         # Later: this may run from an item of the menu itself
         GLib.idle_add(self.fill_menu)
+
+    def usual_manual(self, manual):
+        """What to go back to from a manual in another language than the usual
+        one: of those on this computer, the one in the language of Gramps, or
+        else in English. None when this is the usual language."""
+        if manual is None or manual.item is not None:
+            return None  # nothing, or it has to be downloaded first
+        usual = default_manual([known for known in self.in_group(manual.group)
+                                if known.item is None], manual.kind, last=False)
+        return usual if usual and usual.lang != manual.lang else None
+
+    def show_other_language(self, manual):
+        usual = self.usual_manual(manual)
+        if usual:
+            OfflineHelpSigns.set_sign(self.flag, manual.lang)
+            self.name_button(self.other_language, _(
+                "This is in %(shown)s, not in the language of Gramps.\n"
+                "Click to go back to %(usual)s.") % {
+                    "shown": OfflineHelpDownload.language_label(manual.lang),
+                    "usual": OfflineHelpDownload.language_label(usual.lang)})
+        self.other_language.set_visible(usual is not None)
+
+    def cb_usual_language(self, _button):
+        """Forget the language that was chosen, and show the same section in
+        the usual one."""
+        manual = self.chosen()
+        usual = self.usual_manual(manual)
+        if usual is None:
+            return
+        if manual.kind != "help":  # the language of the guide is not kept
+            self.last_of.clear()
+            CONFIG.set("manual.last", "")
+            save_config()
+        self.chooser.set_active_id(usual.file)  # runs cb_manual
 
     def cb_kind(self, kinds):
         manual = self.pick(kinds.get_active_id())
@@ -1188,13 +1262,14 @@ class ManualView:
         self.anchors = manual.read_index(len(document))
         self.places = Places(document, self.anchors.prefix)
         self.contents_store.clear()
-        self.headings = []
+        self.headings, self.content_places = [], []
         self.search, self.reading = OfflineHelpEngine.Search(document), False
         self.found, self.wanted, self.current = [], "", None
         for title, page, top, headings in contents_of(self.places, self.anchors):
             # The rows that a next heading can belong to, outermost first
             above = [(1, self.contents_store.append(None, [title, "", page, top]))]
             self.headings.append((title, title, (page, top)))
+            self.content_places.append((page, top, self.path_of(above[0][1])))
             for heading, name, level in headings:
                 while above[-1][0] >= level:
                     above.pop()
@@ -1203,6 +1278,7 @@ class ManualView:
                 place = self.places.of_name(name)
                 if place:
                     self.headings.append((heading, title, place))
+                    self.content_places.append(place + (self.path_of(above[-1][1]),))
         self.contents.set_sensitive(len(self.contents_store) > 0)
         self.say("")
         self.show_pages()
@@ -1211,6 +1287,10 @@ class ManualView:
         if self.pending:
             name, self.pending = self.pending, None
             GLib.idle_add(lambda: self.goto_anchor(name) and False)
+
+    def path_of(self, row):
+        """The numbers of a row of the contents list, and of those above it."""
+        return tuple(self.contents_store.get_path(row).get_indices())
 
     def show_pages(self):
         for child in self.place_for_pages.get_children():
@@ -1279,6 +1359,8 @@ class ManualView:
         """Put this height of this page at the top of the viewer."""
         self.pages.change(self.pages.layout.go, page, top)
         self.spot = page, top
+        if self.contents.get_active():  # the list is open: mark the new place
+            GLib.idle_add(self.show_in_contents)
 
     # -- searching ----------------------------------------------------------
     def read_text(self, search):

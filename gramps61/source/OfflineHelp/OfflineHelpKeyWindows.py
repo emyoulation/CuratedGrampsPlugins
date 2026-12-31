@@ -27,7 +27,7 @@ Gramps. Here each one gets a handler for F1 when it is made. It opens:
   its README.md if Markdown Utils is there to show it, or else its help_url;
 - in the windows Report Selection and Tool Selection: the help for the one
   that is selected.
-In a window of another kind F1 does what it did.
+In a window of another kind F1 presses its Help button, if it has one.
 
 The Wiki buttons of Report Selection, Tool Selection and the Addon Manager do
 the same for the plugin they belong to. Gramps has one general address there
@@ -121,6 +121,51 @@ GERMAN = {
     "Report_Selection_dialog": "Berichtauswahldialog",
     "Tool_Selection_dialog": "Werkzeugauswahl_Dialog",
 }
+# The views of Gramps: their section in the chapter Categories, by id, and the
+# one of their category, for a manual without the first
+VIEWS = {
+    "dashboardview": ("Dashboard_Category",) * 2,
+    "personview": ("Tree_View_-_Grouped_People", "People_Category"),
+    "personlistview": ("People_List_View", "People_Category"),
+    "relview": ("Relationships_Category_view", "Relationships_Category"),
+    "familyview": ("Families_Category",) * 2,
+    "pedigreeview": ("Pedigree_View", "Charts_Category"),
+    "fanchartview": ("Fan_Chart_View", "Charts_Category"),
+    "fanchartdescview": ("Descendant_Fan_View", "Charts_Category"),
+    "fanchart2wayview": ("2-Way_Fan_View", "Charts_Category"),
+    "eventview": ("Events_View", "Events_Category"),
+    "placetreeview": ("Place_Tree_View", "Places_Category"),
+    "placelistview": ("Places_List_View", "Places_Category"),
+    "geo1": ("All_known_places_for_one_Person", "Geography_Category"),
+    "geo2": ("All_known_places_for_one_Family", "Geography_Category"),
+    "geo3": ("The_different_views", "Geography_Category"),  # it has no section
+    "geo4": ("Have_these_two_families_been_able_to_meet_?", "Geography_Category"),
+    "geo5": ("Have_they_been_able_to_meet_?", "Geography_Category"),
+    "geo6": ("All_known_places", "Geography_Category"),
+    "geo7": ("All_places_related_to_Events", "Geography_Category"),
+    "citationtreeview": ("Citation_Tree_View", "Sources_Category"),
+    "sourceview": ("Sources_List_View", "Sources_Category"),
+    "citationlistview": ("Citations_List_View", "Citations_Category"),
+    "repoview": ("Repository_List_View", "Repositories_Category"),
+    "mediaview": ("Media_List_View", "Media_Category"),
+    "noteview": ("Notes_List_View", "Notes_Category"),
+}
+GERMAN.update({
+    "Dashboard_Category": "Übersichtkategorie", "People_Category": "Personenkategorie",
+    "Tree_View_-_Grouped_People": "Baumansicht_-_Gruppierte_Personen",
+    "Relationships_Category": "Beziehungenkategorie", "Families_Category": "Familienkategorie",
+    "Charts_Category": "Diagrammekategorie", "Pedigree_View": "Ahnentafelansicht",
+    "Fan_Chart_View": "Fächergrafikansicht",
+    "Descendant_Fan_View": "Nachkommenfächergrafikansicht",
+    "2-Way_Fan_View": "2-Wege-Fächeransicht", "Events_Category": "Ereignissekategorie",
+    "Places_Category": "Ortekategorie", "Place_Tree_View": "Ortebaumansicht",
+    "Places_List_View": "Ortelistenansicht", "Geography_Category": "Geografiekategorie",
+    "All_known_places": "Alle_bekannten_Orte", "Sources_Category": "Quellenkategorie",
+    "Citations_Category": "Fundstellenkategorie",
+    "Citations_List_View": "Fundstellenlistenansicht",
+    "Repositories_Category": "Aufbewahrungsortekategorie",
+    "Media_Category": "Medienkategorie", "Notes_Category": "Notizenkategorie",
+})
 # Windows that have a section of their own, by module and class
 RESULTS = {
     ("eventcmp", "EventComparisonResults"): "Event_Comparison_Results_dialog",
@@ -194,7 +239,8 @@ def cb_key(_window, event, managed):
             or event.state & Gtk.accelerator_get_default_mod_mask()):
         return False
     try:
-        return show_help(managed())
+        window = managed()
+        return show_help(window) or press_help(getattr(window, "window", None))
     except Exception:  # pylint: disable=broad-except
         LOG.warning("Cannot show the help of the report or tool", exc_info=True)
         return False
@@ -220,6 +266,45 @@ def show_help(managed):
         open_section(pages, [results] + sections)
     else:
         show_addon(pdata, managed)
+    return True
+
+
+def show_view_help(view):
+    """Open the help for a view of the main window: its section in the user
+    manual, or for an addon the same as for the report of an addon. Returns
+    False when it is not known."""
+    if not is_built_in(view.pdata):
+        show_addon(view.pdata, view)
+        return True
+    names = VIEWS.get(view.pdata.id)
+    if names is None:
+        return False
+    address = in_user_manual(["Categories"], names)
+    if address:
+        display.display_help(address)
+    else:  # the wiki
+        open_section(["Categories"], names[:1])
+    return True
+
+
+def press_help(window):
+    """Press the Help button of a window. Returns False when it has none."""
+    of_gramps = display.glocale.translation.gettext  # this word is in Gramps itself
+    names = "_Help", of_gramps("_Help"), "gtk-help"
+
+    def look(widget):
+        if isinstance(widget, Gtk.Button) and widget.get_label() in names:
+            return widget
+        if isinstance(widget, Gtk.Container):
+            found = []
+            # Also the buttons that GTK itself adds, as in the row of a dialog
+            widget.forall(lambda child: found.append(child))
+            return next(filter(None, map(look, found)), None)
+        return None
+    button = look(window)
+    if button is None or not (button.get_visible() and button.is_sensitive()):
+        return False
+    button.clicked()
     return True
 
 
@@ -264,22 +349,26 @@ def plugin_of(managed):
     return None
 
 
-def in_manual(address, kind):
-    """Whether a wiki address opens in a PDF manual."""
+def in_manual(address, kind, exact=False):
+    """Whether a wiki address opens in a PDF manual. exact: under that very
+    name, and not as the same place in the manual of another language."""
     import OfflineHelpButtons
 
-    return OfflineHelpButtons.is_on() and OfflineHelpButtons.find_place(address, kind)[1] is not None
+    return OfflineHelpButtons.is_on() and OfflineHelpButtons.find_place(
+        address, kind, others=not exact, translate=False)[1] is not None
 
 
 def in_user_manual(pages, names):
     """The address of the first section that the user manual on this computer
     has, or None."""
     names = [name.replace(" ", "_") for name in names if name]
-    for name in [known for name in names for known in (name, GERMAN.get(name)) if known]:
-        for page in pages:
-            address = "%s_-_%s#%s" % (URL_MANUAL_PAGE, page, name)
-            if in_manual(display_address(address), "user"):
-                return address
+    names = [known for name in names for known in (name, GERMAN.get(name)) if known]
+    for exact in True, False:
+        for name in names:
+            for page in pages:
+                address = "%s_-_%s#%s" % (URL_MANUAL_PAGE, page, name)
+                if in_manual(display_address(address), "user", exact):
+                    return address
     return None
 
 

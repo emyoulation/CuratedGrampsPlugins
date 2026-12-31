@@ -39,6 +39,7 @@ import ctypes
 import errno
 import hashlib
 import http.client
+import importlib
 import io
 import os
 import platform
@@ -115,6 +116,10 @@ def system_key(system=None, machine=None):
 def load_engine():
     """Import the engine. Returns "" or the reason why it cannot be used."""
     global pdfium, raw
+    if pdfium is None:
+        # Python remembers which folders were not there. On a new computer
+        # that is the folder that the engine was just downloaded to.
+        importlib.invalidate_caches()
     try:
         import pypdfium2
         import pypdfium2.raw as pypdfium2_raw

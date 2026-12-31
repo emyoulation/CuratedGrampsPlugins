@@ -90,6 +90,8 @@ Das **Dokument-Menü** in der Titelleiste des Fensters enthält die Dokumente:
 
 Der **Hamburger**, die Schaltfläche mit den drei Strichen, enthält die Sprachen des gewählten Dokuments. Englisch ist immer dabei. Beim Wechsel der Sprache bleibt das Fenster beim selben Abschnitt.
 
+Ist das Dokument in einer anderen Sprache als der, die für Gramps gewählt ist, erscheint links vom Titel eine Flagge für diese Sprache. Ein Klick auf die Flagge wechselt zurück zur Sprache von Gramps oder zu Englisch, beim selben Abschnitt.
+
 Auch ein Dokument mit dem Zusatz „(nicht heruntergeladen)“ lässt sich wählen. Das Fenster zeigt dann eine Schaltfläche, um es herunterzuladen.
 
 ## Hilfe mit F1
@@ -99,7 +101,11 @@ Hat das Gramplet eine README, und ist die Erweiterung Markdown Utils installiert
 
 **In einem Bericht oder Werkzeug**: im Fenster **F1** drücken. Das Handbuch öffnet sich bei dem Abschnitt über diesen Bericht oder dieses Werkzeug. Bei einer Erweiterung öffnet sich ihr Kapitel im Handbuch der Erweiterungen. Gibt es kein solches Kapitel, öffnet sich die README oder die Hilfeseite der Erweiterung. In den Fenstern Berichtauswahl und Werkzeugauswahl gilt F1 für den gewählten Eintrag.
 
-Im Hauptfenster öffnet F1 das Benutzerhandbuch, wie bisher.
+**Die Wiki-Schaltflächen**: In der Berichtsauswahl, der Werkzeugauswahl, der Erweiterungsverwaltung und im Addon Marketplace öffnet die Schaltfläche **Wiki** das Handbuch auf dieselbe Weise, beim Abschnitt oder Kapitel über den gewählten Eintrag. Eine Erweiterung ohne Kapitel öffnet ihr README oder ihre Webseite.
+
+**In jedem anderen Fenster mit einer Hilfe-Schaltfläche**, zum Beispiel Stammbäume: **F1** tut dasselbe wie diese Schaltfläche.
+
+**In einer Ansicht**, zum Beispiel Gruppierte Personen oder Ahnentafel: Ist kein Gramplet aktiv, öffnet **F1** das Handbuch beim Abschnitt über diese Ansicht. Bei der Ansicht einer Erweiterung öffnet sich die Hilfe dieser Erweiterung. Der Eintrag für das Handbuch im Menü **Hilfe** öffnet das Handbuch selbst, wie bisher.
 
 ## Das Handbuch durchsuchen
 Zum Suchen einfach tippen. Der Text erscheint im Feld **Handbuch durchsuchen**, und die Stellen werden während der Eingabe aufgelistet, Überschriften zuerst. Groß- und Kleinschreibung und Akzente spielen keine Rolle.

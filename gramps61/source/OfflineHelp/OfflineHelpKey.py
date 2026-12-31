@@ -26,8 +26,9 @@ and do not take the focus: there the last click of the mouse counts. In a grampl
 the Dashboard, or in one that is detached, F1 opens:
 - its README.md, when Markdown Utils is there to show it, or else
 - its help_url: in the manual PDF or in the wiki, like a Help button.
-In the window of a report or a tool: see OfflineHelpKeyWindows.py. Anywhere
-else F1 does what it did, and so does Help > User Manual.
+Elsewhere in the main window F1 opens the help for the view that is shown. For
+that, and for the window of a report or a tool: see OfflineHelpKeyWindows.py.
+Help > User Manual does what it did.
 
 install() is called by OfflineHelpButtons.py. No file of Gramps is changed.
 """
@@ -68,7 +69,8 @@ def install(uistate):
     if old:
         window.disconnect(old)
     # Before the window looks for F1 in the menu
-    window.manual_pdf_help_key = window.connect("key-press-event", cb_key)
+    window.manual_pdf_help_key = window.connect(
+        "key-press-event", cb_key, None, uistate)
     if not CLICK.hooked:
         CLICK.hooked = True
         # Sees every click first, whatever the widget does with it
@@ -121,19 +123,21 @@ def active_gramplet(window):
     return gramplet_of(focus)
 
 
-def cb_key(window, event, gramplet=None):
-    """A key in a window. gramplet: the one that the window is for."""
+def cb_key(window, event, gramplet=None, uistate=None):
+    """A key in a window. gramplet: the one that the window is for. uistate:
+    only for the main window."""
     if (event.keyval != Gdk.KEY_F1
             or event.state & Gtk.accelerator_get_default_mod_mask()):
         return False
     try:
         gramplet = gramplet or active_gramplet(window)
         if gramplet is None:
-            return False
+            view = uistate.viewmanager.active_page if uistate else None
+            return bool(view) and OfflineHelpKeyWindows.show_view_help(view)
         show_help(gramplet)
         return True
     except Exception:  # pylint: disable=broad-except
-        LOG.warning("Cannot show the help of the gramplet", exc_info=True)
+        LOG.warning("Cannot show the help of the gramplet or view", exc_info=True)
         return False  # the user manual is better than nothing
 
 

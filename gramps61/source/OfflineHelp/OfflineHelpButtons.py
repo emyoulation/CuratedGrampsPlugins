@@ -372,7 +372,13 @@ def help_url(link, browse):
 def has_addon(link):
     """True when a help page, as an address or as a help_url, opens in the
     PDF of a manual and not in the browser."""
-    return addon_place(link) is not None
+    try:
+        return bool(is_on()) and find_place(
+            link, "addons" if OfflineHelpPlaces.split_addon(link)[0] else "user",
+            translate=False)[1] is not None
+    except Exception:  # pylint: disable=broad-except
+        LOG.warning("Cannot read the manual", exc_info=True)
+        return False
 
 
 def addon_place(link):
@@ -427,39 +433,105 @@ def anchors_of(manual):
     return _READ[key]
 
 
-_CHOSEN = {}  # the manual for each kind, and what it depends on
+_CHOSEN = {}  # for each kind: what it depends on, the manual, the others
 
 
 def manual_for(viewer, kind):
-    """The manual of a kind to use now, or None. Plugin Manager plus asks
-    for the help of all plugins at once, so it is remembered."""
+    """The manual of a kind to use now, or None, and those in the other
+    languages, the best one first. Plugin Manager plus asks for the help of
+    all plugins at once, so it is remembered."""
     folder = viewer.OfflineHelpFolders.for_downloads()
     try:
         # A file that comes or goes changes the date of its folder
         now = folder, os.stat(folder).st_mtime_ns, viewer.CONFIG.get("manual.last")
     except OSError:
-        return None  # nothing was downloaded
+        return None, []  # nothing was downloaded
     if _CHOSEN.get(kind, (None,))[0] != now:
-        _CHOSEN[kind] = now, viewer.default_manual(viewer.find_manuals(), kind)
-    return _CHOSEN[kind][1]
+        manuals = viewer.find_manuals()
+        manual = viewer.default_manual(manuals, kind)
+        others = [other for other in manuals
+                  if manual and other.kind == kind and other.lang != manual.lang]
+        usual = viewer.default_manual(others, kind, last=False)
+        others.sort(key=lambda other: (other is not usual, other.lang != "en"))
+        _CHOSEN[kind] = now, manual, others
+    return _CHOSEN[kind][1:]
 
 
-def find_place(link, kind):
+_SAME = {}  # (page, top) or an anchor, by the two manuals and the anchor
+
+
+def same_place(source, anchor, manual):
+    """The place in a manual for an anchor in the one of another language:
+    an anchor if a heading is there, else (page, top). None if unknown."""
+    key = source.path, anchor, manual.path, os.stat(manual.path).st_mtime
+    if key in _SAME:
+        return _SAME[key]
+    import OfflineHelpMatch
+
+    if anchor in ABOUT_HELP:
+        # The one section that this addon opens by itself: known exactly
+        names = anchors_of(manual)[0].names
+        return next((name for name in ABOUT_HELP if name in names), None)
+    viewer, books = get_viewer(), []
+    try:
+        for one in source, manual:
+            document = viewer.OfflineHelpEngine.Document(one.path)
+            anchors = anchors_of(one)[0]
+            books.append(OfflineHelpMatch.Book(
+                one.path, document, anchors, viewer.Places(document, anchors.prefix)))
+        first, second = books
+        start = first.places.of_name(anchor)
+        place = start and OfflineHelpMatch.same_place(first, second, *start)
+        if place:
+            number = second.number(*place)
+            near = [(abs(head[0] - number), head[1])
+                    for head in second.headings(second.chapter_at(number))]
+            if near and min(near)[0] < 0.02:
+                place = min(near)[1]
+    finally:
+        for book in books:
+            book.document.close()
+    _SAME[key] = place
+    return place
+
+
+def find_place(link, kind, others=True, translate=True):
     """(manual, place) of a wiki address, in the "user" manual or the one of
     the "addons": the one chosen last or the one in the language of Gramps.
     The place is an anchor, or (page, top) for the chapter of an addon. It
-    is None when there is no exact place."""
+    is None when there is no such place. 
+
+    Gramps gives the name of a section in its own language, or in English,
+    and the person can have chosen a manual in a third. Then the section is
+    looked up in the manuals of the other languages, and the result is the
+    same place in this one. others=False: do not look there. translate=False:
+    give the place in that other manual. That is much faster, and enough to
+    know whether there is one."""
     viewer = get_viewer()
     if viewer.OfflineHelpEngine.load_engine():
         return None, None
-    manual = manual_for(viewer, kind)
+    manual, more = manual_for(viewer, kind)
     if manual is None:
         return None, None
     anchors, chapters = anchors_of(manual)
     if kind == "addons":
         return manual, OfflineHelpPlaces.find_addon(link, chapters, anchors.rows)
     anchor, how = OfflineHelpPlaces.find_target(link, anchors.names)
-    return manual, anchor if how == "section" else None
+    if how == "section":
+        return manual, anchor
+    for other in more if others else ():
+        anchor, how = OfflineHelpPlaces.find_target(link, anchors_of(other)[0].names)
+        if how != "section":
+            continue
+        if translate:
+            try:
+                place = same_place(other, anchor, manual)
+                if place:
+                    return manual, place
+            except Exception:  # pylint: disable=broad-except
+                LOG.warning("Cannot find the same place in %s", manual.file, exc_info=True)
+        return other, anchor  # another language is better than the wiki
+    return manual, None
 
 
 # -------------------------------------------------------------------------
@@ -498,7 +570,7 @@ class HelpWindow:
         # the desktop and screen readers need the name.
         bar = Gtk.HeaderBar(show_close_button=True, title=_("Gramps manual"))
         bar.pack_start(self.view.back_box)
-        bar.set_custom_title(self.view.kinds)
+        bar.set_custom_title(self.view.title_box)
         bar.set_tooltip_text(_("Double-click to maximize or restore the window"))
         bar.show_all()
         self.window.set_titlebar(bar)

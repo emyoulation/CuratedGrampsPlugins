@@ -85,6 +85,8 @@ Het **documentmenu**, in de titelbalk van het venster, bevat de documenten:
 
 De **hamburger**, de knop met drie streepjes, bevat de talen van het gekozen document. Engels is er altijd bij. Het venster blijft bij hetzelfde gedeelte als de taal verandert.
 
+Is het document in een andere taal dan de taal die voor Gramps gekozen is, dan staat links van de titel een vlag voor die taal. Een klik op de vlag gaat terug naar de taal van Gramps, of naar Engels, bij hetzelfde gedeelte.
+
 Ook een document met de aanduiding "(niet gedownload)" is te kiezen. Het venster toont dan een knop om het te downloaden.
 
 ## Hulp met F1
@@ -94,7 +96,11 @@ Als de Gramplet een README heeft, en de uitbreiding Markdown Utils geïnstalleer
 
 **In een verslag of hulpmiddel**: druk op **F1** in het venster ervan. De handleiding opent bij het gedeelte over dat verslag of hulpmiddel. Bij een uitbreiding opent het hoofdstuk in de handleiding van de uitbreidingen. Is er geen hoofdstuk, dan opent de README of de hulppagina van de uitbreiding. In de keuzevensters voor verslagen en hulpmiddelen gaat F1 over het gekozen onderdeel.
 
-In het hoofdvenster opent F1 de handleiding, net als voorheen.
+**De Wiki-knoppen**: in de keuzevensters voor verslagen en hulpmiddelen, in het beheer van uitbreidingen en in Addon Marketplace opent de knop **Wiki** de handleiding op dezelfde manier, bij het gedeelte of hoofdstuk over het gekozen onderdeel. Een uitbreiding zonder hoofdstuk opent haar README of haar webpagina.
+
+**In elk ander venster met een hulpknop**, zoals dat van de stambomen: **F1** doet hetzelfde als die knop.
+
+**In een weergave**, zoals die van gegroepeerde personen of de stamboom: als er geen Gramplet actief is, opent **F1** de handleiding bij het gedeelte over die weergave. Bij de weergave van een uitbreiding opent de hulp van die uitbreiding. De keuze voor de handleiding in het menu **Hulp** opent de handleiding zelf, net als voorheen.
 
 ## Zoeken in de handleiding
 Begin gewoon te typen om te zoeken. De tekst verschijnt in het veld **Zoeken in de handleiding**, en de treffers staan meteen in een lijst, koppen eerst. Hoofdletters en accenten maken niet uit. Zoek in de Engelse handleiding met Engelse woorden.

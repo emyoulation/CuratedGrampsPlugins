@@ -85,6 +85,8 @@ Le **menu des documents**, dans la barre de titre de la fenêtre, contient les d
 
 Le **hamburger**, le bouton aux trois traits, contient les langues du document choisi. L'anglais en fait toujours partie. La fenêtre reste à la même section quand la langue change.
 
+Quand le document est dans une autre langue que celle choisie pour Gramps, un drapeau pour cette langue apparaît à gauche du titre. Un clic sur le drapeau revient à la langue de Gramps, ou à l'anglais, à la même section.
+
 Un document marqué « (non téléchargé) » peut aussi être choisi. La fenêtre montre alors un bouton pour le télécharger.
 
 ## L'aide avec F1
@@ -94,7 +96,11 @@ Si le Gramplet a un README, et si l'extension Markdown Utils est installée, F1 
 
 **Dans un rapport ou un outil** : appuyer sur **F1** dans sa fenêtre. Le manuel s'ouvre à la section sur ce rapport ou cet outil. Pour une extension, c'est son chapitre dans le manuel des extensions qui s'ouvre. S'il n'y a pas de tel chapitre, c'est le README ou la page d'aide de l'extension. Dans les fenêtres de sélection des rapports et des outils, F1 concerne l'élément sélectionné.
 
-Dans la fenêtre principale, F1 ouvre le manuel de l'utilisateur, comme avant.
+**Les boutons Wiki** : dans les fenêtres de sélection des rapports et des outils, le gestionnaire d'extensions et Addon Marketplace, le bouton **Wiki** ouvre le manuel de la même façon, à la section ou au chapitre sur l'élément choisi. Une extension sans chapitre ouvre son README ou sa page web.
+
+**Dans toute autre fenêtre avec un bouton Aide**, comme celle des arbres familiaux : **F1** fait la même chose que ce bouton.
+
+**Dans une vue**, comme celle des individus groupés ou de l'arbre des ancêtres : quand aucun Gramplet n'est actif, **F1** ouvre le manuel à la section sur cette vue. Pour la vue d'une extension, c'est l'aide de cette extension qui s'ouvre. L'entrée du manuel dans le menu **Aide** ouvre le manuel lui-même, comme avant.
 
 ## Chercher dans le manuel
 Il suffit de taper pour lancer une recherche. Le texte apparaît dans le champ **Chercher dans le manuel**, et les résultats s'affichent aussitôt, les titres d'abord. Les majuscules et les accents ne comptent pas. Dans le manuel anglais, chercher des mots anglais.
