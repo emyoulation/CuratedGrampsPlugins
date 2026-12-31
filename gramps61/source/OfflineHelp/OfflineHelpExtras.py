@@ -49,7 +49,7 @@ ACTION = "OfflineHelpExtras"  # of the item in the Help menu
 # The menu item
 # -------------------------------------------------------------------------
 def install(dbstate, uistate):
-    """Add the item to the Help menu: below Use offline Help, or else below
+    """Add the item to the Help menu: below Enable offline Help, or else below
     User Manual."""
     def show(dbstate=dbstate, uistate=uistate):
         ExtrasWindow.show(uistate)
@@ -69,7 +69,7 @@ def install(dbstate, uistate):
             ElementTree.SubElement(item, "attribute", name=name).text = text
         section.insert(list(section).index(above) + 1, item)
         GLib.idle_add(update_menu, manager)
-    # Use offline Help opens the tab of Addon Marketplace when something is
+    # Enable offline Help opens the tab of Addon Marketplace when something is
     # missing. Without Addon Marketplace, it opens this window.
     if not hasattr(PluginWindows, "show_optional_extras"):
         PluginWindows.show_optional_extras = show

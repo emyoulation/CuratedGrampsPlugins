@@ -94,6 +94,7 @@ CONFIG = configman.register_manager(MY_PLUGIN_ID, __file__, use_plugins_path=Fal
                                     use_config_path=OfflineHelpFolders.is_built_in())
 CONFIG.register("manual.last", "")
 CONFIG.register("help.in-pdf", False)  # the Help buttons open the PDF manuals
+CONFIG.register("help.chosen", False)  # that was chosen, by the person or an installation
 CONFIG.register("view.mode", "scroll")  # or page, half: see OfflineHelpPages.set_mode()
 
 
@@ -1118,6 +1119,7 @@ class ManualView:
             self.fill_chooser()
             if shown:
                 self.cb_manual(self.chooser)
+            use_unless_chosen()
         elif shown and not OfflineHelpDownload.RUNNING.get(manual.path):
             self.offer(self.offered, download.problem, download.refused)
         return False
@@ -1662,6 +1664,9 @@ def set_help_in_pdf(wanted):
     item in the Help menu show it. Returns False when it was so already."""
     global offline_after_download
     offline_after_download = False
+    if not CONFIG.get("help.chosen"):
+        CONFIG.set("help.chosen", True)
+        save_config()
     if wanted == CONFIG.get("help.in-pdf"):
         return False
     CONFIG.set("help.in-pdf", wanted)  # also calls the Help menu
@@ -1678,7 +1683,14 @@ def can_help_offline():
         manual.kind == "user" for manual in find_manuals())
 
 
-# True after "Use offline Help" was chosen while something was missing: it
+def use_unless_chosen():
+    """Turn on offline Help when all it needs is here, unless the person has
+    chosen between the wiki and the manuals before."""
+    if not CONFIG.get("help.chosen") and can_help_offline():
+        set_help_in_pdf(True)
+
+
+# True after "Enable offline Help" was chosen while something was missing: it
 # goes on as soon as that has been downloaded
 offline_after_download = False
 
@@ -1688,6 +1700,7 @@ def refresh_views():
         view.refresh()
     if offline_after_download and can_help_offline():
         set_help_in_pdf(True)
+    use_unless_chosen()
     return False
 
 

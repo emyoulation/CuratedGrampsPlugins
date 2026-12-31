@@ -4,6 +4,10 @@
 
 All notable changes to the Addon Marketplace addon are listed here, newest first. Changes are compared with the Addon Manager of Gramps.
 
+## 0.1.10 - 2026-12-30
+### Changed
+- The text after an installation in Recommended Addons names the item of the Help menu by its new label, **Restore Wiki Help**. Offline Help 0.0.3 has the new labels.
+
 ## 0.1.9 - 2026-12-30
 Has a new tab, Recommended Addons, and offers nine more addon projects in the Add projects dialog.
 

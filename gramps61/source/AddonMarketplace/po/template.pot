@@ -1,4 +1,4 @@
-# Translation template for the 0.1.9 Addon Marketplace general addon for Gramps.
+# Translation template for the 0.1.10 Addon Marketplace general addon for Gramps.
 # Copyright (C) 2026 Brian McCullough
 # This file is distributed under the same license as the Addon Marketplace package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Addon Marketplace 0.1.9\n"
+"Project-Id-Version: Addon Marketplace 0.1.10\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 17:24-0600\n"
+"POT-Creation-Date: 2026-12-30 23:32-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1307,7 +1307,7 @@ msgstr ""
 #: OptionalExtras.py:134
 msgid ""
 "Offline Help is on now: User Manual and the Help buttons open the manual. To "
-"go back, choose Use Wiki Help in the Help menu."
+"go back, choose Restore Wiki Help in the Help menu."
 msgstr ""
 
 #: OptionalExtras.py:158

@@ -43,7 +43,7 @@ The reason is shown in the color for errors, below the text beside the **Install
 Nothing is broken when an install fails. Help then opens the wiki, as before.
 
 ## Switch between the manual and the wiki
-**Help > Use offline Help** turns offline Help on. The same item then says **Use Wiki Help**, and turns it off again. The buttons **Wiki** and **PDF**, at the bottom of the manual window, are the same switch.
+**Help > Enable offline Help** turns offline Help on. The same item then says **Restore Wiki Help**, and turns it off again. The buttons **Wiki** and **PDF**, at the bottom of the manual window, are the same switch.
 
 When offline Help is on:
 

@@ -36,7 +36,7 @@ if (5, 2) <= VERSION_TUPLE < (6, 2):
             "Shows the Gramps reference manuals from PDF files on this "
             "computer. It searches them, and goes to a heading."
         ),
-        version="0.0.2",  # build 20261231.0212
+        version="0.0.3",  # build 20261231.0532
         gramps_target_version=major_version,
         status=EXPERIMENTAL,
         fname="OfflineHelpViewer.py",
@@ -60,12 +60,12 @@ if (5, 2) <= VERSION_TUPLE < (6, 2):
         name=_("Offline Help switch, buttons and F1"),
         description=_(
             "The Help buttons of Gramps can open the manual PDF on this "
-            "computer at the section for that topic. Turn it on with Use "
+            "computer at the section for that topic. Turn it on with Enable "
             "offline Help in the Help menu. A topic that is not in the PDF opens on the "
             "wiki. F1 in a gramplet opens the help of that gramplet. The Help "
             "menu also gets Recommended Addons."
         ),
-        version="0.0.2",  # build 20261231.0212
+        version="0.0.3",  # build 20261231.0532
         gramps_target_version=major_version,
         status=EXPERIMENTAL,
         fname="OfflineHelpButtons.py",

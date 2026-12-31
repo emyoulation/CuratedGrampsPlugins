@@ -3,6 +3,17 @@
 
 All notable changes to the Offline Help addon are listed here, newest first.
 
+## 0.0.3 - 2026-12-30
+Installing a manual always sets up offline Help, and the Help menu says more clearly what a click does.
+
+### Changed
+- **New labels in the Help menu.** Use offline Help is now **Enable offline Help**, and Use Wiki Help is now **Restore Wiki Help**. The old ones could be read as the current setting.
+- **Installing a manual sets everything first, and then opens it.** Offline Help is turned on, and a manual in another language becomes the one that Help uses, also when the PDF reader has a problem at that moment. Until the reader works, Help opens the wiki.
+- **Offline Help turns on by itself** when the PDF reader and a manual are already on the computer, as after installing the addon again, and after a download in the manual window. It does not when the wiki was chosen. Version 0.0.2 did not keep a record of that choice, so whoever uses the wiki now is changed to the manual once.
+
+### Fixed
+- **Open the manual in Recommended Addons works right after Gramps starts.** Before, it could show the error "'NoneType' object has no attribute 'PdfDocument'".
+
 ## 0.0.2 - 2026-12-30
 The manual opens right after the first download, and a flag shows when it is in another language.
 

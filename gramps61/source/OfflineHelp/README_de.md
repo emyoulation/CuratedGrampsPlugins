@@ -48,7 +48,7 @@ Der Grund steht in der Farbe für Fehler unter dem Text der Schaltfläche, die g
 Wenn die Installation nicht funktioniert, geht nichts kaputt. Die Hilfe öffnet dann das Wiki, wie bisher.
 
 ## Zwischen Handbuch und Wiki wechseln
-**Hilfe > Offline-Hilfe verwenden** schaltet die Offline-Hilfe ein. Derselbe Eintrag heißt dann **Wiki-Hilfe verwenden** und schaltet sie wieder aus. Die Knöpfe **Wiki** und **PDF**, unten im Handbuch-Fenster, sind derselbe Schalter.
+**Hilfe > Offline-Hilfe einschalten** schaltet die Offline-Hilfe ein. Derselbe Eintrag heißt dann **Zurück zur Wiki-Hilfe** und schaltet sie wieder aus. Die Knöpfe **Wiki** und **PDF**, unten im Handbuch-Fenster, sind derselbe Schalter.
 
 Wenn die Offline-Hilfe eingeschaltet ist:
 

@@ -43,7 +43,7 @@ La raison s'affiche dans la couleur des erreurs, sous le texte à côté du bout
 Une installation qui échoue n'abîme rien. L'aide ouvre alors le wiki, comme avant.
 
 ## Passer du manuel au wiki
-**Aide > Utiliser l'aide hors ligne** active l'aide hors ligne. Le même élément s'appelle ensuite **Utiliser l'aide du wiki**, et la désactive. Les boutons **Wiki** et **PDF**, en bas de la fenêtre du manuel, font la même chose.
+**Aide > Activer l'aide hors ligne** active l'aide hors ligne. Le même élément s'appelle ensuite **Rétablir l'aide du wiki**, et la désactive. Les boutons **Wiki** et **PDF**, en bas de la fenêtre du manuel, font la même chose.
 
 Quand l'aide hors ligne est activée :
 

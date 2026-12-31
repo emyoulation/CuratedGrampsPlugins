@@ -132,7 +132,7 @@ def manual_extras():
             GET if missing or reader else READY,
             start=lambda told: start(missing, told),
             after=_("Offline Help is on now: User Manual and the Help buttons open "
-                    "the manual. To go back, choose Use Wiki Help in the Help menu."))
+                    "the manual. To go back, choose Restore Wiki Help in the Help menu."))
         if item and result.state == READY:
             result.path = os.path.normpath(here[item["file"]])
             result.open = lambda: load_from(

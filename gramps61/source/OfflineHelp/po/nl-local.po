@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: OfflineHelp.gpr.py:34 OfflineHelp.gpr.py:46 OfflineHelpViewer.py:174
+#: OfflineHelp.gpr.py:34 OfflineHelp.gpr.py:46 OfflineHelpViewer.py:175
 msgid "Offline Help"
 msgstr "Offline hulp"
 
@@ -34,28 +34,28 @@ msgstr "Offline hulp: schakelaar, hulpknoppen en F1"
 #: OfflineHelp.gpr.py:62
 msgid ""
 "The Help buttons of Gramps can open the manual PDF on this computer at the "
-"section for that topic. Turn it on with Use offline Help in the Help menu. A "
-"topic that is not in the PDF opens on the wiki. F1 in a gramplet opens the "
-"help of that gramplet. The Help menu also gets Recommended Addons."
-msgstr "De hulpknoppen van Gramps kunnen de PDF-handleiding op deze computer bij het gedeelte over dat onderwerp openen. Zet dit aan met 'Offline hulp gebruiken' in het menu Hulp. Een onderwerp dat niet in de PDF staat, wordt op de wiki geopend. F1 in een Gramplet opent de hulp bij die Gramplet. Het menu Hulp krijgt ook 'Aanbevolen uitbreidingen'."
+"section for that topic. Turn it on with Enable offline Help in the Help "
+"menu. A topic that is not in the PDF opens on the wiki. F1 in a gramplet "
+"opens the help of that gramplet. The Help menu also gets Recommended Addons."
+msgstr "De hulpknoppen van Gramps kunnen de PDF-handleiding op deze computer bij het gedeelte over dat onderwerp openen. Zet dit aan met 'Offline hulp inschakelen' in het menu Hulp. Een onderwerp dat niet in de PDF staat, wordt op de wiki geopend. F1 in een Gramplet opent de hulp bij die Gramplet. Het menu Hulp krijgt ook 'Aanbevolen uitbreidingen'."
 
-#: OfflineHelpButtons.py:145 OfflineHelpButtons.py:169
-msgid "Use _offline Help"
-msgstr "_Offline hulp gebruiken"
+#: OfflineHelpButtons.py:145 OfflineHelpButtons.py:176
+msgid "Enable _offline Help"
+msgstr "_Offline hulp inschakelen"
 
-#: OfflineHelpButtons.py:169
-msgid "Use _Wiki Help"
-msgstr "Hulp op de _wiki gebruiken"
+#: OfflineHelpButtons.py:176
+msgid "Restore _Wiki Help"
+msgstr "Terug naar hulp op de _wiki"
 
-#: OfflineHelpButtons.py:473
+#: OfflineHelpButtons.py:562
 msgid "Close (Esc)"
 msgstr "Sluiten (Esc)"
 
-#: OfflineHelpButtons.py:496 OfflineHelpButtons.py:499
+#: OfflineHelpButtons.py:585 OfflineHelpButtons.py:588
 msgid "Gramps manual"
 msgstr "Gramps-handleiding"
 
-#: OfflineHelpButtons.py:503
+#: OfflineHelpButtons.py:591
 msgid "Double-click to maximize or restore the window"
 msgstr "Dubbelklik om het venster te maximaliseren of te herstellen"
 
@@ -152,7 +152,7 @@ msgstr "Adres van de koppeling kopiëren"
 msgid "Select the text of this page"
 msgstr "Tekst van deze bladzijde selecteren"
 
-#: OfflineHelpPages.py:327 OfflineHelpViewer.py:509
+#: OfflineHelpPages.py:327 OfflineHelpViewer.py:516
 msgid "Download the PDF reader (4 MB)"
 msgstr "PDF-lezer downloaden (4 MB)"
 
@@ -169,79 +169,79 @@ msgstr "De PDF-lezer kon niet worden toegevoegd. %s"
 msgid "unknown error"
 msgstr "onbekende fout"
 
-#: OfflineHelpViewer.py:156
+#: OfflineHelpViewer.py:157
 msgid "Addons"
 msgstr "Uitbreidingen"
 
-#: OfflineHelpViewer.py:164
+#: OfflineHelpViewer.py:165
 msgid "Gramps Addon Reference Manual"
 msgstr "Naslagwerk uitbreidingen van Gramps"
 
-#: OfflineHelpViewer.py:165 OptionalExtras.py:170
+#: OfflineHelpViewer.py:166 OptionalExtras.py:170
 msgid "Gramps Reference Manual"
 msgstr "Naslagwerk Gramps"
 
-#: OfflineHelpViewer.py:392
+#: OfflineHelpViewer.py:393
 msgid "Scrolling"
 msgstr "Doorlopend"
 
-#: OfflineHelpViewer.py:392
+#: OfflineHelpViewer.py:393
 msgid "One page"
 msgstr "Eén bladzijde"
 
-#: OfflineHelpViewer.py:392
+#: OfflineHelpViewer.py:393
 msgid "Half a page"
 msgstr "Halve bladzijde"
 
-#: OfflineHelpViewer.py:453
+#: OfflineHelpViewer.py:455
 msgid "The manual to show"
 msgstr "De handleiding die getoond wordt"
 
-#: OfflineHelpViewer.py:460
+#: OfflineHelpViewer.py:462
 msgid "Back to where you were"
 msgstr "Terug naar de vorige plaats"
 
-#: OfflineHelpViewer.py:485
+#: OfflineHelpViewer.py:492
 msgid "Language and page view"
 msgstr "Taal en bladzijdeweergave"
 
-#: OfflineHelpViewer.py:493
+#: OfflineHelpViewer.py:500
 msgid "Zoom out"
 msgstr "Uitzoomen"
 
-#: OfflineHelpViewer.py:494
+#: OfflineHelpViewer.py:501
 msgid "Zoom in"
 msgstr "Inzoomen"
 
-#: OfflineHelpViewer.py:495
+#: OfflineHelpViewer.py:502
 msgid "Fit the width"
 msgstr "Aanpassen aan de breedte"
 
-#: OfflineHelpViewer.py:534
+#: OfflineHelpViewer.py:541
 msgid "Page"
 msgstr "Bladzijde"
 
-#: OfflineHelpViewer.py:536
+#: OfflineHelpViewer.py:543
 msgid "Type a page number and press Enter"
 msgstr "Typ een bladzijdenummer en druk op Enter"
 
-#: OfflineHelpViewer.py:537
+#: OfflineHelpViewer.py:544
 msgid "Page number"
 msgstr "Bladzijdenummer"
 
-#: OfflineHelpViewer.py:542
+#: OfflineHelpViewer.py:549
 msgid "Previous page"
 msgstr "Vorige bladzijde"
 
-#: OfflineHelpViewer.py:543
+#: OfflineHelpViewer.py:550
 msgid "Next page"
 msgstr "Volgende bladzijde"
 
-#: OfflineHelpViewer.py:558
+#: OfflineHelpViewer.py:565
 msgid "Search the manual"
 msgstr "Zoeken in de handleiding"
 
-#: OfflineHelpViewer.py:560
+#: OfflineHelpViewer.py:567
 msgid ""
 "Type to begin searching. The matches are listed as you type.\n"
 "Add a space to do a word search.\n"
@@ -251,63 +251,63 @@ msgstr ""
 "Typ een spatie aan het einde om op hele woorden te zoeken.\n"
 "Zet woorden tussen aanhalingstekens om op precies die woordgroep te zoeken."
 
-#: OfflineHelpViewer.py:564
+#: OfflineHelpViewer.py:571
 msgid "Clear the search"
 msgstr "Zoekopdracht wissen"
 
-#: OfflineHelpViewer.py:573
+#: OfflineHelpViewer.py:580
 msgid "The number of this match, and how many there are"
 msgstr "Het nummer van deze treffer, en hoeveel er zijn"
 
-#: OfflineHelpViewer.py:575
+#: OfflineHelpViewer.py:582
 msgid "Previous match"
 msgstr "Vorig resultaat"
 
-#: OfflineHelpViewer.py:577
+#: OfflineHelpViewer.py:584
 msgid "Next match"
 msgstr "Volgend resultaat"
 
-#: OfflineHelpViewer.py:579
+#: OfflineHelpViewer.py:586
 msgid "Show the list"
 msgstr "Lijst tonen"
 
-#: OfflineHelpViewer.py:581
+#: OfflineHelpViewer.py:588
 msgid "Press Shift-Tab for previous match"
 msgstr "Shift+Tab: vorig resultaat"
 
-#: OfflineHelpViewer.py:582
+#: OfflineHelpViewer.py:589
 msgid "Press Tab for next match"
 msgstr "Tab: volgend resultaat"
 
-#: OfflineHelpViewer.py:597
+#: OfflineHelpViewer.py:604
 msgid "Open"
 msgstr "Openen"
 
-#: OfflineHelpViewer.py:600
+#: OfflineHelpViewer.py:607
 msgid "Wiki"
 msgstr "Wiki"
 
-#: OfflineHelpViewer.py:602
+#: OfflineHelpViewer.py:609
 msgid "The Help buttons of Gramps open the wiki in the web browser."
 msgstr "De hulpknoppen van Gramps openen de wiki in de webbrowser."
 
-#: OfflineHelpViewer.py:603
+#: OfflineHelpViewer.py:610
 msgid "PDF"
 msgstr "PDF"
 
-#: OfflineHelpViewer.py:605
+#: OfflineHelpViewer.py:612
 msgid ""
 "The Help buttons of Gramps open this manual, or the addons manual, at the "
 "section for that topic."
 msgstr "De hulpknoppen van Gramps openen deze handleiding, of die van de uitbreidingen, bij het gedeelte over dat onderwerp."
 
-#: OfflineHelpViewer.py:642
+#: OfflineHelpViewer.py:649
 msgid ""
 "Opens this manual in the PDF program of your computer, for example to print "
 "pages"
 msgstr "Opent deze handleiding in het PDF-programma van uw computer, bijvoorbeeld om bladzijden af te drukken"
 
-#: OfflineHelpViewer.py:647 OfflineHelpViewer.py:1551
+#: OfflineHelpViewer.py:654 OfflineHelpViewer.py:1591
 #, python-format
 msgid ""
 "Opens in the web browser:\n"
@@ -316,80 +316,80 @@ msgstr ""
 "Wordt geopend in de webbrowser:\n"
 "%s"
 
-#: OfflineHelpViewer.py:677
+#: OfflineHelpViewer.py:684
 msgid "Places found"
 msgstr "Gevonden plaatsen"
 
-#: OfflineHelpViewer.py:694
+#: OfflineHelpViewer.py:701
 msgid "Download this manual"
 msgstr "Deze handleiding downloaden"
 
-#: OfflineHelpViewer.py:696 OfflineHelpViewer.py:1132 OptionalExtras.py:275
+#: OfflineHelpViewer.py:703 OfflineHelpViewer.py:1164 OptionalExtras.py:275
 msgid "Cancel"
 msgstr "Annuleren"
 
-#: OfflineHelpViewer.py:698
+#: OfflineHelpViewer.py:705
 msgid "Get it with the web browser"
 msgstr "Ophalen met de webbrowser"
 
-#: OfflineHelpViewer.py:720
+#: OfflineHelpViewer.py:727
 msgid "Contents"
 msgstr "Inhoud"
 
-#: OfflineHelpViewer.py:759
+#: OfflineHelpViewer.py:766
 msgid "Hide the table of contents"
 msgstr "Inhoudsopgave verbergen"
 
-#: OfflineHelpViewer.py:760
+#: OfflineHelpViewer.py:767
 msgid "Show the table of contents"
 msgstr "Inhoudsopgave tonen"
 
-#: OfflineHelpViewer.py:773
+#: OfflineHelpViewer.py:780
 msgid "The match shown now. Press Tab for the next one."
 msgstr "De treffer die nu getoond wordt. Druk op Tab voor de volgende."
 
-#: OfflineHelpViewer.py:774
+#: OfflineHelpViewer.py:781
 msgid "Another match"
 msgstr "Nog een treffer"
 
-#: OfflineHelpViewer.py:781
+#: OfflineHelpViewer.py:788
 msgid "Drag over text to select it. The right mouse button has more."
 msgstr "Sleep over tekst om die te selecteren. De rechtermuisknop biedt meer."
 
-#: OfflineHelpViewer.py:820
+#: OfflineHelpViewer.py:853
 msgid ""
 "Gramps can show its manual here. It needs a small PDF reader from pypi.org, "
 "and the manual from the Gramps files on SourceForge. They have to be "
 "downloaded once."
 msgstr "Gramps kan zijn handleiding hier tonen. Daarvoor zijn een kleine PDF-lezer van pypi.org nodig en de handleiding uit de Gramps-bestanden op SourceForge. Ze hoeven maar één keer gedownload te worden."
 
-#: OfflineHelpViewer.py:826
+#: OfflineHelpViewer.py:859
 #, python-format
 msgid "Download the PDF reader and the manual (%d MB)"
 msgstr "PDF-lezer en handleiding downloaden (%d MB)"
 
-#: OfflineHelpViewer.py:828
+#: OfflineHelpViewer.py:861
 msgid ""
 "To show the manual, Gramps needs a small PDF reader from pypi.org. It has to "
 "be downloaded once."
 msgstr "Om de handleiding te tonen heeft Gramps een kleine PDF-lezer van pypi.org nodig. Die hoeft maar één keer gedownload te worden."
 
-#: OfflineHelpViewer.py:830
+#: OfflineHelpViewer.py:863
 #, python-format
 msgid "Download the PDF reader (%d MB)"
 msgstr "PDF-lezer downloaden (%d MB)"
 
-#: OfflineHelpViewer.py:842
+#: OfflineHelpViewer.py:875
 #, python-format
 msgid "There is no manual PDF in %s"
 msgstr "Er staat geen PDF-handleiding in %s"
 
-#: OfflineHelpViewer.py:886 OfflineHelpViewer.py:982
+#: OfflineHelpViewer.py:919 OfflineHelpViewer.py:1013
 #, python-format
 msgid "%s (not downloaded)"
 msgstr "%s (niet gedownload)"
 
-#: OfflineHelpViewer.py:948
+#: OfflineHelpViewer.py:979
 #, python-format
 msgid ""
 "This is in %(shown)s, not in the language of Gramps.\n"
@@ -398,20 +398,20 @@ msgstr ""
 "Dit is in %(shown)s, niet in de taal van Gramps.\n"
 "Klik om terug te gaan naar %(usual)s."
 
-#: OfflineHelpViewer.py:980
+#: OfflineHelpViewer.py:1011
 msgid "Language"
 msgstr "Taal"
 
-#: OfflineHelpViewer.py:985
+#: OfflineHelpViewer.py:1016
 msgid "Page view"
 msgstr "Bladzijdeweergave"
 
-#: OfflineHelpViewer.py:1030 OptionalExtras.py:92 OptionalExtras.py:360
+#: OfflineHelpViewer.py:1061 OptionalExtras.py:92 OptionalExtras.py:360
 #, python-format
 msgid "%d MB"
 msgstr "%d MB"
 
-#: OfflineHelpViewer.py:1032
+#: OfflineHelpViewer.py:1063
 msgid ""
 "Gramps did not keep the file: it is not the one that this addon expects. It "
 "may be damaged, or newer than the list of manuals.\n"
@@ -421,7 +421,7 @@ msgstr ""
 "Gramps heeft het bestand niet bewaard: het is niet het bestand dat deze uitbreiding verwacht. Het is misschien beschadigd, of nieuwer dan de lijst met handleidingen.\n\n"
 "Probeer het later opnieuw, of zoek een nieuwere versie van de uitbreiding Offline hulp (Offline Help)."
 
-#: OfflineHelpViewer.py:1036
+#: OfflineHelpViewer.py:1067
 #, python-format
 msgid ""
 "The download did not work. %(problem)s\n"
@@ -434,87 +434,87 @@ msgstr ""
 "U kunt het opnieuw proberen, of de PDF ophalen met de webbrowser. Bewaar die als %(file)s in deze map en start Gramps opnieuw:\n"
 "%(folder)s"
 
-#: OfflineHelpViewer.py:1041
+#: OfflineHelpViewer.py:1072
 #, python-format
 msgid "Downloading %s"
 msgstr "%s wordt gedownload"
 
-#: OfflineHelpViewer.py:1043
+#: OfflineHelpViewer.py:1074
 #, python-format
 msgid ""
 "%(title)s is not on this computer yet. It is a PDF of %(size)s, from the "
 "Gramps files on SourceForge."
 msgstr "%(title)s staat nog niet op deze computer. Het is een PDF van %(size)s, uit de Gramps-bestanden op SourceForge."
 
-#: OfflineHelpViewer.py:1064
+#: OfflineHelpViewer.py:1095
 #, python-format
 msgid "Get the older manual of %s"
 msgstr "De oudere handleiding van %s ophalen"
 
-#: OfflineHelpViewer.py:1074
+#: OfflineHelpViewer.py:1105
 #, python-format
 msgid "%(got)d of %(total)d MB"
 msgstr "%(got)d van %(total)d MB"
 
-#: OfflineHelpViewer.py:1144
+#: OfflineHelpViewer.py:1176
 #, python-format
 msgid "Downloading: %(got)d of %(total)d MB"
 msgstr "Bezig met downloaden: %(got)d van %(total)d MB"
 
-#: OfflineHelpViewer.py:1150
+#: OfflineHelpViewer.py:1182
 #, python-format
 msgid "The download did not work. %s"
 msgstr "Het downloaden is niet gelukt. %s"
 
-#: OfflineHelpViewer.py:1225
+#: OfflineHelpViewer.py:1257
 #, python-format
 msgid "Cannot open %(file)s: %(error)s"
 msgstr "Kan %(file)s niet openen: %(error)s"
 
-#: OfflineHelpViewer.py:1312
+#: OfflineHelpViewer.py:1350
 #, python-format
 msgid "No heading found for: %s"
 msgstr "Geen kop gevonden voor: %s"
 
-#: OfflineHelpViewer.py:1365
+#: OfflineHelpViewer.py:1405
 #, python-format
 msgid "Heading, page %(page)d, %(chapter)s"
 msgstr "Kop, bladzijde %(page)d, %(chapter)s"
 
-#: OfflineHelpViewer.py:1380
+#: OfflineHelpViewer.py:1420
 #, python-format
 msgid "Page %(page)d, %(chapter)s"
 msgstr "Bladzijde %(page)d, %(chapter)s"
 
-#: OfflineHelpViewer.py:1380
+#: OfflineHelpViewer.py:1420
 #, python-format
 msgid " (%(more)d more)"
 msgstr " (nog %(more)d)"
 
-#: OfflineHelpViewer.py:1407
+#: OfflineHelpViewer.py:1447
 msgid "Searching..."
 msgstr "Bezig met zoeken..."
 
-#: OfflineHelpViewer.py:1407
+#: OfflineHelpViewer.py:1447
 msgid "Nothing found"
 msgstr "Niets gevonden"
 
-#: OfflineHelpViewer.py:1409
+#: OfflineHelpViewer.py:1449
 #, python-format
 msgid "%d found"
 msgstr "%d gevonden"
 
-#: OfflineHelpViewer.py:1411
+#: OfflineHelpViewer.py:1451
 #, python-format
 msgid "%(number)d of %(count)d"
 msgstr "%(number)d van %(count)d"
 
-#: OfflineHelpViewer.py:1550
+#: OfflineHelpViewer.py:1590
 #, python-format
 msgid "Go to page %d"
 msgstr "Ga naar bladzijde %d"
 
-#: OfflineHelpViewer.py:1576
+#: OfflineHelpViewer.py:1616
 #, python-format
 msgid "of %d"
 msgstr "van %d"
@@ -534,8 +534,8 @@ msgstr "De hulp opent bij het gedeelte over wat u in Gramps aan het doen bent, z
 #: OptionalExtras.py:134
 msgid ""
 "Offline Help is on now: User Manual and the Help buttons open the manual. To "
-"go back, choose Use Wiki Help in the Help menu."
-msgstr "De offline hulp staat nu aan: Handleiding en de hulpknoppen openen de handleiding. Kies 'Hulp op de wiki gebruiken' in het menu Hulp om terug te gaan."
+"go back, choose Restore Wiki Help in the Help menu."
+msgstr "De offline hulp staat nu aan: Handleiding en de hulpknoppen openen de handleiding. Kies 'Terug naar hulp op de wiki' in het menu Hulp om terug te gaan."
 
 #: OptionalExtras.py:158
 msgid "Use an offline PDF manual for addons too"

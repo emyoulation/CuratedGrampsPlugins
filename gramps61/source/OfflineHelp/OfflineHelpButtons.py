@@ -26,12 +26,12 @@ the address of a wiki page and hands it to display_url() of the same module.
 load_on_reg() puts help_url() in the place of display_url() when Gramps
 starts. No file of Gramps is changed.
 
-add_menu_item() adds a switch to the Help menu: Use offline Help, or Use Wiki
+add_menu_item() adds a switch to the Help menu: Enable offline Help, or Restore Wiki
 Help. When the PDF reader or the manual is missing, it opens the tab Optional
 extras of Addon Marketplace.
 
 This is off until the person chooses PDF, next to the button Open, in the
-Offline Help gramplet or in the window, or Use offline Help in the Help menu.
+Offline Help gramplet or in the window, or Enable offline Help in the Help menu.
 The wiki page opens in the browser, as before, when
 - Wiki is chosen there,
 - the address is not a page of the user manual or of an addon,
@@ -129,7 +129,7 @@ def load_on_reg(dbstate, uistate, _plugin):
 
 
 def add_menu_item(dbstate, uistate):
-    """Below Help > User Manual: "Use offline Help" or "Use Wiki Help". It is
+    """Below Help > User Manual: "Enable offline Help" or "Restore Wiki Help". It is
     a second switch for the radio buttons Wiki and PDF of the viewer."""
     try:
         manager = uistate.uimanager
@@ -142,7 +142,7 @@ def add_menu_item(dbstate, uistate):
             above = manager.et_xml.find(".//item/attribute[.='win.UserManual']/..")
             section = manager.et_xml.find(".//item/attribute[.='win.UserManual']/../..")
             item = ElementTree.Element("item")
-            for name, text in (("action", "win." + ACTION), ("label", _("Use _offline Help"))):
+            for name, text in (("action", "win." + ACTION), ("label", _("Enable _offline Help"))):
                 ElementTree.SubElement(item, "attribute", name=name).text = text
             section.insert(list(section).index(above) + 1, item)
         # The setting is read when Gramps has started, so it does not wait
@@ -157,7 +157,14 @@ def find_item(manager):
 
 
 def follow_setting(manager):
-    """Show the label now, and whenever the setting changes."""
+    """Show the label now, and whenever the setting changes. Turn on offline
+    Help first when nobody has chosen yet and all it needs is here, as after
+    the addon was installed again. Nothing would be left to install then, so
+    nothing else would turn it on."""
+    try:
+        get_viewer().use_unless_chosen()
+    except Exception:  # pylint: disable=broad-except
+        LOG.warning("Cannot turn on offline Help", exc_info=True)
     show_label(manager, True)
     get_viewer().CONFIG.connect(
         "help.in-pdf", lambda *_args: GLib.idle_add(show_label, manager))
@@ -166,7 +173,7 @@ def follow_setting(manager):
 
 def show_label(manager, new=False):
     """The label says what a click does. new: the item is not shown yet."""
-    label = _("Use _Wiki Help") if is_on() else _("Use _offline Help")
+    label = _("Restore _Wiki Help") if is_on() else _("Enable _offline Help")
     part = find_item(manager).find("attribute[@name='label']")
     if new or part.text != label:
         part.text = label
@@ -235,17 +242,15 @@ def welcome(files=()):
     """Turn on offline Help, and open the manual at the section about the
     Help menu. files: those just downloaded; a manual among them is the one
     to use from now on. The manual of the addons opens at its first page.
-    Returns "", or why the manual did not open."""
+    The settings come first: the person asked for this by installing it, also
+    when the manual does not open now. Until the reader works, Help opens the
+    wiki. Returns "", or why the manual did not open."""
     try:
         viewer = get_viewer()
-        viewer.refresh_views()  # they do not know the new files yet
-        problem = viewer.OfflineHelpEngine.load_engine()
-        if problem:
-            LOG.warning("Cannot use the PDF reader: %s", problem)
-            return problem
-        if not viewer.can_help_offline():
-            return ""  # only the manual of the addons is here
         manuals = viewer.find_manuals()
+        if not any(manual.kind == "user" for manual in manuals):
+            viewer.refresh_views()
+            return ""  # only the manual of the addons is here
         manual = next((manual for manual in manuals
                        if manual.file in files and manual.kind == "user"), None)
         addons = next((manual for manual in manuals
@@ -254,6 +259,7 @@ def welcome(files=()):
             viewer.CONFIG.set("manual.last", manual.file)
             viewer.save_config()
         viewer.set_help_in_pdf(True)
+        viewer.refresh_views()  # they do not know the new files yet
         return open_manual(manual or addons or viewer.default_manual(manuals, "user"))
     except Exception as err:  # pylint: disable=broad-except
         LOG.warning("Cannot open the manual that was downloaded", exc_info=True)
@@ -262,10 +268,16 @@ def welcome(files=()):
 
 def open_file(name):
     """For Recommended Addons: open a manual that is on this computer.
-    Returns "", or why it did not open."""
+    Returns "", or why it did not open. It also turns on offline Help, unless
+    the person has chosen before: after the addon is installed again, its
+    settings are gone, but the reader and the manual are still here."""
     try:
-        return open_manual(next(
-            manual for manual in get_viewer().find_manuals() if manual.file == name))
+        viewer = get_viewer()
+        manual = next(manual for manual in viewer.find_manuals() if manual.file == name)
+        problem = open_manual(manual)
+        if not problem:
+            viewer.use_unless_chosen()
+        return problem
     except Exception as err:  # pylint: disable=broad-except
         LOG.warning("Cannot open %s", name, exc_info=True)
         return str(err) or err.__class__.__name__
@@ -303,6 +315,11 @@ def open_guide(parent=None):
 def open_manual(manual):
     """Open a manual at the section about the Help menu, or the one of the
     addons at its first page. Returns "", or why it did not open."""
+    # After a start of Gramps, this can be the first use of the reader
+    problem = get_viewer().OfflineHelpEngine.load_engine()
+    if problem:
+        LOG.warning("Cannot use the PDF reader: %s", problem)
+        return problem
     place, link = "top", WIKI_ADDONS
     if manual.kind == "user":
         names = anchors_of(manual)[0].names

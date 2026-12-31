@@ -43,7 +43,7 @@ De reden staat in de kleur voor fouten, onder de tekst naast de knop **Installer
 Er gaat niets stuk als het installeren niet lukt. De hulp opent dan de wiki, net als voorheen.
 
 ## Wisselen tussen handleiding en wiki
-**Hulp > Offline hulp gebruiken** zet de offline hulp aan. Hetzelfde menu-item heet daarna **Hulp op de wiki gebruiken**, en zet haar weer uit. De knoppen **Wiki** en **PDF**, onderaan in het venster van de handleiding, zijn dezelfde schakelaar.
+**Hulp > Offline hulp inschakelen** zet de offline hulp aan. Hetzelfde menu-item heet daarna **Terug naar hulp op de wiki**, en zet haar weer uit. De knoppen **Wiki** en **PDF**, onderaan in het venster van de handleiding, zijn dezelfde schakelaar.
 
 Als de offline hulp aan staat:
 
