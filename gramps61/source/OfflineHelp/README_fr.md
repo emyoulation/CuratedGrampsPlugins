@@ -1,12 +1,12 @@
 # Aide hors ligne
-Un clic sur un bouton d'aide de Gramps, et le manuel s'ouvre à la section sur la tâche en cours : la fenêtre, la vue ou la fonction active. Tout le manuel de Gramps est sur l'ordinateur même, dans une seule fenêtre, avec une recherche qui couvre toutes les pages.
+Une pression sur **F1** ou un clic sur un bouton **Aide** dans Gramps, et le manuel s'ouvre à la section sur ce que l'on est en train de faire. Tout le manuel de Gramps est sur l'ordinateur même, dans une seule fenêtre, avec une recherche qui couvre toutes les pages.
 
 ## Pourquoi un manuel hors ligne ?
 Sans lui, les boutons d'aide de Gramps ouvrent des pages du wiki, sur le site `gramps-project.org`. Cela marche assez bien, tant que l'ordinateur est en ligne et que le site l'est aussi. Chaque clic attend le site, et laisse un onglet de plus dans le navigateur.
 
 Le manuel hors ligne offre la même aide sous une forme plus facile à utiliser :
+- **F1 sait où l'on est.** Dans Gramps, F1 ouvre normalement la première page du manuel, et il faut trouver soi-même la bonne section parmi 500 pages. Ici, F1 regarde ce qui est actif à l'écran : une vue, un Gramplet, un rapport, un outil ou une autre fenêtre. Le manuel s'ouvre alors à la section sur ce sujet. Les boutons **Aide** font de même.
 - **Pas d'attente.** Le site est parfois surchargé. Ses pages s'ouvrent alors lentement, ou pas du tout. Un manuel sur l'ordinateur même est toujours là.
-- **Il suit le travail.** Un clic sur **Aide** dans les Préférences, et le manuel s'ouvre à la section sur les Préférences. Dans une autre fenêtre, le même manuel passe au sujet de cette fenêtre.
 - **Une seule fenêtre, pas une rangée d'onglets.** Le manuel vient au premier plan quand il faut de l'aide. La touche **Échap** ramène au même endroit dans Gramps.
 - **Une recherche qui reste dans le sujet.** Le wiki a des milliers de pages, dans de nombreuses langues et pour de nombreuses versions de Gramps, et une recherche peut y trouver n'importe laquelle. La recherche hors ligne porte sur un seul livre, dans une seule langue, pour une seule version. Les résultats apparaissent pendant la saisie, et **Tab** passe de l'un à l'autre.
 - **Il marche partout.** Aux archives, dans le train, ou là où la connexion est mauvaise.
@@ -16,9 +16,8 @@ Pour l'obtenir, il suffit d'un bouton, une seule fois. Le wiki reste disponible 
 ## Installer le manuel
 Cette partie demande une connexion à Internet. Les images de ce guide montrent Gramps en anglais.
 
-1. Choisir **Aide > Extensions recommandées**.
-![Le menu Aide en anglais, avec Recommended Addons choisi](media/helpMenu.png)
-2. Cliquer sur le premier bouton **Installer**. Il télécharge ensemble le manuel et un petit lecteur PDF : 29 Mo en anglais, ou 34 Mo en allemand. Le lecteur est le module Python libre `pypdfium2`, de `pypi.org`. S'il n'est pas encore là, une fenêtre indique son dossier et demande d'abord l'autorisation. **Annuler** n'installe rien.
+1. Choisir **Aide -> Extensions recommandées**.
+2. Cliquer sur le premier bouton **Installer**. Il télécharge ensemble le manuel et une petite bibliothèque PDF : 29 Mo en anglais, ou 34 Mo en allemand. La bibliothèque est le module Python libre `pypdfium2`, de `pypi.org`. L'aide hors ligne en a besoin pour afficher le manuel dans Gramps. Si elle n'est pas encore là, la liste indique **Manquant : pypdfium2**. Laisser la souris sur cette ligne pour voir d'où elle vient, et dans quel dossier elle va.
 ![La fenêtre des extensions recommandées, avec deux boutons d'installation](media/recommended.png)
 3. Attendre la fin du téléchargement. Pendant ce temps, Gramps reste utilisable, et cette fenêtre peut même être fermée. **Annuler** arrête le téléchargement.
 ![Le premier téléchargement est en cours, avec un bouton pour annuler et une barre de progression](media/installing.png)
@@ -43,7 +42,8 @@ La raison s'affiche dans la couleur des erreurs, sous le texte à côté du bout
 Une installation qui échoue n'abîme rien. L'aide ouvre alors le wiki, comme avant.
 
 ## Passer du manuel au wiki
-**Aide > Activer l'aide hors ligne** active l'aide hors ligne. Le même élément s'appelle ensuite **Rétablir l'aide du wiki**, et la désactive. Les boutons **Wiki** et **PDF**, en bas de la fenêtre du manuel, font la même chose.
+**Aide -> Activer l'aide hors ligne** active l'aide hors ligne. Le même élément s'appelle ensuite **Rétablir l'aide du wiki**, et la désactive. Il n'est dans le menu que si la bibliothèque PDF et un manuel sont installés. En attendant, l'aide ouvre le wiki.
+![Le menu Aide en anglais, avec Enable offline Help choisi](media/helpMenu.png)
 
 Quand l'aide hors ligne est activée :
 
@@ -52,10 +52,21 @@ Quand l'aide hors ligne est activée :
 - Un sujet absent des manuels s'ouvre sur le wiki.
 - Un bouton d'aide qui affiche le README d'une extension ne change pas.
 
+La fenêtre du manuel offre d'autres moyens de choisir :
+- **Wiki** et **PDF**, en bas de la fenêtre, font la même chose.
+- **L'aide ouvre**, dans le menu du **hamburger** (le bouton aux trois traits), propose trois choix : **Le manuel dans Gramps**, **Le wiki dans mon navigateur web** et **Le manuel dans mon logiciel PDF, au début**. Gramps ne peut pas indiquer à un logiciel PDF quelle section afficher.
+- **Un clic droit sur une page** permet d'ouvrir cette section sur le wiki, ou ce manuel dans le logiciel PDF, une seule fois. Les boutons d'aide ne changent pas.
+
+Avec **Ctrl+F1**, l'aide ouvre de nouveau le manuel dans Gramps. Les réglages enregistrés sont aussi effacés : voir « L'aide avec F1 ».
+
+Certains de ces moyens font la même chose. Ils sont tous là pour découvrir lesquels plaisent le plus. Les avis sont les bienvenus sur le [forum de Gramps](https://gramps.discourse.group/t/3773/26).
+
 ## La fenêtre du manuel
+La première fois, la fenêtre s'ouvre à 95 % de la taille de l'écran. Ensuite, elle retient sa taille. **F1** dans cette fenêtre ouvre ce guide à cette section. **F1** une deuxième fois revient en arrière.
+
 ![La fenêtre du manuel en anglais, avec un numéro pour chaque commande](media/GUI-numbered.png)
 
-1. **Hamburger** : le bouton aux trois traits. Il choisit la langue du document et l'affichage des pages : Défilement, Une page ou Une demi-page. Une demi-page montre des lettres plus grandes : d'abord la moitié supérieure de la page, puis la moitié inférieure.
+1. **Hamburger** : le bouton aux trois traits. Il choisit la langue du document et l'affichage des pages : Défilement, Une page ou Une demi-page. Une demi-page montre des lettres plus grandes : d'abord la moitié supérieure de la page, puis la moitié inférieure. **L'aide ouvre** choisit ce que les boutons d'aide ouvrent : voir « Passer du manuel au wiki ».
 2. **Retour** : revient à l'endroit d'avant le dernier saut.
 3. **Numéro de page** : saisir un numéro et appuyer sur Entrée pour aller à cette page.
 4. **Flèches de page** : vont à la page précédente ou suivante.
@@ -67,7 +78,7 @@ Quand l'aide hors ligne est activée :
 10. **Ajuster à la largeur** : rend la page aussi large que la fenêtre.
 11. **Résultat affiché** : en vert. Les autres résultats sont en jaune.
 12. **Sommaire** : le bouton étroit avec un triangle, au bord gauche. Le sommaire glisse par-dessus la page. Choisir un titre pour y aller.
-13. **Page** : laisser la souris sur un lien pour voir où il mène. Un lien vers une page web s'ouvre dans le navigateur. Pour copier du texte, le sélectionner avec la souris, ou double-cliquer sur un mot, puis appuyer sur Ctrl+C. Pour un long passage, cliquer au début, puis maintenir Maj et cliquer à la fin.
+13. **Page** : laisser la souris sur un lien pour voir où il mène. Un lien vers une page web s'ouvre dans le navigateur. Pour copier du texte, le sélectionner avec la souris, ou double-cliquer sur un mot, puis appuyer sur Ctrl+C. Pour un long passage, cliquer au début, puis maintenir Maj et cliquer à la fin. Un clic droit permet aussi d'ouvrir cette section sur le wiki, ou ce manuel dans le logiciel PDF.
 14. **Barre de défilement** : la faire glisser pour parcourir les pages. La molette de la souris fait de même.
 15. **Ouvrir** : ouvre le manuel dans le logiciel PDF de l'ordinateur, par exemple pour imprimer des pages. Quand le choix est sur Wiki, il ouvre la page du wiki. Pour ce guide, c'est la discussion sur le forum de Gramps.
 16. **Wiki et PDF** : font passer tous les boutons d'aide du wiki au manuel, et inversement.
@@ -101,6 +112,14 @@ Si le Gramplet a un README, et si l'extension Markdown Utils est installée, F1 
 **Dans toute autre fenêtre avec un bouton Aide**, comme celle des arbres familiaux : **F1** fait la même chose que ce bouton.
 
 **Dans une vue**, comme celle des individus groupés ou de l'arbre des ancêtres : quand aucun Gramplet n'est actif, **F1** ouvre le manuel à la section sur cette vue. Pour la vue d'une extension, c'est l'aide de cette extension qui s'ouvre. L'entrée du manuel dans le menu **Aide** ouvre le manuel lui-même, comme avant.
+
+**Dans le tableau de bord**, sans arbre familial ou avec un arbre vide : quand aucun Gramplet n'est actif, **F1** ouvre la section sur le choix d'un arbre familial.
+
+**Dans la fenêtre du manuel** : **F1** ouvre ce guide. **F1** une deuxième fois revient en arrière.
+
+**Quand l'aide ouvre le wiki** : **F1** regarde l'écran de la même façon, et ouvre la page du wiki sur ce sujet.
+
+**Ctrl+F1** ouvre la même aide que F1, mais efface d'abord les réglages enregistrés : la taille de la fenêtre, l'affichage des pages, la langue, et le choix entre le manuel et le wiki. Cela permet de repartir de zéro.
 
 ## Chercher dans le manuel
 Il suffit de taper pour lancer une recherche. Le texte apparaît dans le champ **Chercher dans le manuel**, et les résultats s'affichent aussitôt, les titres d'abord. Les majuscules et les accents ne comptent pas. Dans le manuel anglais, chercher des mots anglais.

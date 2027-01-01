@@ -151,6 +151,8 @@ VIEWS = {
     "noteview": ("Notes_List_View", "Notes_Category"),
 }
 GERMAN.update({
+    # The German chapter is shorter: this is the section at the same place
+    "Choosing_a_Family_Tree": "Gramps_starten",
     "Dashboard_Category": "Übersichtkategorie", "People_Category": "Personenkategorie",
     "Tree_View_-_Grouped_People": "Baumansicht_-_Gruppierte_Personen",
     "Relationships_Category": "Beziehungenkategorie", "Families_Category": "Familienkategorie",
@@ -233,14 +235,26 @@ def install_buttons(selection=None, row=None):
     setattr(row, name, on_wiki_clicked)
 
 
+def defaults_for(event):
+    """False for F1, and True for Ctrl+F1, which opens the same help but
+    clears the saved settings first. None for any other key."""
+    held = event.state & Gtk.accelerator_get_default_mod_mask()
+    if event.keyval != Gdk.KEY_F1 or held not in (0, Gdk.ModifierType.CONTROL_MASK):
+        return None
+    return bool(held)
+
+
 def cb_key(_window, event, managed):
     """A key in a window. managed() is the ManagedWindow."""
-    if (event.keyval != Gdk.KEY_F1
-            or event.state & Gtk.accelerator_get_default_mod_mask()):
+    defaults = defaults_for(event)
+    if defaults is None:
         return False
     try:
+        import OfflineHelpButtons
+
         window = managed()
-        return show_help(window) or press_help(getattr(window, "window", None))
+        with OfflineHelpButtons.settings_for(defaults):
+            return show_help(window) or press_help(getattr(window, "window", None))
     except Exception:  # pylint: disable=broad-except
         LOG.warning("Cannot show the help of the report or tool", exc_info=True)
         return False
@@ -279,12 +293,21 @@ def show_view_help(view):
     names = VIEWS.get(view.pdata.id)
     if names is None:
         return False
+    if view.pdata.id == "dashboardview" and not has_people(view.dbstate):
+        # The first thing to do, and not what the Dashboard is
+        open_section(["Getting_started"], ["Choosing_a_Family_Tree"])
+        return True
     address = in_user_manual(["Categories"], names)
     if address:
         display.display_help(address)
     else:  # the wiki
         open_section(["Categories"], names[:1])
     return True
+
+
+def has_people(dbstate):
+    """Whether a Family Tree is open that has at least one person."""
+    return dbstate.is_open() and dbstate.db.get_number_of_people() > 0
 
 
 def press_help(window):

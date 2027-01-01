@@ -108,6 +108,16 @@ def find_target(address, names):
     return None, "none"
 
 
+def page_of(anchor):
+    """(wiki page, section) of an anchor of the user manual: the other way
+    round. The page is as in CHAPTERS. None for another anchor."""
+    # The longest key first: L13-3-Books is in L13-3, but L4-2-Way_Fan_View in L4
+    for page, key in sorted(CHAPTERS.items(), key=lambda item: -len(item[1])):
+        if anchor == key or anchor.startswith(key + "-"):
+            return page, anchor[len(key) + 1:]
+    return None
+
+
 def split_addon(address):
     """(addon, section) of the address of an addon's page on the wiki, or of
     a help_url such as "Addon:Graph_View#Usage"; the addon is None for any

@@ -37,7 +37,7 @@ import logging
 import sys
 from urllib.parse import quote
 
-from gi.repository import Gdk, GLib, GObject, Gtk
+from gi.repository import GLib, GObject, Gtk
 
 from gramps.gen.const import URL_MANUAL_PAGE
 from gramps.gen.plug import PluginRegister
@@ -126,16 +126,23 @@ def active_gramplet(window):
 def cb_key(window, event, gramplet=None, uistate=None):
     """A key in a window. gramplet: the one that the window is for. uistate:
     only for the main window."""
-    if (event.keyval != Gdk.KEY_F1
-            or event.state & Gtk.accelerator_get_default_mod_mask()):
+    defaults = OfflineHelpKeyWindows.defaults_for(event)
+    if defaults is None:
         return False
     try:
-        gramplet = gramplet or active_gramplet(window)
-        if gramplet is None:
+        import OfflineHelpButtons
+
+        with OfflineHelpButtons.settings_for(defaults):
+            gramplet = gramplet or active_gramplet(window)
+            if gramplet is not None:
+                show_help(gramplet)
+                return True
             view = uistate.viewmanager.active_page if uistate else None
-            return bool(view) and OfflineHelpKeyWindows.show_view_help(view)
-        show_help(gramplet)
-        return True
+            if view and OfflineHelpKeyWindows.show_view_help(view):
+                return True
+            if defaults:  # for F1, the menu of Gramps does this
+                display.display_help(URL_MANUAL_PAGE)
+            return defaults
     except Exception:  # pylint: disable=broad-except
         LOG.warning("Cannot show the help of the gramplet or view", exc_info=True)
         return False  # the user manual is better than nothing

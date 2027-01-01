@@ -11,7 +11,8 @@ No file of Gramps is changed. At startup, `OfflineHelpButtons.py` replaces the f
 - `OfflineHelpViewer.py`: the viewer and the gramplet. Its settings are in `OfflineHelpViewer.ini`.
 - `OfflineHelpButtons.py`: the Help buttons, the menu item and the window. `OfflineHelpPlaces.py` finds the place in the manual for a help address.
 - `OfflineHelpKey.py`: F1 in a gramplet. `OfflineHelpKeyWindows.py`: F1 in the window of a report or a tool. It has a table with the sections of the reports and tools of Gramps; its test tells when Gramps has a new one.
-- `OfflineHelpExtras.py`: Help > Recommended Addons. `OptionalExtras.py` is an exact copy of the file in AddonMarketplace. Change it there, and copy it again.
+- `OfflineHelpWindows.py`: puts the manual window and Recommended Addons in the Windows menu of Gramps while they are open.
+- `OfflineHelpExtras.py`: Help -> Recommended Addons. `OptionalExtras.py` is an exact copy of the file in AddonMarketplace. Change it there, and copy it again.
 - `OfflineHelpDownload.py`: the downloads.
 - `OfflineHelpFolders.py`: where the PDFs, the list and the indexes are.
 - `OfflineHelpMatch.py`: finds the same section in a manual of another language.

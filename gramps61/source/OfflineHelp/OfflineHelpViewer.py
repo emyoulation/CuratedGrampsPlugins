@@ -41,7 +41,7 @@ import re
 import shutil
 import sys
 import types
-from urllib.parse import unquote
+from urllib.parse import quote, unquote
 
 from gi.repository import Gdk, GLib, Gtk, Pango
 from gi.repository.GLib import markup_escape_text
@@ -94,8 +94,16 @@ CONFIG = configman.register_manager(MY_PLUGIN_ID, __file__, use_plugins_path=Fal
                                     use_config_path=OfflineHelpFolders.is_built_in())
 CONFIG.register("manual.last", "")
 CONFIG.register("help.in-pdf", False)  # the Help buttons open the PDF manuals
+CONFIG.register("help.in-program", False)  # and then in the PDF program of the computer
 CONFIG.register("help.chosen", False)  # that was chosen, by the person or an installation
 CONFIG.register("view.mode", "scroll")  # or page, half: see OfflineHelpPages.set_mode()
+CONFIG.register("window.width", 0)  # of the manual window; 0: nobody changed its size yet
+CONFIG.register("window.height", 0)
+CONFIG.register("window.maximized", False)
+
+
+# True while Ctrl+F1 is handled: the manual window opens anew
+use_defaults = False
 
 
 def read_meta(path):
@@ -629,6 +637,11 @@ class ManualView:
         if set_help_in_pdf(pdf.get_active()) and pdf.get_active():
             self.offer_for_help()
 
+    def set_help(self, target):
+        """Chosen in the menu: the same as Wiki and PDF, and one more."""
+        if set_help_in_pdf(target != "wiki", target == "program") and target != "wiki":
+            self.offer_for_help()
+
     def set_wiki(self, link, browse):
         """The wiki page to open, and the function that opens it."""
         self.wiki_link, self.browse_wiki = link, browse
@@ -654,15 +667,63 @@ class ManualView:
                 _("Opens in the web browser:\n%s") % self.web_page())
 
     def cb_open(self, _button):
-        if not self.pdf.get_active():
-            # Not display_url() as it is now: that can lead back to the PDF
-            browse = self.browse_wiki or getattr(
-                display.display_url, "manual_pdf_original", display.display_url)
-            browse(self.web_page())
-        elif self.manual is not None:
+        if self.pdf.get_active():
+            self.open_program()
+        else:
+            self.open_wiki(self.web_page())
+
+    def open_wiki(self, address):
+        # Not display_url() as it is now: that can lead back to the PDF
+        browse = self.browse_wiki or getattr(
+            display.display_url, "manual_pdf_original", display.display_url)
+        browse(address)
+
+    def open_program(self):
+        if self.manual is not None:
             # Gramps uses the second argument only for the parent of an error message
             open_file_with_default_application(
                 self.manual.path, types.SimpleNamespace(window=self.box.get_toplevel()))
+
+    def page_menu(self, page, down):
+        """What a right click on a page can open, besides copying."""
+        items = []
+        address = self.wiki_section(page, down)
+        if address:
+            items.append((_("Open this section on the wiki"),
+                          lambda: self.open_wiki(address)))
+        items.append((_("Open this manual in my PDF program"), self.open_program))
+        return items
+
+    def wiki_section(self, page, down):
+        """The address on the wiki of the section at a place in the manual, or
+        None: before the first section, or in the guide to this addon."""
+        here = page, down
+        if self.manual.kind == "addons":
+            title = next((chapter[0] for chapter in reversed(self.places.chapters)
+                          if chapter[1:] <= here), None)
+            if title is None or title == self.places.chapters[0][0]:  # the contents
+                return None
+            return URL_WIKISTRING + "Addon:" + quote(title.replace(" ", "_"))
+        if self.manual.kind != "user":
+            return None
+        before = []
+        for name, _heading, number in self.anchors.rows:
+            # An anchor can count for the next page: see Places
+            if page - 1 <= number <= page + 1:
+                place = self.places.of_name(name)
+                if place and place <= here:
+                    before.append((place, name))
+            elif number < page - 1:
+                before[:] = [((number - 1, 0), name)]
+        known = [OfflineHelpPlaces.page_of(name) for _place, name in
+                 sorted(before, key=lambda item: item[0])]
+        if not known or known[-1] is None:
+            return None
+        chapter, section = known[-1]
+        return "%sGramps_%s_Wiki_Manual_-_%s%s%s" % (
+            URL_WIKISTRING, self.manual.version, quote(chapter, safe=":"),
+            "" if self.manual.lang == "en" else "/" + self.manual.lang,
+            section and "#" + section)
 
     @staticmethod
     def name_button(button, name):
@@ -1014,6 +1075,13 @@ class ManualView:
              for known in self.in_group(manual.group if manual else "user")],
             manual.file if manual else None, self.chooser.set_active_id)
         self.add_to_menu(_("Page view"), self.MODES, self.view_mode, self.set_view_mode)
+        self.add_to_menu(
+            _("Help opens"),
+            [("gramps", _("The manual in Gramps")),
+             ("wiki", _("The wiki in my web browser")),
+             ("program", _("The manual in my PDF program, at its start"))],
+            "wiki" if not CONFIG.get("help.in-pdf")
+            else "program" if CONFIG.get("help.in-program") else "gramps", self.set_help)
         self.menu.show_all()
         return False
 
@@ -1155,9 +1223,6 @@ class ManualView:
         running = OfflineHelpDownload.Together.now
         if running:
             running.cancel()
-            return
-        if OfflineHelpEngine.load_engine() and not OfflineHelpDownload.allow_reader(
-                self.box.get_toplevel()):
             return
         self.trouble = ""
         self.watch_together(OfflineHelpDownload.start_together(
@@ -1306,6 +1371,7 @@ class ManualView:
         self.pages.connect("pressed", lambda _pages: self.contents.set_active(False))
         self.pages.describe = self.describe_link
         self.pages.describe_spot = self.describe_spot
+        self.pages.more_items = self.page_menu
         self.pages.connect("pressed", self.cb_tip_seen)
         self.place_for_pages.pack_start(self.pages, True, True, 0)
         self.pages.show()
@@ -1646,6 +1712,16 @@ class ManualView:
         if self.pages is not None:
             self.pages.set_mode(mode)
 
+    def show_mode(self, mode, fit=False):
+        """Use a page view without saving it. fit: also undo the zoom."""
+        if fit or mode != self.view_mode:
+            self.view_mode = mode
+            if self.pages is not None:
+                offset = self.pages.layout.offset
+                self.pages.set_mode(mode)
+                self.pages.change(self.pages.layout.move_to, offset, 0)
+            GLib.idle_add(self.fill_menu)
+
     def cb_zoom_in(self, _button):
         if self.pages is not None:
             self.pages.change(self.pages.layout.zoom_by, 1)
@@ -1662,11 +1738,20 @@ class ManualView:
 # -------------------------------------------------------------------------
 # The gramplet
 # -------------------------------------------------------------------------
-def set_help_in_pdf(wanted):
+def set_help_in_pdf(wanted, program=None):
     """Where the Help buttons go. The radio buttons of every viewer and the
-    item in the Help menu show it. Returns False when it was so already."""
+    item in the Help menu show it. program: to the PDF program of the computer.
+    None keeps that while it is PDF, and else it is the viewer. Returns False
+    when it was wiki or PDF already."""
     global offline_after_download
     offline_after_download = False
+    if program is None:
+        program = CONFIG.get("help.in-pdf") and CONFIG.get("help.in-program")
+    if bool(wanted and program) != CONFIG.get("help.in-program"):
+        CONFIG.set("help.in-program", bool(wanted and program))
+        save_config()
+    for view in ManualView.views:
+        GLib.idle_add(view.fill_menu)
     if not CONFIG.get("help.chosen"):
         CONFIG.set("help.chosen", True)
         save_config()
@@ -1693,9 +1778,25 @@ def use_unless_chosen():
         set_help_in_pdf(True)
 
 
+def clear_settings():
+    """Forget all that was chosen, as when the addon has just been installed.
+    Help opens the manual then, if all it needs is here."""
+    for key in ("manual.last", "view.mode", "window.width", "window.height",
+                "window.maximized"):
+        CONFIG.reset(key)
+    for view in ManualView.views:
+        view.last_of.clear()
+        view.show_mode(CONFIG.get("view.mode"), fit=True)
+    offline = can_help_offline()
+    set_help_in_pdf(offline, False)
+    CONFIG.set("help.chosen", offline)  # the wiki was not chosen: see use_unless_chosen()
+    save_config()
+
+
 # True after "Enable offline Help" was chosen while something was missing: it
 # goes on as soon as that has been downloaded
 offline_after_download = False
+when_changed = []  # called after a download: the Help menu looks what is here
 
 
 def refresh_views():
@@ -1704,6 +1805,8 @@ def refresh_views():
     if offline_after_download and can_help_offline():
         set_help_in_pdf(True)
     use_unless_chosen()
+    for call in when_changed:
+        call()
     return False
 
 

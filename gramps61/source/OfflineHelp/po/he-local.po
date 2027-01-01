@@ -25,8 +25,8 @@ msgstr "עזרה לא מקוונת"
 msgid ""
 "Shows the Gramps reference manuals from PDF files on this computer. It "
 "searches them, and goes to a heading. It needs the Python module pypdfium2, "
-"and asks before it installs that."
-msgstr "מציג את מדריכי העיון של Gramps מקובצי PDF שבמחשב זה. מאפשר לחפש בהם ולעבור לכותרת. נדרש מודול Python בשם pypdfium2, והוא מותקן רק לאחר בקשת אישור."
+"which Recommended Addons in the Help menu can install."
+msgstr "מציג את מדריכי העיון של Gramps מקובצי PDF שבמחשב זה. מאפשר לחפש בהם ולעבור לכותרת. נדרש מודול Python בשם pypdfium2, ואפשר להתקין אותו דרך \"תוספים מומלצים\" בתפריט עזרה."
 
 #: OfflineHelp.gpr.py:62
 msgid "Offline Help switch, buttons and F1"
@@ -36,10 +36,11 @@ msgstr "עזרה לא מקוונת: מתג, כפתורי העזרה ו־F1"
 msgid ""
 "The Help buttons of Gramps can open the manual PDF on this computer at the "
 "section for that topic. Turn it on with Enable offline Help in the Help "
-"menu. A topic that is not in the PDF opens on the wiki. F1 in a gramplet "
-"opens the help of that gramplet. The Help menu also gets Recommended Addons. "
-"It needs the Python module pypdfium2, and asks before it installs that."
-msgstr "כפתורי העזרה של Gramps יכולים לפתוח את מדריך ה־PDF שבמחשב זה בסעיף על אותו נושא. ההפעלה היא באמצעות \"הפעלת עזרה לא מקוונת\" בתפריט עזרה. נושא שאינו ב־PDF נפתח בוויקי. F1 בתוך גרמפלט פותח את העזרה של אותו גרמפלט. לתפריט עזרה נוסף גם \"תוספים מומלצים\". נדרש מודול Python בשם pypdfium2, והוא מותקן רק לאחר בקשת אישור."
+"menu. A topic that is not in the PDF opens on the wiki. F1 opens the help "
+"for what is active: a view, a gramplet, a report, a tool or another window. "
+"The Help menu also gets Recommended Addons. It needs the Python module "
+"pypdfium2, which Recommended Addons in the Help menu can install."
+msgstr "כפתורי העזרה של Gramps יכולים לפתוח את מדריך ה־PDF שבמחשב זה בסעיף על אותו נושא. ההפעלה היא באמצעות \"הפעלת עזרה לא מקוונת\" בתפריט עזרה. נושא שאינו ב־PDF נפתח בוויקי. F1 פותח את העזרה על מה שפעיל: תצוגה, גרמפלט, דוח, כלי או חלון אחר. לתפריט עזרה נוסף גם \"תוספים מומלצים\". נדרש מודול Python בשם pypdfium2, ואפשר להתקין אותו דרך \"תוספים מומלצים\" בתפריט עזרה."
 
 #: OfflineHelpButtons.py:145 OfflineHelpButtons.py:176
 msgid "Enable _offline Help"
@@ -74,30 +75,6 @@ msgstr "האתר שלח דף אינטרנט ולא את ה־PDF. יש רשתות
 #: OfflineHelpDownload.py:136 OfflineHelpEngine.py:163
 msgid "The connection was lost. Try again."
 msgstr "החיבור נותק. יש לנסות שוב."
-
-#: OfflineHelpDownload.py:211
-msgid "Install a Python module too?"
-msgstr "להתקין גם מודול Python?"
-
-#: OfflineHelpDownload.py:214
-#, python-format
-msgid ""
-"To show the manual, Gramps needs a PDF reader: the free Python module "
-"%(module)s. It is not part of Gramps.\n"
-"\n"
-"It comes from pypi.org (about %(size)d MB), and goes in this folder:\n"
-"%(folder)s\n"
-"\n"
-"Other addons can use it too. It stays there when Offline Help is removed."
-msgstr ""
-"כדי להציג את המדריך, Gramps זקוק לקורא PDF: מודול Python חופשי בשם %(module)s. הוא אינו חלק מ־Gramps.\n\n"
-"הוא מגיע מ־pypi.org (כ־%(size)d מ״ב) ונשמר בתיקייה זו:\n"
-"%(folder)s\n\n"
-"גם תוספים אחרים יכולים להשתמש בו. הוא נשאר שם כשמסירים את העזרה הלא מקוונת."
-
-#: OfflineHelpDownload.py:222
-msgid "Install"
-msgstr "התקנה"
 
 #: OfflineHelpDownload.py:222 OfflineHelpViewer.py:703
 #: OfflineHelpViewer.py:1167 OptionalExtras.py:299
@@ -566,18 +543,18 @@ msgstr "העזרה הלא מקוונת פועלת כעת: \"מדריך למשת�
 
 #: OptionalExtras.py:144
 #, python-format
-msgid "PDF reader %s"
-msgstr "קורא PDF %s"
+msgid "PDF library %s"
+msgstr "ספריית PDF %s"
 
 #: OptionalExtras.py:167
-msgid "Install the PDF reader"
-msgstr "התקנת קורא ה־PDF"
+msgid "Install the library for the PDF viewer"
+msgstr "התקנת הספרייה עבור מציג ה־PDF"
 
 #: OptionalExtras.py:168
 msgid ""
-"The manual is on this computer, but the PDF reader that shows it is missing. "
-"Without it, the Help buttons open the wiki."
-msgstr "המדריך נמצא במחשב זה, אבל חסר קורא ה־PDF שמציג אותו. בלעדיו כפתורי העזרה פותחים את הוויקי."
+"The manual is on this computer, but the PDF viewer in Gramps needs a library "
+"to show it. Without that library, the Help buttons open the wiki."
+msgstr "המדריך נמצא במחשב זה, אבל מציג ה־PDF של Gramps זקוק לספרייה כדי להציג אותו. בלי הספרייה הזו כפתורי העזרה פותחים את הוויקי."
 
 #: OptionalExtras.py:175
 msgid "Use an offline PDF manual for addons too"
@@ -648,3 +625,41 @@ msgstr "ההתקנה לא הצליחה. %s"
 #, python-format
 msgid "%(got)s of %(total)s"
 msgstr "%(got)s מתוך %(total)s"
+
+#: OptionalExtras.py
+#, python-format
+msgid ""
+"The PDF library comes from pypi.org, and goes in this folder:\n"
+"%s"
+msgstr ""
+"ספריית ה־PDF מגיעה מ־pypi.org ונשמרת בתיקייה זו:\n"
+"%s"
+
+#: OptionalExtras.py
+#, python-format
+msgid "Missing: %s"
+msgstr "חסר: %s"
+
+#: OfflineHelpViewer.py
+msgid "Help opens"
+msgstr "העזרה פותחת"
+
+#: OfflineHelpViewer.py
+msgid "The manual in Gramps"
+msgstr "את המדריך ב־Gramps"
+
+#: OfflineHelpViewer.py
+msgid "The wiki in my web browser"
+msgstr "את הוויקי בדפדפן"
+
+#: OfflineHelpViewer.py
+msgid "The manual in my PDF program, at its start"
+msgstr "את המדריך בתוכנת ה־PDF, בתחילתו"
+
+#: OfflineHelpViewer.py
+msgid "Open this section on the wiki"
+msgstr "פתיחת הסעיף הזה בוויקי"
+
+#: OfflineHelpViewer.py
+msgid "Open this manual in my PDF program"
+msgstr "פתיחת המדריך הזה בתוכנת ה־PDF"

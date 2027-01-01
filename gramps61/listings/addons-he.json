@@ -15,7 +15,7 @@
     "i": "AddonMarketplace",
     "t": 6,
     "d": "Replaces the Addon Manager with the Addon Marketplace: clickable filter lozenges, Update and Downgrade buttons, and a project dialog that tests web and local addon repositories. To switch it off, hide this plugin and restart Gramps.",
-    "v": "0.1.11",
+    "v": "0.1.12",
     "g": "6.1",
     "s": 1,
     "z": "AddonMarketplace.addon.tgz",
@@ -230,25 +230,25 @@
     "i": "FamilyNetwork",
     "t": 10,
     "d": "A node and edge graph of the families and people up to three steps from the Active Family. Click a family to make it the Active Family, or a person to make them the Active Person.",
-    "v": "0.0.7",
+    "v": "0.0.8",
     "g": "6.1",
     "s": 1,
     "z": "FamilyNetwork.addon.tgz",
     "h": "https://gramps.discourse.group/t/10398/4"
   },
   {
+    "do": [
+      "FamilyNetwork"
+    ],
     "n": "Family Network 3D",
     "i": "FamilyNetwork3D",
     "t": 10,
     "d": "The Family Network graph with time as the third dimension: each person is a line from birth to death. Turn it to look from above, from the side or tilted. Needs the Family Network addon.",
-    "v": "0.0.3",
+    "v": "0.0.4",
     "g": "6.1",
     "s": 1,
     "z": "FamilyNetwork3D.addon.tgz",
-    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/FamilyNetwork3D",
-    "do": [
-      "FamilyNetwork"
-    ]
+    "h": "https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/gramps61/source/FamilyNetwork3D"
   },
   {
     "n": "Family Role Reversal",
@@ -772,8 +772,8 @@
     "n": "עזרה לא מקוונת",
     "i": "OfflineHelpViewer",
     "t": 10,
-    "d": "Shows the Gramps reference manuals from PDF files on this computer. It searches them, and goes to a heading. It needs the Python module pypdfium2, and asks before it installs that.",
-    "v": "0.0.4",
+    "d": "מציג את מדריכי העיון של Gramps מקובצי PDF שבמחשב זה. מאפשר לחפש בהם ולעבור לכותרת. נדרש מודול Python בשם pypdfium2, ואפשר להתקין אותו דרך \"תוספים מומלצים\" בתפריט עזרה.",
+    "v": "0.0.5",
     "g": "6.1",
     "s": 1,
     "z": "OfflineHelp.addon.tgz",
@@ -783,8 +783,8 @@
     "n": "עזרה לא מקוונת: מתג, כפתורי העזרה ו־F1",
     "i": "OfflineHelpButtons",
     "t": 6,
-    "d": "The Help buttons of Gramps can open the manual PDF on this computer at the section for that topic. Turn it on with Enable offline Help in the Help menu. A topic that is not in the PDF opens on the wiki. F1 in a gramplet opens the help of that gramplet. The Help menu also gets Recommended Addons. It needs the Python module pypdfium2, and asks before it installs that.",
-    "v": "0.0.4",
+    "d": "כפתורי העזרה של Gramps יכולים לפתוח את מדריך ה־PDF שבמחשב זה בסעיף על אותו נושא. ההפעלה היא באמצעות \"הפעלת עזרה לא מקוונת\" בתפריט עזרה. נושא שאינו ב־PDF נפתח בוויקי. F1 פותח את העזרה על מה שפעיל: תצוגה, גרמפלט, דוח, כלי או חלון אחר. לתפריט עזרה נוסף גם \"תוספים מומלצים\". נדרש מודול Python בשם pypdfium2, ואפשר להתקין אותו דרך \"תוספים מומלצים\" בתפריט עזרה.",
+    "v": "0.0.5",
     "g": "6.1",
     "s": 1,
     "z": "OfflineHelp.addon.tgz",

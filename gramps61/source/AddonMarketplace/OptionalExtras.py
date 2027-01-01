@@ -31,7 +31,7 @@ import logging
 import os
 import sys
 
-from gi.repository import GLib, Gtk, Pango
+from gi.repository import GdkPixbuf, GLib, Gtk, Pango
 
 from gramps.gen.const import GRAMPS_LOCALE as glocale, LIB_PATH
 from gramps.gen.plug import PluginRegister
@@ -42,6 +42,7 @@ except ValueError:
     _trans = glocale.translation
 _ = _trans.gettext
 
+HERE = os.path.dirname(os.path.abspath(__file__))
 LOG = logging.getLogger(".AddonMarketplace")
 
 READY, GET, NEEDS_ADDON = "ready", "get", "addon"
@@ -63,7 +64,8 @@ class Extra:
         self.path = ""  # of its file, once it is here
         self.open = None  # shows it; returns "" or why that did not work
         self.contents = ""  # what the button installs
-        self.allow = None  # asks permission before the download, if needed
+        self.missing = ""  # the Python module that it needs and that is not here
+        self.source = ""  # where a Python module comes from, and where it goes
 
 
 def plugin_folder(plugin_id):
@@ -141,14 +143,18 @@ def manual_extras():
                     else _("Gramps Reference Manual"))
             parts.append("%s (%s)" % (name, megabytes(item["bytes"])))
         if reader:
-            parts.append(_("PDF reader %s") % "pypdfium2 (%s)" % megabytes(download.READER_BYTES))
+            parts.append(_("PDF library %s") % "pypdfium2 (%s)" % megabytes(download.READER_BYTES))
         result.contents = ", ".join(parts)
         if item and result.state == READY:
             result.path = os.path.normpath(here[item["file"]])
             result.open = lambda: load_from(
                 folder, "OfflineHelpButtons").open_file(item["file"])
-        if reader:  # an Offline Help before 0.0.4 cannot ask
-            result.allow = getattr(download, "allow_reader", None)
+        if reader:
+            # No question first: for 4 MB that is more annoying than useful.
+            # The line below the text names the module, and this is the rest.
+            result.missing = "pypdfium2"
+            result.source = _("The PDF library comes from pypi.org, and goes in "
+                              "this folder:\n%s") % LIB_PATH
         if warn:
             result.warning = download.no_translation(item)
         # Only one runs at a time. The viewer can have started it.
@@ -164,9 +170,10 @@ def manual_extras():
 
     if reader and main and main["file"] in here:
         # Say what is missing, not what the addon is good for
-        title = _("Install the PDF reader")
-        gain = _("The manual is on this computer, but the PDF reader that shows it "
-                 "is missing. Without it, the Help buttons open the wiki.")
+        title = _("Install the library for the PDF viewer")
+        gain = _("The manual is on this computer, but the PDF viewer in Gramps needs "
+                 "a library to show it. Without that library, the Help buttons "
+                 "open the wiki.")
     result = [extra("manuals", title, gain, main, warn=True)]
     ready = not reader and any(
         item["kind"] == "manual" and item["file"] in here for item in listed)
@@ -176,9 +183,10 @@ def manual_extras():
             _("The Help buttons of addons then open the Gramps Addon Reference "
               "Manual, when it has a chapter about that addon."), addons, warn=True)
         if not ready:  # without the first one, offline Help does not work
-            second.allow = None
+            second.missing = second.source = ""
             if addons["file"] in here:
                 second.state = READY
+                second.contents = ""  # the first one gets the library
             else:
                 second.size = megabytes(addons["bytes"])
                 second.contents = "%s (%s)" % (_("Gramps Addon Reference Manual"), second.size)
@@ -215,6 +223,35 @@ def list_extras():
 # -------------------------------------------------------------------------
 # The tab
 # -------------------------------------------------------------------------
+# The signs of the Addon Marketplace, for what is missing and what is here
+WARNING, INSTALLED = "warning.png", "installed.svg"
+
+
+def sign(name, size=16):
+    """The picture of a sign, or None. The warning is the one of the desktop,
+    in color, when there is one."""
+    theme = Gtk.IconTheme.get_default() if name == WARNING else None
+    found = theme and theme.lookup_icon("dialog-warning", size, (
+        Gtk.IconLookupFlags.FORCE_REGULAR | Gtk.IconLookupFlags.FORCE_SIZE))
+    try:
+        if found:
+            return found.load_icon()
+        return GdkPixbuf.Pixbuf.new_from_file_at_size(
+            os.path.join(HERE, "media", name), size, size)
+    except GLib.Error:
+        LOG.warning("Cannot show the sign %s", name, exc_info=True)
+        return None
+
+
+def icon_line(name, text):
+    """A sign with a text after it."""
+    line, image = Gtk.Box(spacing=4), Gtk.Image()
+    image.set_from_pixbuf(sign(name))
+    line.pack_start(image, False, False, 0)
+    line.pack_start(text_label(text), True, True, 0)
+    return line
+
+
 def text_label(text, bold=False, error=False):
     label = Gtk.Label(label=text, xalign=0)
     label.set_line_wrap(True)
@@ -285,6 +322,10 @@ class ExtrasPage(Gtk.Box):
         texts.pack_start(text_label(extra.gain), False, False, 0)
         if extra.contents and not extra.job:
             texts.pack_start(text_label(_("Installs: %s") % extra.contents), False, False, 0)
+        if extra.missing and not extra.job:
+            line = icon_line(WARNING, _("Missing: %s") % extra.missing)
+            line.set_tooltip_text(extra.source)
+            texts.pack_start(line, False, False, 0)
         if extra.warning:
             texts.pack_start(text_label(extra.warning, bold=True), False, False, 0)
         if extra.first and not extra.job:
@@ -301,7 +342,7 @@ class ExtrasPage(Gtk.Box):
             row.pack_end(cancel, False, False, 0)
         elif extra.state == READY:
             # Below the text: at the right end it stood far away from it
-            texts.pack_start(text_label("\u2713 " + _("Installed")), False, False, 0)
+            texts.pack_start(icon_line(INSTALLED, _("Installed")), False, False, 0)
             if extra.open:
                 button = Gtk.Button(label=_("Open the manual"), valign=Gtk.Align.CENTER)
                 button.set_tooltip_text(extra.path)
@@ -315,6 +356,8 @@ class ExtrasPage(Gtk.Box):
                 button.connect("clicked", lambda _b: self.find_addon(extra.addon))
             else:
                 button = Gtk.Button(label=_("Install (%s)") % extra.size)
+                if extra.source:
+                    button.set_tooltip_text(extra.source)
                 button.connect("clicked", self.cb_install, extra)
             button.set_sensitive(not extra.wait)
             button.set_valign(Gtk.Align.CENTER)
@@ -326,8 +369,6 @@ class ExtrasPage(Gtk.Box):
         return row
 
     def cb_install(self, _button, extra):
-        if extra.allow and not extra.allow(self.get_toplevel()):
-            return
         self.forget_note(extra)
         job = None
         try:

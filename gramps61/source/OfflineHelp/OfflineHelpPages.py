@@ -86,6 +86,7 @@ class PdfPages(Gtk.Grid):
         self.timer = 0  # scrolls while the mouse is dragged past the edge
         self.menu = None
         self.menu_hook = None  # menu_hook(event): the owner's own menu
+        self.more_items = None  # more_items(page, down): [(label, callback)] for the menu
         self.describe = None  # describe(page, link): the tooltip of a link
         self.describe_spot = None  # describe_spot(x, y): the tooltip elsewhere
         self.area = Gtk.DrawingArea(can_focus=True, hexpand=True, vexpand=True)
@@ -288,6 +289,14 @@ class PdfPages(Gtk.Grid):
         item = Gtk.MenuItem(label=_("Select the text of this page"))
         item.connect("activate", lambda _item: self.change(self.layout.mark_page))
         self.menu.append(item)
+        page, _across, down = self.layout.spot_at(event.x, event.y)
+        more = self.more_items(page, down) if self.more_items else ()
+        if more:
+            self.menu.append(Gtk.SeparatorMenuItem())
+        for label, callback in more:
+            item = Gtk.MenuItem(label=label)
+            item.connect("activate", lambda _item, call=callback: call())
+            self.menu.append(item)
         self.menu.attach_to_widget(self.area, None)
         self.menu.show_all()
         self.menu.popup_at_pointer(event)

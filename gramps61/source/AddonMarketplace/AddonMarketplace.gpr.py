@@ -19,7 +19,7 @@
 #
 
 """
-Addon Marketplace: replaces the window behind Edit > Addon Manager.
+Addon Marketplace: replaces the window behind Edit -> Addon Manager.
 """
 
 from gramps.version import major_version, VERSION_TUPLE
@@ -35,7 +35,7 @@ if (5, 2, 0) <= VERSION_TUPLE < (6, 2, 0):
             "that tests web and local addon repositories. "
             "To switch it off, hide this plugin and restart Gramps."
         ),
-        version="0.1.11",  # build 20261231.0630
+        version="0.1.12",  # build 20270101.2024
         gramps_target_version=major_version,
         status=EXPERIMENTAL,
         fname="AddonMarketplace.py",

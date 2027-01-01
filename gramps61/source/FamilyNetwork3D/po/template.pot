@@ -1,14 +1,14 @@
-# Translation template for the 0.0.3 Family Network 3D gramplet addon for Gramps.
-# Copyright (C) 2026 Brian McCullough
+# Translation template for the 0.0.4 Family Network 3D gramplet addon for Gramps.
+# Copyright (C) 2027 Brian McCullough
 # This file is distributed under the same license as the Family Network 3D package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Family Network 3D 0.0.3\n"
+"Project-Id-Version: Family Network 3D 0.0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 14:58-0600\n"
+"POT-Creation-Date: 2026-12-28 17:56-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -64,26 +64,30 @@ msgstr ""
 msgid "From the side: a timeline"
 msgstr ""
 
-#: FamilyNetwork3D.py:840
+#: FamilyNetwork3D.py:600
+msgid "From above, drag a dot or a square: move it by hand."
+msgstr ""
+
+#: FamilyNetwork3D.py:852
 msgid "Life line"
 msgstr ""
 
-#: FamilyNetwork3D.py:840
+#: FamilyNetwork3D.py:852
 msgid "From birth (dot) to death (bar)"
 msgstr ""
 
-#: FamilyNetwork3D.py:841
+#: FamilyNetwork3D.py:853
 msgid "Open ring"
 msgstr ""
 
-#: FamilyNetwork3D.py:841
+#: FamilyNetwork3D.py:853
 msgid "Probably still living"
 msgstr ""
 
-#: FamilyNetwork3D.py:842
+#: FamilyNetwork3D.py:854
 msgid "Thin life line"
 msgstr ""
 
-#: FamilyNetwork3D.py:842
+#: FamilyNetwork3D.py:854
 msgid "Estimated years: no birth or death date"
 msgstr ""

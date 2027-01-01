@@ -1,12 +1,12 @@
 # Offline Help
-Press a Help button in Gramps, and the manual opens at the section about the current task: the active window, view or feature. The whole Gramps manual is on the computer itself, in one window, with a search that covers every page.
+Press **F1** or a **Help** button in Gramps, and the manual opens at the section about what you are doing. The whole Gramps manual is on the computer itself, in one window, with a search that covers every page.
 
 ## Why use an offline manual?
 Without it, the Help buttons of Gramps open pages of the wiki, on the website `gramps-project.org`. That works moderately well, as long as the computer is online and the website is too. Every click waits for the website, and leaves one more tab in the browser.
 
 The offline manual has the same help in a form that is easier to use:
+- **F1 knows where you are.** In Gramps, F1 normally opens the first page of the manual, and leaves you to find the right section among 500 pages. Here it looks at what is active on the screen: a view, a gramplet, a report, a tool or another window. Then it opens the manual at the section about that. The **Help** buttons do the same.
 - **No waiting.** At times, the website is overloaded. Its pages then open slowly, or not at all. A manual on the computer itself is always there.
-- **It follows the work.** Press **Help** in Preferences, and the manual opens at the section about Preferences. Press it in another window, and the same manual turns to that subject.
 - **One window, not a row of browser tabs.** The manual comes to the front when help is needed. Press **Esc** to return to the same spot in Gramps.
 - **A search that stays on the subject.** The wiki has thousands of pages, in many languages and for many versions of Gramps, and a search there can find any of them. The offline search covers one book, in one language, for one version. Results appear during typing, and **Tab** goes from one to the next.
 - **It works anywhere.** Use it in an archive, on a train, or wherever the connection is poor.
@@ -16,9 +16,8 @@ Getting it takes one button, once. The wiki stays available too: a topic that is
 ## Install the manual
 This part needs the internet.
 
-1. Choose **Help > Recommended Addons**.
-![The Help menu, with Recommended Addons chosen](media/helpMenu.png)
-2. Press the first **Install** button. It gets the manual and a small PDF reader together: 29 MB in English, or 34 MB in German. The reader is the free Python module `pypdfium2`, from `pypi.org`. When it is not there yet, a window names its folder and asks for permission first. **Cancel** installs nothing.
+1. Choose **Help -> Recommended Addons**.
+2. Press the first **Install** button. It gets the manual and a small PDF library together: 29 MB in English, or 34 MB in German. The library is the free Python module `pypdfium2`, from `pypi.org`. Offline Help needs it to show the manual inside Gramps. When it is not there yet, the list says **Missing: pypdfium2**. Hold the mouse over that line to see where it comes from, and the folder it goes in.
 ![The window Recommended Addons, with two Install buttons](media/recommended.png)
 3. Wait until the download ends. Gramps can be used in the meantime, and this window can even be closed. **Cancel** stops the download.
 ![The first download is running, with a Cancel button and a progress bar](media/installing.png)
@@ -43,7 +42,8 @@ The reason is shown in the color for errors, below the text beside the **Install
 Nothing is broken when an install fails. Help then opens the wiki, as before.
 
 ## Switch between the manual and the wiki
-**Help > Enable offline Help** turns offline Help on. The same item then says **Restore Wiki Help**, and turns it off again. The buttons **Wiki** and **PDF**, at the bottom of the manual window, are the same switch.
+**Help -> Enable offline Help** turns offline Help on. The same item then says **Restore Wiki Help**, and turns it off again. It is in the menu only when the PDF library and a manual are installed. Until then, help opens the wiki.
+![The Help menu, with Enable offline Help chosen](media/helpMenu.png)
 
 When offline Help is on:
 
@@ -52,10 +52,21 @@ When offline Help is on:
 - A topic that is not in a manual opens on the wiki.
 - A Help button that shows an addon's own README does not change.
 
+The manual window has more ways to choose:
+- **Wiki** and **PDF**, at the bottom of the window, are the same switch.
+- **Help opens**, in the menu of the **hamburger** (the button with three lines), has three choices: **The manual in Gramps**, **The wiki in my web browser**, and **The manual in my PDF program, at its start**. Gramps cannot tell a PDF program which section to show.
+- **A right click on a page** can open this section on the wiki, or this manual in the PDF program, just once. The Help buttons do not change.
+
+**Ctrl+F1** makes help open the manual in Gramps again. It also clears the saved settings: see "Press F1 for help".
+
+Some of these ways do the same thing. They are all here to find out which ones people like best. Opinions are welcome on the [Gramps forum](https://gramps.discourse.group/t/3773/26).
+
 ## The manual window
+The window opens at 95% of the screen the first time. After that, it remembers its size. Press **F1** in this window to open this guide at this section. Press **F1** again to go back.
+
 ![The manual window, with a number for each control](media/GUI-numbered.png)
 
-1. **Hamburger**: the button with three lines. It chooses the language of the document, and the page view: Scrolling, One page or Half a page. Half a page shows larger letters: first the top half of the page, then the bottom half.
+1. **Hamburger**: the button with three lines. It chooses the language of the document, and the page view: Scrolling, One page or Half a page. Half a page shows larger letters: first the top half of the page, then the bottom half. **Help opens** chooses what the Help buttons open: see "Switch between the manual and the wiki".
 2. **Back**: returns to the place before the last jump.
 3. **Page number**: type a number and press Enter to go to that page.
 4. **Page arrows**: go to the previous or the next page.
@@ -67,7 +78,7 @@ When offline Help is on:
 10. **Fit the width**: makes the page as wide as the window.
 11. **Current match**: shown in green. The other matches are yellow.
 12. **Table of contents**: the narrow button with a triangle, at the left edge. The table of contents slides over the page. Choose a heading to go there.
-13. **Page**: hold the mouse over a link to see where it leads. A link to a web page opens in the browser. To copy text, drag over it, or double-click a word, and press Ctrl+C. For a long part, click at its start, then hold Shift and click at its end.
+13. **Page**: hold the mouse over a link to see where it leads. A link to a web page opens in the browser. To copy text, drag over it, or double-click a word, and press Ctrl+C. For a long part, click at its start, then hold Shift and click at its end. A right click can also open this section on the wiki, or this manual in the PDF program.
 14. **Scrollbar**: drag it to move through the pages. The mouse wheel does the same.
 15. **Open**: opens the manual in the PDF program of the computer, for example to print pages. When the switch is on Wiki, it opens the wiki page. For this guide, that is the discussion on the Gramps forum.
 16. **Wiki and PDF**: switches all Help buttons between the wiki and the manual.
@@ -100,7 +111,15 @@ If the gramplet has a README, and the addon Markdown Utils is installed, F1 show
 
 **In any other window with a Help button**, such as Family Trees: **F1** does the same as that button.
 
-**In a view**, such as Grouped People or Pedigree: when no gramplet is active, **F1** opens the manual at the section about that view. For the view of an addon, it opens the help of that addon. **Help > User Manual** opens the manual itself, as before.
+**In a view**, such as Grouped People or Pedigree: when no gramplet is active, **F1** opens the manual at the section about that view. For the view of an addon, it opens the help of that addon. **Help -> User Manual** opens the manual itself, as before.
+
+**On the Dashboard**, without a Family Tree or with an empty one: when no gramplet is active, **F1** opens the section about choosing a Family Tree.
+
+**In the manual window**: **F1** opens this guide. **F1** again goes back.
+
+**When help opens the wiki**: **F1** looks at the screen in the same way, and opens the wiki page about that.
+
+**Ctrl+F1** opens the same help as F1, but clears the saved settings first: the size of the window, the page view, the language, and the choice between the manual and the wiki. Use it to start afresh.
 
 ## Search the manual
 Simply type to begin searching. The text appears in the field **Search the manual**, and the matches are listed at once, headings first. Capitals and accents do not matter.

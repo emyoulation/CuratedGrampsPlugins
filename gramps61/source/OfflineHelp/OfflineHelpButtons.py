@@ -27,8 +27,7 @@ load_on_reg() puts help_url() in the place of display_url() when Gramps
 starts. No file of Gramps is changed.
 
 add_menu_item() adds a switch to the Help menu: Enable offline Help, or Restore Wiki
-Help. When the PDF reader or the manual is missing, it opens the tab Optional
-extras of Addon Marketplace.
+Help. It is not there while the PDF library or the manual is missing.
 
 This is off until the person chooses PDF, next to the button Open, in the
 Offline Help gramplet or in the window, or Enable offline Help in the Help menu.
@@ -46,6 +45,7 @@ The Help buttons that show the README.md of an addon (MarkdownUtils.py) still
 do. They come here only for an addon that has no README.md.
 """
 
+import contextlib
 import logging
 import os
 import sys
@@ -64,6 +64,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.append(HERE)
 import OfflineHelpPlaces  # noqa: E402
+import OfflineHelpWindows  # noqa: E402
 
 try:
     _trans = glocale.get_addon_translator(__file__)
@@ -85,6 +86,7 @@ GUIDE = ("https://github.com/emyoulation/CuratedGrampsPlugins/tree/main/"
 # Its section for a person who has the manual: tools/make_readme_pdf.py gives
 # it this name in every language
 GUIDE_SECTION = "switch-between-the-manual-and-the-wiki"
+WINDOW_SECTION = "the-manual-window"  # for F1 in the manual window itself
 
 
 def find_modules():
@@ -110,6 +112,7 @@ def load_on_reg(dbstate, uistate, _plugin):
     """Called by Gramps at startup."""
     if uistate is not None:  # None: Gramps runs without windows
         patch()
+        HelpWindow.uistate = uistate
         add_menu_item(dbstate, uistate)
         try:
             find_modules()
@@ -138,13 +141,14 @@ def add_menu_item(dbstate, uistate):
         manager.app.window.add_action(action)  # replaces an older one
         # Gramps can only replace a part of its menu that has an id, and the
         # Help menu has none inside. So add the item to the XML itself.
-        if find_item(manager) is None:
+        if find_item(manager) is None and not hasattr(manager, "offline_help_item"):
             above = manager.et_xml.find(".//item/attribute[.='win.UserManual']/..")
             section = manager.et_xml.find(".//item/attribute[.='win.UserManual']/../..")
             item = ElementTree.Element("item")
             for name, text in (("action", "win." + ACTION), ("label", _("Enable _offline Help"))):
                 ElementTree.SubElement(item, "attribute", name=name).text = text
             section.insert(list(section).index(above) + 1, item)
+            manager.offline_help_item = item  # it is taken out while there is no choice
         # The setting is read when Gramps has started, so it does not wait
         GLib.idle_add(follow_setting, manager)
     except Exception:  # pylint: disable=broad-except
@@ -166,17 +170,31 @@ def follow_setting(manager):
     except Exception:  # pylint: disable=broad-except
         LOG.warning("Cannot turn on offline Help", exc_info=True)
     show_label(manager, True)
-    get_viewer().CONFIG.connect(
+    viewer = get_viewer()
+    viewer.CONFIG.connect(
         "help.in-pdf", lambda *_args: GLib.idle_add(show_label, manager))
+    # After a download there can be a choice, while the setting stays the same
+    viewer.when_changed[:] = [lambda: GLib.idle_add(show_label, manager)]
     return False
 
 
 def show_label(manager, new=False):
-    """The label says what a click does. new: the item is not shown yet."""
+    """The label says what a click does. While the PDF library or the manual
+    is missing there is no choice, because Help can only open the wiki: then
+    the item is not in the menu. Recommended Addons, below it, gets what is
+    missing. The setting stays as it is. new: the menu was not made yet."""
     label = _("Restore _Wiki Help") if is_on() else _("Enable _offline Help")
-    part = find_item(manager).find("attribute[@name='label']")
-    if new or part.text != label:
+    item = manager.offline_help_item
+    part = item.find("attribute[@name='label']")
+    shown, wanted = find_item(manager) is not None, get_viewer().can_help_offline()
+    if new or part.text != label or shown != wanted:
         part.text = label
+        section = manager.et_xml.find(".//item/attribute[.='win.UserManual']/../..")
+        if shown and not wanted:
+            section.remove(item)
+        elif wanted and not shown:
+            above = manager.et_xml.find(".//item/attribute[.='win.UserManual']/..")
+            section.insert(list(section).index(above) + 1, item)
         manager.update_menu()
     return False
 
@@ -283,12 +301,12 @@ def open_file(name):
         return str(err) or err.__class__.__name__
 
 
-def open_guide(parent=None):
+def open_guide(parent=None, section=GUIDE_SECTION):
     """Open the guide to this addon. It is a PDF in the addon, so it needs no
     internet. Until the PDF reader is installed, the PDF program of the
     computer shows it. It opens at the start, about installing a manual, or
-    when there is one at the section GUIDE_SECTION. parent: a window, for an error message. Returns False
-    when the guide is not there."""
+    when there is one at a section. parent: a window, for an error message.
+    Returns False when the guide is not there."""
     find_modules()
     import OfflineHelpFolders
 
@@ -301,7 +319,7 @@ def open_guide(parent=None):
             place = None
             if viewer.can_help_offline():
                 document = viewer.OfflineHelpEngine.Document(path)
-                place = document.place(GUIDE_SECTION)
+                place = document.place(section)
                 document.close()
             if HelpWindow.get().show(viewer.Manual(path), place or (0, 0), WIKI, getattr(
                     display.display_url, "manual_pdf_original", display.display_url)):
@@ -358,6 +376,20 @@ def patch():
     display.display_url = display_url
 
 
+@contextlib.contextmanager
+def settings_for(defaults):
+    """Inside this, Help opens with the saved settings. defaults=True clears
+    them first, and the manual window opens anew."""
+    viewer = get_viewer()
+    if defaults:
+        viewer.clear_settings()
+    viewer.use_defaults = defaults
+    try:
+        yield
+    finally:
+        viewer.use_defaults = False
+
+
 def is_on():
     """The setting of the Offline Help gramplet."""
     return get_viewer().CONFIG.get("help.in-pdf")
@@ -379,6 +411,11 @@ def help_url(link, browse):
         if place is None:
             LOG.info("Not in the manual PDF: %s", link)
             return False
+        if get_viewer().CONFIG.get("help.in-program"):
+            # It opens at its start: the program cannot be told a section
+            open_file_with_default_application(
+                manual.path, types.SimpleNamespace(window=None))
+            return True
         return HelpWindow.get().show(manual, place, link, browse)
     except Exception:  # pylint: disable=broad-except
         # Help has to work, whatever is wrong with this addon
@@ -566,10 +603,90 @@ def name_close(bar):
     return False
 
 
+# On a Mac the buttons of a window are at the left: red, yellow and green, with
+# their signs only under the mouse, and gray while another window is in use.
+MAC_LAYOUT = "close,minimize,maximize:"
+MAC_CSS = b"""
+headerbar.offline-help-mac button.titlebutton {
+    min-width: 14px; min-height: 14px; padding: 0; margin: 0 1px;
+    border: 1px solid rgba(0, 0, 0, 0.2); border-radius: 50%;
+    background-image: none; box-shadow: none; text-shadow: none;
+    -gtk-icon-shadow: none; -gtk-icon-transform: scale(0.75); color: transparent; }
+headerbar.offline-help-mac button.titlebutton.close { background-color: #ff5f57; }
+headerbar.offline-help-mac button.titlebutton.minimize { background-color: #febc2e; }
+headerbar.offline-help-mac button.titlebutton.maximize { background-color: #28c840; }
+headerbar.offline-help-mac button.titlebutton:hover { color: rgba(0, 0, 0, 0.7); }
+headerbar.offline-help-mac:backdrop button.titlebutton:not(:hover) {
+    background-color: #c8c8c8; }
+"""
+
+
+_MAC_STYLE = []  # it is added once, for all windows
+
+
+def mac_buttons(bar):
+    """Give a title bar the window buttons of a Mac. The bar itself stays: it
+    has controls of the manual, which would need a row of their own."""
+    bar.set_decoration_layout(MAC_LAYOUT)
+    bar.get_style_context().add_class("offline-help-mac")
+    screen = Gdk.Screen.get_default()
+    if screen is not None and not _MAC_STYLE:
+        _MAC_STYLE.append(screen)
+        provider = Gtk.CssProvider()
+        provider.load_from_data(MAC_CSS)
+        Gtk.StyleContext.add_provider_for_screen(
+            screen, provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+
+
+def pointer_monitor(shown):
+    """The screen with the mouse pointer. None on Wayland, which does not tell
+    where the pointer is: there the desktop uses that screen by itself."""
+    if on_wayland():
+        return None
+    _screen, across, down = shown.get_default_seat().get_pointer().get_position()
+    return shown.get_monitor_at_point(across, down)
+
+
+def first_place(near=None, size=(0, 0), bar=0, part=0.95):
+    """Where a new window goes: x, y, width, height, in the middle of the
+    screen. size: the one that the person gave it before, or zeros to take
+    this part of the screen. It is the screen with the mouse pointer, or the
+    one of the window near when nobody knows where the pointer is. bar: the
+    height of the title bar, which GTK does not count in the height."""
+    shown = Gdk.Display.get_default()
+    monitor = None
+    if shown is not None:
+        monitor = pointer_monitor(shown)
+        if monitor is None and near is not None and near.get_window() is not None:
+            monitor = shown.get_monitor_at_window(near.get_window())
+        monitor = monitor or shown.get_primary_monitor() or shown.get_monitor(0)
+    if monitor is None:
+        return (0, 0) + (tuple(size) if all(size) else (700, 850))
+    area = monitor.get_workarea()  # without the menu bar and the Dock
+    if all(size):  # perhaps from a larger screen
+        wide, high = min(size[0], area.width), min(size[1] + bar, area.height)
+    else:
+        wide, high = int(area.width * part), int(area.height * part)
+    return (area.x + (area.width - wide) // 2, area.y + (area.height - high) // 2,
+            wide, high - bar)
+
+
+def on_wayland():
+    """On Wayland the desktop chooses the place of a window. GNOME also
+    maximizes a new one that is larger than 80% of the screen."""
+    return "Wayland" in Gdk.Display.get_default().__gtype__.name
+
+
 class HelpWindow:
-    """One window for all the Help buttons. It is hidden when closed."""
+    """One window for all the Help buttons. It is hidden when closed, and a
+    new one takes its place when it opens again. The viewer in it stays."""
 
     _window = None
+    uistate = None  # of Gramps: it has the Windows menu
+    size = None  # as it opened, or as it was saved: see keep_size
+    size_timer = 0
+    drawn = 0  # the signal handler of hold_size
+    before_guide = None  # what show() needs to go back: see help_or_back
 
     @classmethod
     def get(cls):
@@ -582,26 +699,48 @@ class HelpWindow:
         self.link = self.browse = None
         self.opener = None  # the window that had the Help button
         self.view = viewer.ManualView(in_window=True)
-        self.window = Gtk.Window(title=_("Gramps manual"))
+        # Many Help buttons are in a dialog that blocks the other windows of
+        # Gramps. It blocks only the windows of its own group.
+        self.group = Gtk.WindowGroup()
+        self.window = None
+        self.menu_item = OfflineHelpWindows.MenuItem(
+            self.uistate, None, _("Gramps manual"), self.cb_close)
+        self.new_window()
+
+    def new_window(self):
+        """Put the viewer in a new window. One that was closed cannot be used
+        again: GTK still takes it for maximized if it was, and then draws no
+        border and shadow. On Wayland it also keeps the parent that cb_close
+        gave it, so it would open on that screen and stay in front."""
+        view, old = self.view, self.window
+        if old is not None:
+            bar = old.get_titlebar()
+            bar.remove(view.back_box)
+            bar.set_custom_title(None)
+            old.remove(view.box)
+            old.destroy()
+        view.box.set_size_request(-1, -1)  # see hold_size
+        self.drawn = 0
+        self.window = self.menu_item.window = Gtk.Window(title=_("Gramps manual"))
         # The window takes its name from the bar. The bar shows the menu, but
         # the desktop and screen readers need the name.
         bar = Gtk.HeaderBar(show_close_button=True, title=_("Gramps manual"))
-        bar.pack_start(self.view.back_box)
-        bar.set_custom_title(self.view.title_box)
+        bar.pack_start(view.back_box)
+        bar.set_custom_title(view.title_box)
         bar.set_tooltip_text(_("Double-click to maximize or restore the window"))
+        if sys.platform == "darwin":
+            mac_buttons(bar)
         bar.show_all()
         self.window.set_titlebar(bar)
         # GTK makes the close button itself, and again after some changes
         for signal in "map", "window-state-event":
             self.window.connect_after(signal, lambda *_args: GLib.idle_add(name_close, bar) and False)
-        self.window.set_default_size(700, 850)
-        # Many Help buttons are in a dialog that blocks the other windows of
-        # Gramps. It blocks only the windows of its own group.
-        self.group = Gtk.WindowGroup()
+        for signal in "configure-event", "window-state-event":
+            self.window.connect(signal, self.cb_size)
         self.group.add_window(self.window)
         self.window.connect("delete-event", self.cb_close)
         self.window.connect("key-press-event", self.cb_key)
-        self.window.add(self.view.box)
+        self.window.add(view.box)
 
     def show(self, manual, place, link, browse):
         """Show a place in a manual. Returns False when that fails."""
@@ -623,8 +762,10 @@ class HelpWindow:
         self.link, self.browse = link, browse
         self.opener = next((window for window in self.others() if window.is_active()),
                            self.opener)
+        if get_viewer().use_defaults and self.window.get_mapped():
+            self.hide()  # to open it again at its first size and place
         if not self.window.get_mapped():
-            self.window.set_transient_for(None)  # see cb_close
+            self.set_place()
         self.view.set_wiki(link, browse)
         # On Windows a dialog blocks the windows of all groups, unless they
         # block in their turn. So there the manual has to be closed before
@@ -632,6 +773,7 @@ class HelpWindow:
         self.window.set_modal(sys.platform == "win32" and self.dialog_is_open())
         self.window.present_with_time(Gtk.get_current_event_time())
         self.view.focus_page()
+        self.menu_item.add()
 
     def others(self):
         """The other windows of Gramps that are open."""
@@ -653,12 +795,116 @@ class HelpWindow:
                     next((window for window in others
                           if isinstance(window, Gtk.ApplicationWindow)), None))
 
+    def set_place(self):
+        """Before the window opens: its size, in the middle of the screen."""
+        if self.window.get_realized():  # it has been open before
+            self.new_window()
+        config = get_viewer().CONFIG
+        near = next((window for window in self.others() if window.is_active()),
+                    self.go_back_to())
+        left, top, wide, high = first_place(
+            near, (config.get("window.width"), config.get("window.height")),
+            self.window.get_titlebar().get_preferred_height()[1])
+        if self.size_timer:  # after Ctrl+F1: a size that is not wanted any more
+            GLib.source_remove(self.size_timer)
+            self.size_timer = 0
+        self.size = None  # what it opens with is not a change by the person
+        self.window.set_default_size(wide, high)
+        self.window.move(left, top)  # on Wayland the desktop chooses the place
+        if config.get("window.maximized"):
+            self.window.maximize()
+        elif on_wayland():
+            self.hold_size(wide, high)
+
+    def hold_size(self, wide, high):
+        """Open with a fixed size. The desktop does not maximize such a window.
+        When it is on the screen, its size can be changed again."""
+        self.view.box.set_size_request(wide, high)
+        self.window.set_resizable(False)
+        if not self.drawn:
+            self.drawn = self.window.connect_after("draw", self.cb_drawn)
+
+    def cb_drawn(self, *_args):
+        self.window.disconnect(self.drawn)
+        self.drawn = 0
+        # The desktop has placed it then
+        GLib.timeout_add(200, self.free_size, self.window)
+        return False
+
+    def free_size(self, window):
+        if window is self.window:  # and not closed and opened again
+            window.set_resizable(True)
+            self.view.box.set_size_request(-1, -1)
+        return False
+
+    def cb_size(self, *_args):
+        """The size changed, perhaps with more to come. Wait for the end."""
+        if self.size_timer:
+            GLib.source_remove(self.size_timer)
+        self.size_timer = GLib.timeout_add(500, self.keep_size)
+        return False
+
+    def keep_size(self):
+        """Save the size if the person changed it, for the next time that
+        Gramps runs."""
+        self.size_timer = 0
+        state = self.window.get_window().get_state() if self.window.get_mapped() else None
+        if state is None or state & (Gdk.WindowState.FULLSCREEN | Gdk.WindowState.ICONIFIED):
+            return False
+        large = bool(state & Gdk.WindowState.MAXIMIZED)
+        # A maximized window goes back to the size it had before
+        size = large, None if large else tuple(self.window.get_size())
+        before, self.size = self.size, size
+        if before is None or before == size:  # None: it has just opened
+            return False
+        viewer = get_viewer()
+        viewer.CONFIG.set("window.maximized", large)
+        if not large:
+            viewer.CONFIG.set("window.width", size[1][0])
+            viewer.CONFIG.set("window.height", size[1][1])
+        viewer.save_config()
+        return False
+
     def cb_key(self, _window, event):
+        import OfflineHelpKeyWindows
+
+        defaults = OfflineHelpKeyWindows.defaults_for(event)
+        if defaults is False:  # F1
+            return self.help_or_back()
+        if defaults:  # Ctrl+F1
+            with settings_for(True):
+                self.present(self.link, self.browse)  # the same place
+            return True
         if event.keyval == Gdk.KEY_Escape and not self.view.search_is_open():
             return self.cb_close()
         return False
 
+    def help_or_back(self):
+        """F1 in this window: the guide, at the section about the window. In
+        the guide: back to the place in the manual where F1 was pressed."""
+        manual = self.view.manual
+        if manual is not None and manual.kind == "help":
+            if self.before_guide:
+                back, self.before_guide = self.before_guide, None
+                self.show(*back)
+            return True
+        here = self.view.whereabouts()
+        self.before_guide = here and (here[0], here[2:], self.link, self.browse)
+        return open_guide(self.window, WINDOW_SECTION)
+
+    def hide(self):
+        """Hide the window, and first the tooltip that it may have. GTK does
+        that after the key, and warns about a popup without a parent."""
+        for window in Gtk.Window.list_toplevels():
+            if (isinstance(window, Gtk.Window) and window.get_mapped()
+                    and window.get_type_hint() == Gdk.WindowTypeHint.TOOLTIP):
+                window.hide()
+        self.window.hide()
+
     def cb_close(self, *_args):
+        if self.size_timer:
+            GLib.source_remove(self.size_timer)
+            self.keep_size()
         self.window.set_modal(False)
         # The desktop may go to another application when a window closes. It
         # goes to the parent if there is one. The manual has none while it
@@ -667,6 +913,7 @@ class HelpWindow:
         if back is not None:
             self.window.set_transient_for(back)
             back.present_with_time(Gtk.get_current_event_time())
-        self.window.hide()
+        self.hide()
         self.opener = None
+        self.menu_item.remove()
         return True  # do not destroy it

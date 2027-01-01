@@ -35,6 +35,8 @@ from gramps.gen.const import GRAMPS_LOCALE as glocale
 from gramps.gui import display
 from gramps.gui.plug import _windows as PluginWindows
 
+import OfflineHelpWindows
+
 try:
     _trans = glocale.get_addon_translator(__file__)
 except ValueError:
@@ -112,6 +114,7 @@ class ExtrasWindow:
         cls._window.page.fill()
         cls._window.window.show_all()
         cls._window.window.present()
+        cls._window.menu_item.add()
 
     def __init__(self, uistate, make_page):
         # What to do for a missing addon: there is none, this is the addon
@@ -132,6 +135,8 @@ class ExtrasWindow:
         self.window.add(box)
         self.window.connect("delete-event", self.cb_close)
         self.window.connect("key-press-event", self.cb_key)
+        self.menu_item = OfflineHelpWindows.MenuItem(
+            uistate, self.window, _("Recommended Addons"), self.close)
 
     def cb_help(self, _button):
         import OfflineHelpButtons
@@ -149,6 +154,7 @@ class ExtrasWindow:
         self.close()
         return True  # close() has done it
 
-    def close(self):
+    def close(self, *_args):
         ExtrasWindow._window = None
+        self.menu_item.remove()
         self.window.destroy()

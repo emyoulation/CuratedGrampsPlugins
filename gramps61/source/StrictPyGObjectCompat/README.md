@@ -1,4 +1,6 @@
 # Strict PyGObject Compatibility
+[README.md](README.md) ● [CHANGELOG.md](CHANGELOG.md)
+
 Welcome! This small helper keeps Gramps running smoothly on newer computers. It works quietly in the background, and most of the time you will never notice it is there. On systems that need it, it prevents some parts of Gramps from stopping with an error.
 
 ## Do you need this?

@@ -1,12 +1,12 @@
 # Offline hulp
-Klik op een hulpknop in Gramps, en de handleiding opent bij het gedeelte over de huidige taak: het actieve venster, scherm of onderdeel. De hele Gramps-handleiding staat op de computer zelf, in één venster, met een zoekfunctie voor alle bladzijden.
+Druk op **F1** of klik op een knop **Hulp** in Gramps, en de handleiding opent bij het gedeelte over wat u aan het doen bent. De hele Gramps-handleiding staat op de computer zelf, in één venster, met een zoekfunctie voor alle bladzijden.
 
 ## Waarom een offline handleiding?
 Zonder deze handleiding openen de hulpknoppen van Gramps pagina's van de wiki, op de website `gramps-project.org`. Dat gaat redelijk goed, zolang de computer online is en de website ook. Elke klik wacht op de website, en laat weer een tabblad achter in de browser.
 
 De offline handleiding biedt dezelfde hulp in een vorm die gemakkelijker te gebruiken is:
+- **F1 weet waar u bent.** In Gramps opent F1 normaal de eerste bladzijde van de handleiding, en moet u het juiste gedeelte zelf zoeken tussen 500 bladzijden. Hier kijkt F1 naar wat er op het scherm actief is: een weergave, een Gramplet, een verslag, een hulpmiddel of een ander venster. De handleiding opent dan bij het gedeelte daarover. De knoppen **Hulp** doen hetzelfde.
 - **Niet wachten.** Soms is de website overbelast. De pagina's openen dan langzaam, of helemaal niet. Een handleiding op de computer zelf is er altijd.
-- **Ze volgt het werk.** Klik op **Hulp** in Voorkeuren, en de handleiding opent bij het gedeelte over Voorkeuren. Klik erop in een ander venster, en dezelfde handleiding gaat naar dat onderwerp.
 - **Eén venster, geen rij tabbladen.** De handleiding komt naar voren als er hulp nodig is. Met **Esc** gaat het terug naar dezelfde plek in Gramps.
 - **Zoeken dat bij het onderwerp blijft.** De wiki heeft duizenden pagina's, in veel talen en voor veel versies van Gramps, en een zoekopdracht kan daar elk van die pagina's vinden. Offline zoeken gaat over één boek, in één taal, voor één versie. De resultaten verschijnen tijdens het typen, en **Tab** gaat van het ene naar het volgende.
 - **Het werkt overal.** In een archief, in de trein, of waar de verbinding slecht is.
@@ -16,9 +16,8 @@ Eén knop is genoeg, en maar één keer. De wiki blijft ook beschikbaar: een ond
 ## De handleiding installeren
 Hiervoor is internet nodig. De afbeeldingen in deze gids tonen Gramps in het Engels.
 
-1. Kies **Hulp > Aanbevolen uitbreidingen**.
-![Het menu Hulp in het Engels, met Recommended Addons gekozen](media/helpMenu.png)
-2. Klik op de eerste knop **Installeren**. Die haalt de handleiding en een kleine PDF-lezer samen op: 29 MB in het Engels, of 34 MB in het Duits. De lezer is de vrije Python-module `pypdfium2`, van `pypi.org`. Als die er nog niet is, noemt een venster de map en vraagt het eerst om toestemming. **Annuleren** installeert niets.
+1. Kies **Hulp -> Aanbevolen uitbreidingen**.
+2. Klik op de eerste knop **Installeren**. Die haalt de handleiding en een kleine PDF-bibliotheek samen op: 29 MB in het Engels, of 34 MB in het Duits. De bibliotheek is de vrije Python-module `pypdfium2`, van `pypi.org`. De offline hulp heeft die nodig om de handleiding in Gramps te tonen. Als die er nog niet is, staat er in de lijst **Ontbreekt: pypdfium2**. Houd de muis op die regel om te zien waar de bibliotheek vandaan komt, en in welke map ze komt.
 ![Het venster met aanbevolen uitbreidingen, met twee installatieknoppen](media/recommended.png)
 3. Wacht tot het downloaden klaar is. Gramps is intussen gewoon te gebruiken, en dit venster mag zelfs dicht. **Annuleren** stopt het downloaden.
 ![De eerste download loopt, met een knop om te annuleren en een voortgangsbalk](media/installing.png)
@@ -43,7 +42,8 @@ De reden staat in de kleur voor fouten, onder de tekst naast de knop **Installer
 Er gaat niets stuk als het installeren niet lukt. De hulp opent dan de wiki, net als voorheen.
 
 ## Wisselen tussen handleiding en wiki
-**Hulp > Offline hulp inschakelen** zet de offline hulp aan. Hetzelfde menu-item heet daarna **Terug naar hulp op de wiki**, en zet haar weer uit. De knoppen **Wiki** en **PDF**, onderaan in het venster van de handleiding, zijn dezelfde schakelaar.
+**Hulp -> Offline hulp inschakelen** zet de offline hulp aan. Hetzelfde menu-item heet daarna **Terug naar hulp op de wiki**, en zet haar weer uit. Het staat alleen in het menu als de PDF-bibliotheek en een handleiding geïnstalleerd zijn. Tot die tijd opent de hulp de wiki.
+![Het menu Hulp in het Engels, met Enable offline Help gekozen](media/helpMenu.png)
 
 Als de offline hulp aan staat:
 
@@ -52,10 +52,21 @@ Als de offline hulp aan staat:
 - Een onderwerp dat in geen handleiding staat, wordt op de wiki geopend.
 - Een hulpknop die de README van een uitbreiding toont, verandert niet.
 
+Het venster van de handleiding heeft nog meer manieren om te kiezen:
+- **Wiki** en **PDF**, onderaan in het venster, zijn dezelfde schakelaar.
+- **Hulp opent**, in het menu van de **hamburger** (de knop met drie streepjes), heeft drie keuzes: **De handleiding in Gramps**, **De wiki in mijn webbrowser** en **De handleiding in mijn PDF-programma, aan het begin**. Gramps kan een PDF-programma niet vertellen welk gedeelte het moet tonen.
+- **Een rechtsklik op een bladzijde** kan dit gedeelte op de wiki openen, of deze handleiding in het PDF-programma, voor één keer. De hulpknoppen veranderen niet.
+
+Met **Ctrl+F1** opent de hulp weer de handleiding in Gramps. Ook de bewaarde instellingen worden dan gewist: zie "Hulp met F1".
+
+Sommige van deze manieren doen hetzelfde. Ze zijn er allemaal om te ontdekken welke het beste bevallen. Meningen zijn welkom op het [Gramps-forum](https://gramps.discourse.group/t/3773/26).
+
 ## Het venster van de handleiding
+Het venster opent de eerste keer op 95% van het scherm. Daarna onthoudt het zijn grootte. **F1** in dit venster opent deze gids bij dit gedeelte. Nog een keer **F1** gaat terug.
+
 ![Het venster van de handleiding in het Engels, met een nummer bij elk onderdeel](media/GUI-numbered.png)
 
-1. **Hamburger**: de knop met drie streepjes. Die kiest de taal van het document en de bladzijdeweergave: Doorlopend, Eén bladzijde of Halve bladzijde. Halve bladzijde toont grotere letters: eerst de bovenste helft van de bladzijde, dan de onderste.
+1. **Hamburger**: de knop met drie streepjes. Die kiest de taal van het document en de bladzijdeweergave: Doorlopend, Eén bladzijde of Halve bladzijde. Halve bladzijde toont grotere letters: eerst de bovenste helft van de bladzijde, dan de onderste. **Hulp opent** kiest wat de hulpknoppen openen: zie "Wisselen tussen handleiding en wiki".
 2. **Terug**: gaat terug naar de plaats vóór de laatste sprong.
 3. **Bladzijdenummer**: typ een nummer en druk op Enter om naar die bladzijde te gaan.
 4. **Bladzijdepijlen**: gaan naar de vorige of de volgende bladzijde.
@@ -67,7 +78,7 @@ Als de offline hulp aan staat:
 10. **Aanpassen aan de breedte**: maakt de bladzijde zo breed als het venster.
 11. **Getoonde treffer**: is groen. De andere treffers zijn geel.
 12. **Inhoudsopgave**: de smalle knop met een driehoekje, aan de linkerrand. De inhoudsopgave schuift over de bladzijde. Kies een kop om erheen te gaan.
-13. **Bladzijde**: houd de muis op een koppeling om te zien waar die heen gaat. Een koppeling naar een webpagina opent in de browser. Sleep over tekst om die te kopiëren, of dubbelklik op een woord, en druk op Ctrl+C. Klik voor een lang stuk aan het begin, houd dan Shift ingedrukt en klik aan het einde.
+13. **Bladzijde**: houd de muis op een koppeling om te zien waar die heen gaat. Een koppeling naar een webpagina opent in de browser. Sleep over tekst om die te kopiëren, of dubbelklik op een woord, en druk op Ctrl+C. Klik voor een lang stuk aan het begin, houd dan Shift ingedrukt en klik aan het einde. Een rechtsklik kan ook dit gedeelte op de wiki openen, of deze handleiding in het PDF-programma.
 14. **Schuifbalk**: sleep eraan om door de bladzijden te gaan. Het muiswiel doet hetzelfde.
 15. **Openen**: opent de handleiding in het PDF-programma van de computer, bijvoorbeeld om bladzijden af te drukken. Als de schakelaar op Wiki staat, opent deze knop de wikipagina. Bij deze gids is dat de discussie op het Gramps-forum.
 16. **Wiki en PDF**: zet alle hulpknoppen op de wiki of op de handleiding.
@@ -101,6 +112,14 @@ Als de Gramplet een README heeft, en de uitbreiding Markdown Utils geïnstalleer
 **In elk ander venster met een hulpknop**, zoals dat van de stambomen: **F1** doet hetzelfde als die knop.
 
 **In een weergave**, zoals die van gegroepeerde personen of de stamboom: als er geen Gramplet actief is, opent **F1** de handleiding bij het gedeelte over die weergave. Bij de weergave van een uitbreiding opent de hulp van die uitbreiding. De keuze voor de handleiding in het menu **Hulp** opent de handleiding zelf, net als voorheen.
+
+**Op het Dashboard**, zonder stamboom of met een lege stamboom: als er geen Gramplet actief is, opent **F1** het gedeelte over het kiezen van een stamboom.
+
+**In het venster van de handleiding**: **F1** opent deze gids. Nog een keer **F1** gaat terug.
+
+**Als de hulp de wiki opent**: **F1** kijkt op dezelfde manier naar het scherm, en opent de wikipagina daarover.
+
+**Ctrl+F1** opent dezelfde hulp als F1, maar wist eerst de bewaarde instellingen: de grootte van het venster, de bladzijdeweergave, de taal, en de keuze tussen de handleiding en de wiki. Zo kunt u opnieuw beginnen.
 
 ## Zoeken in de handleiding
 Begin gewoon te typen om te zoeken. De tekst verschijnt in het veld **Zoeken in de handleiding**, en de treffers staan meteen in een lijst, koppen eerst. Hoofdletters en accenten maken niet uit. Zoek in de Engelse handleiding met Engelse woorden.

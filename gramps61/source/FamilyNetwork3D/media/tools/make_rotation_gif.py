@@ -33,10 +33,13 @@ class G(D.FamilyNetwork3D):
 g=G(); g.dbstate=ds; g.uistate=ui; g.area=area; g.nodes={}; g.edges=[]; g.moves=[]; g.moves_center=None; g.locked=None; g.busy_id=0
 g.press=None; g.dragged=False; g.hover=None; g.grabbed=None; g.scale=1; g.tx=g.ty=0; g.on_resize="fit"; g.need_fit=False; g.drawn_in=None; g.broken=None; g.ancestry=set()
 g.lives={}; g.weddings={}; g.turn,g.tilt,g.roll=D.VIEWS["top"]; g.pivot=g.last=None; deg=[1]
-g.spin=E(get_value=lambda:deg[0]); g.status=E(set_text=lambda t:None)
-g.main()
+g.spin=E(get_value=lambda:deg[0]); g.status=E(set_text=lambda t:None,set_tooltip_text=lambda t:None)
+g.counts=E(set_visible_child_name=lambda n:None); g.progress=E(set_fraction=lambda f:None); g.pages=[]; g.drawn_limit=None; g.axis_edges=set()
+def make():
+    for _slice in g.main(): pass  # Family Network 0.0.8 and later draw in slices
+make()
 
-g.pivot=None; g.turned=False; g.wait_ctrl=False; g.last=None; g.axis_edges=getattr(g,"axis_edges",set()); g.turn,g.tilt,g.roll=D.VIEWS["top"]; g.main()
+g.pivot=None; g.turned=False; g.wait_ctrl=False; g.last=None; g.axis_edges=getattr(g,"axis_edges",set()); g.turn,g.tilt,g.roll=D.VIEWS["top"]; make()
 class Style:
     def get_color(s,*a): return Gdk.RGBA(0,0,0,1)
     def lookup_color(s,*a): return True,Gdk.RGBA(1,1,1,1)
@@ -50,7 +53,7 @@ S=Gdk.ModifierType; BP=Gdk.EventType.BUTTON_PRESS; C=S.CONTROL_MASK; B=S.BUTTON1
 def ev(x,y,state=0,**k): return E(x=x,y=y,x_root=x,y_root=y,state=S(state),**k)
 
 print()
-f17=db.get_family_from_gramps_id("F0017"); ui.act["Family"]=f17.handle; g.main()
+f17=db.get_family_from_gramps_id("F0017"); ui.act["Family"]=f17.handle; make()
 
 
 ui.act["Person"]=f17.get_father_handle(); 

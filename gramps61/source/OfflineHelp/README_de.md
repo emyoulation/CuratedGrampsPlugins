@@ -1,12 +1,12 @@
 # Offline-Hilfe
-Eine Hilfe-Schaltfläche in Gramps drücken, und das Handbuch öffnet sich bei dem Abschnitt über das, was man gerade tut: das Fenster, die Ansicht oder die Funktion, die man vor sich hat. Das ganze Gramps-Handbuch ist auf dem eigenen Computer, in einem einzigen Fenster, mit einer Suche über alle Seiten.
+**F1** oder eine **Hilfe**-Schaltfläche in Gramps drücken, und das Handbuch öffnet sich bei dem Abschnitt über das, was man gerade tut. Das ganze Gramps-Handbuch ist auf dem eigenen Computer, in einem einzigen Fenster, mit einer Suche über alle Seiten.
 
 ## Warum ein Offline-Handbuch?
 Ohne das Offline-Handbuch öffnen die Hilfe-Schaltflächen von Gramps Seiten des Wikis auf der Website `gramps-project.org`. Das klappt einigermaßen gut, solange der Computer online ist und die Website auch. Jeder Klick wartet auf die Website und hinterlässt einen weiteren Tab im Browser.
 
 Das Offline-Handbuch bietet dieselbe Hilfe in einer Form, die leichter zu benutzen ist:
+- **F1 weiß, wo man ist.** Normalerweise öffnet F1 in Gramps die erste Seite des Handbuchs, und den richtigen Abschnitt muss man unter 500 Seiten selbst finden. Hier richtet sich F1 danach, was auf dem Bildschirm aktiv ist: eine Ansicht, ein Gramplet, ein Bericht, ein Werkzeug oder ein anderes Fenster. Das Handbuch öffnet sich dann beim Abschnitt darüber. Die **Hilfe**-Schaltflächen tun dasselbe.
 - **Kein Warten.** Manchmal ist die Website überlastet. Dann öffnen sich ihre Seiten langsam oder gar nicht. Das Handbuch auf dem eigenen Computer ist immer da.
-- **Es geht mit.** Wer in den Einstellungen auf **Hilfe** drückt, sieht den Abschnitt über die Einstellungen. In einem anderen Fenster schlägt dasselbe Handbuch das Thema dieses Fensters auf.
 - **Ein Fenster statt vieler Browser-Tabs.** Das Handbuch kommt nach vorne, wenn man Hilfe braucht. Mit **Esc** ist man wieder an derselben Stelle in Gramps.
 - **Eine Suche, die beim Thema bleibt.** Das Wiki hat Tausende von Seiten, in vielen Sprachen und für viele Versionen von Gramps, und eine Suche kann dort jede davon finden. Hier durchsucht man ein einziges Buch, in einer Sprache und für eine Version. Die Treffer erscheinen beim Tippen, und **Tab** führt von einem zum nächsten.
 - **Es funktioniert überall.** Im Archiv, im Zug und überall, wo die Verbindung schlecht ist.
@@ -16,9 +16,9 @@ Dafür genügt eine Schaltfläche, ein einziges Mal. Auch das Wiki bleibt: Ein T
 ## Das Handbuch installieren
 Dafür ist das Internet nötig.
 
-1. **Hilfe > Empfohlene Erweiterungen** wählen.
+1. **Hilfe -> Empfohlene Erweiterungen** wählen.
 
-2. Die erste Schaltfläche **Installieren** drücken. Sie holt das Handbuch und eine kleine PDF-Anzeige zusammen: 34 MB auf Deutsch oder 29 MB auf Englisch. Die PDF-Anzeige ist das freie Python-Modul `pypdfium2` von `pypi.org`. Wenn es noch fehlt, nennt ein Fenster seinen Ordner und bittet zuerst um Erlaubnis. **Abbrechen** installiert nichts.
+2. Die erste Schaltfläche **Installieren** drücken. Sie holt das Handbuch und eine kleine PDF-Bibliothek zusammen: 34 MB auf Deutsch oder 29 MB auf Englisch. Die Bibliothek ist das freie Python-Modul `pypdfium2` von `pypi.org`. Die Offline-Hilfe braucht sie, um das Handbuch in Gramps anzuzeigen. Wenn sie noch nicht da ist, steht in der Liste **Fehlt: pypdfium2**. Hält man die Maus über diese Zeile, sieht man, woher sie kommt und in welchen Ordner sie gehört.
 
 ![Das Fenster „Empfohlene Erweiterungen“ mit zwei Schaltflächen „Installieren“](media/recommended-de.png)
 
@@ -48,7 +48,8 @@ Der Grund steht in der Farbe für Fehler unter dem Text der Schaltfläche, die g
 Wenn die Installation nicht funktioniert, geht nichts kaputt. Die Hilfe öffnet dann das Wiki, wie bisher.
 
 ## Zwischen Handbuch und Wiki wechseln
-**Hilfe > Offline-Hilfe einschalten** schaltet die Offline-Hilfe ein. Derselbe Eintrag heißt dann **Zurück zur Wiki-Hilfe** und schaltet sie wieder aus. Die Knöpfe **Wiki** und **PDF**, unten im Handbuch-Fenster, sind derselbe Schalter.
+**Hilfe -> Offline-Hilfe einschalten** schaltet die Offline-Hilfe ein. Derselbe Eintrag heißt dann **Zurück zur Wiki-Hilfe** und schaltet sie wieder aus. Er steht nur im Menü, wenn die PDF-Bibliothek und ein Handbuch installiert sind. Bis dahin öffnet die Hilfe das Wiki.
+![Das Menü Hilfe auf Englisch, der Eintrag „Enable offline Help“ ist gewählt](media/helpMenu.png)
 
 Wenn die Offline-Hilfe eingeschaltet ist:
 
@@ -57,10 +58,21 @@ Wenn die Offline-Hilfe eingeschaltet ist:
 - Ein Thema, das in keinem Handbuch steht, wird im Wiki geöffnet.
 - Eine Hilfe-Schaltfläche, die die README einer Erweiterung zeigt, ändert sich nicht.
 
+Im Handbuch-Fenster gibt es weitere Wege:
+- **Wiki** und **PDF**, unten im Fenster, sind derselbe Schalter.
+- **Hilfe öffnet**, im Menü des **Hamburgers** (der Schaltfläche mit den drei Strichen), bietet drei Möglichkeiten: **Das Handbuch in Gramps**, **Das Wiki im Webbrowser** und **Das Handbuch im PDF-Programm, am Anfang**. Gramps kann einem PDF-Programm nicht sagen, welchen Abschnitt es zeigen soll.
+- **Ein Rechtsklick auf eine Seite** kann diesen Abschnitt im Wiki oder dieses Handbuch im PDF-Programm öffnen, nur dieses eine Mal. An den Hilfe-Schaltflächen ändert das nichts.
+
+Mit **Strg+F1** öffnet die Hilfe wieder das Handbuch in Gramps. Dabei werden auch die gespeicherten Einstellungen gelöscht: siehe „Hilfe mit F1“.
+
+Einige dieser Wege tun dasselbe. Es gibt sie alle, um herauszufinden, welche am besten ankommen. Meinungen dazu sind im [Gramps-Forum](https://gramps.discourse.group/t/3773/26) willkommen.
+
 ## Das Handbuch-Fenster
+Das Fenster öffnet sich beim ersten Mal mit 95 % der Bildschirmgröße. Danach merkt es sich seine Größe. **F1** in diesem Fenster öffnet diese Anleitung bei diesem Abschnitt. Noch einmal **F1** geht zurück.
+
 ![Das Handbuch-Fenster auf Englisch, mit einer Nummer für jedes Bedienelement](media/GUI-numbered.png)
 
-1. **Hamburger**: die Schaltfläche mit den drei Strichen. Sie wählt die Sprache des Dokuments und die Seitenansicht: Fortlaufend, Eine Seite oder Halbe Seite. Halbe Seite zeigt größere Buchstaben: zuerst die obere Hälfte der Seite, dann die untere.
+1. **Hamburger**: die Schaltfläche mit den drei Strichen. Sie wählt die Sprache des Dokuments und die Seitenansicht: Fortlaufend, Eine Seite oder Halbe Seite. Halbe Seite zeigt größere Buchstaben: zuerst die obere Hälfte der Seite, dann die untere. **Hilfe öffnet** legt fest, was die Hilfe-Schaltflächen öffnen: siehe „Zwischen Handbuch und Wiki wechseln“.
 2. **Zurück**: geht zu der Stelle vor dem letzten Sprung.
 3. **Seitenzahl**: eine Zahl eingeben und die Eingabetaste drücken, um zu dieser Seite zu gehen.
 4. **Seitenpfeile**: gehen zur vorherigen oder nächsten Seite.
@@ -72,7 +84,7 @@ Wenn die Offline-Hilfe eingeschaltet ist:
 10. **An die Breite anpassen**: macht die Seite so breit wie das Fenster.
 11. **Angezeigter Treffer**: ist grün. Die anderen Treffer sind gelb.
 12. **Inhaltsverzeichnis**: die schmale Schaltfläche mit dem Dreieck am linken Rand. Das Inhaltsverzeichnis schiebt sich über die Seite. Eine Überschrift wählen, um dorthin zu gehen.
-13. **Seite**: Hält man die Maus über einen Link, sieht man, wohin er führt. Ein Link zu einer Webseite öffnet sich im Browser. Zum Kopieren Text mit der Maus markieren oder ein Wort doppelt anklicken und Strg+C drücken. Für einen langen Abschnitt an den Anfang klicken, dann die Umschalttaste halten und an das Ende klicken.
+13. **Seite**: Hält man die Maus über einen Link, sieht man, wohin er führt. Ein Link zu einer Webseite öffnet sich im Browser. Zum Kopieren Text mit der Maus markieren oder ein Wort doppelt anklicken und Strg+C drücken. Für einen langen Abschnitt an den Anfang klicken, dann die Umschalttaste halten und an das Ende klicken. Ein Rechtsklick kann auch diesen Abschnitt im Wiki oder dieses Handbuch im PDF-Programm öffnen.
 14. **Bildlaufleiste**: ziehen, um durch die Seiten zu blättern. Das Mausrad tut dasselbe.
 15. **Öffnen**: öffnet das Handbuch im PDF-Programm des Computers, zum Beispiel um Seiten zu drucken. Steht der Schalter auf Wiki, öffnet es die Wiki-Seite. Bei dieser Anleitung ist das die Diskussion im Gramps-Forum.
 16. **Wiki und PDF**: schaltet alle Hilfe-Schaltflächen zwischen dem Wiki und dem Handbuch um.
@@ -106,6 +118,14 @@ Hat das Gramplet eine README, und ist die Erweiterung Markdown Utils installiert
 **In jedem anderen Fenster mit einer Hilfe-Schaltfläche**, zum Beispiel Stammbäume: **F1** tut dasselbe wie diese Schaltfläche.
 
 **In einer Ansicht**, zum Beispiel Gruppierte Personen oder Ahnentafel: Ist kein Gramplet aktiv, öffnet **F1** das Handbuch beim Abschnitt über diese Ansicht. Bei der Ansicht einer Erweiterung öffnet sich die Hilfe dieser Erweiterung. Der Eintrag für das Handbuch im Menü **Hilfe** öffnet das Handbuch selbst, wie bisher.
+
+**In der Übersicht**, ohne Stammbaum oder mit einem leeren Stammbaum: Ist kein Gramplet aktiv, öffnet **F1** den Abschnitt über die Auswahl eines Stammbaums.
+
+**Im Handbuch-Fenster**: **F1** öffnet diese Anleitung. Noch einmal **F1** geht zurück.
+
+**Wenn die Hilfe das Wiki öffnet**: **F1** richtet sich genauso nach dem Bildschirm und öffnet die Wiki-Seite darüber.
+
+**Strg+F1** öffnet dieselbe Hilfe wie F1, löscht aber zuerst die gespeicherten Einstellungen: die Größe des Fensters, die Seitenansicht, die Sprache und die Wahl zwischen Handbuch und Wiki. So kann man neu anfangen.
 
 ## Das Handbuch durchsuchen
 Zum Suchen einfach tippen. Der Text erscheint im Feld **Handbuch durchsuchen**, und die Stellen werden während der Eingabe aufgelistet, Überschriften zuerst. Groß- und Kleinschreibung und Akzente spielen keine Rolle.

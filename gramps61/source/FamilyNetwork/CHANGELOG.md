@@ -1,6 +1,14 @@
 # Family Network Changelog
 [README.md](README.md) ● [CHANGELOG.md](CHANGELOG.md)
 
+## 0.0.8
+- Gramps keeps responding while a large graph is drawn. Before, the desktop could say that Gramps was not responding, above all near the limit of people and families.
+- A progress bar takes the place of the counts when drawing takes more than half a second. The graph shown before stays until the new one is ready.
+- When several changes follow one another, only the last one is drawn.
+- When the graph is stopped at the limit, the tooltip of the counts says how many people and families within the chosen **Steps** are not shown.
+- Large graphs are drawn a little faster.
+- Translations of the new text in French, German, Spanish, Finnish and Danish.
+
 ## 0.0.7
 - **Settings from earlier versions are not kept.** The settings file has a new version (2), and older files are not compatible. The old file is saved as `FamilyNetwork.ini.bak`, and the gramplet starts with the defaults. Colors, the limit, the steps and the height of Details have to be set again.
 - The squares of the families are colored by family type: Married, Unmarried, Civil Union, Unknown and Custom. A family with a Divorce event has a color of its own, whatever its type. **View > Configure...** has a color for each.

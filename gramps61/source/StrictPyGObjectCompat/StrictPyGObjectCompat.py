@@ -50,7 +50,6 @@ from gi.repository import Gio
 LOG = logging.getLogger(".StrictPyGObjectCompat")
 
 _PATCH_MARK = "_strict_pygobject_compat"
-_original_label_init = None
 _reported_callsites = set()
 
 
@@ -96,27 +95,32 @@ def _coerce(value):
     return str(value)
 
 
-def _patched_label_init(self, *args, **kwargs):
-    """Gtk.Label.__init__ replacement that tolerates non-string labels."""
-    if args:
-        args = (_coerce(args[0]),) + args[1:]
-    if "label" in kwargs:
-        kwargs["label"] = _coerce(kwargs["label"])
-    _original_label_init(self, *args, **kwargs)
-
-
 def apply_label_patch():
-    """Wrap Gtk.Label.__init__ once. Return False if it was already wrapped."""
-    global _original_label_init
+    """Wrap Gtk.Label.__init__ once. Return False if it was already wrapped.
 
+    Gramps can register addons again in the same session, and by then another
+    addon may have wrapped Gtk.Label.__init__ on top of this one. So the mark
+    goes on the class, where a later wrapper cannot hide it, and the original
+    is held in the closure, where a second run cannot replace it. Otherwise
+    the two wrappers would call each other until RecursionError.
+    """
     from gi.repository import Gtk  # deferred: CLI sessions may lack GTK
 
-    if getattr(Gtk.Label.__init__, _PATCH_MARK, False):
-        return False  # already patched (plugin reloaded)
+    if getattr(Gtk.Label, _PATCH_MARK, False):
+        return False  # already patched (addons registered again)
 
-    _original_label_init = Gtk.Label.__init__
-    setattr(_patched_label_init, _PATCH_MARK, True)
+    original_label_init = Gtk.Label.__init__
+
+    def _patched_label_init(self, *args, **kwargs):
+        """Gtk.Label.__init__ replacement that tolerates non-string labels."""
+        if args:
+            args = (_coerce(args[0]),) + args[1:]
+        if "label" in kwargs:
+            kwargs["label"] = _coerce(kwargs["label"])
+        original_label_init(self, *args, **kwargs)
+
     Gtk.Label.__init__ = _patched_label_init
+    setattr(Gtk.Label, _PATCH_MARK, True)
     return True
 
 

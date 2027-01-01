@@ -149,6 +149,11 @@ def save_config():
 
 load_config()
 
+# Drawing a large graph takes seconds, so it is done in slices, and Gramps
+# handles clicks and redraws in between (see main)
+SLICE = 0.04  # seconds of work at a time
+SHOW_BAR = 0.5  # seconds before the progress bar takes the place of the counts
+
 # The least and the most the limit can be set to in View > Configure. Four
 # times the time for twice the dots: about 5 seconds for 1000, 20 for 2000.
 LIMIT_RANGE = (100, 2000)
@@ -267,10 +272,13 @@ class FamilyNetwork(Gramplet):
 
     def init(self):
         self.nodes = {}  # handle -> Node
-        self.edges = []  # (person handle, family handle)
+        self.edges = []  # (person handle, family handle, kind)
         self.person_node = None  # the Active Person, for the mark in Details
         self.center = None  # the family the graph is built around
         self.cut_short = False
+        self.left_out = (0, 0)  # people and families beyond the limit
+        self.broken = None  # the broken link found, if any
+        self.working = False  # a new graph is being made (see main)
         self.scale = 1.0
         self.tx = self.ty = 0.0
         self.press = None  # (x, y, tx, ty) of a button press
@@ -320,7 +328,17 @@ class FamilyNetwork(Gramplet):
         fit.connect("clicked", lambda _b: self.fit())
         bar.pack_start(fit, False, False, 0)
         self.status = Gtk.Label(xalign=0, ellipsize=Pango.EllipsizeMode.END)
-        bar.pack_start(self.status, True, True, 0)
+        # While a large graph is made, a progress bar in place of the counts
+        self.progress = Gtk.ProgressBar(valign=Gtk.Align.CENTER)
+        style = Gtk.CssProvider()  # it may be as narrow as the sidebar
+        style.load_from_data(b"progressbar trough, progressbar progress {min-width: 0;}"
+                             b"progressbar {-GtkProgressBar-min-horizontal-bar-width: 1;}")
+        self.progress.get_style_context().add_provider(
+            style, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+        self.counts = Gtk.Stack()
+        self.counts.add_named(self.status, "counts")
+        self.counts.add_named(self.progress, "progress")
+        bar.pack_start(self.counts, True, True, 0)
         box.pack_start(bar, False, False, 0)
 
         self.area = Gtk.DrawingArea()
@@ -521,6 +539,8 @@ class FamilyNetwork(Gramplet):
         self.locked = None  # a family of the tree before
         if hasattr(self, "family_mark"):
             self.show_lock()
+            for name, value in self.blank().items():  # so is the graph
+                setattr(self, name, value)
         self.connect_signal("Family", self.cb_active_family)
         self.connect_signal("Person", self.cb_person_changed)
         # Rebuild only for a change that touches the graph: a full rebuild
@@ -538,11 +558,11 @@ class FamilyNetwork(Gramplet):
         Gramplet.update(self, *args)
 
     def cb_people_changed(self, handles):
-        if self.center is None or any(h in self.nodes for h in handles):
+        if self.working or self.center is None or any(h in self.nodes for h in handles):
             self.update()
 
     def cb_families_changed(self, handles):
-        if self.center is None or any(h in self.nodes for h in handles):
+        if self.working or self.center is None or any(h in self.nodes for h in handles):
             self.update()
             return
         db = self.dbstate.db
@@ -587,7 +607,8 @@ class FamilyNetwork(Gramplet):
         filling the form). A right click while a new family was still
         being finished stopped Gramps (Gtk-CRITICAL in
         gtk_tree_view_scroll_to_point, from a closed editor's list). The
-        hold ends at low priority, so only after that queued work has run.
+        hold ends at low priority, so only after that queued work has run,
+        and after the last slice of main.
         The pointer shows that it is busy meanwhile."""
         if self.busy_id:
             GLib.source_remove(self.busy_id)
@@ -684,17 +705,75 @@ class FamilyNetwork(Gramplet):
         else:
             self.update()
 
+    @staticmethod
+    def blank():
+        """What belongs to one graph, as it is before the graph is made."""
+        return {"nodes": {}, "edges": [], "center": None, "cut_short": False,
+                "left_out": (0, 0), "axis_edges": set(), "ancestry": set(),
+                "hover": None, "press": None, "grabbed": None, "broken": None}
+
     def main(self):
+        """Make the graph anew. Gramps runs the work in the background, and
+        drops it when update is asked again before it is done, so only the
+        last of several changes is drawn."""
         self.busy()
-        self.nodes, self.edges = {}, []
-        self.center = None
-        self.hover = None
-        self.broken = None
-        self.status.set_tooltip_text(None)
-        try:
-            self.build_graph()
-        except HandleError as err:
-            self.refuse(err)
+        self.working = True
+        return self.work()
+
+    def work(self):
+        """The steps of build_graph, a slice at a time. The graph shown stays
+        as it is, and in use, until the new one is ready: self has the new
+        one only during a slice."""
+        db = self.dbstate.db
+        steps = self.build_graph()
+        new = self.blank()
+        started = time.perf_counter()
+        worked = longest = 0.0
+        while True:
+            shown = {name: getattr(self, name) for name in new}
+            for name, value in new.items():
+                setattr(self, name, value)
+            begun = time.perf_counter()
+            done, share = False, 0.0
+            try:
+                while not done and time.perf_counter() - begun < SLICE:
+                    share = next(steps, None)
+                    done = share is None
+            except HandleError as err:
+                self.refuse(err)
+                done = True
+            except Exception:
+                for name, value in shown.items():
+                    setattr(self, name, value)
+                self.end_work()
+                raise
+            took = time.perf_counter() - begun
+            worked, longest = worked + took, max(longest, took)
+            if done:
+                LOG.debug("graph of %d nodes, %d lines: %.2fs of work in %.2fs, "
+                          "longest slice %.2fs", len(self.nodes), len(self.edges),
+                          worked, time.perf_counter() - started, longest)
+                break
+            new = {name: getattr(self, name) for name in new}
+            for name, value in shown.items():
+                setattr(self, name, value)
+            self.progress.set_fraction(min(1.0, share))
+            if time.perf_counter() - started > SHOW_BAR:
+                self.counts.set_visible_child_name("progress")
+            yield True
+            if self.dbstate.db is not db or not self.dbstate.is_open():
+                break  # the tree was closed meanwhile
+        self.end_work()
+
+    def end_work(self):
+        self.working = False
+        self.counts.set_visible_child_name("counts")
+
+    def set_status(self, text, *more):
+        """The line above the graph; more: lines for its tooltip, after the
+        text itself, as a narrow sidebar cuts it off."""
+        self.status.set_text(text)
+        self.status.set_tooltip_text("\n".join((text,) + more) if more else None)
 
     def refuse(self, err):
         """A person, family or event refers to one that is not in the tree
@@ -705,7 +784,7 @@ class FamilyNetwork(Gramplet):
         self.center = None
         self.hover = None
         self.broken = str(err)
-        self.status.set_text(_("The family tree needs repair."))
+        self.set_status(_("The family tree needs repair."))
         self.area.queue_draw()
         try:
             self.show_details()
@@ -713,8 +792,10 @@ class FamilyNetwork(Gramplet):
             pass
 
     def build_graph(self):
+        """Make the graph and show it. A generator: yields the share done so
+        far (0 to 1) after each small step."""
         if not self.dbstate.is_open():
-            self.status.set_text(_("No family tree is open."))
+            self.set_status(_("No family tree is open."))
             self.area.queue_draw()
             self.show_details()
             return
@@ -734,52 +815,76 @@ class FamilyNetwork(Gramplet):
             if person is not None:
                 node = self.nodes[person.get_handle()] = Node("Person", person.get_handle())
                 self.describe_person(node, person)
-                self.status.set_text(_("The Active Person has no family."))
+                self.set_status(_("The Active Person has no family."))
             else:
-                self.status.set_text(_("No Active Family."))
+                self.set_status(_("No Active Family."))
             self.show_details()
             self.fit()
             return
         self.center = center
+        self.drawn_limit = CONFIG.get("graph.limit")
+        yield from self.build(center, int(self.spin.get_value()), self.drawn_limit)
+        yield from self.layout_steps()
+        # From here on without a pause: the new graph takes the place of the
+        # one shown, with the dots that were moved by hand until now
         if center != self.moves_center:
             self.moves, self.moves_center = [], center
-        started = time.perf_counter()
-        self.drawn_limit = CONFIG.get("graph.limit")
-        self.build(center, int(self.spin.get_value()), self.drawn_limit)
-        built = time.perf_counter()
-        self.layout()
         self.apply_moves()
         self.ancestry = self.ancestor_edges()  # once, not at every redraw
-        LOG.debug("family %s: %d nodes, %d lines; build %.2fs, layout %.2fs",
-                  self.dbstate.db.get_family_from_handle(center).get_gramps_id(),
-                  len(self.nodes), len(self.edges), built - started,
-                  time.perf_counter() - built)
         people = sum(1 for n in self.nodes.values() if n.kind == "Person")
         text = _("%(people)d people, %(families)d families") % {
             "people": people, "families": len(self.nodes) - people}
         if self.cut_short:
-            text += " " + _("(stopped at the limit)")
-            # The whole text too: a narrow sidebar cuts it off
-            self.status.set_tooltip_text("%s\n%s" % (
-                text, _("Use View > Configure to change the limit")))
-        self.status.set_text(text)
+            self.set_status(
+                text + " " + _("(stopped at the limit)"),
+                _("Not shown: %(people)d people, %(families)d families") % {
+                    "people": self.left_out[0], "families": self.left_out[1]},
+                _("Use View > Configure to change the limit"))
+        else:
+            self.set_status(text)
         self.show_details()
         self.fit()
 
     # -- the graph -------------------------------------------------------
     def build(self, center, degrees, limit):
         """Families within degrees steps of center, with their partners and
-        children. Stops adding families once limit nodes are reached."""
+        children. Stops adding families once limit nodes are reached, and
+        from there only counts what is left out. Yields as build_graph."""
         db = self.dbstate.db
         self.cut_short = False
+        uncounted, families_out = set(), 0
         seen = {center: 0}
         queue = deque([center])
         while queue:
+            yield 0.2 * min(1.0, len(self.nodes) / limit)
             handle = queue.popleft()
+            degree = seen[handle]
+            if self.cut_short:
+                # A broken link out here is no reason to refuse the graph
+                family = find_object(db.get_family_from_handle, handle)
+                if family is None:
+                    continue
+                families_out += 1
+                for person_handle in [family.get_father_handle(), family.get_mother_handle()] + [
+                        ref.ref for ref in family.get_child_ref_list()]:
+                    if person_handle in uncounted or (
+                            person_handle in self.nodes and degree >= degrees):
+                        continue
+                    person = find_object(db.get_person_from_handle, person_handle)
+                    if person is None:
+                        continue
+                    if person_handle not in self.nodes:
+                        uncounted.add(person_handle)
+                    if degree < degrees:
+                        for other in (person.get_family_handle_list()
+                                      + person.get_parent_family_handle_list()):
+                            if other not in seen:
+                                seen[other] = degree + 1
+                                queue.append(other)
+                continue
             family = db.get_family_from_handle(handle)
             if family is None:
                 continue
-            degree = seen[handle]
             node = self.nodes[handle] = Node("Family", handle)
             node.degree = degree
             self.describe_family(node, family)
@@ -805,7 +910,7 @@ class FamilyNetwork(Gramplet):
                         queue.append(other)
             if len(self.nodes) >= limit and queue:
                 self.cut_short = True
-                break
+        self.left_out = (len(uncounted), families_out)
 
     def describe_person(self, node, person):
         db = self.dbstate.db
@@ -841,11 +946,11 @@ class FamilyNetwork(Gramplet):
                 return True
         return False
 
-    def layout(self):
+    def layout_steps(self):
         """Force directed: each line a spring of length EDGE, every pair
         of dots pushing apart, a slight pull to the middle. Starts from
         rings around the Active Family, by steps, so it settles the same
-        way each time."""
+        way each time. Yields as build_graph."""
         nodes = list(self.nodes.values())
         index = {n.handle: i for i, n in enumerate(nodes)}
         pairs = [(index[p], index[f]) for p, f, _k in self.edges]
@@ -880,9 +985,15 @@ class FamilyNetwork(Gramplet):
         except ImportError:
             numpy = None
         if numpy is not None:
-            points = spring_numpy(numpy, points, pairs, fixed)
+            springs = spring_numpy(numpy, points, pairs, fixed)
         else:
-            points = spring_python(points, pairs, fixed)
+            springs = spring_python(points, pairs, fixed)
+        while True:
+            try:
+                yield 0.2 + 0.7 * next(springs)
+            except StopIteration as end:
+                points = end.value
+                break
         points = spread_people(points, pairs, start, fixed)
         cx, cy = points[start]
         for node, (x, y) in zip(nodes, points):
@@ -2105,7 +2216,8 @@ def spread_people(points, pairs, start, fixed, passes=60):
 def spring_numpy(numpy, points, pairs, fixed=None, rounds=300):
     """The force directed layout, all pairs at once with numpy. fixed:
     {index: (x, y)} that stay where they are. Stops early once nothing
-    moves more than half a unit."""
+    moves more than half a unit. A generator: yields the share done after
+    each round, and returns the points."""
     count = len(points)
     if count < 2:
         return list(points)
@@ -2118,14 +2230,20 @@ def spring_numpy(numpy, points, pairs, fixed=None, rounds=300):
     two = numpy.array([b for _a, b in pairs], dtype=int)
     reach2 = (6 * EDGE) ** 2
     step = EDGE * 2
-    for _round in range(rounds):
-        dx = numpy.subtract.outer(x, x)
-        dy = numpy.subtract.outer(y, y)
-        dist2 = dx * dx + dy * dy + 0.01
+    # The same arrays each round: making new ones took most of the time
+    dx, dy, dist2, part, factor = (numpy.empty((count, count)) for _n in range(5))
+    for number in range(rounds):
+        yield number / rounds
+        numpy.subtract.outer(x, x, out=dx)
+        numpy.subtract.outer(y, y, out=dy)
+        numpy.multiply(dx, dx, out=dist2)
+        dist2 += numpy.multiply(dy, dy, out=part)
+        dist2 += 0.01
         # Dots push apart only when near, so families keep together
-        factor = numpy.where(dist2 < reach2, EDGE * EDGE / dist2, 0.0)
-        push_x = (dx * factor).sum(1) - x * 0.01  # and a slight pull
-        push_y = (dy * factor).sum(1) - y * 0.01  # to the middle
+        numpy.divide(EDGE * EDGE, dist2, out=factor)
+        factor *= numpy.less(dist2, reach2, out=part)
+        push_x = numpy.multiply(dx, factor, out=part).sum(1) - x * 0.01  # and a slight
+        push_y = numpy.multiply(dy, factor, out=part).sum(1) - y * 0.01  # pull to the middle
         lx, ly = x[one] - x[two], y[one] - y[two]
         pull = numpy.sqrt(lx * lx + ly * ly) / EDGE
         push_x += numpy.bincount(two, lx * pull, count) - numpy.bincount(one, lx * pull, count)
@@ -2150,9 +2268,11 @@ def spring_python(points, pairs, fixed=None):
     count = len(pos)
     rounds = max(20, min(150, 2000000 // max(1, count * count)))
     step = EDGE * 2
-    for _round in range(rounds):
+    for turn in range(rounds):
         push = [[-x * 0.01, -y * 0.01] for x, y in pos]
         for i in range(count):
+            if i % 50 == 0:
+                yield (turn + i / count) / rounds
             xi, yi = pos[i]
             for j in range(i + 1, count):
                 dx, dy = xi - pos[j][0], yi - pos[j][1]

@@ -7,7 +7,7 @@ A gramplet that adds time to the [Family Network](../FamilyNetwork/README.md) gr
 This is an experimental addon. Comments and ideas are welcome.
 
 ## What you need
-Family Network 3D is built on the **Family Network** addon, version 0.0.5 or later. The colors by family type and the buttons on the Configure page need version 0.0.7. Install both addons from the Addon Manager, then restart Gramps.
+Family Network 3D is built on the **Family Network** addon, version 0.0.5 or later. The colors by family type and the buttons on the Configure page need version 0.0.7, and the progress bar and the count of what is not shown need version 0.0.8. Install both addons from the Addon Manager, then restart Gramps.
 
 ## Getting started
 1. Open the Families view.
@@ -27,7 +27,8 @@ Family Network 3D is built on the **Family Network** addon, version 0.0.5 or lat
 | **Ctrl** and move the mouse | Turns and tilts the graph around the dot under the pointer |
 | **Ctrl** and drag on a row of Details | Turns the graph around the person or family of that row |
 | **Ctrl** and mouse wheel | Rolls the graph, as a steering wheel turns |
-| Drag | Moves the graph |
+| Drag an empty spot | Moves the graph |
+| Drag a dot or a square, seen from above | Moves that person or family by hand, with everything beyond it |
 | Mouse wheel | Zooms around the pointer |
 | Arrow keys | Turn and tilt the graph, after a click in it |
 | Point at a dot or a line | Shows the name and years, and fades everyone outside the close family |
@@ -37,7 +38,7 @@ Family Network 3D is built on the **Family Network** addon, version 0.0.5 or lat
 - Rest the pointer on an empty spot of the graph to see a reminder of the main controls.
 - The dot that the graph turns around stays in its place on the screen. With the pointer on an empty spot, the graph turns around the last dot you pointed at, or else around the Active Family.
 - From above, moving the mouse up keeps the distant past at the bottom. Moving it down tips the graph the other way, with the past at the top.
-- From above, you can drag a dot to move it by hand, as in Family Network.
+- **Moving dots and squares by hand** works only from above. Press **Top**, then drag a person or a family to untangle a crowded graph. The new places are kept when you tilt the graph again, until another family becomes the Active Family. To undo the moves sooner, right-click an empty spot in the view from above and choose **Put moved dots back**.
 
 ![Pointing at a person shows their name and fades everyone outside the close family](media/indicated.png)
 
@@ -65,7 +66,7 @@ When nobody in the graph has a date, the decades are not shown.
 ## Settings
 **Steps** sets how many families away the graph reaches: 1, 2 or 3. It starts at 1, because a larger graph is harder to read in three dimensions. The number is kept in `FamilyNetwork3D.ini` in the folder of this addon.
 
-The graph stops adding families at a limit of 500 people and families together, and says so beside the counts. To change it, choose **View > Configure...** in the Families view, open the page of this gramplet, set **Limit of people and families** and press **Save**. A larger graph takes longer to draw.
+The graph stops adding families at a limit of 500 people and families together, and says so beside the counts. Rest the pointer on the counts to see how many people and families within the chosen steps are not shown. To change it, choose **View > Configure...** in the Families view, open the page of this gramplet, set **Limit of people and families** and press **Save**. A larger graph takes longer to draw: a progress bar takes the place of the counts meanwhile, and you can keep working in Gramps.
 
 The colors of the people and of the family types are on the same page. **Reset** sets the colors and the limit back to the defaults, and **Use Preferences Colors** takes the background colors of Edit > Preferences > Colors.
 

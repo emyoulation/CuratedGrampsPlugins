@@ -221,18 +221,24 @@ class FamilyNetwork3D(flat.FamilyNetwork):
         self.update()
 
     # -- the years ---------------------------------------------------------
+    @staticmethod
+    def blank():
+        """The years too belong to one graph: see main in Family Network."""
+        return dict(flat.FamilyNetwork.blank(), lives={}, weddings={}, undated=False,
+                    middle=(0.0, 0.0, 1900.0), half=(1.0, 1.0, 1.0), last=None)
+
     def main(self):
-        self.lives, self.weddings = {}, {}
-        self.pivot = self.last = None
+        self.pivot = None
         return super().main()
 
-    def layout(self):
-        super().layout()
-        self.place_in_time()
+    def layout_steps(self):
+        yield from super().layout_steps()
+        yield from self.place_in_time()
 
     def place_in_time(self):
         """The years of each person and family in the graph. Missing ones are
-        estimated from the nearest relatives in the graph."""
+        estimated from the nearest relatives in the graph. A generator:
+        yields the share of the whole graph done so far."""
         db = self.dbstate.db
         now = this_year()
         partners, children, own, born_in = {}, {}, {}, {}
@@ -245,6 +251,7 @@ class FamilyNetwork3D(flat.FamilyNetwork):
                 born_in.setdefault(person, []).append(family)
         lives, weddings = {}, {}
         for handle, node in self.nodes.items():
+            yield 0.9
             if node.kind == "Family":
                 family = db.get_family_from_handle(handle)
                 year = year_of(get_marriage_or_fallback(db, family))
@@ -313,6 +320,7 @@ class FamilyNetwork3D(flat.FamilyNetwork):
 
         oldest = config.get("behavior.max-age-prob-alive")
         for handle, life in lives.items():
+            yield 0.95
             if life.death_known:
                 life.sure = life.death
                 continue
@@ -381,8 +389,9 @@ class FamilyNetwork3D(flat.FamilyNetwork):
         if not self.nodes:
             self.area.queue_draw()
             return
-        if len(self.lives) + len(self.weddings) != len(self.nodes):
-            self.place_in_time()  # a person alone, who has no layout
+        if self.lives.keys() | self.weddings.keys() != self.nodes.keys():
+            for _share in self.place_in_time():
+                pass  # a person alone, who has no layout
         self.measure()  # dots can have been moved by hand
         if self.from_above():
             super().fit()
@@ -586,7 +595,10 @@ class FamilyNetwork3D(flat.FamilyNetwork):
         if (keyboard or not self.nodes or self.press is not None
                 or self.pivot is not None or self.node_at(x, y) is not None):
             return False
-        tooltip.set_text(self.controls)
+        text = self.controls
+        if self.from_above():
+            text += "\n" + _("From above, drag a dot or a square: move it by hand.")
+        tooltip.set_text(text)
         return True
 
     # -- drawing ---------------------------------------------------------------

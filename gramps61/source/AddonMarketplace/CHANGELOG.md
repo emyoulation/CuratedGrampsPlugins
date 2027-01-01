@@ -4,6 +4,14 @@
 
 All notable changes to the Addon Marketplace addon are listed here, newest first. Changes are compared with the Addon Manager of Gramps.
 
+## 0.1.12 - 2027-01-01
+Recommended Addons shows what is missing, and no longer asks before it installs the PDF library.
+
+### Changed
+- **No more question before the PDF library is installed.** It is only 4 MB. Recommended Addons shows it as **Missing**, with the same warning sign as in the updates window of Addon Marketplace. What is installed has the green check mark. The tooltip tells where it comes from and which folder it goes in.
+- **Clearer wording in Recommended Addons.** When the manual is there and only the Python module is missing, the title is now **Install the library for the PDF viewer**, and not Install the PDF reader. That sounded like a separate PDF program, but it is a library for the viewer inside Gramps. The line with what the button installs says PDF library too.
+- The manual of the addons no longer has a line with what the button installs when it is installed already.
+
 ## 0.1.11 - 2026-12-31
 ### Changed
 - **Recommended Addons asks before it installs a Python module.** The offline manuals need the PDF reader `pypdfium2`. When it is not there yet, a window names it, its source and its folder, and asks for permission. This needs Offline Help 0.0.4.

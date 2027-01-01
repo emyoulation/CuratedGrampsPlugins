@@ -1,14 +1,14 @@
-# Translation template for the 0.1.11 Addon Marketplace general addon for Gramps.
-# Copyright (C) 2026 Brian McCullough
+# Translation template for the 0.1.12 Addon Marketplace general addon for Gramps.
+# Copyright (C) 2027 Brian McCullough
 # This file is distributed under the same license as the Addon Marketplace package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Addon Marketplace 0.1.11\n"
+"Project-Id-Version: Addon Marketplace 0.1.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 00:30-0600\n"
+"POT-Creation-Date: 2027-01-01 14:43-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -49,7 +49,7 @@ msgid ""
 "be built on this computer."
 msgstr ""
 
-#: AddonMarketplace.py:766 OptionalExtras.py:299
+#: AddonMarketplace.py:766 OptionalExtras.py:340
 msgid "Cancel"
 msgstr ""
 
@@ -827,7 +827,7 @@ msgstr ""
 msgid "Not installed"
 msgstr ""
 
-#: AddonMarketplace.py:3594 AddonMarketplace.py:4644 OptionalExtras.py:304
+#: AddonMarketplace.py:3594 AddonMarketplace.py:4644 OptionalExtras.py:345
 msgid "Installed"
 msgstr ""
 
@@ -1249,7 +1249,7 @@ msgstr ""
 msgid "Description"
 msgstr ""
 
-#: AddonMarketplace.py:5565
+#: AddonMarketplace.py:5565 OptionalExtras.py:326
 #, python-format
 msgid "Missing: %s"
 msgstr ""
@@ -1287,16 +1287,16 @@ msgstr ""
 msgid "_Addon Marketplace..."
 msgstr ""
 
-#: OptionalExtras.py:94 OptionalExtras.py:386
+#: OptionalExtras.py:96 OptionalExtras.py:427
 #, python-format
 msgid "%d MB"
 msgstr ""
 
-#: OptionalExtras.py:100
+#: OptionalExtras.py:102
 msgid "Use the offline PDF manual for Help buttons"
 msgstr ""
 
-#: OptionalExtras.py:101
+#: OptionalExtras.py:103
 msgid ""
 "Help opens at the section about what you are doing in Gramps, with no wait "
 "for a website. It stays in one window, not a new browser tab each time, and "
@@ -1304,97 +1304,104 @@ msgid ""
 "internet."
 msgstr ""
 
-#: OptionalExtras.py:136
+#: OptionalExtras.py:138
 msgid ""
 "Offline Help is on now: User Manual and the Help buttons open the manual. To "
 "go back, choose Restore Wiki Help in the Help menu."
 msgstr ""
 
-#: OptionalExtras.py:140 OptionalExtras.py:184
+#: OptionalExtras.py:142 OptionalExtras.py:192
 msgid "Gramps Addon Reference Manual"
 msgstr ""
 
-#: OptionalExtras.py:141 OptionalExtras.py:192
+#: OptionalExtras.py:143 OptionalExtras.py:200
 msgid "Gramps Reference Manual"
 msgstr ""
 
-#: OptionalExtras.py:144
+#: OptionalExtras.py:146
 #, python-format
-msgid "PDF reader %s"
+msgid "PDF library %s"
 msgstr ""
 
-#: OptionalExtras.py:167
-msgid "Install the PDF reader"
-msgstr ""
-
-#: OptionalExtras.py:168
+#: OptionalExtras.py:156
+#, python-format
 msgid ""
-"The manual is on this computer, but the PDF reader that shows it is missing. "
-"Without it, the Help buttons open the wiki."
+"The PDF library comes from pypi.org, and goes in this folder:\n"
+"%s"
 msgstr ""
 
-#: OptionalExtras.py:175
+#: OptionalExtras.py:173
+msgid "Install the library for the PDF viewer"
+msgstr ""
+
+#: OptionalExtras.py:174
+msgid ""
+"The manual is on this computer, but the PDF viewer in Gramps needs a library "
+"to show it. Without that library, the Help buttons open the wiki."
+msgstr ""
+
+#: OptionalExtras.py:182
 msgid "Use an offline PDF manual for addons too"
 msgstr ""
 
-#: OptionalExtras.py:176
+#: OptionalExtras.py:183
 msgid ""
 "The Help buttons of addons then open the Gramps Addon Reference Manual, when "
 "it has a chapter about that addon."
 msgstr ""
 
-#: OptionalExtras.py:194
+#: OptionalExtras.py:202
 msgid "This manual in another language."
 msgstr ""
 
-#: OptionalExtras.py:254
+#: OptionalExtras.py:291
 msgid ""
 "Gramps works without these. Each one adds something, and nothing is "
 "downloaded until you press its button."
 msgstr ""
 
-#: OptionalExtras.py:287
+#: OptionalExtras.py:324
 #, python-format
 msgid "Installs: %s"
 msgstr ""
 
-#: OptionalExtras.py:291
+#: OptionalExtras.py:332
 msgid "Install the one above first."
 msgstr ""
 
-#: OptionalExtras.py:296
+#: OptionalExtras.py:337
 msgid "Downloading..."
 msgstr ""
 
-#: OptionalExtras.py:306
+#: OptionalExtras.py:347
 msgid "Open the manual"
 msgstr ""
 
-#: OptionalExtras.py:313
+#: OptionalExtras.py:354
 #, python-format
 msgid "It needs the addon %s."
 msgstr ""
 
-#: OptionalExtras.py:314
+#: OptionalExtras.py:355
 msgid "Find the addon"
 msgstr ""
 
-#: OptionalExtras.py:317
+#: OptionalExtras.py:358
 #, python-format
 msgid "Install (%s)"
 msgstr ""
 
-#: OptionalExtras.py:357
+#: OptionalExtras.py:398
 #, python-format
 msgid "It is installed, but the manual did not open (%s)."
 msgstr ""
 
-#: OptionalExtras.py:371
+#: OptionalExtras.py:412
 #, python-format
 msgid "It was not installed. %s"
 msgstr ""
 
-#: OptionalExtras.py:385
+#: OptionalExtras.py:426
 #, python-format
 msgid "%(got)s of %(total)s"
 msgstr ""
