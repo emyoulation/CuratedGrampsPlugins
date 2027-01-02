@@ -74,6 +74,7 @@ class PdfPages(Gtk.Grid):
         "pressed": (GObject.SignalFlags.RUN_FIRST, None, ()),  # a mouse button
     }
     STEP = 60  # pixels for an arrow key, or a step of the mouse wheel
+    SLOW = 6  # pixels for each step while the button is held on the scroll bar
 
     def __init__(self, document, mode="scroll"):
         Gtk.Grid.__init__(self)
@@ -84,6 +85,7 @@ class PdfPages(Gtk.Grid):
         self.dragging = False  # True while text is being selected
         self.pointer = 0, 0
         self.timer = 0  # scrolls while the mouse is dragged past the edge
+        self.bar_timer = 0  # scrolls while the scroll bar is pressed
         self.menu = None
         self.menu_hook = None  # menu_hook(event): the owner's own menu
         self.more_items = None  # more_items(page, down): [(label, callback)] for the menu
@@ -107,7 +109,15 @@ class PdfPages(Gtk.Grid):
         self.across.connect("value-changed", self.cb_bar)
         self.attach(self.area, 0, 0, 1, 1)
         down_bar = Gtk.Scrollbar(orientation=Gtk.Orientation.VERTICAL, adjustment=self.down)
-        down_bar.set_tooltip_text(_("Drag to scroll through the pages"))
+        down_bar.set_tooltip_text(
+            _("Drag to scroll through the pages.\n"
+              "Left-click for snap scrolling.\n"
+              "Ctrl left-click for page scrolling.\n"
+              "Right-click for smooth scrolling."))
+        # Before the scroll bar itself, which snaps and drags by itself
+        down_bar.connect("button-press-event", self.cb_bar_press)
+        for signal in "button-release-event", "grab-broken-event", "unmap":
+            down_bar.connect(signal, self.cb_bar_release)
         self.attach(down_bar, 1, 0, 1, 1)
         self.side_bar = Gtk.Scrollbar(orientation=Gtk.Orientation.HORIZONTAL,
                                       adjustment=self.across)
@@ -162,6 +172,54 @@ class PdfPages(Gtk.Grid):
         if not self.busy:
             self.change(self.layout.move_to, self.down.get_value(), self.across.get_value())
 
+    def cb_bar_press(self, bar, event):
+        """A button on the scroll bar. Left is for GTK, as in the other lists
+        of Gramps: it goes to that place at once, or drags the slider. Right:
+        scroll slowly towards the mouse pointer, as long as it is held. Ctrl
+        and left: the same by the screen."""
+        by_screen = event.button == 1 and bool(event.state & Gdk.ModifierType.CONTROL_MASK)
+        if event.button != 3 and not by_screen:
+            return False
+        if event.type != Gdk.EventType.BUTTON_PRESS:
+            return True  # a double click: both clicks have been handled
+        self.cb_bar_release()
+        # The slider fills the bar when a page fits in the window: then its
+        # upper half is for the previous page
+        start, end = bar.get_slider_range()
+        way = -1 if event.y < (start + end) / 2 else 1
+        self.bar_step(way, by_screen, self.STEP)
+        # Wait a little: most clicks are short
+        self.bar_timer = GLib.timeout_add(400, self.cb_bar_hold, bar, event.y, way, by_screen)
+        return True
+
+    def cb_bar_release(self, *_args):
+        if self.bar_timer:
+            GLib.source_remove(self.bar_timer)
+            self.bar_timer = 0
+        return False
+
+    def cb_bar_hold(self, bar, place, way, by_screen):
+        """The button is still held. The first time, start the repetition."""
+        self.bar_timer = GLib.timeout_add(
+            200 if by_screen else 30, self.cb_bar_repeat, bar, place, way, by_screen)
+        return False
+
+    def cb_bar_repeat(self, bar, place, way, by_screen):
+        start, end = bar.get_slider_range()
+        if place >= start if way < 0 else place <= end:
+            self.bar_timer = 0
+            return False  # the slider has come to the mouse pointer
+        self.bar_step(way, by_screen, self.SLOW)
+        return True
+
+    def bar_step(self, way, by_screen, pixels):
+        layout = self.layout
+        if by_screen and layout.half:
+            self.change(layout.turn, way)
+        else:
+            pixels = 0.9 * layout.height if by_screen else pixels
+            self.change(layout.scroll, way * pixels / layout.scale)
+
     def cb_scroll(self, _area, event):
         found, across, down = event.get_scroll_deltas()
         if not found:
@@ -197,6 +255,8 @@ class PdfPages(Gtk.Grid):
         action = {
             "Down": (layout.scroll, step), "Up": (layout.scroll, -step),
             "Page_Down": (layout.scroll, screen), "Page_Up": (layout.scroll, -screen),
+            # The names of these keys on the number pad
+            "Next": (layout.scroll, screen), "Prior": (layout.scroll, -screen),
             "space": (layout.scroll, screen),
             "Home": (layout.go, 0),
             "End": (layout.go, len(layout.document) - 1, layout.total),

@@ -235,9 +235,24 @@ def install_buttons(selection=None, row=None):
     setattr(row, name, on_wiki_clicked)
 
 
+def is_mac_help_key(event):
+    """Whether it is Command+?, the Help key of a Mac. F1 is for the brightness
+    of the screen there, unless Fn is held too."""
+    if sys.platform != "darwin":
+        return False
+    kind = Gdk.ModifierType
+    return (event.keyval in (Gdk.KEY_question, Gdk.KEY_slash)
+            # GTK has two names for Command
+            and bool(event.state & (kind.MOD2_MASK | kind.META_MASK))
+            and not event.state & (kind.CONTROL_MASK | kind.MOD1_MASK)
+            and bool(event.keyval == Gdk.KEY_question or event.state & kind.SHIFT_MASK))
+
+
 def defaults_for(event):
     """False for F1, and True for Ctrl+F1, which opens the same help but
     clears the saved settings first. None for any other key."""
+    if is_mac_help_key(event):
+        return False
     held = event.state & Gtk.accelerator_get_default_mod_mask()
     if event.keyval != Gdk.KEY_F1 or held not in (0, Gdk.ModifierType.CONTROL_MASK):
         return None

@@ -412,9 +412,9 @@ def help_url(link, browse):
             LOG.info("Not in the manual PDF: %s", link)
             return False
         if get_viewer().CONFIG.get("help.in-program"):
-            # It opens at its start: the program cannot be told a section
-            open_file_with_default_application(
-                manual.path, types.SimpleNamespace(window=None))
+            import OfflineHelpProgram
+
+            OfflineHelpProgram.open_at(manual.path, page_of(manual, place))
             return True
         return HelpWindow.get().show(manual, place, link, browse)
     except Exception:  # pylint: disable=broad-except
@@ -485,6 +485,19 @@ def anchors_of(manual):
         _READ[key] = anchors, viewer.Places(document, anchors.prefix).chapters
         document.close()
     return _READ[key]
+
+
+def page_of(manual, place):
+    """The page of a place from find_place(). The first is 1."""
+    if not isinstance(place, str):
+        return place[0] + 1
+    viewer = get_viewer()
+    document = viewer.OfflineHelpEngine.Document(manual.path)
+    try:
+        # Not the page in the list of anchors: see Places
+        return viewer.Places(document, anchors_of(manual)[0].prefix).of_name(place)[0] + 1
+    finally:
+        document.close()
 
 
 _CHOSEN = {}  # for each kind: what it depends on, the manual, the others
@@ -591,51 +604,8 @@ def find_place(link, kind, others=True, translate=True):
 # -------------------------------------------------------------------------
 # The window
 # -------------------------------------------------------------------------
-def name_close(bar):
-    """Give the close button in a title bar a tooltip. It has none, and it
-    would show the one of the title bar."""
-    def look(widget):
-        if isinstance(widget, Gtk.Button) and widget.get_style_context().has_class("close"):
-            widget.set_tooltip_text(_("Close (Esc)"))
-        elif isinstance(widget, Gtk.Container):
-            widget.forall(look)
-    bar.forall(look)
-    return False
-
-
-# On a Mac the buttons of a window are at the left: red, yellow and green, with
-# their signs only under the mouse, and gray while another window is in use.
-MAC_LAYOUT = "close,minimize,maximize:"
-MAC_CSS = b"""
-headerbar.offline-help-mac button.titlebutton {
-    min-width: 14px; min-height: 14px; padding: 0; margin: 0 1px;
-    border: 1px solid rgba(0, 0, 0, 0.2); border-radius: 50%;
-    background-image: none; box-shadow: none; text-shadow: none;
-    -gtk-icon-shadow: none; -gtk-icon-transform: scale(0.75); color: transparent; }
-headerbar.offline-help-mac button.titlebutton.close { background-color: #ff5f57; }
-headerbar.offline-help-mac button.titlebutton.minimize { background-color: #febc2e; }
-headerbar.offline-help-mac button.titlebutton.maximize { background-color: #28c840; }
-headerbar.offline-help-mac button.titlebutton:hover { color: rgba(0, 0, 0, 0.7); }
-headerbar.offline-help-mac:backdrop button.titlebutton:not(:hover) {
-    background-color: #c8c8c8; }
-"""
-
-
-_MAC_STYLE = []  # it is added once, for all windows
-
-
-def mac_buttons(bar):
-    """Give a title bar the window buttons of a Mac. The bar itself stays: it
-    has controls of the manual, which would need a row of their own."""
-    bar.set_decoration_layout(MAC_LAYOUT)
-    bar.get_style_context().add_class("offline-help-mac")
-    screen = Gdk.Screen.get_default()
-    if screen is not None and not _MAC_STYLE:
-        _MAC_STYLE.append(screen)
-        provider = Gtk.CssProvider()
-        provider.load_from_data(MAC_CSS)
-        Gtk.StyleContext.add_provider_for_screen(
-            screen, provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+# The height of a title bar, about. The system draws it, so GTK cannot tell.
+TITLE_BAR = 28 if sys.platform == "darwin" else 37
 
 
 def pointer_monitor(shown):
@@ -687,6 +657,7 @@ class HelpWindow:
     size_timer = 0
     drawn = 0  # the signal handler of hold_size
     before_guide = None  # what show() needs to go back: see help_or_back
+    asked = None  # the same for the place that Help opened: see help_again
 
     @classmethod
     def get(cls):
@@ -699,6 +670,7 @@ class HelpWindow:
         self.link = self.browse = None
         self.opener = None  # the window that had the Help button
         self.view = viewer.ManualView(in_window=True)
+        self.view.help_again = self.help_again  # for its menu
         # Many Help buttons are in a dialog that blocks the other windows of
         # Gramps. It blocks only the windows of its own group.
         self.group = Gtk.WindowGroup()
@@ -714,27 +686,12 @@ class HelpWindow:
         gave it, so it would open on that screen and stay in front."""
         view, old = self.view, self.window
         if old is not None:
-            bar = old.get_titlebar()
-            bar.remove(view.back_box)
-            bar.set_custom_title(None)
             old.remove(view.box)
             old.destroy()
         view.box.set_size_request(-1, -1)  # see hold_size
         self.drawn = 0
+        # The standard title bar of the system, as the other windows of Gramps
         self.window = self.menu_item.window = Gtk.Window(title=_("Gramps manual"))
-        # The window takes its name from the bar. The bar shows the menu, but
-        # the desktop and screen readers need the name.
-        bar = Gtk.HeaderBar(show_close_button=True, title=_("Gramps manual"))
-        bar.pack_start(view.back_box)
-        bar.set_custom_title(view.title_box)
-        bar.set_tooltip_text(_("Double-click to maximize or restore the window"))
-        if sys.platform == "darwin":
-            mac_buttons(bar)
-        bar.show_all()
-        self.window.set_titlebar(bar)
-        # GTK makes the close button itself, and again after some changes
-        for signal in "map", "window-state-event":
-            self.window.connect_after(signal, lambda *_args: GLib.idle_add(name_close, bar) and False)
         for signal in "configure-event", "window-state-event":
             self.window.connect(signal, self.cb_size)
         self.group.add_window(self.window)
@@ -746,6 +703,8 @@ class HelpWindow:
         """Show a place in a manual. Returns False when that fails."""
         if not self.view.show_place(manual, place):
             return False
+        if manual.kind != "help":
+            self.asked = manual, place, link, browse
         self.present(link, browse)
         return True
 
@@ -804,7 +763,7 @@ class HelpWindow:
                     self.go_back_to())
         left, top, wide, high = first_place(
             near, (config.get("window.width"), config.get("window.height")),
-            self.window.get_titlebar().get_preferred_height()[1])
+            TITLE_BAR)
         if self.size_timer:  # after Ctrl+F1: a size that is not wanted any more
             GLib.source_remove(self.size_timer)
             self.size_timer = 0
@@ -870,7 +829,7 @@ class HelpWindow:
 
         defaults = OfflineHelpKeyWindows.defaults_for(event)
         if defaults is False:  # F1
-            return self.help_or_back()
+            return self.help_again() or self.help_or_back()
         if defaults:  # Ctrl+F1
             with settings_for(True):
                 self.present(self.link, self.browse)  # the same place
@@ -879,6 +838,37 @@ class HelpWindow:
             return self.cb_close()
         return False
 
+    def help_again(self):
+        """Do what the Help button did, with what "Help opens" says now: go
+        back to the place that it opened, or close this window and open the
+        wiki or the PDF program. Returns False when it is at that place
+        already, or when no Help button has opened this window."""
+        viewer = get_viewer()
+        here = viewer.CONFIG.get("help.in-pdf") and not viewer.CONFIG.get("help.in-program")
+        manual, place, link, browse = self.asked or (None, None, self.link, self.browse)
+        link, browse = link or WIKI, browse or getattr(
+            display.display_url, "manual_pdf_original", display.display_url)
+        if not here:
+            self.cb_close()
+            if not help_url(link, browse):
+                if is_on():  # the PDF program, and no section with this address
+                    import OfflineHelpProgram
+
+                    manual = manual or manual_for(viewer, "user")[0]
+                    if manual is not None:
+                        OfflineHelpProgram.open_at(
+                            manual.path, page_of(manual, place) if place else 1)
+                        return True
+                browse(link)
+            return True
+        if manual is None or self.view.manual is None or self.view.manual.kind == "help":
+            return False  # F1 goes back from the guide by itself
+        before = self.view.position()
+        # help_url: the person may have chosen another language since
+        if link == WIKI or not help_url(link, browse):
+            self.show(manual, place, link, browse)
+        return not self.view.same_position(before)
+
     def help_or_back(self):
         """F1 in this window: the guide, at the section about the window. In
         the guide: back to the place in the manual where F1 was pressed."""
@@ -886,7 +876,9 @@ class HelpWindow:
         if manual is not None and manual.kind == "help":
             if self.before_guide:
                 back, self.before_guide = self.before_guide, None
+                asked = self.asked
                 self.show(*back)
+                self.asked = asked  # not the place where F1 was pressed
             return True
         here = self.view.whereabouts()
         self.before_guide = here and (here[0], here[2:], self.link, self.browse)

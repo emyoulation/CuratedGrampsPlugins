@@ -38,7 +38,7 @@ if (5, 2) <= VERSION_TUPLE < (6, 2):
             " It needs the Python module pypdfium2, which Recommended Addons "
             "in the Help menu can install."
         ),
-        version="0.0.5",  # build 20270101.2024
+        version="0.0.6",  # build 20270102.0233
         gramps_target_version=major_version,
         status=EXPERIMENTAL,
         fname="OfflineHelpViewer.py",
@@ -70,7 +70,7 @@ if (5, 2) <= VERSION_TUPLE < (6, 2):
             " It needs the Python module pypdfium2, which Recommended Addons "
             "in the Help menu can install."
         ),
-        version="0.0.5",  # build 20270101.2024
+        version="0.0.6",  # build 20270102.0233
         gramps_target_version=major_version,
         status=EXPERIMENTAL,
         fname="OfflineHelpButtons.py",

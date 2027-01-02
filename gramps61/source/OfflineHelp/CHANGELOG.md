@@ -1,7 +1,38 @@
 # Offline Help changelog
 [README.md](README.md) ● [CHANGELOG.md](CHANGELOG.md)
 
-All notable changes to the Offline Help addon are listed here, newest first.
+All notable changes to the Offline Help addon are listed here. The newest version comes first. Within a version, the changes are grouped by topic, with the most important topic first.
+
+## 0.0.6 - 2027-01-01
+The keys work as soon as the manual window opens, a Mac gets a macOS (Command Question Mark) Help keybinding, and help can open your PDF program at the right page.
+
+### F1 and the keys
+- **Page Up, Page Down, Home, End and the arrow keys work at once.** Before, they worked only after a click on the page.
+- **The left arrow goes back to the last view.** When the page is wider than the window, it scrolls to the left instead. **Alt+Left** always goes back.
+- **On a Mac, Command+? opens the same help as F1.** On most Macs, F1 alone dims the screen. The Help menu shows the new key next to User Manual, and F1 still works.
+- **F1 in the manual window goes back to the section that Help opened.** When the window is there already, F1 opens the guide to Offline Help, as before. When Help opens the wiki or your PDF program, F1 closes the window and opens the help there.
+- Fixed: **Page Up and Page Down on the number pad** did nothing in the manual window.
+
+### Choosing where help opens
+- **Help opens your PDF program at the page of the section**, and no longer at the start of the manual. This is for programs that can be told the page, such as Okular, Papers, Evince and Acrobat. Other programs, and all programs on a Mac, still open the manual at its start. The Open button and a right click open the page that you are looking at.
+- **Okular stays in one window.** Before, each Help button could open one more.
+- **The menu names your programs**, for example User Manual in Okular and Wiki User Manual in Firefox. It looks them up each time it opens.
+- **Help opens, in the menu at the top left, can be chosen itself.** It opens the help right away, in the place that is marked below it. F1 does the same.
+
+### The manual window
+- **The window has the standard title bar of your system**, with the name of the document that is open. On a Mac, the title bar was twice as high as in other windows.
+- **The controls at the top are in one row, the same on every system.** Back is next to the menu at the top left, and the document menu is in the middle.
+- **The documents are also in the menu at the top left**, above the languages. Please tell us which of the two places you like better.
+- **More ways to use the scroll bar.** A left click goes straight to that place, as in the other lists of Gramps. Ctrl and a left click scrolls by the page. A right click scrolls smoothly for as long as you hold it. The tooltip lists them.
+- **Clearer tooltips** for the menu at the top left, Back and the document menu.
+
+### Searching
+- **A term from the Gramps Glossary is at the top of the search results**, when it matches what you type.
+- Fixed: a Glossary term could be in the results more than once.
+
+### The guide
+- **The guide to Offline Help covers the changes above**, in all six languages. New in it: the keys of the manual window, and the help keys on a Mac.
+- **The translated guides are in the `locale` folder**, each with its language. Help finds them there. An update can leave the old copies in the addon folder and in `media`. They are not used anymore.
 
 ## 0.0.5 - 2027-01-01
 F1 helps in more places, the manual window opens large and remembers its size, and there are more ways to choose between the wiki and the PDF.

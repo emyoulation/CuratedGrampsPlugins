@@ -40,7 +40,6 @@ import os
 import re
 import shutil
 import sys
-import types
 from urllib.parse import quote, unquote
 
 from gi.repository import Gdk, GLib, Gtk, Pango
@@ -50,7 +49,6 @@ from gramps.gen.config import config as configman
 from gramps.gen.const import GRAMPS_LOCALE as glocale, URL_MANUAL_PAGE, URL_WIKISTRING
 from gramps.gen.plug import Gramplet
 from gramps.gui import display
-from gramps.gui.utils import open_file_with_default_application
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
@@ -61,6 +59,7 @@ import OfflineHelpFolders  # noqa: E402
 import OfflineHelpMatch  # noqa: E402
 import OfflineHelpPages  # noqa: E402
 import OfflineHelpPlaces  # noqa: E402
+import OfflineHelpProgram  # noqa: E402
 import OfflineHelpSigns  # noqa: E402
 
 try:
@@ -177,7 +176,7 @@ class Manual:
         self.language = "%s %s" % (in_both, self.version) if known else stem
         self.full_name = "%s %s - %s" % (
             self.group_name, self.version, in_both) if known else stem
-        if os.path.dirname(path) == os.path.join(OfflineHelpFolders.HERE, "media"):
+        if path in OfflineHelpFolders.guides():
             # The guide to this addon. It is not one of the manuals.
             self.kind = self.group = "help"
             self.title = self.group_name = _("Offline Help")
@@ -390,6 +389,8 @@ class ManualView:
     """The Gramps user manual, with a contents list and a heading search.
     Its widget is box."""
 
+    in_window = False  # True in a window of its own: see __init__
+    help_again = None  # a window of its own: does what the Help button did
     guides = ()  # the guide to this addon in each language, once it was opened
 
     MOST_ROWS = 300  # of the list of results; more would not be read
@@ -401,8 +402,8 @@ class ManualView:
     MODES = (("scroll", _("Scrolling")), ("page", _("One page")), ("half", _("Half a page")))
 
     def __init__(self, in_window=False):
-        """in_window: a window of its own, which puts back_box and title_box in
-        its title bar. In a sidebar there is no title bar, and less width."""
+        """in_window: a window of its own, with the title in the first row. In
+        a sidebar there is less width."""
         self.in_window = in_window
         self.last_of = {}  # the manual chosen last of each group, by its file
         self.document = self.pages = None
@@ -414,6 +415,7 @@ class ManualView:
         self.reading = False  # True while the text is read for the search
         self.wanted = ""  # the text to find
         self.headings = []  # (heading, chapter, (page, top))
+        self.glossary = set()  # those of them that are a term of the Glossary
         self.content_places = []  # (page, top, path) of the rows of the contents
         self.found = []  # headings as above, then OfflineHelpEngine.Hits
         self.current = None  # the number of the found place that is shown
@@ -443,31 +445,31 @@ class ManualView:
         self.box.connect("destroy", self.cb_destroy)
         # The keys that no control inside the box has used
         self.box.connect("key-press-event", self.cb_typing)
-        self.window = self.window_id = None  # a window of its own
+        self.window = self.window_id = self.page_key_id = None  # a window of its own
         self.box.connect("hierarchy-changed", self.cb_new_window)
         self.box.show_all()
 
     def build(self):
         """The controls and the page. In a window:
-            title bar: [Back] [manual]
-            [menu] Page [ 380 ] of 500      [zoom]
+            [menu] [Back] Page [ 380 ] of 500   [manual]   [zoom]
             [page], with the contents list as a drawer over it
             [Open] Wiki PDF [search] 5 of 139 [previous] [next] [list]
-        In a sidebar the title and the search have rows of their own."""
+        In a sidebar the title, with Back, and the search have rows of their
+        own."""
         self.manuals, self.missing = [], []
         # The choice itself. It is not shown: the title has the manual and
         # the menu its language.
         self.chooser = Gtk.ComboBoxText()
         self.chooser_id = self.chooser.connect("changed", self.cb_manual)
         self.kinds = Gtk.ComboBoxText()
-        self.name_button(self.kinds, _("The manual to show"))
+        self.name_button(self.kinds, _("Available documents"))
         for cell in self.kinds.get_cells():
             cell.set_property("ellipsize", Pango.EllipsizeMode.END)
         self.kinds_id = self.kinds.connect("changed", self.cb_kind)
         # The mouse wheel would change the manual by accident
         self.kinds.connect("scroll-event", lambda *_args: True)
         self.back = self.icon_button("go-previous-symbolic",
-                                     _("Back to where you were"), self.cb_back)
+                                     _("Back to the last view"), self.cb_back)
         self.back.set_sensitive(False)
         self.back_box = Gtk.Box()
         self.back_box.add(self.back)
@@ -494,11 +496,15 @@ class ManualView:
         if self.in_window:
             self.top_row = row
         self.menu = Gtk.Menu()
+        self.help_items = {}  # those below "Help opens", by their id
+        self.menu.connect("show", self.cb_menu)
         self.menu_button = Gtk.MenuButton(popup=self.menu)
         self.menu_button.set_image(Gtk.Image.new_from_icon_name(
             "open-menu-symbolic", Gtk.IconSize.BUTTON))
-        self.name_button(self.menu_button, _("Language and page view"))
+        self.name_button(self.menu_button, _("Preferences and special options"))
         row.pack_start(self.menu_button, False, False, 0)
+        if self.in_window:
+            row.pack_start(self.back_box, False, False, 0)
         self.view_mode = CONFIG.get("view.mode")
         if self.view_mode not in dict(self.MODES):
             self.view_mode = "scroll"
@@ -515,6 +521,9 @@ class ManualView:
             button.connect("clicked", callback)
             zoom_box.pack_start(button, False, False, 0)
         row.pack_end(zoom_box, False, False, 0)
+        if self.in_window:  # in the middle of the space that is left
+            self.title_box.set_halign(Gtk.Align.CENTER)
+            row.pack_start(self.title_box, True, True, 0)
         self.box.pack_start(row, False, False, 0)
 
         self.status = Gtk.Label(wrap=True, xalign=0)
@@ -678,11 +687,32 @@ class ManualView:
             display.display_url, "manual_pdf_original", display.display_url)
         browse(address)
 
-    def open_program(self):
+    def open_program(self, page=None):
+        """Open the manual in the PDF program, at a page (the first is 0), or
+        at the one that is shown."""
         if self.manual is not None:
-            # Gramps uses the second argument only for the parent of an error message
-            open_file_with_default_application(
-                self.manual.path, types.SimpleNamespace(window=self.box.get_toplevel()))
+            if page is None:
+                page = self.pages.layout.page if self.pages is not None else 0
+            OfflineHelpProgram.open_at(self.manual.path, page + 1, self.box.get_toplevel())
+
+    @staticmethod
+    def program_label():
+        """For a right click: Open with Okular, or what the PDF program is now."""
+        name = OfflineHelpProgram.name()
+        return _("Open with %s") % name if name else _("Open with my PDF program")
+
+    @staticmethod
+    def reader_label():
+        """User Manual in Okular, or what the PDF program is now."""
+        name = OfflineHelpProgram.name()
+        return _("User Manual in %s") % name if name else _("User Manual in my PDF program")
+
+    @staticmethod
+    def browser_label():
+        """Wiki User Manual in Firefox, or what the web browser is now."""
+        name = OfflineHelpProgram.browser_name()
+        return (_("Wiki User Manual in %s") % name if name
+                else _("Wiki User Manual in my web browser"))
 
     def page_menu(self, page, down):
         """What a right click on a page can open, besides copying."""
@@ -691,7 +721,7 @@ class ManualView:
         if address:
             items.append((_("Open this section on the wiki"),
                           lambda: self.open_wiki(address)))
-        items.append((_("Open this manual in my PDF program"), self.open_program))
+        items.append((self.program_label(), lambda: self.open_program(page)))
         return items
 
     def wiki_section(self, page, down):
@@ -986,6 +1016,18 @@ class ManualView:
     def in_group(self, group):
         return [manual for manual in self.manuals + self.missing if manual.group == group]
 
+    def groups(self):
+        """The documents, whatever their language: [(group, name)]. The manual
+        of Gramps, the one of the addons, then any other PDF."""
+        names = {known.group: known.group_name for known in self.manuals + self.missing}
+        order = {"user": 0, "addons": 1}
+        return sorted(names.items(), key=lambda item: (order.get(item[0], 2), item[1]))
+
+    def show_title(self):
+        """The window has the name of the document that is open."""
+        if self.in_window and self.window is not None and self.manual is not None:
+            self.window.set_title(self.manual.group_name)
+
     def chosen(self):
         """The Manual that is chosen, or None. It may not be downloaded."""
         name = self.chooser.get_active_id()
@@ -1006,15 +1048,10 @@ class ManualView:
         manual = self.chosen()
         if manual:
             self.last_of[manual.group] = manual.file
-        groups = {}
-        for known in self.manuals + self.missing:
-            groups[known.group] = known.group_name
         self.kinds.handler_block(self.kinds_id)
         self.kinds.remove_all()
-        # The manual of Gramps, the one of the addons, then any other PDF
-        order = {"user": 0, "addons": 1}
-        for group in sorted(groups, key=lambda name: (order.get(name, 2), groups[name])):
-            self.kinds.append(group, groups[group])
+        for group, name in self.groups():
+            self.kinds.append(group, name)
         # Before the first one is chosen, the title names the manual of Gramps
         self.kinds.set_active_id(manual.group if manual else "user")
         self.kinds.handler_unblock(self.kinds_id)
@@ -1062,12 +1099,15 @@ class ManualView:
             self.chooser.set_active_id(manual.file)  # runs cb_manual
 
     def fill_menu(self):
-        """The menu: the languages of this manual, and the page view."""
+        """The menu: the documents, as in the title, the languages of this one,
+        the page view, and what Help opens."""
         if self.closed:
             return False
         for item in self.menu.get_children():
             item.destroy()
         manual = self.chosen()
+        self.add_to_menu(_("Document"), self.groups(), manual.group if manual else "user",
+                         self.kinds.set_active_id)
         self.add_to_menu(
             _("Language"),
             [(known.file, known.language if known in self.manuals
@@ -1075,23 +1115,66 @@ class ManualView:
              for known in self.in_group(manual.group if manual else "user")],
             manual.file if manual else None, self.chooser.set_active_id)
         self.add_to_menu(_("Page view"), self.MODES, self.view_mode, self.set_view_mode)
-        self.add_to_menu(
+        in_gramps = CONFIG.get("help.in-pdf") and not CONFIG.get("help.in-program")
+        self.help_items = self.add_to_menu(
             _("Help opens"),
-            [("gramps", _("The manual in Gramps")),
-             ("wiki", _("The wiki in my web browser")),
-             ("program", _("The manual in my PDF program, at its start"))],
+            [("gramps", _("User Manual in %s") % "Gramps"),
+             ("program", self.reader_label()),
+             ("wiki", self.browser_label())],
             "wiki" if not CONFIG.get("help.in-pdf")
-            else "program" if CONFIG.get("help.in-program") else "gramps", self.set_help)
+            else "program" if CONFIG.get("help.in-program") else "gramps", self.set_help,
+            # In a sidebar there is no Help button to repeat: as Open does
+            self.cb_help_again if self.in_window or not in_gramps else None)
         self.menu.show_all()
         return False
 
-    def add_to_menu(self, heading, choices, chosen, action):
-        """A heading and its choices, [(id, text)]. action(id) is called."""
+    def cb_menu(self, _menu):
+        """The menu opens: the person may have other programs now."""
+        if self.help_items:
+            self.help_items["wiki"].set_label(self.browser_label())
+            self.help_items["program"].set_label(self.reader_label())
+
+    def cb_help_again(self, _item):
+        """Help opens, in the menu: open it now, where the choice below says."""
+        if self.help_again is not None:
+            # Later: this window may close, and the menu is part of it
+            GLib.idle_add(lambda: self.help_again() and False)
+        elif CONFIG.get("help.in-pdf"):
+            self.open_program()
+        else:
+            self.open_wiki(self.web_page())
+
+    def position(self):
+        """What is shown, to compare it with same_position()."""
+        if self.pages is None:
+            return None
+        return (self.manual, self.stack.get_visible_child_name(), self.pages.layout.offset)
+
+    def same_position(self, before):
+        """Whether nothing has moved. Back does not need that place then."""
+        now = self.position()
+        if before is None or now is None or before[:2] != now[:2] or abs(before[2] - now[2]) > 1:
+            return False
+        if self.history and abs(self.history[-1] - now[2]) <= 1:
+            self.history.pop()
+            self.back.set_sensitive(bool(self.history))
+        return True
+
+    def add_to_menu(self, heading, choices, chosen, action, press=None):
+        """A heading and its choices, [(id, text)]. action(id) is called.
+        press: the heading can be chosen too, and shows the key for Help.
+        Returns the items by their id."""
         if not choices:
-            return
+            return {}
         if self.menu.get_children():
             self.menu.append(Gtk.SeparatorMenuItem())
-        self.menu.append(Gtk.MenuItem(label=heading, sensitive=False))
+        title = Gtk.MenuItem(label=heading, sensitive=press is not None)
+        if press is not None:
+            title.connect("activate", press)
+            if self.in_window:  # elsewhere F1 is about what is active
+                title.get_child().set_accel(*Gtk.accelerator_parse(
+                    "<Primary>question" if sys.platform == "darwin" else "F1"))
+        self.menu.append(title)
 
         def cb_choice(item, name):
             if item.get_active():  # it also comes for the one that goes off
@@ -1105,6 +1188,7 @@ class ManualView:
             items.append((item, name))
         for item, name in items:
             item.connect("activate", cb_choice, name)
+        return {name: item for item, name in items}
 
     def offer(self, manual, problem="", refused=False):
         """Show the download of a manual in the place of the pages. Or, with
@@ -1326,13 +1410,14 @@ class ManualView:
                      % {"file": manual.file, "error": err}, error=True)
             return
         self.manual, self.document = manual, document
+        self.show_title()
         self.show_open()
         self.history, self.spot = [], None
         self.back.set_sensitive(False)
         self.anchors = manual.read_index(len(document))
         self.places = Places(document, self.anchors.prefix)
         self.contents_store.clear()
-        self.headings, self.content_places = [], []
+        self.headings, self.content_places, self.glossary = [], [], set()
         self.search, self.reading = OfflineHelpEngine.Search(document), False
         self.found, self.wanted, self.current = [], "", None
         for title, page, top, headings in contents_of(self.places, self.anchors):
@@ -1347,8 +1432,13 @@ class ManualView:
                     above[-1][1], [heading, name, 0, 0])))
                 place = self.places.of_name(name)
                 if place:
-                    self.headings.append((heading, title, place))
                     self.content_places.append(place + (self.path_of(above[-1][1]),))
+                    row = heading, title, place
+                    if name.startswith("Glossary-"):
+                        if row in self.glossary:
+                            continue  # a term with more than one anchor
+                        self.glossary.add(row)
+                    self.headings.append(row)
         self.contents.set_sensitive(len(self.contents_store) > 0)
         self.say("")
         self.show_pages()
@@ -1376,6 +1466,9 @@ class ManualView:
         self.place_for_pages.pack_start(self.pages, True, True, 0)
         self.pages.show()
         self.cb_moved(self.pages)
+        # The keys went to the pages that are gone, or to the first button
+        if self.window is not None and not isinstance(self.window.get_focus(), Gtk.Entry):
+            self.focus_page()
 
     def focus_page(self):
         """The keys go to the page, not to the first button."""
@@ -1465,9 +1558,10 @@ class ManualView:
         each page. self.found has every place, for Next and Previous."""
         self.found = [heading for heading in self.headings if self.wanted and
                       self.search.has_all(self.search.words(heading[0]), self.wanted)]
-        # Those with the text as typed first; the rest stays in order
-        self.found.sort(key=lambda heading: not self.search.has_whole(
-            self.search.words(heading[0]), self.wanted))
+        # A term of the Glossary explains the text, so it is at the top. Then
+        # those with the text as typed; the rest stays in order
+        self.found.sort(key=lambda heading: (self.glossary_rank(heading), not (
+            self.search.has_whole(self.search.words(heading[0]), self.wanted))))
         n_headings = len(self.found)
         rows = [("<b>%s</b>\n%s" % (
             markup_escape_text(text),
@@ -1496,6 +1590,19 @@ class ManualView:
         for row in rows:
             self.result_store.append(row)
         self.show_count()
+
+    def glossary_rank(self, heading):
+        """0: a term of the Glossary that is the text as typed. 1: a term with
+        a word that starts with that text. 2: any other heading."""
+        parts = self.search.parts(self.wanted)
+        whole = parts and self.search.whole(self.wanted, parts)
+        if heading not in self.glossary or not whole:
+            return 2
+        term, (text, _starts, ends) = self.search.words(heading[0]), whole
+        if term == text:
+            return 0
+        # Not in the middle of a word: "form" is not about "Informant"
+        return 1 if next(self.search.spots(term, text, True, ends), None) is not None else 2
 
     def found_on(self, page):
         """What the viewer has to color on a page."""
@@ -1583,12 +1690,44 @@ class ManualView:
         nothing in it is active. In the main window those are for Gramps."""
         if self.window is not None:
             self.window.disconnect(self.window_id)
+            self.window.disconnect(self.page_key_id)
             self.window = None
         window = box.get_toplevel()
         if isinstance(window, Gtk.Window) and not isinstance(window, Gtk.ApplicationWindow):
             self.window = window
             # after: only the keys that the active control has not used
             self.window_id = window.connect_after("key-press-event", self.cb_typing)
+            # before: GTK uses the arrows to go to another button
+            self.page_key_id = window.connect("key-press-event", self.cb_page_key)
+            self.show_title()
+
+    def cb_page_key(self, window, event):
+        """The keys that move through the manual work at once, and whichever
+        button is active. Left goes back while the page is not wider than the
+        window, and Alt+Left always does."""
+        if (self.offered or self.pages is None
+                or self.stack.get_visible_child_name() != "pages"):
+            return False
+        active = window.get_focus()
+        state = event.state & Gtk.accelerator_get_default_mod_mask()
+        name = (Gdk.keyval_name(event.keyval) or "").replace("KP_", "")
+        if name == "Left" and state == Gdk.ModifierType.MOD1_MASK:
+            self.cb_back(None)
+            return True
+        if state:
+            return False
+        if name not in ("Page_Up", "Page_Down", "Prior", "Next"):
+            # A text field, a list and a menu need the other keys themselves
+            if name not in ("Up", "Down", "Left", "Right", "Home", "End") or (
+                    isinstance(active, (Gtk.Entry, Gtk.TreeView)) or active is not None
+                    and active.get_ancestor(Gtk.ComboBox) is not None):
+                return False
+            if name == "Left" and self.pages.layout.side_limit() <= 0.5:
+                self.cb_back(None)
+                return True
+        elif isinstance(active, Gtk.TreeView):  # the contents list
+            return False
+        return self.pages.cb_key(self.pages.area, event)
 
     def cb_typing(self, _widget, event):
         """Typing anywhere, or Ctrl+F, goes to the search field. Tab and

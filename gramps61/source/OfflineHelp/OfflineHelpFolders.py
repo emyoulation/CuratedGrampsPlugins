@@ -86,13 +86,20 @@ def checksum(path):
     return _CHECKSUMS[key]
 
 
+def index_path(language, name):
+    """Where an index is: in indexes for English, which F1 always needs, and
+    in locale with the other translated files for another language."""
+    folder = ("indexes",) if language == "en" else ("locale", language)
+    return os.path.join(HERE, *folder, os.path.basename(name))
+
+
 def index_of(path):
     """The path of the index for this very PDF, or None."""
     wanted = checksum(path)
     for item in listed():
         for build in item, item.get("previous") or {}:
             if build.get("sha256") == wanted and build.get("index"):
-                index = os.path.join(HERE, "indexes", os.path.basename(build["index"]))
+                index = index_path(item["language"], build["index"])
                 if os.path.exists(index):
                     return index
     return None
@@ -107,8 +114,7 @@ def english_anchors():
     if not _ENGLISH:
         for item in listed():
             if item["kind"] == "manual" and item["language"] == "en" and item.get("index"):
-                path = os.path.join(HERE, "indexes", os.path.basename(item["index"]))
-                with open(path, encoding="utf-8") as handle:
+                with open(index_path("en", item["index"]), encoding="utf-8") as handle:
                     _ENGLISH.update(json.load(handle)["anchors"])
                 break
     return _ENGLISH
@@ -120,16 +126,19 @@ def pdfs():
 
 
 def guides():
-    """The paths of the guide to this addon, a PDF in media, in each language."""
-    return sorted(glob.glob(os.path.join(glob.escape(HERE), "media", "README*.pdf")))
+    """The paths of the guide to this addon, a PDF in each language: English in
+    media, and the others in locale."""
+    here = glob.escape(HERE)
+    return (glob.glob(os.path.join(here, "media", "README.pdf"))
+            + sorted(glob.glob(os.path.join(here, "locale", "*", "README_*.pdf"))))
 
 
 def guide():
-    """The path of the guide to this addon, a PDF in media, in the language of
-    Gramps or else in English. None when it is not in the package."""
+    """The path of the guide to this addon, a PDF, in the language of Gramps or
+    else in English. None when it is not in the package."""
     for lang in [lang for full in glocale.language for lang in (full, full[:2])] + ["en"]:
-        name = "README.pdf" if lang.startswith("en") else "README_%s.pdf" % lang
-        path = os.path.join(HERE, "media", name)
+        path = (os.path.join(HERE, "media", "README.pdf") if lang.startswith("en")
+                else os.path.join(HERE, "locale", lang, "README_%s.pdf" % lang))
         if os.path.exists(path):
             return path
     return None

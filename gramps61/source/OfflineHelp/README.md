@@ -43,7 +43,6 @@ Nothing is broken when an install fails. Help then opens the wiki, as before.
 
 ## Switch between the manual and the wiki
 **Help -> Enable offline Help** turns offline Help on. The same item then says **Restore Wiki Help**, and turns it off again. It is in the menu only when the PDF library and a manual are installed. Until then, help opens the wiki.
-![The Help menu, with Enable offline Help chosen](media/helpMenu.png)
 
 When offline Help is on:
 
@@ -53,8 +52,12 @@ When offline Help is on:
 - A Help button that shows an addon's own README does not change.
 
 The manual window has more ways to choose:
+
+![The menu of the hamburger, with Help opens as its last part](media/helpMenu.png)
+
 - **Wiki** and **PDF**, at the bottom of the window, are the same switch.
-- **Help opens**, in the menu of the **hamburger** (the button with three lines), has three choices: **The manual in Gramps**, **The wiki in my web browser**, and **The manual in my PDF program, at its start**. Gramps cannot tell a PDF program which section to show.
+- **Help opens**, in the menu of the **hamburger** (the button with three lines), has three choices: **User Manual in Gramps**, **User Manual in** your PDF program, and **Wiki User Manual in** your web browser. The menu shows the names of your programs, for example Okular and Firefox. A PDF program opens at the page of the section if it can be told the page, as Okular can. Others, and all programs on a Mac, open the manual at its start.
+- **Help opens** itself can be chosen too. It opens the help at once, in the place that is marked below it. **F1** does the same.
 - **A right click on a page** can open this section on the wiki, or this manual in the PDF program, just once. The Help buttons do not change.
 
 **Ctrl+F1** makes help open the manual in Gramps again. It also clears the saved settings: see "Press F1 for help".
@@ -62,16 +65,16 @@ The manual window has more ways to choose:
 Some of these ways do the same thing. They are all here to find out which ones people like best. Opinions are welcome on the [Gramps forum](https://gramps.discourse.group/t/3773/26).
 
 ## The manual window
-The window opens at 95% of the screen the first time. After that, it remembers its size. Press **F1** in this window to open this guide at this section. Press **F1** again to go back.
+The window opens at 95% of the screen the first time. After that, it remembers its size. Press **F1** in this window to go back to the section that Help opened. When the window is there already, **F1** opens this guide at this section. Press **F1** again to go back.
 
 ![The manual window, with a number for each control](media/GUI-numbered.png)
 
-1. **Hamburger**: the button with three lines. It chooses the language of the document, and the page view: Scrolling, One page or Half a page. Half a page shows larger letters: first the top half of the page, then the bottom half. **Help opens** chooses what the Help buttons open: see "Switch between the manual and the wiki".
-2. **Back**: returns to the place before the last jump.
+1. **Hamburger**: the button with three lines. It chooses the document, its language, and the page view: Scrolling, One page or Half a page. Half a page shows larger letters: first the top half of the page, then the bottom half. **Help opens** chooses what the Help buttons open: see "Switch between the manual and the wiki".
+2. **Back**: returns to the last view, before the last jump. It is beside the hamburger.
 3. **Page number**: type a number and press Enter to go to that page.
 4. **Page arrows**: go to the previous or the next page.
-5. **Document menu**: chooses the manual of Gramps, the manual of the addons, or this guide.
-6. **Title bar**: double-click an empty part to maximize or restore the window.
+5. **Document menu**: chooses the manual of Gramps, the manual of the addons, or this guide. It is in the middle of the row below the title bar.
+6. **Title bar**: shows the name of the document. It is the standard title bar of the computer.
 7. **Zoom out**: makes the page smaller.
 8. **Zoom in**: makes the page larger.
 9. **Close**: closes the window. **Esc** does the same, but it first ends a search.
@@ -79,8 +82,8 @@ The window opens at 95% of the screen the first time. After that, it remembers i
 11. **Current match**: shown in green. The other matches are yellow.
 12. **Table of contents**: the narrow button with a triangle, at the left edge. The table of contents slides over the page. Choose a heading to go there.
 13. **Page**: hold the mouse over a link to see where it leads. A link to a web page opens in the browser. To copy text, drag over it, or double-click a word, and press Ctrl+C. For a long part, click at its start, then hold Shift and click at its end. A right click can also open this section on the wiki, or this manual in the PDF program.
-14. **Scrollbar**: drag it to move through the pages. The mouse wheel does the same.
-15. **Open**: opens the manual in the PDF program of the computer, for example to print pages. When the switch is on Wiki, it opens the wiki page. For this guide, that is the discussion on the Gramps forum.
+14. **Scrollbar**: drag it to move through the pages. The mouse wheel does the same. A **left click** goes straight to that place. **Ctrl** and a left click scrolls by the page. A **right click** scrolls smoothly. Hold the button to keep scrolling.
+15. **Open**: opens the manual in the PDF program of the computer, for example to print pages. It opens at the page that is shown, if the program can be told the page. When the switch is on Wiki, it opens the wiki page. For this guide, that is the discussion on the Gramps forum.
 16. **Wiki and PDF**: switches all Help buttons between the wiki and the manual.
 17. **Search field**: shows the text to search for. Typing anywhere in the window starts a search.
 18. **Clear button**: empties the search field and ends the search.
@@ -88,13 +91,15 @@ The window opens at 95% of the screen the first time. After that, it remembers i
 20. **Match arrows**: go to the previous or the next match. **Shift+Tab** and **Tab** do the same.
 21. **Results list**: brings back the list of the places found.
 
+**The keys** work as soon as the window opens: **Page Up**, **Page Down**, **Home**, **End**, and the **up** and **down** arrows move through the pages. The **left arrow** goes back to the last view. When the page is wider than the window, it moves the page instead. **Alt+Left** always goes back.
+
 ## Choose the document and language
-The **document menu**, in the title bar of the window, has the documents:
+The **document menu**, in the middle of the row below the title bar, has the documents:
 - **Gramps Reference Manual**: the manual of Gramps, in English or German.
 - **Gramps Addon Reference Manual**: the manual of the addons, in English.
 - **Offline Help**: this guide. It is in the menu once it has been opened in this window.
 
-The **hamburger**, the button with three lines, has the languages of the chosen document. English is always one of the choices. The window stays at the same section when the language changes.
+The **hamburger**, the button with three lines, has the same documents, and the languages of the chosen document. English is always one of the choices. The window stays at the same section when the language changes.
 
 When the document is in another language than the one chosen for Gramps, a flag for its language appears at the left of the title. A click on the flag goes back to the language of Gramps, or to English, at the same section.
 
@@ -115,16 +120,19 @@ If the gramplet has a README, and the addon Markdown Utils is installed, F1 show
 
 **On the Dashboard**, without a Family Tree or with an empty one: when no gramplet is active, **F1** opens the section about choosing a Family Tree.
 
-**In the manual window**: **F1** opens this guide. **F1** again goes back.
+**In the manual window**: **F1** goes back to the section that Help opened. When the window is there already, **F1** opens this guide, and **F1** again goes back. When help opens the wiki or a PDF program, **F1** closes the window and opens the help there.
 
 **When help opens the wiki**: **F1** looks at the screen in the same way, and opens the wiki page about that.
 
 **Ctrl+F1** opens the same help as F1, but clears the saved settings first: the size of the window, the page view, the language, and the choice between the manual and the wiki. Use it to start afresh.
 
+**On a Mac**, **Command+?** does the same as F1. The F1 key itself often changes the brightness of the screen. Hold **Fn** (the globe key) and press **F1**, or turn on "Use F1, F2, etc. keys as standard function keys" in System Settings -> Keyboard -> Keyboard Shortcuts -> Function Keys.
+
 ## Search the manual
 Simply type to begin searching. The text appears in the field **Search the manual**, and the matches are listed at once, headings first. Capitals and accents do not matter.
 
 - **Several words**: first the places where they are together, then the pages that have all of them.
+- **A term from the Gramps Glossary**: its explanation is at the top of the list.
 - **A phrase in quotes**: only that exact phrase. `"family tree"` also finds "family trees". With a space at the end, `"family tree "` does not.
 - **Click a place** to go there. The **results list** button brings the list back.
 - **Tab** goes to the next match, and **Shift+Tab** to the previous one. **Esc** ends the search.

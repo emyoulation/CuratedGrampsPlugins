@@ -55,6 +55,15 @@ LIST = PAGE + "#Gramplet_List"  # what nearly all gramplets of Gramps have
 grampletbar = grampletpane = None  # modules of Gramps: see load_modules()
 
 
+def show_mac_key(app):
+    """Let Help > User Manual show Command+? on a Mac. F1 stays, as the second
+    key: a menu shows only the first. Not when the person chose another key."""
+    action = "win.UserManual"
+    if app.get_accels_for_action(action) == ["F1"]:
+        app.set_accels_for_action(action, ["<Primary>question", "F1"])
+    return False
+
+
 def load_modules():
     """They need a screen, so not when this file is only imported."""
     global grampletbar, grampletpane
@@ -71,6 +80,9 @@ def install(uistate):
     # Before the window looks for F1 in the menu
     window.manual_pdf_help_key = window.connect(
         "key-press-event", cb_key, None, uistate)
+    if sys.platform == "darwin":
+        # When Gramps has started: it gives the menu its own keys first
+        GLib.idle_add(show_mac_key, uistate.uimanager.app)
     if not CLICK.hooked:
         CLICK.hooked = True
         # Sees every click first, whatever the widget does with it
@@ -140,9 +152,10 @@ def cb_key(window, event, gramplet=None, uistate=None):
             view = uistate.viewmanager.active_page if uistate else None
             if view and OfflineHelpKeyWindows.show_view_help(view):
                 return True
-            if defaults:  # for F1, the menu of Gramps does this
-                display.display_help(URL_MANUAL_PAGE)
-            return defaults
+            if not defaults and not OfflineHelpKeyWindows.is_mac_help_key(event):
+                return False  # F1: the menu of Gramps does it
+            display.display_help(URL_MANUAL_PAGE)
+            return True
     except Exception:  # pylint: disable=broad-except
         LOG.warning("Cannot show the help of the gramplet or view", exc_info=True)
         return False  # the user manual is better than nothing
