@@ -1,0 +1,245 @@
+{
+ "branch": "gramps61",
+ "format": 1,
+ "generated": "2027-01-02T13:40:11+00:00",
+ "languages": {
+  "ar": {
+   "addons": 2,
+   "core": true
+  },
+  "az": {
+   "addons": 0,
+   "core": true
+  },
+  "ba": {
+   "addons": 0,
+   "core": true
+  },
+  "be": {
+   "addons": 0,
+   "core": true
+  },
+  "bg": {
+   "addons": 158,
+   "core": true
+  },
+  "br": {
+   "addons": 0,
+   "core": true
+  },
+  "ca": {
+   "addons": 95,
+   "core": true
+  },
+  "cs": {
+   "addons": 157,
+   "core": true
+  },
+  "cy": {
+   "addons": 0,
+   "core": true
+  },
+  "da": {
+   "addons": 145,
+   "core": true
+  },
+  "de": {
+   "addons": 158,
+   "core": true
+  },
+  "de_AT": {
+   "addons": 0,
+   "core": true
+  },
+  "el": {
+   "addons": 3,
+   "core": true
+  },
+  "en_GB": {
+   "addons": 56,
+   "core": true
+  },
+  "eo": {
+   "addons": 24,
+   "core": true
+  },
+  "es": {
+   "addons": 158,
+   "core": true
+  },
+  "fa": {
+   "addons": 0,
+   "core": true
+  },
+  "fi": {
+   "addons": 155,
+   "core": true
+  },
+  "fr": {
+   "addons": 152,
+   "core": true
+  },
+  "ga": {
+   "addons": 0,
+   "core": true
+  },
+  "gl": {
+   "addons": 0,
+   "core": true
+  },
+  "he": {
+   "addons": 157,
+   "core": true
+  },
+  "hr": {
+   "addons": 154,
+   "core": true
+  },
+  "hu": {
+   "addons": 60,
+   "core": true
+  },
+  "id": {
+   "addons": 0,
+   "core": true
+  },
+  "is": {
+   "addons": 18,
+   "core": true
+  },
+  "it": {
+   "addons": 157,
+   "core": true
+  },
+  "ja": {
+   "addons": 158,
+   "core": true
+  },
+  "ka": {
+   "addons": 4,
+   "core": true
+  },
+  "ko": {
+   "addons": 0,
+   "core": true
+  },
+  "ln": {
+   "addons": 0,
+   "core": true
+  },
+  "lt": {
+   "addons": 120,
+   "core": true
+  },
+  "lv": {
+   "addons": 11,
+   "core": true
+  },
+  "mk": {
+   "addons": 0,
+   "core": true
+  },
+  "mn": {
+   "addons": 18,
+   "core": false
+  },
+  "nb": {
+   "addons": 129,
+   "core": true
+  },
+  "ne": {
+   "addons": 0,
+   "core": true
+  },
+  "nl": {
+   "addons": 158,
+   "core": true
+  },
+  "nn": {
+   "addons": 5,
+   "core": true
+  },
+  "oc": {
+   "addons": 0,
+   "core": true
+  },
+  "pl": {
+   "addons": 122,
+   "core": true
+  },
+  "pt_BR": {
+   "addons": 52,
+   "core": true
+  },
+  "pt_PT": {
+   "addons": 158,
+   "core": true
+  },
+  "ro": {
+   "addons": 0,
+   "core": true
+  },
+  "ru": {
+   "addons": 131,
+   "core": true
+  },
+  "sk": {
+   "addons": 158,
+   "core": true
+  },
+  "sl": {
+   "addons": 9,
+   "core": true
+  },
+  "sq": {
+   "addons": 8,
+   "core": true
+  },
+  "sr": {
+   "addons": 5,
+   "core": true
+  },
+  "sv": {
+   "addons": 158,
+   "core": true
+  },
+  "ta": {
+   "addons": 0,
+   "core": true
+  },
+  "tr": {
+   "addons": 156,
+   "core": true
+  },
+  "uk": {
+   "addons": 149,
+   "core": true
+  },
+  "vi": {
+   "addons": 7,
+   "core": true
+  },
+  "zh_CN": {
+   "addons": 17,
+   "core": true
+  },
+  "zh_HK": {
+   "addons": 2,
+   "core": true
+  },
+  "zh_TW": {
+   "addons": 156,
+   "core": true
+  }
+ },
+ "sources": {
+  "addons": {
+   "commit": "6b18b009c717136384b6a7c88e022e2e693479d7",
+   "date": "2026-12-29T18:40:27-08:00"
+  },
+  "gramps": {
+   "commit": "0803a9c5258de8e184c3b3362af1e57d8dd6905b",
+   "date": "2026-12-29T22:22:46-05:00"
+  }
+ }
+}

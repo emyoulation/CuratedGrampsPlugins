@@ -1,0 +1,53 @@
+{
+ "addons": {
+  "AncestryTableReport": {
+   "path": "addons/AncestryTableReport.mo",
+   "sha256": "44d483963c386cba8d28ab93a75ba54ad04c531e05d6145d173994b013ee27a7",
+   "size": 586,
+   "translated": 1
+  },
+  "ExpandedAncestorTree": {
+   "path": "addons/ExpandedAncestorTree.mo",
+   "sha256": "67faab239525679bc39ba0e28c94bd9eb90a6b5ad339d0353d90d50017b7e179",
+   "size": 604,
+   "translated": 1
+  },
+  "Form": {
+   "path": "addons/Form.mo",
+   "sha256": "0aa84482ce379bce75a71ec84d6739f99692dda2aa289be5a5c74eef7b92d36b",
+   "size": 558,
+   "translated": 1
+  },
+  "TimelinePedigreeView": {
+   "path": "addons/TimelinePedigreeView.mo",
+   "sha256": "0aa84482ce379bce75a71ec84d6739f99692dda2aa289be5a5c74eef7b92d36b",
+   "size": 558,
+   "translated": 1
+  }
+ },
+ "branch": "gramps61",
+ "bundle": {
+  "path": "pack.zip",
+  "sha256": "a4c3c18e5fa026bdba6b1c44e686a5a355178ba5d8cc695da8e2c260aa5d0255",
+  "size": 20895
+ },
+ "core": {
+  "path": "core/gramps.mo",
+  "sha256": "30d6991380b3447fcb5ace9e7c7287de3f18a55538948140a6094cb8833eed6c",
+  "size": 54826,
+  "translated": 877
+ },
+ "format": 1,
+ "generated": "2027-01-02T13:40:11+00:00",
+ "lang": "ka",
+ "sources": {
+  "addons": {
+   "commit": "6b18b009c717136384b6a7c88e022e2e693479d7",
+   "date": "2026-12-29T18:40:27-08:00"
+  },
+  "gramps": {
+   "commit": "0803a9c5258de8e184c3b3362af1e57d8dd6905b",
+   "date": "2026-12-29T22:22:46-05:00"
+  }
+ }
+}
